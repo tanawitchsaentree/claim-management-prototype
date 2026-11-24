@@ -40,7 +40,7 @@ import { environment } from '../environments/environment';
     }
     @if (unlocked()) {
       <div class="dev-banner-row">
-        @if (devBannerMode !== 'off') {
+        @if (devBannerMode !== 'off' && !currentRoute()?.startsWith('/workspace')) {
           <app-claim-dev-banner />
         }
         <!-- View as lives in the DEV banner menu, which only the 'full' build

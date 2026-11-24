@@ -1300,3 +1300,11 @@ Open: scripts/audit-ac-logic.mjs still reads `buttonEnabled` / `tooltipContains`
 - **Checked:** Mara and Klaus (KCM); Updates panel, signal popover, Payments tab, Mine/Everyone, All time range, card link to /claims?assignee=me; zero console errors; NDBX dashboard unchanged; pre-commit 23/23.
 - **Bug caught in self-QA:** Upcoming first listed past events (12) while NDBX showed none; now uses the same 14-day window.
 
+## 2026-11-24: Prototype workspace (/workspace) and frozen versions
+
+- **Why:** review on 2026-11-24: one prototype link, overwritten on every deploy (165 deploys, no tags), so dev built from a version nobody could show any more. BA must be able to find and refer to the agreed version without the designer. UX: docs/ux/prototype-versions.md.
+- **Page:** `/workspace`, own neutral look (`src/styles/_workspace.scss`, scoped `.ws-root`), no DEV banner. PI chips, By epic / By sprint tree with sub-tasks, search across all PIs, ticket view (Jira facts, which link to use, versions drawn like git: frozen tags + proposals waiting to merge, AC-by-AC status from the ticket file with deep links, sub-tasks, repo history), PI overview with "needs a look" lists (changed after the agreed version, in progress with no frozen version, proposals waiting, built differently). Every action copies a ready request for Jira.
+- **Data:** `scripts/workspace-sync.mjs` (Jira via ~/.jira_pat: fixVersions = PI, customfield_16100 = sprint, customfield_16101 = epic, parent = sub-task; scope label CX/UX_CommercialClaims + every prototype key + linked epics = 684 issues). Jira data is kept off the public deployment.
+- **Versions:** `scripts/proto-version.mjs` (registry + annotated tags), `scripts/version-build.mjs` (worktree build, stamp, per-version localStorage prefix, publish to `v/<key>-vN/`). Deploy: `--add`, and `jira.json` removed from dist.
+- **Not done:** D1 (who may mark Final) and D2 (rebuild old tickets as v0) are the designer's call; no version frozen or published yet; Supabase (where a BA could record decisions directly) was not reachable from this machine's sandbox, so decisions go through copied requests.
+

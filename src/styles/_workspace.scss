@@ -1,0 +1,42 @@
+// Workspace tool (/workspace) palette and type. Deliberately NOT the Allianz
+// theme (user, 2026-11-24): it is a team tool for BA + design, so it looks the
+// same in every theme. Scoped to .ws-root, so nothing else can pick it up.
+.ws-root {
+  --ws-bg: #f6f7f9;
+  --ws-surface: #ffffff;
+  --ws-surface-2: #f0f2f5;
+  --ws-border: #e1e4e8;
+  --ws-border-strong: #c9ced6;
+  --ws-text: #1b1f24;
+  --ws-muted: #59636e;
+  --ws-accent: #2f5bea;
+  --ws-accent-bg: #eaf0ff;
+  --ws-final: #1a7f37;
+  --ws-final-bg: #dafbe1;
+  --ws-presented: #0969da;
+  --ws-presented-bg: #ddf4ff;
+  --ws-draft: #59636e;
+  --ws-draft-bg: #eef1f4;
+  --ws-warn: #8a5a00;
+  --ws-warn-bg: #fff5d6;
+  --ws-danger: #c4232e;
+  --ws-danger-bg: #ffebe9;
+  --ws-branch: #8250df;
+  --ws-branch-bg: #f5edff;
+  --ws-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --ws-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --ws-fs-xs: 0.75rem;
+  --ws-fs-s: 0.8125rem;
+  --ws-fs-m: 0.875rem;
+  --ws-fs-l: 1rem;
+  --ws-fs-xl: 1.25rem;
+  --ws-fs-2xl: 1.5rem;
+  --ws-radius: 6px;
+  --ws-radius-pill: 999px;
+  --ws-shadow: 0 1px 2px rgba(27, 31, 36, 0.06), 0 1px 3px rgba(27, 31, 36, 0.08);
+
+  font-family: var(--ws-font);
+  font-size: var(--ws-fs-m);
+  color: var(--ws-text);
+  background: var(--ws-bg);
+}

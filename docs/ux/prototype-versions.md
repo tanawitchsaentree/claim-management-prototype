@@ -1,6 +1,15 @@
 # Prototype versions: one frozen link per ticket version
 
-Status: proposal, 2026-11-24. Not built yet.
+Status: built 2026-11-24 (page `/workspace`, scripts below). D1 and D2 still open; no real version frozen yet.
+
+## How to run it
+
+- `npm run workspace:sync`: Jira (PI, sprint, epic, ticket, sub-task) + repo facts + versions -> `public/workspace/data.json` (repo, safe to publish) and `jira.json` (company data, git-ignored, removed from every deployed build). Deploy runs it first.
+- `npm run proto:version -- propose|merge|reject|freeze|set|list ...`: the only writer of `public/workspace/versions.json`. `freeze` makes an annotated tag `proto/<KEY>/vN`.
+- `node scripts/version-build.mjs KEY N [--publish]`: builds vN from its tag in a git worktree, adds the stamp and per-version storage, and with `--publish` puts it on `v/<key>-vN/` without touching anything else.
+- Main deploy now uses `gh-pages --add`, so frozen versions and the Ideas link survive it.
+
+Tested 2026-11-24 with trial data on BMPCC-22666 (then removed): v1 Final from 17-11, v2 Draft with a merged proposal, one open proposal; frozen v1 built in 10 s, opened from disk the way GitHub Pages serves it, stamp and "Newer: v2" shown, storage keys prefixed `v:bmpcc-22666-v1:`. Not tested: a real `--publish` (outward), and a version whose package-lock differs from today (would run `npm ci` in the worktree).
 
 ## Why
 

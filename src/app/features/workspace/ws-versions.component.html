@@ -1,0 +1,122 @@
+<section class="wv" aria-labelledby="wv-h">
+  <div class="wv-head">
+    <h3 id="wv-h" class="wv-h3">Versions</h3>
+    <button type="button" class="ws-btn" (click)="copy(proposeText())">Copy: propose a change</button>
+  </div>
+
+  @if (!versions().length && !proposals().length) {
+    <p class="ws-meta">Nothing frozen or proposed for this ticket yet.</p>
+  }
+
+  @if (open().length || pending().length) {
+    <div class="wv-lane wv-lane--branch">
+      <p class="wv-lane-title">Waiting to merge</p>
+      @for (p of open(); track p.id) {
+        <div class="wv-item">
+          <span class="wv-dot wv-dot--branch" aria-hidden="true"></span>
+          <div class="wv-body">
+            <div class="wv-line">
+              <code>{{ p.id }}</code>
+              <span class="ws-pill ws-pill--branch">Not decided</span>
+              <span class="ws-meta">opened {{ p.createdAt | date: 'dd-MM-yyyy' }}</span>
+            </div>
+            <p class="wv-text">{{ p.title }}</p>
+            @if (p.source) {
+              <p class="ws-meta">From: {{ p.source }}</p>
+            }
+            <div class="wv-actions">
+              <button type="button" class="ws-btn" (click)="copy(decideText(p, 'take'))">Copy: take it</button>
+              <button type="button" class="ws-btn" (click)="copy(decideText(p, 'not take'))">Copy: do not take it</button>
+            </div>
+          </div>
+        </div>
+      }
+      @for (p of pending(); track p.id) {
+        <div class="wv-item">
+          <span class="wv-dot wv-dot--merged" aria-hidden="true"></span>
+          <div class="wv-body">
+            <div class="wv-line">
+              <code>{{ p.id }}</code>
+              <span class="ws-pill ws-pill--accent">Taken, goes into the next version</span>
+            </div>
+            <p class="wv-text">{{ p.title }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  @if (versions().length) {
+    <div class="wv-lane">
+      <p class="wv-lane-title">Frozen versions (never change)</p>
+      @for (v of versions(); track v.version) {
+        <div class="wv-item" [class.is-current]="current()?.version === v.version">
+          <span class="wv-dot" [class]="'wv-dot wv-dot--' + v.status.toLowerCase()" aria-hidden="true"></span>
+          <div class="wv-body">
+            <div class="wv-line">
+              <strong>v{{ v.version }}</strong>
+              <span class="ws-pill" [class]="'ws-pill ws-pill--' + v.status.toLowerCase()">{{ v.status }}</span>
+              @if (current()?.version === v.version) {
+                <span class="ws-pill ws-pill--final">Dev builds this</span>
+              }
+              <span class="ws-meta">work from {{ v.date | date: 'dd-MM-yyyy' }} · frozen {{ v.frozenAt | date: 'dd-MM-yyyy' }}{{ v.decidedBy ? ' · agreed by ' + v.decidedBy : '' }}</span>
+            </div>
+            <p class="wv-text">{{ v.summary }}</p>
+            @if (v.includes.length) {
+              <ul class="wv-includes">
+                @for (id of v.includes; track id) {
+                  <li><code>{{ id }}</code> {{ proposalTitle(id) }}</li>
+                }
+              </ul>
+            }
+            <div class="wv-line ws-meta">
+              <code>{{ v.tag }}</code> · <code>{{ v.commit.slice(0, 8) }}</code>
+              @if (v.check && v.check !== 'ok') {
+                <span class="ws-pill ws-pill--danger">{{ v.check === 'missing-tag' ? 'Tag missing' : 'Tag moved' }}</span>
+              }
+              @if (v.supersededBy) {
+                <span>replaced by v{{ v.supersededBy }}</span>
+              }
+            </div>
+            @if (v.changesSince?.length) {
+              <button type="button" class="wv-drift" (click)="toggleDrift(v.version)" [attr.aria-expanded]="openDrift() === v.version">
+                {{ v.changesSince!.length }} changes on the main link after v{{ v.version }}
+              </button>
+              @if (openDrift() === v.version) {
+                <ul class="wv-includes">
+                  @for (c of v.changesSince; track c.sha) {
+                    <li><span class="ws-meta">{{ c.date | date: 'dd-MM-yyyy' }}</span> {{ c.subject }}</li>
+                  }
+                </ul>
+              }
+            }
+            <div class="wv-actions">
+              @if (v.published) {
+                <a class="ws-btn" [href]="versionUrl(v.path)" target="_blank" rel="noopener">Open v{{ v.version }}</a>
+                <button type="button" class="ws-btn" (click)="copy(versionUrl(v.path))">Copy link</button>
+              } @else {
+                <span class="ws-pill ws-pill--warn">Not published yet</span>
+              }
+              @if (v.status === 'Draft' || v.status === 'Presented') {
+                <button type="button" class="ws-btn" (click)="copy(finalText(v.version))">Copy: make this Final</button>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  @if (rejected().length) {
+    <button type="button" class="wv-drift" (click)="showRejected.set(!showRejected())" [attr.aria-expanded]="showRejected()">
+      {{ rejected().length }} proposals not taken
+    </button>
+    @if (showRejected()) {
+      <ul class="wv-includes">
+        @for (p of rejected(); track p.id) {
+          <li><code>{{ p.id }}</code> {{ p.title }}{{ p.reason ? ': ' + p.reason : '' }}</li>
+        }
+      </ul>
+    }
+  }
+</section>

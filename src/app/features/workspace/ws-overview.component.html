@@ -1,0 +1,32 @@
+<section class="wo">
+  <h2 class="wo-h2">{{ pi() }}</h2>
+  <div class="wo-stats">
+    @for (s of stats(); track s.label) {
+      <div class="wo-stat">
+        <span class="wo-num">{{ s.value }}</span>
+        <span class="ws-meta">{{ s.label }}</span>
+      </div>
+    }
+  </div>
+
+  @if (!buckets().length) {
+    <p class="ws-meta">Nothing needs a look in this PI. Pick a ticket on the left.</p>
+  }
+  @for (b of buckets(); track b.id) {
+    <section class="wo-bucket" [class]="'wo-bucket wo-bucket--' + b.tone" [attr.aria-labelledby]="'wo-' + b.id">
+      <h3 class="wo-h3" [id]="'wo-' + b.id">{{ b.title }} <span class="wo-count">{{ b.nodes.length }}</span></h3>
+      <p class="ws-meta">{{ b.hint }}</p>
+      <ul class="wo-list">
+        @for (n of b.nodes; track n.key) {
+          <li>
+            <button type="button" class="wo-row" (click)="selectKey.emit(n.key)">
+              <code>{{ n.key }}</code>
+              <span class="wo-title">{{ n.title }}</span>
+              <app-ws-badges [key]="n.key" [issue]="n.issue" compact></app-ws-badges>
+            </button>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</section>

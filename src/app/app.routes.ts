@@ -184,6 +184,13 @@ export const routes: Routes = [
     ]
   },
   {
+    // Team workspace for BA + design: PI > sprint/epic > ticket > sub-task,
+    // prototype versions and proposals (docs/ux/prototype-versions.md).
+    path: 'workspace',
+    loadComponent: () =>
+      import('./features/workspace/workspace-page.component').then(m => m.WorkspacePageComponent)
+  },
+  {
     path: 'tracker',
     canActivate: [trackerGuard],
     loadChildren: () => import('./features/tracker/tracker.routes').then(m => m.TRACKER_ROUTES)

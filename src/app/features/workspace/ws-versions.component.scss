@@ -1,0 +1,141 @@
+@use './ws-shared' as ws;
+
+:host {
+  display: block;
+}
+
+.wv {
+  @include ws.card;
+  padding: var(--space-base) var(--space-lg);
+}
+
+.wv-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-md);
+}
+
+.wv-h3 {
+  margin: 0;
+  font-size: var(--ws-fs-l);
+  font-weight: 700;
+}
+
+.wv-lane {
+  position: relative;
+  margin-top: var(--space-md);
+  padding-left: var(--space-xl);
+
+  // the "main line"
+  &::before {
+    content: '';
+    position: absolute;
+    left: 7px; // theme-exempt: centres the line on the 16px dots
+    top: var(--space-xl);
+    bottom: var(--space-sm);
+    width: 2px;
+    background: var(--ws-border-strong);
+  }
+
+  &--branch::before {
+    background: none;
+    border-left: 2px dashed var(--ws-branch);
+  }
+}
+
+.wv-lane-title {
+  @include ws.meta;
+  margin: 0 0 var(--space-sm) calc(-1 * var(--space-xl));
+  font-size: var(--ws-fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.wv-item {
+  position: relative;
+  padding: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-sm);
+  border-radius: var(--ws-radius);
+
+  &.is-current {
+    background: var(--ws-final-bg);
+  }
+}
+
+.wv-dot {
+  position: absolute;
+  left: calc(-1 * var(--space-xl));
+  top: var(--space-md);
+  width: 16px; // theme-exempt: graph node
+  height: 16px; // theme-exempt: graph node
+  border-radius: 50%;
+  border: 3px solid var(--ws-surface);
+  background: var(--ws-draft);
+  box-shadow: 0 0 0 1px var(--ws-border-strong);
+
+  &--final { background: var(--ws-final); }
+  &--presented { background: var(--ws-presented); }
+  &--superseded { background: var(--ws-border-strong); }
+  &--branch { background: var(--ws-branch); }
+  &--merged { background: var(--ws-accent); }
+}
+
+.wv-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+
+  code {
+    @include ws.code;
+  }
+}
+
+.wv-text {
+  margin: var(--space-xs) 0;
+  line-height: 1.4;
+}
+
+.wv-includes {
+  margin: var(--space-xs) 0;
+  padding-left: var(--space-base);
+  font-size: var(--ws-fs-s);
+
+  code {
+    @include ws.code;
+  }
+}
+
+.wv-actions {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  margin-top: var(--space-sm);
+}
+
+.wv-drift {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--ws-fs-s);
+  font-weight: 600;
+  color: var(--ws-warn);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ws-btn {
+  @include ws.btn;
+}
+
+.ws-pill {
+  @include ws.pill;
+}
+
+.ws-meta {
+  @include ws.meta;
+  margin: 0;
+}

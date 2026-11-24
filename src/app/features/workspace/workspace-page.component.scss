@@ -1,0 +1,152 @@
+@use './ws-shared' as ws;
+
+:host {
+  display: block;
+}
+
+.ws-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.ws-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-base);
+  padding: var(--space-md) var(--space-xl);
+  background: var(--ws-surface);
+  border-bottom: 1px solid var(--ws-border);
+}
+
+.ws-brand {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.ws-h1 {
+  margin: 0;
+  font-size: var(--ws-fs-xl);
+  font-weight: 700;
+}
+
+.ws-meta {
+  @include ws.meta;
+
+  code {
+    @include ws.code;
+  }
+}
+
+.ws-top-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.ws-btn {
+  @include ws.btn;
+}
+
+.ws-pill {
+  @include ws.pill;
+}
+
+.ws-notice {
+  margin: var(--space-sm) var(--space-xl) 0;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--ws-radius);
+  background: var(--ws-warn-bg);
+  color: var(--ws-warn);
+  font-size: var(--ws-fs-s);
+}
+
+.ws-pis {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+  padding: var(--space-md) var(--space-xl);
+  border-bottom: 1px solid var(--ws-border);
+  background: var(--ws-surface);
+}
+
+.ws-chip {
+  @include ws.btn;
+  border-radius: var(--ws-radius-pill);
+  font-weight: 500;
+
+  &.is-on {
+    background: var(--ws-text);
+    border-color: var(--ws-text);
+    color: var(--ws-surface);
+  }
+}
+
+.ws-chip-count {
+  opacity: 0.7;
+  font-size: var(--ws-fs-xs);
+}
+
+.ws-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(320px, 420px) minmax(0, 1fr); // theme-exempt: tool layout, tree column width
+  min-height: 0;
+}
+
+.ws-side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--ws-border);
+  background: var(--ws-surface);
+}
+
+.ws-side-tools {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-base) 0;
+}
+
+.ws-seg {
+  display: inline-flex;
+  border: 1px solid var(--ws-border-strong);
+  border-radius: var(--ws-radius);
+  overflow: hidden;
+  align-self: flex-start;
+
+  button {
+    padding: var(--space-xs) var(--space-md);
+    border: 0;
+    background: var(--ws-surface);
+    font: inherit;
+    font-size: var(--ws-fs-s);
+    cursor: pointer;
+    color: var(--ws-text);
+
+    &.is-on {
+      background: var(--ws-accent-bg);
+      color: var(--ws-accent);
+      font-weight: 600;
+    }
+  }
+}
+
+.ws-search {
+  width: 100%;
+}
+
+.ws-main {
+  overflow-y: auto;
+  min-width: 0;
+  padding: var(--space-xl);
+}
+
+.ws-pad {
+  padding: var(--space-base);
+}

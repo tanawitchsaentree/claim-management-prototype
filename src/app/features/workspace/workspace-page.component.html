@@ -1,0 +1,77 @@
+<div class="ws-root ws-page">
+  <header class="ws-top">
+    <div class="ws-brand">
+      <h1 class="ws-h1">Prototype workspace</h1>
+      @if (ws.data(); as d) {
+        <span class="ws-meta">
+          Repo at <code>{{ d.head }}</code> · built {{ d.generatedAt | date: 'dd-MM-yyyy HH:mm' }}
+          @if (ws.jira(); as j) {
+            · Jira snapshot {{ j.takenAt | date: 'dd-MM-yyyy HH:mm' }}
+          }
+        </span>
+      }
+    </div>
+    <div class="ws-top-actions">
+      @if (ws.data()?.problems?.length) {
+        <span class="ws-pill ws-pill--danger" [title]="ws.data()!.problems.join('\n')">
+          {{ ws.data()!.problems.length }} check failed
+        </span>
+      }
+      <button type="button" class="ws-btn" (click)="showGuide.set(!showGuide())" [attr.aria-expanded]="showGuide()">
+        How versions work
+      </button>
+      <a class="ws-btn" href="./" target="_blank" rel="noopener">Open prototype</a>
+    </div>
+  </header>
+
+  @if (showGuide()) {
+    <app-ws-guide (closed)="showGuide.set(false)"></app-ws-guide>
+  }
+
+  @if (noJira()) {
+    <p class="ws-notice">
+      Jira is not part of this link (company data stays off the public deployment), so only prototype tickets are listed.
+      The full PI, sprint and epic view opens on the team's internal link.
+    </p>
+  }
+
+  <nav class="ws-pis" aria-label="Program increment">
+    @for (p of ws.pis(); track p.name) {
+      <button type="button" class="ws-chip" [class.is-on]="p.name === pi()" [attr.aria-pressed]="p.name === pi()" (click)="setPi(p.name)">
+        {{ p.name }} <span class="ws-chip-count">{{ p.count }}</span>
+      </button>
+    }
+  </nav>
+
+  <div class="ws-body">
+    <aside class="ws-side" aria-label="Tickets">
+      <div class="ws-side-tools">
+        <div class="ws-seg" role="group" aria-label="Group by">
+          <button type="button" [class.is-on]="view() === 'epic'" [attr.aria-pressed]="view() === 'epic'" (click)="setView('epic')">By epic</button>
+          <button type="button" [class.is-on]="view() === 'sprint'" [attr.aria-pressed]="view() === 'sprint'" (click)="setView('sprint')">By sprint</button>
+        </div>
+        <nx-formfield label="Find ticket" class="ws-search">
+          <input nxInput [formControl]="query" type="search" />
+        </nx-formfield>
+        <span class="ws-meta">{{ ticketCount() }} tickets{{ searching() ? ' in all PIs' : '' }}</span>
+      </div>
+      @if (ws.loading()) {
+        <p class="ws-meta ws-pad">Loading…</p>
+      } @else {
+        <app-ws-tree [groups]="groups()" [selected]="selected()" (selectKey)="select($event)"></app-ws-tree>
+      }
+    </aside>
+
+    <main class="ws-main">
+      @if (ws.loading()) {
+        <p class="ws-meta ws-pad">Loading…</p>
+      } @else if (!ws.data()) {
+        <p class="ws-notice">No workspace data in this build. Run <code>npm run workspace:sync</code>.</p>
+      } @else if (selected(); as key) {
+        <app-ws-ticket [key]="key" (selectKey)="select($event)"></app-ws-ticket>
+      } @else {
+        <app-ws-overview [pi]="searching() ? 'Search results in all PIs' : pi()" [groups]="groups()" (selectKey)="select($event)"></app-ws-overview>
+      }
+    </main>
+  </div>
+</div>

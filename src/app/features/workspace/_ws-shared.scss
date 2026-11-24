@@ -1,0 +1,60 @@
+// Shared pieces of the workspace UI (pills, buttons, chips). Each workspace
+// component @use's this, since component styles do not cross boundaries.
+@mixin pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 1px var(--space-sm); // theme-exempt: tool pill, own scale
+  border-radius: var(--ws-radius-pill);
+  font-size: var(--ws-fs-xs);
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+  background: var(--ws-draft-bg);
+  color: var(--ws-draft);
+
+  &.ws-pill--final { background: var(--ws-final-bg); color: var(--ws-final); }
+  &.ws-pill--presented { background: var(--ws-presented-bg); color: var(--ws-presented); }
+  &.ws-pill--superseded { background: var(--ws-surface-2); color: var(--ws-muted); text-decoration: line-through; }
+  &.ws-pill--warn { background: var(--ws-warn-bg); color: var(--ws-warn); }
+  &.ws-pill--danger { background: var(--ws-danger-bg); color: var(--ws-danger); }
+  &.ws-pill--branch { background: var(--ws-branch-bg); color: var(--ws-branch); }
+  &.ws-pill--accent { background: var(--ws-accent-bg); color: var(--ws-accent); }
+}
+
+@mixin btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--ws-border-strong);
+  border-radius: var(--ws-radius);
+  background: var(--ws-surface);
+  color: var(--ws-text);
+  font: inherit;
+  font-size: var(--ws-fs-s);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover { background: var(--ws-surface-2); }
+  &:focus-visible { outline: 2px solid var(--ws-accent); outline-offset: 1px; }
+  &.ws-btn--primary { background: var(--ws-accent); border-color: var(--ws-accent); color: var(--ws-surface); }
+}
+
+@mixin card {
+  background: var(--ws-surface);
+  border: 1px solid var(--ws-border);
+  border-radius: var(--ws-radius);
+  box-shadow: var(--ws-shadow);
+}
+
+@mixin meta {
+  color: var(--ws-muted);
+  font-size: var(--ws-fs-s);
+}
+
+@mixin code {
+  font-family: var(--ws-mono);
+  font-size: var(--ws-fs-xs);
+}

@@ -1,0 +1,12 @@
+@use './ws-shared' as ws;
+
+:host {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  align-items: center;
+}
+
+.ws-pill {
+  @include ws.pill;
+}
