@@ -1,0 +1,71 @@
+// Shared by every A1 dashboard card component (layout only).
+@use './a1-card' as card;
+
+:host {
+  display: block;
+}
+
+// nx-card hugs its content; dashboard cards fill their column.
+.a1c-card {
+  display: block;
+  width: 100%;
+}
+
+.a1c-head {
+  @include card.head;
+}
+
+.a1c-title {
+  @include card.title;
+}
+
+.a1c-tools {
+  @include card.tools;
+}
+
+.a1c-table-wrap {
+  @include card.table-wrap;
+}
+
+.a1c-nowrap {
+  @include card.nowrap;
+}
+
+.a1c-stack {
+  @include card.stack;
+}
+
+.a1c-footer {
+  @include card.footer;
+}
+
+.a1c-tabs {
+  margin-bottom: var(--space-base);
+}
+
+.a1c-section + .a1c-section {
+  margin-top: var(--space-xl);
+}
+
+.a1c-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.a1c-bar {
+  margin-top: var(--space-xs);
+}
+
+.a1c-list {
+  margin: 0;
+}
+
+.a1c-num {
+  text-align: right;
+}
+
+.a1c-filters {
+  margin-bottom: var(--space-base);
+}

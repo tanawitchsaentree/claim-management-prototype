@@ -146,7 +146,7 @@ export class Dashboard {
       })
     )
   );
-  private readonly vm = toSignal(this.vm$, { initialValue: EMPTY_VM });
+  protected readonly vm = toSignal(this.vm$, { initialValue: EMPTY_VM });
 
   // ── Extended data ────────────────────────────────────────────────────
   readonly headsUp$ = this.extSvc.getHeadsUp();

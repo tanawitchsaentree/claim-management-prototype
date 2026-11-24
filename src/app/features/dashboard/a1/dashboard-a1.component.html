@@ -1,0 +1,115 @@
+@if (vm$ | async; as vm) {
+  <div class="a1d-shell">
+    <app-navbar></app-navbar>
+    <main class="a1d-scroll" nxSurface="emphasis" tabindex="0">
+      <div class="a1d-page">
+        <header class="a1d-head">
+          <div>
+            <span nxEyebrow size="m">{{ roleBadgeLabel() }}</span>
+            <h1 nxHeadline size="2xl" class="a1d-title">{{ greeting() }}, {{ firstName() }}</h1>
+            <p nxBodyText type="secondary" class="a1d-date">{{ today | date: 'EEEE d MMMM y' }}</p>
+          </div>
+          <div class="a1d-actions">
+            <span class="a1d-updates">
+              <button
+                nxButton="secondary"
+                type="button"
+                [nxNotificationPanelTriggerFor]="newsPanel"
+                [attr.aria-label]="'Updates, ' + news().length + ' items'"
+              >
+                <nx-icon name="bell-o" nxIconPositionStart aria-hidden="true"></nx-icon>Updates
+              </button>
+              @if (news().length) {
+                <nx-indicator type="critical" position="top-end" aria-hidden="true">{{ news().length }}</nx-indicator>
+              }
+            </span>
+            <button nxButton="secondary" type="button" (click)="navigateToSearch()">
+              <nx-icon name="search" nxIconPositionStart aria-hidden="true"></nx-icon>Search
+            </button>
+            <button nxButton="primary" type="button" (click)="navigateToFnol()">
+              <nx-icon name="plus" nxIconPositionStart aria-hidden="true"></nx-icon>New claim
+            </button>
+          </div>
+        </header>
+
+        <ng-template #newsPanel>
+          <nx-notification-panel class="a1d-news">
+            <nx-notification-header>
+              <h2 nxHeadline size="s">Updates</h2>
+            </nx-notification-header>
+            @for (item of news(); track item.id) {
+              <nx-notification-panel-item>
+                <nx-notification-item-metadata>
+                  {{ item.date | date: 'dd-MM-yyyy' }}
+                  @if (newsBadge(item); as badge) {
+                    <nx-badge [type]="badge.type">{{ badge.label }}</nx-badge>
+                  }
+                </nx-notification-item-metadata>
+                <nx-notification-item-content>
+                  <p nxUtilityText attention>{{ item.title }}</p>
+                  <p nxBodyText size="s">{{ item.body }}</p>
+                </nx-notification-item-content>
+              </nx-notification-panel-item>
+            } @empty {
+              <p nxBodyText class="a1d-news-empty">No updates.</p>
+            }
+          </nx-notification-panel>
+        </ng-template>
+
+        <app-financial-closure-banner [period]="closurePeriod()"></app-financial-closure-banner>
+        <app-gg-downtime-banner [banner]="ggBanner()"></app-gg-downtime-banner>
+
+        @if (vm.loading) {
+          <div class="a1d-loading"><nx-spinner size="medium"></nx-spinner></div>
+        } @else if (vm.error) {
+          <p nxBodyText>{{ vm.error }}</p>
+        } @else {
+          <section class="a1d-focus" aria-label="Waiting for you">
+            @for (item of focusItems(); track item.key) {
+              <nx-card class="a1d-focus-card">
+                <div class="a1d-focus-top">
+                  <a nxCardMainLink [routerLink]="item.link" [queryParams]="item.queryParams" class="a1d-focus-link">
+                    <span nxUtilityText type="secondary">{{ item.label }}</span>
+                    <span nxHeadline size="2xl" class="a1d-focus-value">{{ item.value }}</span>
+                  </a>
+                  <span class="a1d-focus-aside">
+                    @if (item.signal) {
+                      <nx-signal-button [context]="item.signal" size="s" [aria-label]="item.label + ' needs action'">
+                        <p nxBodyText size="s">{{ item.hint }}</p>
+                      </nx-signal-button>
+                    } @else {
+                      <nx-info-icon [buttonAriaLabel]="'About ' + item.label">{{ item.hint }}</nx-info-icon>
+                    }
+                  </span>
+                </div>
+              </nx-card>
+            }
+          </section>
+
+          <div class="a1d-body">
+            <div class="a1d-main">
+              <app-a1-tasks-card [tasks]="allTasks()"></app-a1-tasks-card>
+              <app-a1-approvals-card [approvals]="vm.urgentApprovals" [payments]="paymentApprovals()"></app-a1-approvals-card>
+              <app-a1-portfolio-card
+                [claims]="dateRangedClaims()"
+                [lossEvents]="lossEvents()"
+                [dateRange]="claimsDateRange()"
+                (dateRangeChanged)="setClaimsDateRange($event)"
+              ></app-a1-portfolio-card>
+            </div>
+            <app-a1-side-rail
+              class="a1d-side"
+              [stats]="dateRangedStats()"
+              [rangeLabel]="claimsDateRangeLabel()"
+              [events]="calendarEvents()"
+              [expenses]="providerExpenses()"
+              [quickLinks]="vm.quickLinks"
+              [headsUp]="auth.isKcm() ? headsUp() : []"
+              [recovery]="recoveryAttention()"
+            ></app-a1-side-rail>
+          </div>
+        }
+      </div>
+    </main>
+  </div>
+}

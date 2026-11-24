@@ -1,0 +1,49 @@
+// Shared layout for the A1 dashboard cards (tasks, approvals, portfolio,
+// side rail). Component styles don't cross component boundaries, so each card
+// @use's this partial (same pattern as claim-overview/_card-shell.scss).
+@mixin head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-base);
+  margin-bottom: var(--space-base);
+
+  h2 {
+    margin: 0;
+  }
+}
+
+@mixin title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+@mixin tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-base);
+}
+
+@mixin table-wrap {
+  overflow-x: auto;
+}
+
+@mixin nowrap {
+  white-space: nowrap;
+}
+
+// Two-line cell: main value over a secondary line (fixes client names
+// wrapping to 4 lines in the NDBX tables).
+@mixin stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+@mixin footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-base);
+}

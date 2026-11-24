@@ -1,0 +1,61 @@
+// Layout only; everything visual comes from the A1 components.
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-base);
+}
+
+.a1s-title {
+  margin: 0 0 var(--space-base);
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.a1s-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+
+.a1s-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-base);
+  margin-top: var(--space-base);
+}
+
+.a1s-payments {
+  display: block;
+  margin-top: var(--space-base);
+}
+
+.a1s-list {
+  margin: 0;
+}
+
+.a1s-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.a1s-actions {
+  display: flex;
+  flex-direction: column;
+}
+
+.a1s-more {
+  margin: var(--space-sm) 0 0;
+}
+
+.a1s-card {
+  display: block;
+}
+
+.a1s-total {
+  display: block;
+}

@@ -1293,3 +1293,10 @@ Open: scripts/audit-ac-logic.mjs still reads `buttonEnabled` / `tooltipContains`
 - **Kept identical:** all behaviour (modals, stage hooks, tour ids `co-close-claim-button`, `co-reject-claim-button`, `co-reopen-claim-button`, `co-tasks-widget`, `co-reopen-closed-sections-banner`). Checked open (CLM-2024-001), closed (CLM-2024-011), reopened with a closed section (CLM-2024-024); Close and Reject open their modals; zero console errors. NDBX unchanged.
 - **Open:** the reused child cards (rail, tasks, activities) are still NDBX-built inside; next step is rebuilding them with A1 pieces, then the other claim pages.
 
+## 2026-11-24: Handler dashboard A1 layout (A1 compact only)
+
+- **Why:** user: reordering the old cards is not using A1 fully. Built from A1 pieces, designer's call (no Figma).
+- **What:** `features/dashboard/a1/`. Header with greeting, Updates (notification panel + indicator), Search, New claim. "Waiting for you" strip: My overdue tasks, Approvals waiting, My open claims, Recovery questions (+ Big reserve moves for a KCM), each a whole-card link with a signal button or info icon. Tasks (Mine / Everyone, "N days late" badge), Approval requests (tabs with counts), Claims portfolio (toggle groups for scope and range, 5 columns with a second line). Rail: claim counts with progress bars, Upcoming (next 14 days, same rule as the calendar widget), KCM Heads-Up, Recovery questions (top 5 + "and N more"), Expense by provider, Quick links.
+- **Checked:** Mara and Klaus (KCM); Updates panel, signal popover, Payments tab, Mine/Everyone, All time range, card link to /claims?assignee=me; zero console errors; NDBX dashboard unchanged; pre-commit 23/23.
+- **Bug caught in self-QA:** Upcoming first listed past events (12) while NDBX showed none; now uses the same 14-day window.
+

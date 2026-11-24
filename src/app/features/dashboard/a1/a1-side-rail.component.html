@@ -1,0 +1,108 @@
+<nx-card class="a1s-card">
+  <h2 nxHeadline size="m" class="a1s-title">Claims · {{ rangeLabel() }}</h2>
+  <span nxUtilityText type="secondary">Total claims</span>
+  <span nxHeadline size="2xl" class="a1s-total">{{ stats().total }}</span>
+  <div class="a1s-bars">
+    <div>
+      <div class="a1s-row"><span nxUtilityText>Open</span><span nxUtilityText attention>{{ stats().opened }}</span></div>
+      <nx-progressbar [value]="stats().opened" [max]="stats().total || 1" ariaLabel="Open claims"></nx-progressbar>
+    </div>
+    <div>
+      <div class="a1s-row"><span nxUtilityText>Closed</span><span nxUtilityText attention>{{ stats().closed }}</span></div>
+      <nx-progressbar [value]="stats().closed" [max]="stats().total || 1" colorScheme="positive" ariaLabel="Closed claims"></nx-progressbar>
+    </div>
+  </div>
+  <nx-data-display label="Payments, all time" class="a1s-payments">150,000 EUR</nx-data-display>
+</nx-card>
+
+<nx-card class="a1s-card">
+  <h2 nxHeadline size="m" class="a1s-title">Upcoming</h2>
+  @if (upcoming().length === 0) {
+    <p nxBodyText type="secondary">Nothing in the next 14 days.</p>
+  } @else {
+    <ul nxList size="s" class="a1s-list">
+      @for (ev of upcoming().slice(0, 5); track ev.id) {
+        <li [nxListIcon]="eventIcon(ev)">
+          <div class="a1s-stack">
+            @if (ev.claimId) {
+              <nx-link><a [routerLink]="['/claims', ev.claimId, 'overview']">{{ ev.title }}</a></nx-link>
+            } @else {
+              <span>{{ ev.title }}</span>
+            }
+            <span nxUtilityText size="s" type="secondary">{{ ev.date | date: 'dd-MM-yyyy' }}</span>
+          </div>
+        </li>
+      }
+    </ul>
+    @if (upcoming().length > 5) {
+      <p nxUtilityText size="s" type="secondary" class="a1s-more">and {{ upcoming().length - 5 }} more</p>
+    }
+  }
+</nx-card>
+
+@if (headsUp().length) {
+  <nx-card class="a1s-card">
+    <h2 nxHeadline size="m" class="a1s-title">Large loss Heads-Up</h2>
+    <ul nxList size="s" class="a1s-list">
+      @for (item of headsUp(); track item.id) {
+        <li>
+          <div class="a1s-stack">
+            <span class="a1s-row">
+              <nx-link><a [routerLink]="['/claims', item.claimId, 'overview']">{{ item.claimId | claimNumber }}</a></nx-link>
+              <nx-badge [type]="severityType(item)">{{ item.status }}</nx-badge>
+            </span>
+            <span nxUtilityText size="s" type="secondary">{{ item.clientName }} · {{ item.reason }}</span>
+          </div>
+        </li>
+      }
+    </ul>
+  </nx-card>
+}
+
+@if (recovery().length) {
+  <nx-card class="a1s-card">
+    <h2 nxHeadline size="m" class="a1s-title">Recovery questions</h2>
+    <ul nxList size="s" class="a1s-list">
+      @for (item of recovery().slice(0, 5); track item.claimId) {
+        <li>
+          <div class="a1s-stack">
+            <nx-link><a [routerLink]="['/claims', item.claimId, 'overview']">{{ item.claimId | claimNumber }}</a></nx-link>
+            <span nxUtilityText size="s" type="secondary">{{ item.clientName }} · {{ item.reason }}</span>
+          </div>
+        </li>
+      }
+    </ul>
+    @if (recovery().length > 5) {
+      <p nxUtilityText size="s" type="secondary" class="a1s-more">and {{ recovery().length - 5 }} more</p>
+    }
+  </nx-card>
+}
+
+@if (expenses().length) {
+  <nx-card class="a1s-card">
+    <div class="a1s-row a1s-title">
+      <h2 nxHeadline size="m">Expense by provider</h2>
+      <span nxUtilityText size="s" type="secondary">YTD {{ year }}</span>
+    </div>
+    <div class="a1s-bars">
+      @for (e of expenses(); track e.category) {
+        <div>
+          <div class="a1s-row"><span nxUtilityText>{{ e.label }}</span><span nxUtilityText attention>{{ e.amount | number }} {{ e.currency }}</span></div>
+          <nx-progressbar [value]="e.amount" [max]="expenseMax()" [ariaLabel]="e.label"></nx-progressbar>
+        </div>
+      }
+    </div>
+    <nx-data-display label="Total" orientation="horizontal" class="a1s-payments">{{ expenseTotal() | number }} {{ expenseCurrency() }}</nx-data-display>
+  </nx-card>
+}
+
+<nx-card class="a1s-card">
+  <h2 nxHeadline size="m" class="a1s-title">Quick links</h2>
+  <nav class="a1s-actions" aria-label="Quick links">
+    @for (link of quickLinks(); track link.label) {
+      <a nxAction [href]="link.url" target="_blank" rel="noopener noreferrer" [title]="link.label + ' (opens in a new tab)'">
+        <nx-icon nxActionIcon name="launch" aria-hidden="true"></nx-icon>{{ link.label }}
+      </a>
+    }
+  </nav>
+</nx-card>

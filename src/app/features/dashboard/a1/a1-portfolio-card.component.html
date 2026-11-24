@@ -1,0 +1,123 @@
+<nx-card class="a1c-card">
+  <div class="a1c-head">
+    <h2 nxHeadline size="l">Claims portfolio</h2>
+    @if (portfolioTab === 'claims') {
+      <nx-link><a routerLink="/claims" [queryParams]="viewAllClaimsParams()">All claims</a></nx-link>
+    } @else {
+      <nx-link><a routerLink="/loss-events">All loss events</a></nx-link>
+    }
+  </div>
+
+  <nx-tab-group class="a1c-tabs" [selectedIndex]="portfolioTab === 'claims' ? 0 : 1"
+    (selectedIndexChange)="setPortfolioTab($event === 0 ? 'claims' : 'loss-events')">
+    <nx-tab>
+      <ng-template nxTabLabel>Claims</ng-template>
+      <div class="a1c-tools a1c-filters">
+        <nx-toggle-button-group [value]="claimsScope()" (valueChange)="setClaimsScope($event)" name="a1-claims-scope" size="s" aria-label="Whose claims">
+          @for (opt of scopeOptions; track opt.value) {
+            <nx-toggle-button [value]="opt.value">{{ scopeLabels[opt.value] }}</nx-toggle-button>
+          }
+        </nx-toggle-button-group>
+        <nx-toggle-button-group [value]="dateRange()" (valueChange)="setDateRange($event)" name="a1-claims-range" size="s" aria-label="Created in">
+          @for (opt of dateRangeOptions; track opt.value) {
+            <nx-toggle-button [value]="opt.value">{{ rangeLabels[opt.value] }}</nx-toggle-button>
+          }
+        </nx-toggle-button-group>
+      </div>
+      @if (displayedClaims().length === 0) {
+        <app-empty-state message="No claims for this view." [hint]="canWidenDateRange() ? 'Try a longer date range.' : undefined"></app-empty-state>
+      } @else {
+        <div class="a1c-table-wrap" tabindex="0">
+          <table nxTable>
+            <thead>
+              <tr nxTableRow>
+                <th nxHeaderCell>Claim</th>
+                <th nxHeaderCell>Status</th>
+                <th nxHeaderCell>Created</th>
+                <th nxHeaderCell>Assignee</th>
+                <th nxHeaderCell>Loss event</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (claim of displayedClaims(); track claim.claimId) {
+                @let gg = ggProblems()[claim.claimId];
+                <tr nxTableRow>
+                  <td nxCell>
+                    <div class="a1c-stack">
+                      <span class="a1c-title">
+                        <nx-link><a [routerLink]="['/claims', claim.claimId, 'overview']" [appClaimPreview]="claim.claimId">{{ claim.claimId | claimNumber }}</a></nx-link>
+                        @if (gg) {
+                          <app-gg-claim-flag [problem]="gg"></app-gg-claim-flag>
+                        }
+                      </span>
+                      <span nxUtilityText size="s" type="secondary">{{ claim.clientName }} · {{ claim.policyNumber || 'No policy' }}</span>
+                    </div>
+                  </td>
+                  <td nxCell>
+                    <span class="a1c-title">
+                      <nx-badge [type]="statusType(claim.status, !!gg?.setupFailed)">{{ gg?.setupFailed ? 'Failed' : claim.status }}</nx-badge>
+                      @if (isDormant(claim.dateUpdated) && claim.status !== 'Closed') {
+                        <nx-badge type="warning" [title]="'No activity for ' + daysSinceUpdate(claim.dateUpdated) + ' days'">Dormant</nx-badge>
+                      }
+                    </span>
+                  </td>
+                  <td nxCell class="a1c-nowrap">{{ claim.dateCreated }}</td>
+                  <td nxCell>
+                    <div class="a1c-stack">
+                      <span>{{ claim.assignee ?? '-' }}</span>
+                      <span nxUtilityText size="s" type="secondary">Created by {{ claim.createdBy }}</span>
+                    </div>
+                  </td>
+                  <td nxCell class="a1c-nowrap">{{ claim.lossEventId ?? '-' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </nx-tab>
+    <nx-tab>
+      <ng-template nxTabLabel>
+        Loss events
+        @if (lossEvents().length) {
+          <nx-indicator type="info" position="after-text">{{ lossEvents().length }}</nx-indicator>
+        }
+      </ng-template>
+      @if (lossEvents().length === 0) {
+        <app-empty-state message="No loss events."></app-empty-state>
+      } @else {
+        <div class="a1c-table-wrap" tabindex="0">
+          <table nxTable>
+            <thead>
+              <tr nxTableRow>
+                <th nxHeaderCell>Loss event</th>
+                <th nxHeaderCell>Status</th>
+                <th nxHeaderCell>Date</th>
+                <th nxHeaderCell class="a1c-num">Claims</th>
+                <th nxHeaderCell class="a1c-num">Total reserve</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (event of lossEvents(); track event.lossEventId) {
+                <tr nxTableRow>
+                  <td nxCell>
+                    <div class="a1c-stack">
+                      <nx-link><a [routerLink]="['/loss-events', event.lossEventId, 'overview']">{{ event.lossEventId }}</a></nx-link>
+                      <span nxUtilityText size="s" type="secondary">{{ event.name }} · {{ event.oe }} · {{ event.lineOfBusiness }}</span>
+                    </div>
+                  </td>
+                  <td nxCell>
+                    <nx-badge [type]="event.status === 'Open' ? 'info' : event.status === 'Monitoring' ? 'warning' : ''">{{ event.status }}</nx-badge>
+                  </td>
+                  <td nxCell class="a1c-nowrap">{{ event.eventDate }}</td>
+                  <td nxCell class="a1c-num">{{ event.claimCount }}</td>
+                  <td nxCell class="a1c-num a1c-nowrap">{{ event.totalReserve | number }} {{ event.currency }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </nx-tab>
+  </nx-tab-group>
+</nx-card>

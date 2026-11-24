@@ -1,0 +1,93 @@
+<nx-card class="a1c-card">
+  <div class="a1c-head">
+    <h2 nxHeadline size="l">Approval requests</h2>
+    <nx-link><a routerLink="/approvals">All approvals</a></nx-link>
+  </div>
+
+  <nx-tab-group class="a1c-tabs" [selectedIndex]="approvalsTab() === 'reserves' ? 0 : 1"
+    (selectedIndexChange)="setApprovalsTab($event === 0 ? 'reserves' : 'payments')">
+    <nx-tab>
+      <ng-template nxTabLabel>
+        Reserves
+        @if (displayedApprovals().length) {
+          <nx-indicator type="info" position="after-text">{{ displayedApprovals().length }}</nx-indicator>
+        }
+      </ng-template>
+      @if (displayedApprovals().length === 0) {
+        <app-empty-state message="No reserve requests waiting."></app-empty-state>
+      } @else {
+        <div class="a1c-table-wrap" tabindex="0">
+          <table nxTable>
+            <thead>
+              <tr nxTableRow>
+                <th nxHeaderCell>Claim</th>
+                <th nxHeaderCell>Reserve type</th>
+                <th nxHeaderCell>Requested by</th>
+                <th nxHeaderCell class="a1c-num">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (a of displayedApprovals(); track a.requestId) {
+                <tr nxTableRow>
+                  <td nxCell>
+                    <div class="a1c-stack">
+                      <nx-link><a [routerLink]="['/claims', a.claimId, 'overview']">{{ a.claimId | claimNumber }}</a></nx-link>
+                      <span nxUtilityText size="s" type="secondary">{{ a.requestId }} · {{ a.oe }} · {{ a.lineOfBusiness }}</span>
+                    </div>
+                  </td>
+                  <td nxCell>{{ a.reserveType }}</td>
+                  <td nxCell class="a1c-nowrap">
+                    {{ a.requester | requesterName }}
+                    @if (isOwnRequest(a.requester)) {
+                      <nx-badge type="info">You</nx-badge>
+                    }
+                  </td>
+                  <td nxCell class="a1c-nowrap a1c-num">{{ a.amount | number }} {{ a.currency }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </nx-tab>
+    <nx-tab>
+      <ng-template nxTabLabel>
+        Payments
+        @if (displayedPayments().length) {
+          <nx-indicator type="info" position="after-text">{{ displayedPayments().length }}</nx-indicator>
+        }
+      </ng-template>
+      @if (displayedPayments().length === 0) {
+        <app-empty-state message="No payment requests waiting."></app-empty-state>
+      } @else {
+        <div class="a1c-table-wrap" tabindex="0">
+          <table nxTable>
+            <thead>
+              <tr nxTableRow>
+                <th nxHeaderCell>Claim</th>
+                <th nxHeaderCell>Payee</th>
+                <th nxHeaderCell>Type</th>
+                <th nxHeaderCell class="a1c-num">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (p of displayedPayments(); track p.requestId) {
+                <tr nxTableRow>
+                  <td nxCell>
+                    <div class="a1c-stack">
+                      <nx-link><a [routerLink]="['/claims', p.claimId, 'overview']">{{ p.claimId | claimNumber }}</a></nx-link>
+                      <span nxUtilityText size="s" type="secondary">{{ p.paymentId }} · {{ p.oe }}</span>
+                    </div>
+                  </td>
+                  <td nxCell>{{ p.payee }}</td>
+                  <td nxCell>{{ p.paymentType }}</td>
+                  <td nxCell class="a1c-nowrap a1c-num">{{ p.amount | number }} {{ p.currency }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </nx-tab>
+  </nx-tab-group>
+</nx-card>

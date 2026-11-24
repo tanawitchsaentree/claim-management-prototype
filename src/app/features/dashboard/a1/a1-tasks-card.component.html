@@ -1,0 +1,67 @@
+<nx-card class="a1c-card">
+  <div class="a1c-head">
+    <div class="a1c-title">
+      <h2 nxHeadline size="l">Tasks</h2>
+      @if (overdueCount(); as n) {
+        <nx-signal-button context="error" size="s" [aria-label]="n + ' of your tasks are overdue'">
+          <p nxBodyText size="s">{{ n }} of your tasks are past their due date.</p>
+        </nx-signal-button>
+      }
+    </div>
+    <div class="a1c-tools">
+      <nx-toggle-button-group [formControl]="scope" name="a1-task-scope" size="s">
+        <nx-toggle-button value="mine">Mine</nx-toggle-button>
+        <nx-toggle-button value="all">Everyone</nx-toggle-button>
+      </nx-toggle-button-group>
+      <nx-link><a routerLink="/tasks">Task manager</a></nx-link>
+    </div>
+  </div>
+
+  @if (shown().length === 0) {
+    <app-empty-state [message]="scope.value === 'mine' ? 'No tasks assigned to you.' : 'No tasks yet.'"></app-empty-state>
+  } @else {
+    <div class="a1c-table-wrap" tabindex="0">
+      <table nxTable>
+        <thead>
+          <tr nxTableRow>
+            <th nxHeaderCell>Due</th>
+            <th nxHeaderCell>Task</th>
+            <th nxHeaderCell>Claim</th>
+            <th nxHeaderCell>Status</th>
+            @if (showAssignee()) {
+              <th nxHeaderCell>Assignee</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (t of shown(); track t.taskId) {
+            @let late = daysLate(t.dueDate, t.status);
+            <tr nxTableRow>
+              <td nxCell class="a1c-nowrap">
+                <div class="a1c-stack">
+                  <span>{{ t.dueDate | date: 'dd-MM-yyyy' }}</span>
+                  @if (late > 0) {
+                    <nx-badge type="critical">{{ late }} days late</nx-badge>
+                  }
+                </div>
+              </td>
+              <td nxCell>
+                <div class="a1c-stack">
+                  <span nxUtilityText size="s" type="secondary">{{ t.taskType }} · {{ t.taskKey }}</span>
+                  <span>{{ t.description }}</span>
+                </div>
+              </td>
+              <td nxCell class="a1c-nowrap">
+                <nx-link><a [routerLink]="['/claims', t.claimId, 'overview']">{{ t.claimId | claimNumber }}</a></nx-link>
+              </td>
+              <td nxCell><nx-badge [type]="statusType(t)">{{ statusLabel(t) }}</nx-badge></td>
+              @if (showAssignee()) {
+                <td nxCell class="a1c-nowrap">{{ t.assignee || '-' }}</td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</nx-card>
