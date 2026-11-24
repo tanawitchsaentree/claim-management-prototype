@@ -1285,3 +1285,11 @@ Open: scripts/audit-ac-logic.mjs still reads `buttonEnabled` / `tooltipContains`
 - **First ticket with steps:** fnol-reserves-multi.json, 7 of 9 ACs. Every picture checked by eye: editor (AC-03), existing line reopened (AC-04), row menu (AC-05), Reserve required window (AC-06), 3 claims created (AC-08), no-parties note (AC-09).
 - **Bug found by it:** FNOL Summary showed "- at -" for Date of loss and Earliest section date when no date was entered. Now "-" (date only when the time is missing).
 - **Script lessons:** wait for visible text, not DOM text (a blank deployed page passed); match button names exactly first ("Next" also matched the arrival panel's "Opens: ..." toggles).
+
+## 2026-11-24: Claim overview A1 layout (A1 compact only)
+
+- **Why:** switching theme only repaints; the layout stayed NDBX ("ตัว layout เหมือนเดิม"). No CHAMP Figma available, so the user asked for a designer's call.
+- **What:** `claim-overview/components/claim-overview-a1`, shown when the theme is A1 compact. Page header with status/risk badges and the claim actions, nx-data-display fields grouped Loss / People / References (+ Closure / Reopening), right rail for Heads-Up, trade sanctions, recovery, file restriction; FNOL letter under General information; tasks and activities full width. Assumptions `[A1-OV-1..4]` in the component.
+- **Kept identical:** all behaviour (modals, stage hooks, tour ids `co-close-claim-button`, `co-reject-claim-button`, `co-reopen-claim-button`, `co-tasks-widget`, `co-reopen-closed-sections-banner`). Checked open (CLM-2024-001), closed (CLM-2024-011), reopened with a closed section (CLM-2024-024); Close and Reject open their modals; zero console errors. NDBX unchanged.
+- **Open:** the reused child cards (rail, tasks, activities) are still NDBX-built inside; next step is rebuilding them with A1 pieces, then the other claim pages.
+

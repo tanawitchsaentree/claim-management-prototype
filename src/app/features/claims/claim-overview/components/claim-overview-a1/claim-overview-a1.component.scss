@@ -1,0 +1,148 @@
+// Layout only. Colour, type, borders and spacing inside components come from
+// the A1 library (same rule as features/mock/a1-native). Tokens are the
+// project spacing scale, so the page follows the A1 compact density.
+:host {
+  display: block;
+}
+
+.a1o-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-base);
+}
+
+.a1o-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-xl);
+}
+
+.a1o-title h1 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0;
+}
+
+.a1o-former-id {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.a1o-badges,
+.a1o-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.a1o-badges {
+  margin-top: var(--space-sm);
+}
+
+.a1o-client {
+  margin-left: var(--space-sm);
+  color: var(--text-muted);
+}
+
+.a1o-banners:empty {
+  display: none;
+}
+
+.a1o-banners {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+// Top row: the claim record next to a rail of short checks.
+.a1o-body {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-base);
+  align-items: start;
+}
+
+.a1o-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--space-sm);
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.a1o-group-title {
+  display: block;
+  margin: var(--space-xl) 0 var(--space-base);
+}
+
+.a1o-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-base) var(--space-xl);
+}
+
+.a1o-full {
+  display: block;
+  margin-top: var(--space-base);
+}
+
+.a1o-handler {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+// The reused child cards bring their own bottom margin (card-shell); the
+// rail's gap already spaces them.
+.a1o-main,
+.a1o-rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-base);
+
+  > * ::ng-deep .co-card {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .a1o-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// Mass event and risk score are reused NDBX-era fields (ASSUMPTION [A1-OV-4]).
+// Give their label/value the A1 data-display type roles so the card does not
+// mix two label styles (CHAMP defect "Card with mixed A1 and NDBX UI styling").
+.a1o-info ::ng-deep {
+  .co-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--data-display-medium-gap);
+  }
+
+  .co-label,
+  .co-value {
+    font-size: var(--data-display-medium-font-size);
+    line-height: var(--data-display-medium-line-height);
+    letter-spacing: var(--data-display-medium-letter-spacing);
+  }
+
+  .co-label {
+    font-weight: var(--data-display-label-font-weight);
+  }
+
+  // Risk status is already a badge in the page header.
+  app-risk-score-field > .co-field:last-child {
+    display: none;
+  }
+}

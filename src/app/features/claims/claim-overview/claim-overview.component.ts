@@ -1,12 +1,4 @@
-import {
-  Component,
-  inject,
-  OnDestroy,
-  OnInit,
-  signal,
-  effect,
-  ChangeDetectionStrategy
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -16,6 +8,8 @@ import { ClaimNumberService } from '../../../core/services/claim-number.service'
 import { ClaimNumberPipe } from '../../../shared/pipes/claim-number.pipe';
 import { NxButtonModule } from '@allianz/ng-aquila/button';
 import { NxSpinnerModule } from '@allianz/ng-aquila/spinner';
+import { ThemeService } from '../../../core/services/theme.service';
+import { ClaimOverviewA1Component } from './components/claim-overview-a1/claim-overview-a1.component';
 import { NxTooltipModule } from '@allianz/ng-aquila/tooltip';
 import { NxLinkModule } from '@allianz/ng-aquila/link';
 import { NxMessageModule } from '@allianz/ng-aquila/message';
@@ -41,7 +35,7 @@ import {
   ClosureReason as StageClosureReason
 } from '../../../core/scenario/scenario-stage.model';
 import { ToastService } from '../../../shared/components/toast/toast.service';
-import { ClaimOverview, ClaimActivity } from '../../../core/models/claim-overview.model';
+import { ClaimOverview, ClaimActivity, FileRestriction } from '../../../core/models/claim-overview.model';
 import { Claim } from '../../../core/models/claim.model';
 import { linkedMessage } from '../../../core/models/claim-completion.model';
 import { SkeletonLocationReconfirmService } from './skeleton-location-reconfirm.service';
@@ -58,7 +52,6 @@ import {
   ClaimReopenModalComponent,
   ClaimReopenModalResult
 } from './components/claim-reopen-modal/claim-reopen-modal.component';
-import { FileRestriction } from '../../../core/models/claim-overview.model';
 import {
   RecoveryPotentialCardComponent,
   RecoveryPotentialUpdated
@@ -89,7 +82,7 @@ import {
   ConfirmDialogData
 } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
 
-interface OverviewVM {
+export interface OverviewVM {
   loading: boolean;
   error: string | null;
   claim: ClaimOverview | null;
@@ -149,7 +142,8 @@ type LinkablePolicy = NonNullable<ConvertSkeletonModalResult>;
     GgRegistrationBannerComponent,
     GgSectionBookingBannerComponent,
     HeadsUpCardComponent,
-    FnolAcknowledgementPanelComponent
+    FnolAcknowledgementPanelComponent,
+    ClaimOverviewA1Component
   ],
   templateUrl: './claim-overview.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -157,6 +151,9 @@ type LinkablePolicy = NonNullable<ConvertSkeletonModalResult>;
 })
 export class ClaimOverviewComponent implements OnInit, OnDestroy, OverviewStage {
   readonly page = 'overview' as const;
+  // A1 compact gets its own layout (components/claim-overview-a1); logic stays here.
+  private readonly theme = inject(ThemeService).theme;
+  readonly a1Layout = computed(() => this.theme() === 'a1-compact');
   claimId: string | undefined;
 
   private readonly route = inject(ActivatedRoute);

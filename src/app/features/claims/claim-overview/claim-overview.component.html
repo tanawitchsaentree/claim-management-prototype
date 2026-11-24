@@ -5,6 +5,8 @@
     </div>
   } @else if (vm.error) {
     <div class="co-error">{{ vm.error }}</div>
+  } @else if (vm.claim && a1Layout()) {
+    <app-claim-overview-a1 [host]="this" [vm]="vm"></app-claim-overview-a1>
   } @else if (vm.claim; as claim) {
     <app-blocker-return-banner></app-blocker-return-banner>
     <app-gg-registration-banner [claimId]="claim.claimId" [registration]="claim.ggRegistration"></app-gg-registration-banner>
@@ -229,13 +231,11 @@
         </div>
       }
 
-      <!-- Description -->
       <div class="co-description">
         <span class="co-desc-label">Claim description</span>
         <p class="co-desc-text">{{ claim.description }}</p>
       </div>
 
-      <!-- Card actions — bottom-left -->
       @if (
         claim.status !== 'Closed' &&
         !claim.rejectionRequestedAt &&

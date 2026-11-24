@@ -1,0 +1,188 @@
+@let c = claim();
+@let h = host();
+<div class="a1o-page">
+  <header class="a1o-head">
+    <div class="a1o-title">
+      <span nxEyebrow size="m">Claim</span>
+      <h1 nxHeadline size="2xl">
+        {{ c.claimId | claimNumber }}
+        @if (h.formerNumbers(c.claimId); as former) {
+          @if (former.length) {
+            <button
+              type="button"
+              class="a1o-former-id"
+              [nxTooltip]="'Previous claim number: ' + former.join(', ')"
+              [attr.aria-label]="'Previous claim number: ' + former.join(', ')"
+            >
+              <nx-icon name="info-circle-o" size="s" aria-hidden="true"></nx-icon>
+            </button>
+          }
+        }
+      </h1>
+      <div class="a1o-badges">
+        <nx-badge [type]="badgeType(c.status)">{{ c.status }}</nx-badge>
+        @if (!showClosure()) {
+          <nx-badge [type]="badgeType(c.riskStatus)">{{ c.riskStatus }}</nx-badge>
+        }
+        <span class="a1o-client">{{ c.client }}</span>
+      </div>
+    </div>
+    <div class="a1o-actions">
+      @if (c.skeletonState === 'awaiting-policy') {
+        <button nxButton="primary" type="button" (click)="h.onConvertToClaim(c)">Link policy</button>
+      }
+      @if (canCloseOrReject()) {
+        <button nxButton="secondary" type="button" (click)="h.openRejectionModal(c)" data-tour-id="co-reject-claim-button">
+          Reject claim
+        </button>
+        <button
+          nxButton="primary"
+          type="button"
+          (click)="h.openClosureModal(c)"
+          data-tour-id="co-close-claim-button"
+          [disabled]="h.closureCheck() === null"
+        >
+          @if (h.closureCheck() === null) {
+            <nx-spinner size="small"></nx-spinner>&nbsp;Checking
+          } @else {
+            Close claim
+          }
+        </button>
+      }
+      @if (c.status === 'Closed' && c.skeletonState !== 'abandoned') {
+        <button nxButton="secondary" type="button" data-tour-id="co-reopen-claim-button" (click)="h.openReopenModal(c)">
+          Reopen claim
+        </button>
+      }
+    </div>
+  </header>
+
+  <div class="a1o-banners">
+    <app-blocker-return-banner></app-blocker-return-banner>
+    <app-gg-registration-banner [claimId]="c.claimId" [registration]="c.ggRegistration"></app-gg-registration-banner>
+    <app-gg-section-booking-banner [claimId]="c.claimId"></app-gg-section-booking-banner>
+    @if (c.rejectionRequestedAt && c.status !== 'Closed') {
+      <nx-message context="info">The claim will stay open until the rejection is approved.</nx-message>
+    } @else if (c.status === 'Closed' && c.closureReason === 'Claim Rejected') {
+      <nx-message context="info">This claim has been rejected.</nx-message>
+    }
+    @if (c.reopenedDate && c.status !== 'Closed' && h.closedSectionsCount() > 0) {
+      <nx-message context="info" data-tour-id="co-reopen-closed-sections-banner">
+        This claim has {{ h.closedSectionsCount() }} closed {{ h.closedSectionsCount() === 1 ? 'section' : 'sections' }}.
+        You can reopen {{ h.closedSectionsCount() === 1 ? 'it' : 'them' }} individually from the
+        <nx-link><a [routerLink]="['/claims', c.claimId, 'sections']">Sections page</a></nx-link>.
+      </nx-message>
+    }
+  </div>
+
+  <div class="a1o-body">
+    <div class="a1o-main">
+    <nx-card class="a1o-card a1o-info">
+      <div class="a1o-card-head">
+        <h2 nxHeadline size="l">General information</h2>
+        @if (canEdit()) {
+          <nx-link><a [routerLink]="['/claims', c.claimId, 'loss-information', 'edit']">Edit claim details</a></nx-link>
+        }
+      </div>
+
+      <h3 nxEyebrow size="s" class="a1o-group-title">Loss</h3>
+      <div class="a1o-grid">
+        <nx-data-display label="Date of loss">{{ c.dateOfLoss ? (c.dateOfLoss | appDate) : '-' }}</nx-data-display>
+        <nx-data-display label="Proximate loss cause">{{ c.proximateLossCause || '-' }}</nx-data-display>
+        <nx-data-display label="Incident circumstance">{{ c.incidentCircumstance | circumstanceLabel }}</nx-data-display>
+        @if (!showClosure()) {
+          <app-risk-score-field
+            [claimId]="c.claimId"
+            [riskScore]="c.riskScore"
+            [riskScoreMax]="c.riskScoreMax"
+            [riskStatus]="c.riskStatus"
+          ></app-risk-score-field>
+        }
+      </div>
+      <nx-data-display label="Claim description" class="a1o-full">{{ c.description }}</nx-data-display>
+
+      <h3 nxEyebrow size="s" class="a1o-group-title">People</h3>
+      <div class="a1o-grid">
+        <nx-data-display label="Client">{{ c.client }}</nx-data-display>
+        <nx-data-display label="Client contact">{{ c.clientContact ?? '-' }}</nx-data-display>
+        <nx-data-display label="Broker">{{ c.broker ?? '-' }}</nx-data-display>
+        <div class="a1o-handler">
+          <nx-data-display label="Assigned claim handler">{{ c.assignedHandler }}</nx-data-display>
+          <app-claim-assignment-actions [claim]="c"></app-claim-assignment-actions>
+        </div>
+      </div>
+
+      <h3 nxEyebrow size="s" class="a1o-group-title">References</h3>
+      <div class="a1o-grid">
+        <nx-data-display label="Policy">
+          <nx-link><a [routerLink]="['/claims', c.claimId, 'policy']">{{ c.policyNumber }}</a></nx-link>
+        </nx-data-display>
+        @if (c.lossEventId) {
+          <nx-data-display label="Loss event ID">
+            <nx-link><a [routerLink]="['/loss-events', c.lossEventId, 'overview']">{{ c.lossEventId }}</a></nx-link>
+          </nx-data-display>
+        }
+        <nx-data-display label="Notification date">{{ c.dateReported ? (c.dateReported | appDate) : '-' }}</nx-data-display>
+        <app-mass-event-card [claim]="c" [massEvent]="vm().massEvent" (massEventChanged)="h.onMassEventChanged($event)"></app-mass-event-card>
+      </div>
+
+      @if (showClosure()) {
+        <h3 nxEyebrow size="s" class="a1o-group-title">{{ c.status === 'Closed' ? 'Closure' : 'Reopening' }}</h3>
+        <div class="a1o-grid">
+          @if (c.status === 'Closed' || !c.reopenedDate) {
+            <nx-data-display label="Closure date">{{ c.closureDate ? (c.closureDate | appDate) : '-' }}</nx-data-display>
+            @if (c.closureReason !== 'Claim Rejected') {
+              <nx-data-display label="Closure reason">
+                {{ c.skeletonState === 'abandoned' ? 'Abandoned: ' + c.abandonReason : (c.closureReason ?? '-') }}
+              </nx-data-display>
+            }
+          }
+          <nx-data-display label="Retention until">
+            {{ c.retentionType === 'indefinite' ? 'Indefinite' : c.retentionDate ? (c.retentionDate | appDate) : '-' }}
+          </nx-data-display>
+          @if (c.reopenedDate) {
+            <nx-data-display label="Reopened date">{{ c.reopenedDate | appDate }}</nx-data-display>
+            <nx-data-display label="Reopening reason">{{ c.reopeningReason ?? '-' }}</nx-data-display>
+          }
+        </div>
+      }
+    </nx-card>
+    <app-fnol-acknowledgement-panel [claimId]="c.claimId"></app-fnol-acknowledgement-panel>
+    </div>
+
+    <aside class="a1o-rail" aria-label="Claim checks">
+      <app-heads-up-card [claimId]="c.claimId"></app-heads-up-card>
+      <app-trade-sanctions-card
+        [claim]="c"
+        [namedThirdParties]="h.namedThirdParties()"
+        [expanded]="vm().tradeSanctionsExpanded"
+        (toggled)="h.toggleTradeSanctions()"
+        (updated)="h.onTradeSanctionsUpdated($event)"
+      ></app-trade-sanctions-card>
+      <app-recovery-potential-card
+        [claim]="c"
+        [expanded]="vm().recoveryExpanded"
+        (toggled)="h.toggleRecovery()"
+        (updated)="h.onRecoveryUpdated($event)"
+      ></app-recovery-potential-card>
+      <app-file-restriction-card
+        [restriction]="c.restriction"
+        [expanded]="vm().fileRestrictionExpanded"
+        (toggled)="h.toggleFileRestriction()"
+        (restrictionChanged)="h.onRestrictionChanged($event)"
+      ></app-file-restriction-card>
+    </aside>
+  </div>
+
+  <app-pending-tasks-widget
+    data-tour-id="co-tasks-widget"
+    [tasks]="vm().tasks"
+    [expanded]="vm().tasksExpanded"
+    (toggled)="h.toggleTasks()"
+  ></app-pending-tasks-widget>
+  <app-recent-activities-card
+    [activities]="vm().activities"
+    [expanded]="vm().activitiesExpanded"
+    (toggled)="h.toggleActivities()"
+  ></app-recent-activities-card>
+</div>
