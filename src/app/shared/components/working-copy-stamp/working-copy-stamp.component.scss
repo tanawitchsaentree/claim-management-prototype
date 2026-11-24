@@ -1,0 +1,23 @@
+// Bottom right, clear of the toasts (bottom centre) and of the claim page's
+// right icon strip; below every modal.
+.wcs {
+  position: fixed;
+  right: var(--space-4xl);
+  bottom: var(--space-sm);
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-pill);
+  background: var(--text-01);
+  color: var(--ui-01);
+  font-size: var(--paragraph-04-font-size);
+  box-shadow: var(--claim-overlay-shadow-light);
+  pointer-events: auto;
+
+  a {
+    color: var(--ui-01);
+    font-weight: 700;
+  }
+}

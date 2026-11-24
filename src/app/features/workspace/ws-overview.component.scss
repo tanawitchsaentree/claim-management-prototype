@@ -140,3 +140,49 @@
   @include ws.meta;
   margin-top: var(--space-xl);
 }
+
+.wo-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wo-link {
+  @include ws.card;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-base);
+}
+
+.wo-link-tag {
+  @include ws.pill;
+  align-self: flex-start;
+  background: var(--ws-text);
+  color: var(--ws-surface);
+
+  &--ideas { background: var(--ws-branch); }
+  &--agreed { background: var(--ws-final); }
+}
+
+.wo-link-what {
+  flex: 1;
+  margin: 0;
+  font-size: var(--ws-fs-s);
+  line-height: 1.5;
+}
+
+.wo-link-go {
+  color: var(--ws-accent);
+  font-size: var(--ws-fs-s);
+  font-weight: 600;
+  text-decoration: none;
+
+  &--off {
+    color: var(--ws-muted);
+    font-weight: 400;
+  }
+}

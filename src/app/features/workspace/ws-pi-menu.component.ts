@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { WorkspaceDataService } from './workspace-data.service';
+import { WorkspacePiService } from './workspace-pi.service';
 
 /**
  * One PI button instead of 15 equal chips: shows the PI and the sprint
@@ -45,7 +45,7 @@ import { WorkspaceDataService } from './workspace-data.service';
 export class WsPiMenuComponent {
   readonly current = input.required<string>();
   readonly picked = output<string>();
-  readonly ws = inject(WorkspaceDataService);
+  readonly ws = inject(WorkspacePiService);
   readonly open = signal(false);
   readonly sprint = computed(() => this.ws.sprintOf(this.current()));
 

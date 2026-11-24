@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, output } f
 import { DatePipe } from '@angular/common';
 import { WsGroup } from '../../core/models/workspace.model';
 import { WS_FILTERS, WorkspaceDataService, WsFilter } from './workspace-data.service';
+import { WorkspacePiService } from './workspace-pi.service';
 
 /**
  * Right pane when no ticket is picked: the PI at a glance. The four tiles are
@@ -24,9 +25,10 @@ export class WsOverviewComponent {
   readonly selectKey = output<string>();
   readonly pickFilter = output<WsFilter>();
   private readonly ws = inject(WorkspaceDataService);
+  private readonly piSvc = inject(WorkspacePiService);
 
   readonly tiles = WS_FILTERS.filter(f => f.id !== 'all');
-  readonly sprint = computed(() => this.ws.sprintOf(this.pi()));
+  readonly sprint = computed(() => this.piSvc.sprintOf(this.pi()));
   private readonly nodes = computed(() => this.groups().flatMap(g => g.nodes));
 
   readonly totals = computed(() => {
@@ -37,6 +39,8 @@ export class WsOverviewComponent {
       agreed: n.filter(x => this.ws.currentVersion(x.key)).length
     };
   });
+
+  readonly published = computed(() => (this.ws.data()?.versions ?? []).filter(v => v.published).length);
 
   readonly startHere = computed(() =>
     this.nodes()

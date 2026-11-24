@@ -1,17 +1,17 @@
 import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
 import { WsGroup, WsIssue } from '../../core/models/workspace.model';
-import { WorkspaceDataService } from './workspace-data.service';
+import { OTHER_WORK, WorkspaceDataService } from './workspace-data.service';
 
 /**
- * The ticket list: groups (epic or sprint) with aligned columns, so a BA can
- * scan down one column at a time: Ticket | Jira | Prototype | Version.
- * Each column has one meaning and one colour family:
- *   Jira       grey / blue / green dot = to do / in progress / done
- *   Prototype  progress bar of ACs built
- *   Version    the agreed version (solid green = Final, blue = Presented),
- *              red "Not agreed" when a prototype exists but nothing is agreed
- * Flags under the title: changed after agreed (amber), waiting (purple),
- * differs from AC (grey).
+ * The ticket list, built on what each thing means:
+ *   Epic      = one feature. Its header answers: is the design agreed, how
+ *               far is the build (done / all build tickets).
+ *   Design    = ticket with a prototype (or a Figma/UX ticket). Shows how
+ *               many ACs the prototype has and its own agreed version.
+ *   Build     = FE / BE / TECH / test tickets. They have no prototype of
+ *               their own; they show which agreed design they follow, and
+ *               warn (amber) when dev is moving while the design is not agreed.
+ * Epics with no prototype at all sit in one closed group at the bottom.
  */
 @Component({
   selector: 'app-ws-list',
@@ -26,8 +26,9 @@ export class WsListComponent {
   readonly selectKey = output<string>();
 
   readonly ws = inject(WorkspaceDataService);
-  readonly collapsed = signal<ReadonlySet<string>>(new Set());
+  readonly collapsed = signal<ReadonlySet<string>>(new Set([OTHER_WORK]));
   readonly openSubs = signal<ReadonlySet<string>>(new Set());
+  readonly otherWork = OTHER_WORK;
 
   toggle(which: 'collapsed' | 'openSubs', id: string): void {
     const s = new Set(this[which]());
@@ -39,5 +40,17 @@ export class WsListComponent {
   jiraTone(i: WsIssue | null): string {
     const c = i?.statusCategory;
     return c === 'done' ? 'done' : c === 'indeterminate' ? 'doing' : 'todo';
+  }
+
+  /** A closed group opens by itself when the selected ticket is inside it. */
+  hasSelected(g: WsGroup): boolean {
+    const k = this.selected();
+    return !!k && g.nodes.some(n => n.key === k || n.children.some(c => c.key === k));
+  }
+
+  /** Build progress of an epic group: done / all build tickets in it. */
+  build(g: WsGroup): { done: number; total: number } {
+    const b = g.nodes.filter(n => this.ws.role(n.key) === 'build');
+    return { done: b.filter(n => n.issue?.statusCategory === 'done').length, total: b.length };
   }
 }

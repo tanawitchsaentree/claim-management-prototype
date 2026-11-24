@@ -32,76 +32,121 @@
     }
   </div>
 
-  <!-- The answer a BA comes for: which version does dev build from. -->
-  @if (current(); as v) {
-    <section class="wt-answer wt-answer--ok" aria-label="Agreed version">
-      <p class="wt-answer-label">Dev builds from</p>
-      <div class="wt-answer-row">
-        <div>
-          <p class="wt-answer-big">v{{ v.version }} · {{ v.status }}</p>
-          <p class="wt-answer-sub">
-            {{ v.decidedBy ? 'Agreed by ' + v.decidedBy + ' · ' : '' }}work from {{ v.date | date: 'dd-MM-yyyy' }}
-          </p>
-          <p class="wt-answer-text">{{ v.summary }}</p>
+  <!-- The answer a BA comes for. Design ticket: which version dev builds
+       from. Build ticket: which agreed design it follows. -->
+  @if (role() === 'design') {
+    <p class="wt-role wt-role--design">Design ticket · the prototype for this feature lives here</p>
+    @if (current(); as v) {
+      <section class="wt-answer wt-answer--ok" aria-label="Agreed version">
+        <p class="wt-answer-label">Dev builds from</p>
+        <div class="wt-answer-row">
+          <div>
+            <p class="wt-answer-big">v{{ v.version }} · {{ v.status }}</p>
+            <p class="wt-answer-sub">{{ v.decidedBy ? 'Agreed by ' + v.decidedBy + ' · ' : '' }}work from {{ v.date | date: 'dd-MM-yyyy' }}</p>
+            <p class="wt-answer-text">{{ v.summary }}</p>
+          </div>
+          <div class="wt-answer-actions">
+            @if (v.published) {
+              <a class="ws-btn ws-btn--primary" [href]="versionUrl(v.path)" target="_blank" rel="noopener">Open v{{ v.version }} ↗</a>
+              <button type="button" class="ws-btn" (click)="copy(versionUrl(v.path), 'Link')">Copy link</button>
+            } @else {
+              <span class="wt-answer-note">Link not published yet</span>
+            }
+          </div>
         </div>
-        <div class="wt-answer-actions">
-          @if (v.published) {
-            <a class="ws-btn ws-btn--primary" [href]="versionUrl(v.path)" target="_blank" rel="noopener">Open v{{ v.version }} ↗</a>
-            <button type="button" class="ws-btn" (click)="copy(versionUrl(v.path), 'Link')">Copy link</button>
-          } @else {
-            <span class="wt-answer-note">Link not published yet</span>
-          }
+        @if (drift()) {
+          <button type="button" class="wt-drift" (click)="setTab('versions')">
+            The working copy changed {{ drift() }} time{{ drift() === 1 ? '' : 's' }} after v{{ v.version }}. See what changed
+          </button>
+        }
+      </section>
+    } @else if (p) {
+      <section class="wt-answer wt-answer--none" aria-label="No agreed version">
+        <p class="wt-answer-label">Dev builds from</p>
+        <div class="wt-answer-row">
+          <div>
+            <p class="wt-answer-big">No agreed version yet</p>
+            <p class="wt-answer-text">Only the working copy exists, and it changes every day. Freeze a version before dev starts, so everyone points at the same thing.</p>
+          </div>
+          <div class="wt-answer-actions">
+            <button type="button" class="ws-btn ws-btn--danger" (click)="copy(requestFreeze(), 'Request')">Copy freeze request</button>
+          </div>
         </div>
+      </section>
+    } @else {
+      <section class="wt-answer" aria-label="Figma only">
+        <p class="wt-answer-label">Dev builds from</p>
+        <p class="wt-answer-big wt-answer-big--muted">The Figma file</p>
+        <p class="wt-answer-text">This design ticket has no prototype, so there is nothing to freeze here. Refer to the Figma link in the Jira ticket.</p>
+      </section>
+    }
+    @if (p) {
+      <div class="wt-mainlink">
+        <span><strong>Working copy</strong> · the prototype as it is today, changes daily, not a reference for dev{{ r?.lastChange ? ' · last change ' + (r!.lastChange | date: 'dd-MM-yyyy') : '' }}</span>
+        <a class="wt-textlink" [routerLink]="'/dashboard'" [queryParams]="{ pt: key() }" target="_blank">Open working copy ↗</a>
       </div>
-      @if (drift()) {
-        <button type="button" class="wt-drift" (click)="setTab('versions')">
-          The main link changed {{ drift() }} time{{ drift() === 1 ? '' : 's' }} after v{{ v.version }}. See what changed
-        </button>
-      }
-    </section>
-  } @else if (p) {
-    <section class="wt-answer wt-answer--none" aria-label="No agreed version">
-      <p class="wt-answer-label">Dev builds from</p>
-      <div class="wt-answer-row">
-        <div>
-          <p class="wt-answer-big">No agreed version yet</p>
-          <p class="wt-answer-text">The prototype for this ticket changes every day. Freeze a version before dev starts, so everyone points at the same thing.</p>
-        </div>
-        <div class="wt-answer-actions">
-          <button type="button" class="ws-btn ws-btn--danger" (click)="copy(requestFreeze(), 'Request')">Copy freeze request</button>
-        </div>
-      </div>
-    </section>
+    }
   } @else {
-    <section class="wt-answer" aria-label="No prototype">
-      <p class="wt-answer-big wt-answer-big--muted">No prototype for this ticket</p>
-      <p class="wt-answer-text">There is no ticket file for {{ key() }} in the prototype repo.</p>
-    </section>
+    <p class="wt-role">Build ticket · dev builds this, it has no prototype of its own</p>
+    @if (follows(); as d) {
+      @if (d.version) {
+        <section class="wt-answer wt-answer--ok" aria-label="Design it follows">
+          <p class="wt-answer-label">Follows the agreed design</p>
+          <div class="wt-answer-row">
+            <div>
+              <p class="wt-answer-big">{{ d.key }} · v{{ d.version.version }} {{ d.version.status }}</p>
+              <p class="wt-answer-text">{{ d.title }}</p>
+            </div>
+            <div class="wt-answer-actions">
+              @if (d.version.published) {
+                <a class="ws-btn ws-btn--primary" [href]="versionUrl(d.version.path)" target="_blank" rel="noopener">Open v{{ d.version.version }} ↗</a>
+              }
+              <button type="button" class="ws-btn" (click)="selectKey.emit(d.key)">Go to design ticket</button>
+            </div>
+          </div>
+        </section>
+      } @else if (d.proto) {
+        <section class="wt-answer wt-answer--warn" aria-label="Design not agreed">
+          <p class="wt-answer-label">Follows the design</p>
+          <div class="wt-answer-row">
+            <div>
+              <p class="wt-answer-big">{{ d.key }} has no agreed version</p>
+              <p class="wt-answer-text">{{ d.title }}. Until a version is frozen, dev can only look at the working copy, which keeps changing.</p>
+            </div>
+            <div class="wt-answer-actions">
+              <button type="button" class="ws-btn" (click)="selectKey.emit(d.key)">Go to design ticket</button>
+              <button type="button" class="ws-btn" (click)="copy(requestFreeze(d.key, d.title), 'Request')">Copy freeze request</button>
+            </div>
+          </div>
+        </section>
+      } @else {
+        <section class="wt-answer" aria-label="Design in Figma">
+          <p class="wt-answer-label">Follows the design</p>
+          <p class="wt-answer-big wt-answer-big--muted">{{ d.key }} (Figma only)</p>
+          <p class="wt-answer-text">{{ d.title }}. No prototype for this feature: refer to Figma.</p>
+          <button type="button" class="ws-btn wt-answer-inline" (click)="selectKey.emit(d.key)">Go to design ticket</button>
+        </section>
+      }
+    } @else {
+      <section class="wt-answer" aria-label="No design">
+        <p class="wt-answer-label">Follows the design</p>
+        <p class="wt-answer-big wt-answer-big--muted">No design ticket in this epic</p>
+        <p class="wt-answer-text">Built from the Jira and Confluence description only. Nothing in the prototype to refer to.</p>
+      </section>
+    }
   }
 
-  @if (p) {
-    <div class="wt-mainlink">
-      <span><strong>Main link</strong> · latest work, changes daily{{ r?.lastChange ? ' · last change ' + (r!.lastChange | date: 'dd-MM-yyyy') : '' }}</span>
-      <a class="wt-textlink" [routerLink]="'/dashboard'" [queryParams]="{ pt: key() }" target="_blank">Open main link ↗</a>
+  @if (tabs().length) {
+    <div class="wt-tabs" role="tablist" aria-label="Ticket sections">
+      @for (t of tabs(); track t.id) {
+        <button type="button" role="tab" [class.is-on]="tab() === t.id" [attr.aria-selected]="tab() === t.id" (click)="setTab(t.id)">
+          {{ t.label }} <span class="wt-tab-count">{{ t.count }}</span>
+        </button>
+      }
     </div>
   }
 
-  <div class="wt-tabs" role="tablist" aria-label="Ticket sections">
-    <button type="button" role="tab" [class.is-on]="tab() === 'versions'" [attr.aria-selected]="tab() === 'versions'" (click)="setTab('versions')">
-      Versions <span class="wt-tab-count">{{ versionCount() }}</span>
-    </button>
-    <button type="button" role="tab" [class.is-on]="tab() === 'acs'" [attr.aria-selected]="tab() === 'acs'" (click)="setTab('acs')" [disabled]="!p">
-      Acceptance criteria <span class="wt-tab-count">{{ progress() ? progress()!.done + '/' + progress()!.total : 0 }}</span>
-    </button>
-    <button type="button" role="tab" [class.is-on]="tab() === 'subs'" [attr.aria-selected]="tab() === 'subs'" (click)="setTab('subs')" [disabled]="!subtasks().length">
-      Sub-tasks <span class="wt-tab-count">{{ subtasks().length }}</span>
-    </button>
-    <button type="button" role="tab" [class.is-on]="tab() === 'history'" [attr.aria-selected]="tab() === 'history'" (click)="setTab('history')" [disabled]="!r?.commitCount">
-      History <span class="wt-tab-count">{{ r?.commitCount ?? 0 }}</span>
-    </button>
-  </div>
-
-  <div class="wt-panel" role="tabpanel">
+  <div class="wt-panel" role="tabpanel" [hidden]="!tabs().length">
     @switch (tab()) {
       @case ('versions') {
         <app-ws-versions [key]="key()"></app-ws-versions>

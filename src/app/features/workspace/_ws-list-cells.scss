@@ -86,4 +86,33 @@
       background: var(--ws-danger);
     }
   }
+
+  .wl-role {
+    padding: 0 var(--space-xs);
+    border-radius: var(--ws-radius);
+    background: var(--ws-surface-2);
+    font-size: var(--ws-fs-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ws-muted);
+
+    &--design { background: var(--ws-accent-bg); color: var(--ws-accent); }
+  }
+
+  .wl-row--build .wl-title {
+    font-weight: 500;
+  }
+
+  .wl-follows {
+    font-size: var(--ws-fs-xs);
+    font-weight: 600;
+    color: var(--ws-final);
+  }
+
+  .wl-risk {
+    font-size: var(--ws-fs-xs);
+    font-weight: 700;
+    color: var(--ws-warn);
+  }
 }

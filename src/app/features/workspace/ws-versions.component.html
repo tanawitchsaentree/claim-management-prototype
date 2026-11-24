@@ -80,7 +80,7 @@
             </div>
             @if (v.changesSince?.length) {
               <button type="button" class="wv-drift" (click)="toggleDrift(v.version)" [attr.aria-expanded]="openDrift() === v.version">
-                {{ v.changesSince!.length }} changes on the main link after v{{ v.version }}
+                {{ v.changesSince!.length }} changes on the working copy after v{{ v.version }}
               </button>
               @if (openDrift() === v.version) {
                 <ul class="wv-includes">

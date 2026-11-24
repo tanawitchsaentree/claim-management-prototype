@@ -88,15 +88,32 @@
   }
 }
 
+// Role line: what kind of ticket this is, before anything else.
+.wt-role {
+  @include ws.meta;
+  margin: var(--space-lg) 0 0;
+  font-weight: 600;
+
+  &--design {
+    color: var(--ws-accent);
+  }
+}
+
 // ── The answer box ──────────────────────────────────────────────────────────
 .wt-answer {
   @include ws.card;
-  margin-top: var(--space-lg);
+  margin-top: var(--space-sm);
   padding: var(--space-base) var(--space-lg);
   border-left: 4px solid var(--ws-border-strong);
 
   &--ok {
     border-left-color: var(--ws-final);
+  }
+
+  &--warn {
+    border-left-color: var(--ws-warn);
+    background: var(--ws-warn-bg);
+    border-color: var(--ws-warn-bg);
   }
 
   &--none {
@@ -135,6 +152,10 @@
     color: var(--ws-danger);
   }
 
+  .wt-answer--warn & {
+    color: var(--ws-warn);
+  }
+
   &--muted {
     color: var(--ws-muted);
   }
@@ -156,6 +177,10 @@
   align-items: stretch;
   gap: var(--space-sm);
   flex: none;
+}
+
+.wt-answer-inline {
+  margin-top: var(--space-md);
 }
 
 .wt-answer-note {

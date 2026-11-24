@@ -5,6 +5,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { NxInputModule } from '@allianz/ng-aquila/input';
 import { NO_PI, PROTO_ONLY, WS_FILTERS, WorkspaceDataService, WsFilter, WsView } from './workspace-data.service';
+import { WorkspacePiService } from './workspace-pi.service';
 import { WsListComponent } from './ws-list.component';
 import { WsTicketComponent } from './ws-ticket.component';
 import { WsOverviewComponent } from './ws-overview.component';
@@ -39,6 +40,7 @@ import { WsPiMenuComponent } from './ws-pi-menu.component';
 })
 export class WorkspacePageComponent {
   readonly ws = inject(WorkspaceDataService);
+  private readonly piSvc = inject(WorkspacePiService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   readonly filters = WS_FILTERS;
@@ -59,14 +61,14 @@ export class WorkspacePageComponent {
 
   /** PI from the URL, else the selected ticket's PI, else the running PI, else the newest. */
   readonly pi = computed(() => {
-    const list = this.ws.pis();
+    const list = this.piSvc.pis();
     const fromUrl = this.params().get('pi');
     if (fromUrl && list.some(p => p.name === fromUrl)) return fromUrl;
     const sel = this.selected();
     const selPi = sel ? this.ws.issues().get(sel)?.pis[0] : null;
     if (selPi) return selPi;
     if (sel && this.ws.protoOnlyKeys().includes(sel)) return PROTO_ONLY;
-    return this.ws.activePi() ?? list.find(p => p.name !== NO_PI && p.name !== PROTO_ONLY)?.name ?? PROTO_ONLY;
+    return this.piSvc.activePi() ?? list.find(p => p.name !== NO_PI && p.name !== PROTO_ONLY)?.name ?? PROTO_ONLY;
   });
 
   private readonly allGroups = computed(() =>

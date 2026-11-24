@@ -16,6 +16,8 @@ import { ArrivalPanelComponent } from './shared/components/arrival-panel/arrival
 import { NxMessageModule } from '@allianz/ng-aquila/message';
 import { environment } from '../environments/environment';
 
+import { WorkingCopyStampComponent } from './shared/components/working-copy-stamp/working-copy-stamp.component';
+
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -28,7 +30,8 @@ import { environment } from '../environments/environment';
     ToastStackComponent,
     TourStepRendererComponent,
     ArrivalPanelComponent,
-    NxMessageModule
+    NxMessageModule,
+    WorkingCopyStampComponent
   ],
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -54,6 +57,9 @@ import { environment } from '../environments/environment';
         }
       </div>
       <router-outlet />
+      @if (!isExploration && !currentRoute()?.startsWith('/workspace')) {
+        <app-working-copy-stamp />
+      }
       <app-toast-stack />
       <app-tour-step-renderer />
       @if (arrival(); as arrivalContext) {

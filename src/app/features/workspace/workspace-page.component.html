@@ -22,7 +22,7 @@
         <span class="ws-problems" [title]="ws.data()!.problems.join('\n')">{{ ws.data()!.problems.length }} check failed</span>
       }
       <button type="button" class="ws-ghost" (click)="showGuide.set(!showGuide())" [attr.aria-expanded]="showGuide()">How versions work</button>
-      <a class="ws-ghost" href="./" target="_blank" rel="noopener">Open prototype ↗</a>
+      <a class="ws-ghost" href="./" target="_blank" rel="noopener" title="The prototype as it is today. Changes daily, not a reference for dev.">Working copy ↗</a>
     </div>
   </header>
 

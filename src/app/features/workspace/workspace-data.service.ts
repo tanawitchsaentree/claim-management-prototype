@@ -18,16 +18,17 @@ export type WsFilter = 'all' | 'unagreed' | 'drift' | 'waiting' | 'differ';
 export const WS_FILTERS: readonly { id: WsFilter; label: string; hint: string }[] = [
   { id: 'all', label: 'All tickets', hint: '' },
   { id: 'unagreed', label: 'No agreed version', hint: 'Has a prototype, but no Presented or Final version: nobody can point at what was agreed.' },
-  { id: 'drift', label: 'Changed after agreed', hint: 'The main link moved on after the version dev builds from.' },
+  { id: 'drift', label: 'Changed after agreed', hint: 'The working copy moved on after the version dev builds from.' },
   { id: 'waiting', label: 'Waiting for decision', hint: 'Comments or ideas not decided yet.' },
   { id: 'differ', label: 'Differs from AC', hint: 'Built differently from the AC, waiting for product sign-off.' }
 ];
 export const NO_PI = '(no PI)';
 export const PROTO_ONLY = 'Prototype only';
+export const OTHER_WORK = '~other-work';
 
-const isTicket = (i: WsIssue) => i.type !== 'Epic' && i.type !== 'Sub-Task' && i.type !== 'Portfolio Epic';
+export const isTicket = (i: WsIssue) => i.type !== 'Epic' && i.type !== 'Sub-Task' && i.type !== 'Portfolio Epic';
 /** Newest first: 2027.1 > 2026.5 > 2026.X (unplanned, after its year's numbered PIs) > no PI. */
-const piRank = (name: string): number => {
+export const piRank = (name: string): number => {
   const m = name.match(/(\d{4})\.(\d+|X)/i);
   if (!m) return -1;
   return Number(m[1]) * 100 + (m[2].toUpperCase() === 'X' ? 0 : Number(m[2]));
@@ -72,38 +73,59 @@ export class WorkspaceDataService {
     return m;
   });
 
-  /** PI names, newest first, with ticket counts; plus the no-PI and prototype-only buckets. */
-  readonly pis = computed(() => {
-    const counts = new Map<string, number>();
-    for (const i of this.issues().values()) {
-      if (!isTicket(i)) continue;
-      const names = i.pis.length ? i.pis : [NO_PI];
-      names.forEach(n => counts.set(n, (counts.get(n) ?? 0) + 1));
-    }
-    const list = [...counts.entries()]
-      .map(([name, count]) => ({ name, count }))
-      .sort((a, b) => piRank(b.name) - piRank(a.name));
-    const protoOnly = this.protoOnlyKeys().length;
-    return protoOnly ? [...list, { name: PROTO_ONLY, count: protoOnly }] : list;
-  });
-
   /** Prototype tickets that Jira does not know (CHAMP-*, GG-*, demo presets). */
-  /** The PI with the most tickets in a sprint that is running now. */
-  readonly activePi = computed(() => {
-    const counts = new Map<string, number>();
-    for (const i of this.issues().values()) {
-      if (!isTicket(i) || !i.sprints.some(s => s.state === 'ACTIVE')) continue;
-      i.pis.forEach(n => counts.set(n, (counts.get(n) ?? 0) + 1));
-    }
-    return [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
-  });
-
   readonly protoOnlyKeys = computed(() =>
     Object.entries(this.data()?.repo ?? {})
       .filter(([key, r]) => r.prototype && !this.issues().has(key))
       .map(([key]) => key)
       .sort()
   );
+
+  /** Design = has a prototype ticket file, or is a UX/UI / Figma ticket. Build = everything dev builds. */
+  role(key: string): 'design' | 'build' {
+    if (this.data()?.repo[key]?.prototype) return 'design';
+    const t = this.issues().get(key)?.title ?? '';
+    return /\b(UX\s*\/\s*UI|UI\s*\/\s*UX|Figma)\b/i.test(t) ? 'design' : 'build';
+  }
+
+  private readonly designByEpic = computed(() => {
+    const m = new Map<string, string[]>();
+    for (const i of this.issues().values()) {
+      if (!i.epic || !isTicket(i) || this.role(i.key) !== 'design') continue;
+      m.set(i.epic, [...(m.get(i.epic) ?? []), i.key]);
+    }
+    return m;
+  });
+
+  /**
+   * The design an epic's build tickets follow: the design ticket with an
+   * agreed version (Final before Presented), else one with a prototype, else
+   * any design ticket (Figma only).
+   */
+  designFor(epic: string | null): { key: string; title: string; proto: boolean; version: WsVersion | null } | null {
+    if (!epic) return null;
+    const keys = this.designByEpic().get(epic) ?? [];
+    if (!keys.length) return null;
+    const score = (k: string) => {
+      const v = this.currentVersion(k);
+      return (v?.status === 'Final' ? 4 : v ? 3 : 0) + (this.data()?.repo[k]?.prototype ? 1 : 0);
+    };
+    const key = [...keys].sort((a, b) => score(b) - score(a))[0];
+    return {
+      key,
+      title: this.issues().get(key)?.title ?? key,
+      proto: !!this.data()?.repo[key]?.prototype,
+      version: this.currentVersion(key)
+    };
+  }
+
+  /** Build ticket in progress or done while its epic's design has a prototype but nothing agreed. */
+  buildRisk(key: string): boolean {
+    const i = this.issues().get(key);
+    if (!i || this.role(key) !== 'build' || i.statusCategory === 'new') return false;
+    const d = this.designFor(i.epic);
+    return !!d && d.proto && !d.version;
+  }
 
   /** What a ticket needs, used by the filters and the row flags. */
   flags(key: string): { proto: boolean; unagreed: boolean; drift: boolean; waiting: boolean; differ: boolean } {
@@ -140,39 +162,6 @@ export class WorkspaceDataService {
     return c;
   }
 
-  /** The sprint running now in a PI (most tickets), else its latest one. */
-  sprintOf(pi: string): { name: string; end: string | null; active: boolean } | null {
-    const counts = new Map<string, { n: number; end: string | null; active: boolean; start: string }>();
-    for (const i of this.issues().values()) {
-      if (!i.pis.includes(pi)) continue;
-      for (const s of i.sprints) {
-        if (!s.name) continue;
-        const cur = counts.get(s.name) ?? { n: 0, end: s.end, active: s.state === 'ACTIVE', start: s.start ?? '' };
-        cur.n++;
-        counts.set(s.name, cur);
-      }
-    }
-    const list = [...counts.entries()];
-    const active = list.filter(([, v]) => v.active).sort((a, b) => b[1].n - a[1].n)[0];
-    const pick = active ?? list.sort((a, b) => b[1].start.localeCompare(a[1].start))[0];
-    return pick ? { name: pick[0], end: pick[1].end, active: pick[1].active } : null;
-  }
-
-  /** PI menu sections: running now, planned, finished, other buckets. */
-  readonly piSections = computed(() => {
-    const active = this.activePi();
-    const rank = (n: string) => piRank(n);
-    const all = this.pis();
-    const named = all.filter(p => rank(p.name) >= 0);
-    const ar = active ? rank(active) : Infinity;
-    return [
-      { title: 'Running now', items: named.filter(p => p.name === active) },
-      { title: 'Planned', items: named.filter(p => p.name !== active && rank(p.name) > ar) },
-      { title: 'Finished', items: named.filter(p => p.name !== active && rank(p.name) < ar) },
-      { title: 'Other', items: all.filter(p => rank(p.name) < 0) }
-    ].filter(sec => sec.items.length);
-  });
-
   groups(pi: string, view: WsView, query: string): WsGroup[] {
     const q = query.trim().toLowerCase();
     if (pi === PROTO_ONLY) {
@@ -197,10 +186,22 @@ export class WorkspaceDataService {
       groups.get(id)!.nodes.push(node);
     }
     const list = [...groups.values()];
-    list.forEach(g => g.nodes.sort((a, b) => a.key.localeCompare(b.key, undefined, { numeric: true })));
-    return list.sort((a, b) =>
+    const roleRank = (k: string) => (this.role(k) === 'design' ? 0 : 1);
+    list.forEach(g => g.nodes.sort((a, b) => roleRank(a.key) - roleRank(b.key) || a.key.localeCompare(b.key, undefined, { numeric: true })));
+    list.sort((a, b) =>
       a.id.startsWith('~') ? 1 : b.id.startsWith('~') ? -1 : view === 'sprint' ? (a.sublabel ?? '').localeCompare(b.sublabel ?? '') : a.label.localeCompare(b.label)
     );
+    if (view === 'sprint' || q) return list;
+    // Epics where no ticket has a prototype go into one closed bucket at the
+    // bottom: they are real work, but nothing here to refer to.
+    const hasProto = (g: WsGroup) => g.nodes.some(n => this.data()?.repo[n.key]?.prototype) || !!this.designFor(g.epic?.key ?? g.id)?.proto;
+    const main = list.filter(hasProto);
+    const rest = list.filter(g => !hasProto(g));
+    if (!rest.length) return main;
+    return [
+      ...main,
+      { id: OTHER_WORK, label: 'Work with no prototype', sublabel: `${rest.length} epics, built from Jira and Confluence only`, epic: null, nodes: rest.flatMap(g => g.nodes) }
+    ];
   }
 
   private epicGroup(t: WsIssue): [string, string, string | null, WsIssue | null] {

@@ -40,7 +40,7 @@ $cols: minmax(0, 1fr) 112px 112px 128px; // theme-exempt: list column widths
   top: 32px; // theme-exempt: under the sticky column header
   z-index: 1;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--space-sm);
   width: 100%;
   padding: var(--space-sm) var(--space-lg);
@@ -62,6 +62,33 @@ $cols: minmax(0, 1fr) 112px 112px 128px; // theme-exempt: list column widths
   }
 }
 
+.wl-group-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.wl-group-facts {
+  display: flex;
+  gap: var(--space-sm);
+  flex: none;
+}
+
+.wl-gfact {
+  @include ws.pill;
+  background: var(--ws-surface);
+  border: 1px solid var(--ws-border);
+
+  &--ok { background: var(--ws-final-bg); border-color: var(--ws-final-bg); color: var(--ws-final); }
+  &--bad { background: var(--ws-danger-bg); border-color: var(--ws-danger-bg); color: var(--ws-danger); }
+}
+
+.wl-group--other .wl-group-head {
+  background: var(--ws-bg);
+  color: var(--ws-muted);
+}
+
 .wl-group-title {
   font-weight: 700;
   font-size: var(--ws-fs-s);
@@ -78,9 +105,8 @@ $cols: minmax(0, 1fr) 112px 112px 128px; // theme-exempt: list column widths
 
 .wl-group-sub {
   @include ws.meta;
-  margin-left: auto;
   font-size: var(--ws-fs-xs);
-  white-space: nowrap;
+  font-weight: 400;
 }
 
 .wl-row {

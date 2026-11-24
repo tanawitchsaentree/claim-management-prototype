@@ -54,15 +54,27 @@ export class WsTicketComponent {
   readonly current = computed(() => this.ws.currentVersion(this.key()));
   readonly drift = computed(() => this.ws.driftCount(this.key()));
   readonly title = computed(() => this.issue()?.title ?? this.proto()?.title ?? this.key());
+  readonly role = computed(() => this.ws.role(this.key()));
+  /** For a build ticket: the design of its epic it follows. */
+  readonly follows = computed(() => (this.role() === 'build' ? this.ws.designFor(this.issue()?.epic ?? null) : null));
+  readonly tabs = computed(() => {
+    const t: { id: Tab; label: string; count: string }[] = [];
+    if (this.role() === 'design') t.push({ id: 'versions', label: 'Versions', count: String(this.versionCount()) });
+    const pr = this.progress();
+    if (pr) t.push({ id: 'acs', label: 'Acceptance criteria', count: `${pr.done}/${pr.total}` });
+    if (this.subtasks().length) t.push({ id: 'subs', label: 'Sub-tasks', count: String(this.subtasks().length) });
+    if (this.repo()?.commitCount) t.push({ id: 'history', label: 'Prototype history', count: String(this.repo()!.commitCount) });
+    return t;
+  });
   readonly versionCount = computed(() => this.ws.versionsFor(this.key()).length + this.ws.proposalsFor(this.key()).length);
 
   private readonly tabPick = signal<{ key: string; tab: Tab } | null>(null);
   readonly tab = computed<Tab>(() => {
     const pick = this.tabPick();
     if (pick?.key === this.key()) return pick.tab;
-    if (this.versionCount()) return 'versions';
-    if (this.proto()) return 'acs';
-    return this.subtasks().length ? 'subs' : 'history';
+    const ids = this.tabs().map(t => t.id);
+    if (this.versionCount() && ids.includes('versions')) return 'versions';
+    return ids.find(id => id !== 'versions') ?? ids[0] ?? 'versions';
   });
   readonly openAc = signal<string | null>(null);
 
@@ -97,9 +109,9 @@ export class WsTicketComponent {
     else this.toast.error('Could not copy', 'Select the text and copy it by hand.');
   }
 
-  requestFreeze(): string {
+  requestFreeze(key = this.key(), title = this.title()): string {
     return [
-      `Please freeze a prototype version for ${this.key()} (${this.title()}).`,
+      `Please freeze a prototype version for ${key} (${title}).`,
       `Status wanted: Presented / Final (circle one)`,
       `Agreed by (BA): `,
       `What it should show: `
