@@ -1,31 +1,33 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { WsAc } from '../../core/models/workspace.model';
 import { ToastService } from '../../shared/components/toast/toast.service';
 import { WorkspaceDataService } from './workspace-data.service';
-import { WsBadgesComponent } from './ws-badges.component';
 import { WsVersionsComponent } from './ws-versions.component';
 import { copyText, jiraUrl, versionUrl } from './ws-links';
 
+type Tab = 'versions' | 'acs' | 'subs' | 'history';
 const AC_LABEL = { done: 'Built', partial: 'Partly built', todo: 'Not built' } as const;
 
 /**
- * Right column for one ticket: what it is (Jira), which prototype link to use
- * (frozen version vs main link), the versions graph, what the repo really has
- * for each AC, sub-tasks and history.
+ * Details of one ticket, ordered by the BA's questions:
+ *   1. What is it (title, Jira facts)            header
+ *   2. Which prototype does dev build from?       answer box, the biggest thing
+ *   3. Versions / ACs / Sub-tasks / History       tabs, one at a time
  */
 @Component({
   selector: 'app-ws-ticket',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [DatePipe, RouterLink, WsBadgesComponent, WsVersionsComponent],
+  imports: [DatePipe, RouterLink, WsVersionsComponent],
   templateUrl: './ws-ticket.component.html',
   styleUrl: './ws-ticket.component.scss'
 })
 export class WsTicketComponent {
   readonly key = input.required<string>();
   readonly selectKey = output<string>();
+  readonly closed = output<void>();
 
   readonly ws = inject(WorkspaceDataService);
   private readonly toast = inject(ToastService);
@@ -33,6 +35,7 @@ export class WsTicketComponent {
   readonly issue = computed(() => this.ws.issues().get(this.key()) ?? null);
   readonly repo = computed(() => this.ws.data()?.repo[this.key()] ?? null);
   readonly proto = computed(() => this.repo()?.prototype ?? null);
+  readonly progress = computed(() => this.ws.progress(this.key()));
   readonly epic = computed(() => {
     const e = this.issue()?.epic;
     return e ? (this.ws.issues().get(e) ?? { key: e, title: e }) : null;
@@ -49,23 +52,48 @@ export class WsTicketComponent {
     return s.length ? s[s.length - 1] : null;
   });
   readonly current = computed(() => this.ws.currentVersion(this.key()));
+  readonly drift = computed(() => this.ws.driftCount(this.key()));
   readonly title = computed(() => this.issue()?.title ?? this.proto()?.title ?? this.key());
+  readonly versionCount = computed(() => this.ws.versionsFor(this.key()).length + this.ws.proposalsFor(this.key()).length);
+
+  private readonly tabPick = signal<{ key: string; tab: Tab } | null>(null);
+  readonly tab = computed<Tab>(() => {
+    const pick = this.tabPick();
+    if (pick?.key === this.key()) return pick.tab;
+    if (this.versionCount()) return 'versions';
+    if (this.proto()) return 'acs';
+    return this.subtasks().length ? 'subs' : 'history';
+  });
+  readonly openAc = signal<string | null>(null);
 
   readonly jiraUrl = jiraUrl;
   readonly versionUrl = versionUrl;
+
+  setTab(tab: Tab): void {
+    this.tabPick.set({ key: this.key(), tab });
+  }
+
+  toggleAc(id: string): void {
+    this.openAc.set(this.openAc() === id ? null : id);
+  }
+
+  /** Ticket ACs read "Opens: … You see: … Try: …"; the list shows the "You see" part. */
+  acParts(ac: WsAc): { opens: string | null; see: string } {
+    const opens = ac.statement.match(/Opens:\s*(.*?)\s*(?=You see:|$)/)?.[1] ?? null;
+    const see = ac.statement.match(/You see:\s*(.*?)\s*(?=Try:|$)/)?.[1] ?? ac.statement;
+    return { opens, see };
+  }
 
   acLabel(ac: WsAc): string {
     return ac.deviation ? 'Built differently' : AC_LABEL[ac.buildStatus];
   }
 
-  acClass(ac: WsAc): string {
-    if (ac.deviation) return 'ws-pill--warn';
-    return ac.buildStatus === 'done' ? 'ws-pill--final' : ac.buildStatus === 'partial' ? 'ws-pill--presented' : '';
+  acTone(ac: WsAc): string {
+    return ac.deviation ? 'differ' : ac.buildStatus;
   }
 
   async copy(text: string, what: string): Promise<void> {
-    const ok = await copyText(text);
-    if (ok) this.toast.success(`${what} copied`, 'Paste it into the Jira ticket or the team chat.');
+    if (await copyText(text)) this.toast.success(`${what} copied`, 'Paste it into the Jira ticket or the team chat.');
     else this.toast.error('Could not copy', 'Select the text and copy it by hand.');
   }
 

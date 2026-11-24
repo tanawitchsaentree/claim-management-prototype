@@ -1,0 +1,170 @@
+// Tabs, AC list, sub-task and history rows of the ticket details
+// (split out of ws-ticket.component.scss for the 250-line limit).
+@use './ws-shared' as ws;
+
+@mixin panels {
+  // ── Tabs ────────────────────────────────────────────────────────────────────
+  .wt-tabs {
+    display: flex;
+    gap: var(--space-lg);
+    margin-top: var(--space-xl);
+    border-bottom: 1px solid var(--ws-border);
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm) 0;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      background: none;
+      font: inherit;
+      font-size: var(--ws-fs-s);
+      font-weight: 600;
+      color: var(--ws-muted);
+      cursor: pointer;
+
+      &.is-on {
+        color: var(--ws-text);
+        border-bottom-color: var(--ws-text);
+      }
+
+      &:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+    }
+  }
+
+  .wt-tab-count {
+    padding: 0 var(--space-xs);
+    border-radius: var(--ws-radius-pill);
+    background: var(--ws-surface-2);
+    font-size: var(--ws-fs-xs);
+  }
+
+  .wt-panel {
+    padding-top: var(--space-base);
+  }
+
+  // ── ACs ─────────────────────────────────────────────────────────────────────
+  .wt-acs,
+  .wt-rows {
+    @include ws.card;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow: hidden;
+  }
+
+  .wt-ac + .wt-ac,
+  .wt-rows li + li {
+    border-top: 1px solid var(--ws-border);
+  }
+
+  .wt-ac-main {
+    display: grid;
+    grid-template-columns: 12px 52px minmax(0, 1fr) 120px; // theme-exempt: AC row columns
+    gap: var(--space-md);
+    align-items: baseline;
+    width: 100%;
+    padding: var(--space-md) var(--space-base);
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--ws-surface-2);
+    }
+  }
+
+  .wt-ac-icon {
+    width: 10px; // theme-exempt: AC status mark
+    height: 10px; // theme-exempt: AC status mark
+    border-radius: 50%;
+    border: 2px solid var(--ws-border-strong);
+
+    .wt-ac--done & { background: var(--ws-final); border-color: var(--ws-final); }
+    .wt-ac--differ & { background: var(--ws-warn); border-color: var(--ws-warn); }
+    .wt-ac--partial & { border-color: var(--ws-presented); background: linear-gradient(90deg, var(--ws-presented) 50%, transparent 50%); }
+  }
+
+  .wt-ac-id {
+    @include ws.code;
+    color: var(--ws-muted);
+  }
+
+  .wt-ac-see {
+    line-height: 1.45;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    &.is-open {
+      display: block;
+    }
+  }
+
+  .wt-ac-state {
+    font-size: var(--ws-fs-xs);
+    font-weight: 700;
+    text-align: right;
+    color: var(--ws-muted);
+
+    .wt-ac--done & { color: var(--ws-final); }
+    .wt-ac--differ & { color: var(--ws-warn); }
+    .wt-ac--partial & { color: var(--ws-presented); }
+  }
+
+  .wt-ac-open {
+    display: inline-block;
+    margin: 0 0 var(--space-md) calc(var(--space-base) + 12px + 52px + 2 * var(--space-md)); // theme-exempt: aligns with AC text column
+  }
+
+  // ── Sub-tasks / history ─────────────────────────────────────────────────────
+  .wt-rowbtn,
+  .wt-hist {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr) auto; // theme-exempt: row columns
+    gap: var(--space-md);
+    align-items: baseline;
+    width: 100%;
+    padding: var(--space-sm) var(--space-base);
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+
+    code {
+      @include ws.code;
+      color: var(--ws-muted);
+    }
+  }
+
+  .wt-rowbtn {
+    cursor: pointer;
+
+    &:hover {
+      background: var(--ws-surface-2);
+    }
+  }
+
+  .wt-hist {
+    grid-template-columns: 96px minmax(0, 1fr); // theme-exempt: row columns
+  }
+
+  .wt-rowtitle {
+    line-height: 1.4;
+  }
+
+  .wt-rowmeta {
+    @include ws.meta;
+    font-size: var(--ws-fs-xs);
+  }
+}

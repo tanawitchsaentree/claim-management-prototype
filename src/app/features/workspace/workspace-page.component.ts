@@ -3,21 +3,21 @@ import { DatePipe } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { map } from 'rxjs';
-import { NxFormfieldModule } from '@allianz/ng-aquila/formfield';
 import { NxInputModule } from '@allianz/ng-aquila/input';
-import { NO_PI, PROTO_ONLY, WorkspaceDataService, WsView } from './workspace-data.service';
-import { WsTreeComponent } from './ws-tree.component';
+import { NO_PI, PROTO_ONLY, WS_FILTERS, WorkspaceDataService, WsFilter, WsView } from './workspace-data.service';
+import { WsListComponent } from './ws-list.component';
 import { WsTicketComponent } from './ws-ticket.component';
 import { WsOverviewComponent } from './ws-overview.component';
 import { WsGuideComponent } from './ws-guide.component';
+import { WsPiMenuComponent } from './ws-pi-menu.component';
 
 /**
  * /workspace (2026-11-24): the team's map of the work, for BA and design.
- * PI > Sprint or Epic > Ticket > Sub-task from Jira, joined with what is
- * really in this repo (prototype ACs, git history) and the prototype
- * versions (frozen links, proposals waiting to merge). The selected ticket
- * is in the URL (?t=KEY) so a BA can paste the link anywhere.
+ * Layout, read top to bottom: which PI (and its running sprint) > what needs
+ * a look (BA task filters with counts) > the list (aligned columns: ticket,
+ * Jira, prototype progress, agreed version) | the answer for the selected
+ * ticket ("dev builds from vN") and its tabs. State lives in the URL
+ * (?pi, ?t, ?view, ?f) so any view can be pasted into Jira or Confluence.
  * UX: docs/ux/prototype-versions.md.
  */
 @Component({
@@ -27,12 +27,12 @@ import { WsGuideComponent } from './ws-guide.component';
   imports: [
     DatePipe,
     ReactiveFormsModule,
-    NxFormfieldModule,
     NxInputModule,
-    WsTreeComponent,
+    WsListComponent,
     WsTicketComponent,
     WsOverviewComponent,
-    WsGuideComponent
+    WsGuideComponent,
+    WsPiMenuComponent
   ],
   templateUrl: './workspace-page.component.html',
   styleUrl: './workspace-page.component.scss'
@@ -41,35 +41,41 @@ export class WorkspacePageComponent {
   readonly ws = inject(WorkspaceDataService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  readonly filters = WS_FILTERS;
 
   readonly query = new FormControl('', { nonNullable: true });
   private readonly queryValue = toSignal(this.query.valueChanges, { initialValue: '' });
 
-  private readonly params = toSignal(this.route.queryParamMap.pipe(map(p => p)), { requireSync: true });
+  private readonly params = toSignal(this.route.queryParamMap, { requireSync: true });
   readonly selected = computed(() => this.params().get('t'));
   readonly view = computed<WsView>(() => (this.params().get('view') === 'sprint' ? 'sprint' : 'epic'));
-  private readonly piParam = computed(() => this.params().get('pi'));
+  readonly filter = computed<WsFilter>(() => {
+    const f = this.params().get('f') as WsFilter | null;
+    return f && WS_FILTERS.some(x => x.id === f) ? f : 'all';
+  });
 
   readonly showGuide = signal(false);
+  readonly searching = computed(() => this.queryValue().trim() !== '');
 
-  /** PI from the URL, else the PI holding an active sprint, else the newest. */
+  /** PI from the URL, else the selected ticket's PI, else the running PI, else the newest. */
   readonly pi = computed(() => {
     const list = this.ws.pis();
-    const fromUrl = this.piParam();
+    const fromUrl = this.params().get('pi');
     if (fromUrl && list.some(p => p.name === fromUrl)) return fromUrl;
     const sel = this.selected();
     const selPi = sel ? this.ws.issues().get(sel)?.pis[0] : null;
     if (selPi) return selPi;
     if (sel && this.ws.protoOnlyKeys().includes(sel)) return PROTO_ONLY;
-    const active = this.ws.activePi();
-    if (active) return active;
-    return list.find(p => p.name !== NO_PI && p.name !== PROTO_ONLY)?.name ?? list[0]?.name ?? PROTO_ONLY;
+    return this.ws.activePi() ?? list.find(p => p.name !== NO_PI && p.name !== PROTO_ONLY)?.name ?? PROTO_ONLY;
   });
 
-  readonly groups = computed(() => (this.ws.loading() ? [] : this.ws.groups(this.pi(), this.view(), this.queryValue())));
-  readonly ticketCount = computed(() => this.groups().reduce((s, g) => s + g.nodes.length, 0));
-  readonly searching = computed(() => this.queryValue().trim() !== '');
+  private readonly allGroups = computed(() =>
+    this.ws.loading() ? [] : this.ws.groups(this.pi(), this.view(), this.queryValue())
+  );
+  readonly counts = computed(() => this.ws.counts(this.allGroups()));
+  readonly groups = computed(() => this.ws.filtered(this.allGroups(), this.filter()));
   readonly noJira = computed(() => !this.ws.loading() && this.ws.jira() === null);
+  readonly activeHint = computed(() => WS_FILTERS.find(f => f.id === this.filter())?.hint ?? '');
 
   setPi(pi: string): void {
     this.go({ pi, t: null });
@@ -79,11 +85,19 @@ export class WorkspacePageComponent {
     this.go({ view });
   }
 
+  setFilter(f: WsFilter): void {
+    this.go({ f: f === 'all' ? null : f });
+  }
+
   select(key: string | null): void {
     this.go({ t: key });
   }
 
+  clearSearch(): void {
+    this.query.setValue('');
+  }
+
   private go(params: Record<string, string | null>): void {
-    this.router.navigate([], { queryParams: params, queryParamsHandling: 'merge', replaceUrl: false });
+    this.router.navigate([], { queryParams: params, queryParamsHandling: 'merge' });
   }
 }

@@ -169,7 +169,13 @@ function checkVersions(registry, commitsByKey) {
     const tagSha = git('rev-list', '-n', '1', v.tag).trim();
     v.check = tagSha === v.commit ? 'ok' : 'tag-moved';
     if (v.check !== 'ok') problems.push(`${v.ticket} v${v.version}: tag points at ${tagSha.slice(0, 8)}, registry says ${v.commit.slice(0, 8)}`);
-    const later = (commitsByKey[v.ticket] ?? []).filter(c => c.date > v.date);
+    // Only changes that can alter what the prototype shows: app code, the
+    // ticket files, mock data. A commit that only touches scripts or docs and
+    // names the ticket in its message is not a change to the screen.
+    const isTool = f => /features\/workspace\/|styles\/_workspace|models\/workspace/.test(f);
+    const touchesScreen = c =>
+      c.files.some(f => (f.startsWith('src/') && !isTool(f)) || (f.startsWith('public/') && !f.startsWith('public/workspace/')));
+    const later = (commitsByKey[v.ticket] ?? []).filter(c => c.date > v.date && touchesScreen(c));
     v.changesSince = later.map(c => ({ sha: c.sha.slice(0, 8), date: c.date.slice(0, 10), subject: c.subject }));
   }
   return problems;

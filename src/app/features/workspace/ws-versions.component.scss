@@ -13,6 +13,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: var(--space-base);
   margin-bottom: var(--space-md);
 }
 
@@ -129,6 +130,8 @@
 
 .ws-btn {
   @include ws.btn;
+  flex: none;
+  white-space: nowrap;
 }
 
 .ws-pill {

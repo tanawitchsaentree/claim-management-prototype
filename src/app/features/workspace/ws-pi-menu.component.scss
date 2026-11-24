@@ -1,0 +1,116 @@
+@use './ws-shared' as ws;
+
+:host {
+  position: relative;
+  display: block;
+}
+
+.pm-btn {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: var(--space-md);
+  align-items: baseline;
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid transparent;
+  border-radius: var(--ws-radius);
+  background: none;
+  font: inherit;
+  color: var(--ws-text);
+  text-align: left;
+  cursor: pointer;
+
+  &:hover,
+  &[aria-expanded='true'] {
+    border-color: var(--ws-border);
+    background: var(--ws-surface-2);
+  }
+}
+
+.pm-label {
+  @include ws.meta;
+  grid-column: 1 / -1;
+  font-size: var(--ws-fs-xs);
+}
+
+.pm-value {
+  font-size: var(--ws-fs-l);
+  font-weight: 700;
+}
+
+.pm-caret {
+  color: var(--ws-muted);
+  font-size: var(--ws-fs-xs);
+}
+
+.pm-sprint {
+  @include ws.meta;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.pm-live {
+  width: 8px; // theme-exempt: live dot
+  height: 8px; // theme-exempt: live dot
+  border-radius: 50%;
+  background: var(--ws-final);
+  box-shadow: 0 0 0 3px var(--ws-final-bg);
+}
+
+.pm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  border: 0;
+  background: none;
+  cursor: default;
+}
+
+.pm-panel {
+  @include ws.card;
+  position: absolute;
+  top: calc(100% + var(--space-xs));
+  left: 0;
+  z-index: 11;
+  width: 300px; // theme-exempt: menu width
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: var(--space-xs);
+  box-shadow: var(--ws-shadow-pop);
+}
+
+.pm-sec {
+  @include ws.meta;
+  margin: var(--space-sm) var(--space-sm) var(--space-xs);
+  font-size: var(--ws-fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pm-item {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--space-sm);
+  border: 0;
+  border-radius: var(--ws-radius);
+  background: none;
+  font: inherit;
+  color: var(--ws-text);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--ws-surface-2);
+  }
+
+  &.is-on {
+    background: var(--ws-accent-bg);
+    color: var(--ws-accent);
+    font-weight: 600;
+  }
+}
+
+.pm-count {
+  @include ws.meta;
+}

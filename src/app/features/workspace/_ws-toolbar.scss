@@ -1,0 +1,108 @@
+// Toolbar styles of the workspace page (split out for the 250-line limit).
+@use './ws-shared' as ws;
+
+@mixin toolbar {
+  // ── Toolbar: BA task filters + grouping ─────────────────────────────────────
+  .ws-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-base);
+    padding: 0 var(--space-lg);
+    background: var(--ws-surface);
+    border-bottom: 1px solid var(--ws-border);
+  }
+
+  .ws-filters {
+    display: flex;
+    gap: var(--space-lg);
+    overflow-x: auto;
+  }
+
+  .ws-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md) 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    font: inherit;
+    font-size: var(--ws-fs-s);
+    font-weight: 600;
+    color: var(--ws-muted);
+    white-space: nowrap;
+    cursor: pointer;
+
+    &::before {
+      content: '';
+      width: 8px; // theme-exempt: filter colour dot
+      height: 8px; // theme-exempt: filter colour dot
+      border-radius: 50%;
+      background: var(--ws-border-strong);
+    }
+
+    &--all::before { display: none; }
+    &--unagreed::before { background: var(--ws-danger); }
+    &--drift::before { background: var(--ws-warn); }
+    &--waiting::before { background: var(--ws-branch); }
+    &--differ::before { background: var(--ws-muted); }
+
+    &:hover:not(:disabled) { color: var(--ws-text); }
+    &.is-on { color: var(--ws-text); border-bottom-color: var(--ws-text); }
+    &:disabled { opacity: 0.45; cursor: default; }
+  }
+
+  .ws-filter-count {
+    min-width: 20px; // theme-exempt: count badge
+    padding: 0 var(--space-xs);
+    border-radius: var(--ws-radius-pill);
+    background: var(--ws-surface-2);
+    font-size: var(--ws-fs-xs);
+    text-align: center;
+  }
+
+  .ws-seg {
+    display: inline-flex;
+    margin-bottom: var(--space-sm);
+    padding: 2px; // theme-exempt: segmented control inset
+    border-radius: var(--ws-radius);
+    background: var(--ws-surface-2);
+
+    button {
+      padding: var(--space-xs) var(--space-md);
+      border: 0;
+      border-radius: var(--ws-radius);
+      background: none;
+      font: inherit;
+      font-size: var(--ws-fs-s);
+      font-weight: 600;
+      color: var(--ws-muted);
+      cursor: pointer;
+
+      &.is-on {
+        background: var(--ws-surface);
+        color: var(--ws-text);
+        box-shadow: var(--ws-shadow);
+      }
+    }
+  }
+
+  .ws-context {
+    @include ws.meta;
+    margin: 0;
+    padding: var(--space-sm) var(--space-lg);
+    background: var(--ws-surface);
+    border-bottom: 1px solid var(--ws-border);
+  }
+
+  .ws-linkbtn {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--ws-accent);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}

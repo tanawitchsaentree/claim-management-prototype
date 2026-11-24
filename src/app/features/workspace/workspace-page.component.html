@@ -1,77 +1,80 @@
-<div class="ws-root ws-page">
-  <header class="ws-top">
-    <div class="ws-brand">
-      <h1 class="ws-h1">Prototype workspace</h1>
-      @if (ws.data(); as d) {
-        <span class="ws-meta">
-          Repo at <code>{{ d.head }}</code> · built {{ d.generatedAt | date: 'dd-MM-yyyy HH:mm' }}
-          @if (ws.jira(); as j) {
-            · Jira snapshot {{ j.takenAt | date: 'dd-MM-yyyy HH:mm' }}
-          }
-        </span>
-      }
+<div class="ws-root ws-app">
+  <header class="ws-bar">
+    <div class="ws-bar-left">
+      <span class="ws-logo" aria-hidden="true">PW</span>
+      <div class="ws-brand">
+        <span class="ws-brand-name">Prototype workspace</span>
+        @if (ws.data(); as d) {
+          <span class="ws-brand-meta">
+            Jira {{ ws.jira()?.takenAt ? (ws.jira()!.takenAt | date: 'dd-MM-yyyy HH:mm') : 'not in this link' }} · repo {{ d.head }}
+          </span>
+        }
+      </div>
+      <span class="ws-bar-divider" aria-hidden="true"></span>
+      <app-ws-pi-menu [current]="pi()" (picked)="setPi($event)"></app-ws-pi-menu>
     </div>
-    <div class="ws-top-actions">
+    <div class="ws-bar-right">
+      <label class="ws-search">
+        <span class="ws-search-icon" aria-hidden="true">⌕</span>
+        <input nxInput class="ws-search-input" type="search" [formControl]="query" placeholder="Find a ticket in all PIs" aria-label="Find a ticket in all PIs" />
+      </label>
       @if (ws.data()?.problems?.length) {
-        <span class="ws-pill ws-pill--danger" [title]="ws.data()!.problems.join('\n')">
-          {{ ws.data()!.problems.length }} check failed
-        </span>
+        <span class="ws-problems" [title]="ws.data()!.problems.join('\n')">{{ ws.data()!.problems.length }} check failed</span>
       }
-      <button type="button" class="ws-btn" (click)="showGuide.set(!showGuide())" [attr.aria-expanded]="showGuide()">
-        How versions work
-      </button>
-      <a class="ws-btn" href="./" target="_blank" rel="noopener">Open prototype</a>
+      <button type="button" class="ws-ghost" (click)="showGuide.set(!showGuide())" [attr.aria-expanded]="showGuide()">How versions work</button>
+      <a class="ws-ghost" href="./" target="_blank" rel="noopener">Open prototype ↗</a>
     </div>
   </header>
 
   @if (showGuide()) {
     <app-ws-guide (closed)="showGuide.set(false)"></app-ws-guide>
   }
-
   @if (noJira()) {
-    <p class="ws-notice">
-      Jira is not part of this link (company data stays off the public deployment), so only prototype tickets are listed.
-      The full PI, sprint and epic view opens on the team's internal link.
+    <p class="ws-notice">Jira data stays off the public link, so only prototype tickets are listed here. The full PI, sprint and epic view is on the internal link.</p>
+  }
+
+  <div class="ws-toolbar">
+    <div class="ws-filters" role="tablist" aria-label="What needs a look">
+      @for (f of filters; track f.id) {
+        <button type="button" role="tab" class="ws-filter" [class]="'ws-filter ws-filter--' + f.id" [class.is-on]="filter() === f.id"
+          [attr.aria-selected]="filter() === f.id" [disabled]="f.id !== 'all' && !counts()[f.id]" (click)="setFilter(f.id)" [title]="f.hint">
+          {{ f.label }} <span class="ws-filter-count">{{ counts()[f.id] }}</span>
+        </button>
+      }
+    </div>
+    <div class="ws-seg" role="group" aria-label="Group the list by">
+      <button type="button" [class.is-on]="view() === 'epic'" [attr.aria-pressed]="view() === 'epic'" (click)="setView('epic')">Epic</button>
+      <button type="button" [class.is-on]="view() === 'sprint'" [attr.aria-pressed]="view() === 'sprint'" (click)="setView('sprint')">Sprint</button>
+    </div>
+  </div>
+  @if (searching() || activeHint()) {
+    <p class="ws-context">
+      @if (searching()) {
+        Results for “{{ query.value }}” in all PIs. <button type="button" class="ws-linkbtn" (click)="clearSearch()">Clear search</button>
+      } @else {
+        {{ activeHint() }}
+      }
     </p>
   }
 
-  <nav class="ws-pis" aria-label="Program increment">
-    @for (p of ws.pis(); track p.name) {
-      <button type="button" class="ws-chip" [class.is-on]="p.name === pi()" [attr.aria-pressed]="p.name === pi()" (click)="setPi(p.name)">
-        {{ p.name }} <span class="ws-chip-count">{{ p.count }}</span>
-      </button>
-    }
-  </nav>
-
-  <div class="ws-body">
-    <aside class="ws-side" aria-label="Tickets">
-      <div class="ws-side-tools">
-        <div class="ws-seg" role="group" aria-label="Group by">
-          <button type="button" [class.is-on]="view() === 'epic'" [attr.aria-pressed]="view() === 'epic'" (click)="setView('epic')">By epic</button>
-          <button type="button" [class.is-on]="view() === 'sprint'" [attr.aria-pressed]="view() === 'sprint'" (click)="setView('sprint')">By sprint</button>
-        </div>
-        <nx-formfield label="Find ticket" class="ws-search">
-          <input nxInput [formControl]="query" type="search" />
-        </nx-formfield>
-        <span class="ws-meta">{{ ticketCount() }} tickets{{ searching() ? ' in all PIs' : '' }}</span>
-      </div>
+  <div class="ws-split">
+    <section class="ws-listpane" aria-label="Tickets">
       @if (ws.loading()) {
-        <p class="ws-meta ws-pad">Loading…</p>
+        <p class="ws-empty">Loading…</p>
       } @else {
-        <app-ws-tree [groups]="groups()" [selected]="selected()" (selectKey)="select($event)"></app-ws-tree>
+        <app-ws-list [groups]="groups()" [selected]="selected()" (selectKey)="select($event)"></app-ws-list>
       }
-    </aside>
-
-    <main class="ws-main">
+    </section>
+    <section class="ws-detailpane" aria-label="Details">
       @if (ws.loading()) {
-        <p class="ws-meta ws-pad">Loading…</p>
+        <p class="ws-empty">Loading…</p>
       } @else if (!ws.data()) {
-        <p class="ws-notice">No workspace data in this build. Run <code>npm run workspace:sync</code>.</p>
+        <p class="ws-empty">No workspace data in this build. Run npm run workspace:sync.</p>
       } @else if (selected(); as key) {
-        <app-ws-ticket [key]="key" (selectKey)="select($event)"></app-ws-ticket>
+        <app-ws-ticket [key]="key" (selectKey)="select($event)" (closed)="select(null)"></app-ws-ticket>
       } @else {
-        <app-ws-overview [pi]="searching() ? 'Search results in all PIs' : pi()" [groups]="groups()" (selectKey)="select($event)"></app-ws-overview>
+        <app-ws-overview [pi]="pi()" [groups]="groups()" [counts]="counts()" (selectKey)="select($event)" (pickFilter)="setFilter($event)"></app-ws-overview>
       }
-    </main>
+    </section>
   </div>
 </div>

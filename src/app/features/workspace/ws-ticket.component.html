@@ -2,120 +2,148 @@
 @let p = proto();
 @let r = repo();
 <article class="wt">
-  <nav class="wt-crumbs" aria-label="Where this ticket sits">
-    @if (i?.pis?.length) {
-      <span>{{ i!.pis.join(', ') }}</span><span aria-hidden="true">›</span>
-    }
-    @if (epic(); as e) {
-      <button type="button" class="wt-link" (click)="selectKey.emit(e.key)">{{ e.key }} {{ e.title !== e.key ? e.title : '' }}</button>
-      <span aria-hidden="true">›</span>
-    }
-    @if (parent(); as par) {
-      <button type="button" class="wt-link" (click)="selectKey.emit(par.key)">{{ par.key }}</button>
-      <span aria-hidden="true">›</span>
-    }
-    <code>{{ key() }}</code>
-  </nav>
-
-  <header class="wt-head">
-    <h2 class="wt-h2">{{ title() }}</h2>
-    <div class="wt-head-row">
-      <app-ws-badges [key]="key()" [issue]="i"></app-ws-badges>
-      @if (i) {
-        <a class="ws-btn" [href]="jiraUrl(key())" target="_blank" rel="noopener">Open in Jira</a>
+  <div class="wt-top">
+    <nav class="wt-crumbs" aria-label="Where this ticket sits">
+      @if (epic(); as e) {
+        <button type="button" class="wt-crumb" (click)="selectKey.emit(e.key)">{{ e.title }}</button>
+        <span aria-hidden="true">/</span>
       }
-    </div>
+      @if (parent(); as par) {
+        <button type="button" class="wt-crumb" (click)="selectKey.emit(par.key)">{{ par.key }}</button>
+        <span aria-hidden="true">/</span>
+      }
+      <code>{{ key() }}</code>
+    </nav>
+    <button type="button" class="wt-close" (click)="closed.emit()" aria-label="Close details">✕</button>
+  </div>
+
+  <h2 class="wt-title">{{ title() }}</h2>
+  <div class="wt-meta">
     @if (i) {
-      <dl class="wt-facts">
-        <div><dt>Type</dt><dd>{{ i.type }}</dd></div>
-        <div><dt>Assignee</dt><dd>{{ i.assignee ?? '-' }}</dd></div>
-        <div><dt>Sprint</dt><dd>{{ sprint()?.name ?? '-' }}</dd></div>
-        <div><dt>Jira updated</dt><dd>{{ i.updated ? (i.updated | date: 'dd-MM-yyyy') : '-' }}</dd></div>
-      </dl>
+      <span>{{ i.type }}</span>
+      <span class="wt-status">{{ i.status }}</span>
+      <span>{{ i.assignee ?? 'Unassigned' }}</span>
+      @if (sprint(); as s) {
+        <span>{{ s.name }}</span>
+      }
+      <a class="wt-jira" [href]="jiraUrl(key())" target="_blank" rel="noopener">Open in Jira ↗</a>
     } @else {
-      <p class="ws-meta">Not in the Jira snapshot: a prototype ticket file only ({{ p?.file }}).</p>
+      <span>Prototype ticket file only, not in Jira ({{ p?.file }})</span>
     }
-  </header>
+  </div>
 
-  <section class="wt-card wt-use" aria-labelledby="wt-use-h">
-    <h3 id="wt-use-h" class="wt-h3">Which prototype link to use</h3>
-    @if (current(); as v) {
-      <div class="wt-use-row wt-use-row--main">
+  <!-- The answer a BA comes for: which version does dev build from. -->
+  @if (current(); as v) {
+    <section class="wt-answer wt-answer--ok" aria-label="Agreed version">
+      <p class="wt-answer-label">Dev builds from</p>
+      <div class="wt-answer-row">
         <div>
-          <strong>v{{ v.version }} · {{ v.status }}</strong>
-          <span class="ws-meta">work from {{ v.date | date: 'dd-MM-yyyy' }}{{ v.decidedBy ? ' · agreed by ' + v.decidedBy : '' }}</span>
-          <p class="wt-summary">{{ v.summary }}</p>
+          <p class="wt-answer-big">v{{ v.version }} · {{ v.status }}</p>
+          <p class="wt-answer-sub">
+            {{ v.decidedBy ? 'Agreed by ' + v.decidedBy + ' · ' : '' }}work from {{ v.date | date: 'dd-MM-yyyy' }}
+          </p>
+          <p class="wt-answer-text">{{ v.summary }}</p>
         </div>
-        @if (v.published) {
-          <a class="ws-btn ws-btn--primary" [href]="versionUrl(v.path)" target="_blank" rel="noopener">Open v{{ v.version }}</a>
-        } @else {
-          <span class="ws-pill ws-pill--warn">Not published yet</span>
-        }
+        <div class="wt-answer-actions">
+          @if (v.published) {
+            <a class="ws-btn ws-btn--primary" [href]="versionUrl(v.path)" target="_blank" rel="noopener">Open v{{ v.version }} ↗</a>
+            <button type="button" class="ws-btn" (click)="copy(versionUrl(v.path), 'Link')">Copy link</button>
+          } @else {
+            <span class="wt-answer-note">Link not published yet</span>
+          }
+        </div>
       </div>
-    } @else if (p) {
-      <div class="wt-use-row wt-use-row--warn">
+      @if (drift()) {
+        <button type="button" class="wt-drift" (click)="setTab('versions')">
+          The main link changed {{ drift() }} time{{ drift() === 1 ? '' : 's' }} after v{{ v.version }}. See what changed
+        </button>
+      }
+    </section>
+  } @else if (p) {
+    <section class="wt-answer wt-answer--none" aria-label="No agreed version">
+      <p class="wt-answer-label">Dev builds from</p>
+      <div class="wt-answer-row">
         <div>
-          <strong>No frozen version yet.</strong>
-          <p class="wt-summary">The main link below changes every day. Ask for a version to be frozen before dev starts, so everyone refers to the same thing.</p>
+          <p class="wt-answer-big">No agreed version yet</p>
+          <p class="wt-answer-text">The prototype for this ticket changes every day. Freeze a version before dev starts, so everyone points at the same thing.</p>
         </div>
-        <button type="button" class="ws-btn" (click)="copy(requestFreeze(), 'Request')">Copy request</button>
-      </div>
-    }
-    @if (p) {
-      <div class="wt-use-row">
-        <div>
-          <strong>Main link (latest work)</strong>
-          <span class="ws-meta">may include changes not agreed yet{{ r?.lastChange ? ' · last change ' + (r!.lastChange | date: 'dd-MM-yyyy') : '' }}</span>
+        <div class="wt-answer-actions">
+          <button type="button" class="ws-btn ws-btn--danger" (click)="copy(requestFreeze(), 'Request')">Copy freeze request</button>
         </div>
-        <a class="ws-btn" [routerLink]="'/dashboard'" [queryParams]="{ pt: key() }" target="_blank">Open on main</a>
       </div>
-    } @else {
-      <p class="ws-meta">This ticket has no prototype ticket file in the repo.</p>
-    }
-  </section>
-
-  <app-ws-versions [key]="key()"></app-ws-versions>
+    </section>
+  } @else {
+    <section class="wt-answer" aria-label="No prototype">
+      <p class="wt-answer-big wt-answer-big--muted">No prototype for this ticket</p>
+      <p class="wt-answer-text">There is no ticket file for {{ key() }} in the prototype repo.</p>
+    </section>
+  }
 
   @if (p) {
-    <section class="wt-card" aria-labelledby="wt-ac-h">
-      <h3 id="wt-ac-h" class="wt-h3">What the prototype has, per AC <span class="ws-meta">from {{ p.file }}</span></h3>
-      <ol class="wt-acs">
-        @for (ac of p.acs; track ac.id) {
-          <li class="wt-ac">
-            <code class="wt-ac-id">{{ ac.id }}</code>
-            <span class="wt-ac-text">{{ ac.statement }}</span>
-            <span class="ws-pill" [class]="'ws-pill ' + acClass(ac)">{{ acLabel(ac) }}</span>
-            @if (ac.buildStatus !== 'todo') {
-              <a class="wt-link" [routerLink]="ac.route" [queryParams]="{ pt: key(), ac: ac.id }" target="_blank">Open</a>
-            }
-          </li>
-        }
-      </ol>
-    </section>
+    <div class="wt-mainlink">
+      <span><strong>Main link</strong> · latest work, changes daily{{ r?.lastChange ? ' · last change ' + (r!.lastChange | date: 'dd-MM-yyyy') : '' }}</span>
+      <a class="wt-textlink" [routerLink]="'/dashboard'" [queryParams]="{ pt: key() }" target="_blank">Open main link ↗</a>
+    </div>
   }
 
-  @if (subtasks().length) {
-    <section class="wt-card" aria-labelledby="wt-sub-h">
-      <h3 id="wt-sub-h" class="wt-h3">Sub-tasks</h3>
-      <ul class="wt-list">
-        @for (s of subtasks(); track s.key) {
-          <li>
-            <button type="button" class="wt-link" (click)="selectKey.emit(s.key)"><code>{{ s.key }}</code></button>
-            {{ s.title }} <span class="ws-meta">{{ s.status }}{{ s.assignee ? ' · ' + s.assignee : '' }}</span>
-          </li>
-        }
-      </ul>
-    </section>
-  }
+  <div class="wt-tabs" role="tablist" aria-label="Ticket sections">
+    <button type="button" role="tab" [class.is-on]="tab() === 'versions'" [attr.aria-selected]="tab() === 'versions'" (click)="setTab('versions')">
+      Versions <span class="wt-tab-count">{{ versionCount() }}</span>
+    </button>
+    <button type="button" role="tab" [class.is-on]="tab() === 'acs'" [attr.aria-selected]="tab() === 'acs'" (click)="setTab('acs')" [disabled]="!p">
+      Acceptance criteria <span class="wt-tab-count">{{ progress() ? progress()!.done + '/' + progress()!.total : 0 }}</span>
+    </button>
+    <button type="button" role="tab" [class.is-on]="tab() === 'subs'" [attr.aria-selected]="tab() === 'subs'" (click)="setTab('subs')" [disabled]="!subtasks().length">
+      Sub-tasks <span class="wt-tab-count">{{ subtasks().length }}</span>
+    </button>
+    <button type="button" role="tab" [class.is-on]="tab() === 'history'" [attr.aria-selected]="tab() === 'history'" (click)="setTab('history')" [disabled]="!r?.commitCount">
+      History <span class="wt-tab-count">{{ r?.commitCount ?? 0 }}</span>
+    </button>
+  </div>
 
-  @if (r?.commits?.length) {
-    <section class="wt-card" aria-labelledby="wt-hist-h">
-      <h3 id="wt-hist-h" class="wt-h3">Prototype history <span class="ws-meta">{{ r!.commitCount }} changes in the repo that name this ticket</span></h3>
-      <ul class="wt-list wt-history">
-        @for (c of r!.commits; track c.sha) {
-          <li><span class="ws-meta">{{ c.date | date: 'dd-MM-yyyy' }}</span> <code>{{ c.sha }}</code> {{ c.subject }}</li>
-        }
-      </ul>
-    </section>
-  }
+  <div class="wt-panel" role="tabpanel">
+    @switch (tab()) {
+      @case ('versions') {
+        <app-ws-versions [key]="key()"></app-ws-versions>
+      }
+      @case ('acs') {
+        <ul class="wt-acs">
+          @for (ac of p?.acs ?? []; track ac.id) {
+            @let parts = acParts(ac);
+            <li class="wt-ac" [class]="'wt-ac wt-ac--' + acTone(ac)">
+              <button type="button" class="wt-ac-main" (click)="toggleAc(ac.id)" [attr.aria-expanded]="openAc() === ac.id">
+                <span class="wt-ac-icon" aria-hidden="true"></span>
+                <span class="wt-ac-id">{{ ac.id }}</span>
+                <span class="wt-ac-see" [class.is-open]="openAc() === ac.id">{{ openAc() === ac.id ? ac.statement : parts.see }}</span>
+                <span class="wt-ac-state">{{ acLabel(ac) }}</span>
+              </button>
+              @if (openAc() === ac.id && ac.buildStatus !== 'todo') {
+                <a class="wt-textlink wt-ac-open" [routerLink]="ac.route" [queryParams]="{ pt: key(), ac: ac.id }" target="_blank">Open this state in the prototype ↗</a>
+              }
+            </li>
+          }
+        </ul>
+      }
+      @case ('subs') {
+        <ul class="wt-rows">
+          @for (s of subtasks(); track s.key) {
+            <li>
+              <button type="button" class="wt-rowbtn" (click)="selectKey.emit(s.key)">
+                <code>{{ s.key }}</code><span class="wt-rowtitle">{{ s.title }}</span><span class="wt-rowmeta">{{ s.status }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+      }
+      @case ('history') {
+        <ul class="wt-rows">
+          @for (c of r?.commits ?? []; track c.sha) {
+            <li class="wt-hist">
+              <span class="wt-rowmeta">{{ c.date | date: 'dd-MM-yyyy' }}</span><span class="wt-rowtitle">{{ c.subject }}</span>
+            </li>
+          }
+        </ul>
+      }
+    }
+  </div>
 </article>

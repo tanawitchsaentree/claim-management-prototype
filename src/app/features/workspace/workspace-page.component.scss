@@ -1,152 +1,164 @@
 @use './ws-shared' as ws;
+@use './ws-toolbar' as toolbar_mod;
 
 :host {
   display: block;
 }
 
-.ws-page {
+.ws-app {
   display: flex;
   flex-direction: column;
   height: 100vh;
   overflow: hidden;
 }
 
-.ws-top {
+// ── Top bar ─────────────────────────────────────────────────────────────────
+.ws-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: var(--space-base);
-  padding: var(--space-md) var(--space-xl);
+  min-height: 56px; // theme-exempt: tool bar height
+  padding: 0 var(--space-lg);
   background: var(--ws-surface);
   border-bottom: 1px solid var(--ws-border);
 }
 
+.ws-bar-left,
+.ws-bar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.ws-logo {
+  display: grid;
+  place-items: center;
+  width: 32px; // theme-exempt: logo mark
+  height: 32px; // theme-exempt: logo mark
+  border-radius: var(--ws-radius);
+  background: var(--ws-text);
+  color: var(--ws-surface);
+  font-size: var(--ws-fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
 .ws-brand {
   display: flex;
-  align-items: baseline;
-  gap: var(--space-md);
-  flex-wrap: wrap;
+  flex-direction: column;
+  line-height: 1.2;
 }
 
-.ws-h1 {
-  margin: 0;
-  font-size: var(--ws-fs-xl);
+.ws-brand-name {
   font-weight: 700;
+  font-size: var(--ws-fs-m);
 }
 
-.ws-meta {
+.ws-brand-meta {
   @include ws.meta;
+  font-size: var(--ws-fs-xs);
+}
 
-  code {
-    @include ws.code;
+.ws-bar-divider {
+  width: 1px;
+  height: 28px; // theme-exempt: divider
+  background: var(--ws-border);
+}
+
+.ws-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  width: 280px; // theme-exempt: tool search width
+  height: 34px; // theme-exempt: tool control height
+  padding: 0 var(--space-sm);
+  border: 1px solid var(--ws-border-strong);
+  border-radius: var(--ws-radius);
+  background: var(--ws-surface);
+
+  &:focus-within {
+    border-color: var(--ws-accent);
+    box-shadow: 0 0 0 3px var(--ws-accent-bg);
   }
 }
 
-.ws-top-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
+.ws-search-icon {
+  color: var(--ws-muted);
+  font-size: var(--ws-fs-l);
 }
 
-.ws-btn {
+// Same reset as the navbar search (navbar.scss:170): nxInput's global
+// .c-input rules would otherwise add their own padding and font.
+.ws-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  font: inherit;
+  font-size: var(--ws-fs-s);
+  color: var(--ws-text);
+
+  &::placeholder {
+    color: var(--ws-muted);
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+  }
+}
+
+.ws-ghost {
   @include ws.btn;
+  border-color: transparent;
+  background: none;
+  color: var(--ws-muted);
+
+  &:hover {
+    color: var(--ws-text);
+  }
 }
 
-.ws-pill {
+.ws-problems {
   @include ws.pill;
+  background: var(--ws-danger-bg);
+  color: var(--ws-danger);
 }
 
 .ws-notice {
-  margin: var(--space-sm) var(--space-xl) 0;
-  padding: var(--space-sm) var(--space-md);
-  border-radius: var(--ws-radius);
+  margin: 0;
+  padding: var(--space-sm) var(--space-lg);
   background: var(--ws-warn-bg);
   color: var(--ws-warn);
   font-size: var(--ws-fs-s);
 }
 
-.ws-pis {
-  display: flex;
-  gap: var(--space-xs);
-  flex-wrap: wrap;
-  padding: var(--space-md) var(--space-xl);
-  border-bottom: 1px solid var(--ws-border);
-  background: var(--ws-surface);
-}
+@include toolbar_mod.toolbar;
 
-.ws-chip {
-  @include ws.btn;
-  border-radius: var(--ws-radius-pill);
-  font-weight: 500;
-
-  &.is-on {
-    background: var(--ws-text);
-    border-color: var(--ws-text);
-    color: var(--ws-surface);
-  }
-}
-
-.ws-chip-count {
-  opacity: 0.7;
-  font-size: var(--ws-fs-xs);
-}
-
-.ws-body {
+// ── Split: list | details ───────────────────────────────────────────────────
+.ws-split {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(320px, 420px) minmax(0, 1fr); // theme-exempt: tool layout, tree column width
+  grid-template-columns: minmax(0, 1.15fr) minmax(460px, 1fr); // theme-exempt: tool split, details keep a readable width
   min-height: 0;
 }
 
-.ws-side {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  border-right: 1px solid var(--ws-border);
-  background: var(--ws-surface);
-}
-
-.ws-side-tools {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-  padding: var(--space-md) var(--space-base) 0;
-}
-
-.ws-seg {
-  display: inline-flex;
-  border: 1px solid var(--ws-border-strong);
-  border-radius: var(--ws-radius);
-  overflow: hidden;
-  align-self: flex-start;
-
-  button {
-    padding: var(--space-xs) var(--space-md);
-    border: 0;
-    background: var(--ws-surface);
-    font: inherit;
-    font-size: var(--ws-fs-s);
-    cursor: pointer;
-    color: var(--ws-text);
-
-    &.is-on {
-      background: var(--ws-accent-bg);
-      color: var(--ws-accent);
-      font-weight: 600;
-    }
-  }
-}
-
-.ws-search {
-  width: 100%;
-}
-
-.ws-main {
+.ws-listpane {
   overflow-y: auto;
-  min-width: 0;
-  padding: var(--space-xl);
+  background: var(--ws-surface);
+  border-right: 1px solid var(--ws-border);
 }
 
-.ws-pad {
-  padding: var(--space-base);
+.ws-detailpane {
+  overflow-y: auto;
+  padding: var(--space-lg) var(--space-xl) var(--space-2xl);
+}
+
+.ws-empty {
+  @include ws.meta;
+  padding: var(--space-xl);
 }

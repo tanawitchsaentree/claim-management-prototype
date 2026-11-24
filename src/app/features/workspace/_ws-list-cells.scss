@@ -1,0 +1,89 @@
+// Jira / prototype / version cells of the workspace list (split out for the 250-line limit).
+@use './ws-shared' as ws;
+
+@mixin cells {
+  .wl-jira {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--ws-fs-s);
+    color: var(--ws-text);
+    white-space: nowrap;
+    pointer-events: none;
+
+    &::before {
+      content: '';
+      flex: none;
+      width: 8px; // theme-exempt: status dot
+      height: 8px; // theme-exempt: status dot
+      border-radius: 50%;
+      background: var(--ws-border-strong);
+    }
+
+    &--doing::before { background: var(--ws-presented); }
+    &--done::before { background: var(--ws-final); }
+  }
+
+  .wl-proto {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    pointer-events: none;
+  }
+
+  .wl-bar {
+    flex: 1;
+    height: 6px; // theme-exempt: progress bar
+    border-radius: var(--ws-radius-pill);
+    background: var(--ws-surface-2);
+    overflow: hidden;
+
+    span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--ws-accent);
+    }
+  }
+
+  .wl-num {
+    font-size: var(--ws-fs-xs);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wl-none {
+    @include ws.meta;
+    font-size: var(--ws-fs-xs);
+    opacity: 0.55;
+  }
+
+  .wl-ver {
+    pointer-events: none;
+  }
+
+  .wl-vpill {
+    @include ws.pill;
+
+    &--final { background: var(--ws-final); color: var(--ws-surface); }
+    &--presented { background: var(--ws-presented); color: var(--ws-surface); }
+    &--draft { background: none; border: 1px solid var(--ws-border-strong); }
+  }
+
+  .wl-notagreed {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    color: var(--ws-danger);
+    font-size: var(--ws-fs-xs);
+    font-weight: 700;
+
+    &::before {
+      content: '';
+      width: 6px; // theme-exempt: warning dot
+      height: 6px; // theme-exempt: warning dot
+      border-radius: 50%;
+      background: var(--ws-danger);
+    }
+  }
+}

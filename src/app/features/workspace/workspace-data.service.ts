@@ -13,6 +13,15 @@ import {
 } from '../../core/models/workspace.model';
 
 export type WsView = 'epic' | 'sprint';
+/** BA task filters, in the order shown. */
+export type WsFilter = 'all' | 'unagreed' | 'drift' | 'waiting' | 'differ';
+export const WS_FILTERS: readonly { id: WsFilter; label: string; hint: string }[] = [
+  { id: 'all', label: 'All tickets', hint: '' },
+  { id: 'unagreed', label: 'No agreed version', hint: 'Has a prototype, but no Presented or Final version: nobody can point at what was agreed.' },
+  { id: 'drift', label: 'Changed after agreed', hint: 'The main link moved on after the version dev builds from.' },
+  { id: 'waiting', label: 'Waiting for decision', hint: 'Comments or ideas not decided yet.' },
+  { id: 'differ', label: 'Differs from AC', hint: 'Built differently from the AC, waiting for product sign-off.' }
+];
 export const NO_PI = '(no PI)';
 export const PROTO_ONLY = 'Prototype only';
 
@@ -96,6 +105,74 @@ export class WorkspaceDataService {
       .sort()
   );
 
+  /** What a ticket needs, used by the filters and the row flags. */
+  flags(key: string): { proto: boolean; unagreed: boolean; drift: boolean; waiting: boolean; differ: boolean } {
+    const p = this.data()?.repo[key]?.prototype ?? null;
+    return {
+      proto: !!p,
+      unagreed: !!p && !this.currentVersion(key),
+      drift: this.driftCount(key) > 0,
+      waiting: this.openProposals(key) > 0,
+      differ: !!p?.acs.some(a => a.deviation)
+    };
+  }
+
+  progress(key: string): { done: number; total: number; differ: number } | null {
+    const acs = this.data()?.repo[key]?.prototype?.acs;
+    if (!acs?.length) return null;
+    return { done: acs.filter(a => a.buildStatus === 'done').length, total: acs.length, differ: acs.filter(a => a.deviation).length };
+  }
+
+  filtered(groups: WsGroup[], filter: WsFilter): WsGroup[] {
+    if (filter === 'all') return groups;
+    return groups
+      .map(g => ({ ...g, nodes: g.nodes.filter(n => this.flags(n.key)[filter]) }))
+      .filter(g => g.nodes.length);
+  }
+
+  counts(groups: WsGroup[]): Record<WsFilter, number> {
+    const nodes = groups.flatMap(g => g.nodes);
+    const c = { all: nodes.length, unagreed: 0, drift: 0, waiting: 0, differ: 0 };
+    for (const n of nodes) {
+      const f = this.flags(n.key);
+      (['unagreed', 'drift', 'waiting', 'differ'] as const).forEach(k => f[k] && c[k]++);
+    }
+    return c;
+  }
+
+  /** The sprint running now in a PI (most tickets), else its latest one. */
+  sprintOf(pi: string): { name: string; end: string | null; active: boolean } | null {
+    const counts = new Map<string, { n: number; end: string | null; active: boolean; start: string }>();
+    for (const i of this.issues().values()) {
+      if (!i.pis.includes(pi)) continue;
+      for (const s of i.sprints) {
+        if (!s.name) continue;
+        const cur = counts.get(s.name) ?? { n: 0, end: s.end, active: s.state === 'ACTIVE', start: s.start ?? '' };
+        cur.n++;
+        counts.set(s.name, cur);
+      }
+    }
+    const list = [...counts.entries()];
+    const active = list.filter(([, v]) => v.active).sort((a, b) => b[1].n - a[1].n)[0];
+    const pick = active ?? list.sort((a, b) => b[1].start.localeCompare(a[1].start))[0];
+    return pick ? { name: pick[0], end: pick[1].end, active: pick[1].active } : null;
+  }
+
+  /** PI menu sections: running now, planned, finished, other buckets. */
+  readonly piSections = computed(() => {
+    const active = this.activePi();
+    const rank = (n: string) => piRank(n);
+    const all = this.pis();
+    const named = all.filter(p => rank(p.name) >= 0);
+    const ar = active ? rank(active) : Infinity;
+    return [
+      { title: 'Running now', items: named.filter(p => p.name === active) },
+      { title: 'Planned', items: named.filter(p => p.name !== active && rank(p.name) > ar) },
+      { title: 'Finished', items: named.filter(p => p.name !== active && rank(p.name) < ar) },
+      { title: 'Other', items: all.filter(p => rank(p.name) < 0) }
+    ].filter(sec => sec.items.length);
+  });
+
   groups(pi: string, view: WsView, query: string): WsGroup[] {
     const q = query.trim().toLowerCase();
     if (pi === PROTO_ONLY) {
@@ -135,7 +212,8 @@ export class WorkspaceDataService {
   private sprintGroup(t: WsIssue): [string, string, string | null, WsIssue | null] {
     const s = lastSprint(t);
     if (!s?.name) return ['~no-sprint', 'No sprint', null, null];
-    const dates = s.start && s.end ? `${s.start} to ${s.end}` : null;
+    const dmy = (d: string) => d.split('-').reverse().join('-');
+    const dates = s.start && s.end ? `${dmy(s.start)} to ${dmy(s.end)}` : null;
     return [s.name, s.name, [dates, s.state?.toLowerCase()].filter(Boolean).join(' · ') || null, null];
   }
 

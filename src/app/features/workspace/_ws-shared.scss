@@ -55,6 +55,9 @@
 }
 
 @mixin code {
+  padding: 0;
+  border: 0;
+  background: none;
   font-family: var(--ws-mono);
   font-size: var(--ws-fs-xs);
 }
