@@ -65,10 +65,10 @@
         <div class="wt-answer-row">
           <div>
             <p class="wt-answer-big">No agreed version yet</p>
-            <p class="wt-answer-text">Freeze one before dev starts.</p>
+            <p class="wt-answer-text">Save a version before dev starts. Designer: tell Claude "save version of {{ key() }}".</p>
           </div>
           <div class="wt-answer-actions">
-            <button type="button" class="ws-btn ws-btn--danger" (click)="copy(requestFreeze(), 'Request')">Copy freeze request</button>
+            <button type="button" class="ws-btn ws-btn--danger" (click)="copy(requestFreeze(), 'Request')">Copy request for designer</button>
           </div>
         </div>
       </section>
@@ -113,7 +113,7 @@
             </div>
             <div class="wt-answer-actions">
               <button type="button" class="ws-btn" (click)="selectKey.emit(d.key)">Go to design ticket</button>
-              <button type="button" class="ws-btn" (click)="copy(requestFreeze(d.key, d.title), 'Request')">Copy freeze request</button>
+              <button type="button" class="ws-btn" (click)="copy(requestFreeze(d.key, d.title), 'Request')">Copy request for designer</button>
             </div>
           </div>
         </section>

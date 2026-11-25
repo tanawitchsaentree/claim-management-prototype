@@ -129,7 +129,7 @@ export class WorkspaceDataService {
     const devStarted = nodes.some(n => this.role(n.key) === 'build' && n.issue && n.issue.statusCategory !== 'new');
     const anyProto = !!d?.proto || nodes.some(n => this.data()?.repo[n.key]?.prototype);
     if (anyProto && devStarted) return { tone: 'risk', label: 'Dev started, design not agreed' };
-    if (anyProto) return { tone: 'needs', label: 'Needs a frozen version' };
+    if (anyProto) return { tone: 'needs', label: 'No saved version' };
     if (d) return { tone: 'muted', label: 'Design in Figma only' };
     return { tone: 'muted', label: 'No design ticket' };
   }

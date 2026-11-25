@@ -122,7 +122,7 @@ export class WsTicketComponent {
 
   requestFreeze(key = this.key(), title = this.title()): string {
     return [
-      `Please freeze a prototype version for ${key} (${title}).`,
+      `Please save a prototype version for ${key} (${title}).`,
       `Status wanted: Presented / Final (circle one)`,
       `Agreed by (BA): `,
       `What it should show: `

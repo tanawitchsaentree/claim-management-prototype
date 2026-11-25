@@ -13,7 +13,7 @@ import { ChangeDetectionStrategy, Component, output } from '@angular/core';
       </div>
       <ol class="wg-steps">
         <li><strong>Working copy</strong> is the prototype as it is today. It changes every day. Never hand it to dev as the reference.</li>
-        <li><strong>Freeze a version</strong> when a ticket is ready to show: it gets its own link that never changes (v1, v2, …).</li>
+        <li><strong>Save a version</strong> (like Figma version history) when a ticket is ready to show: it gets its own link that never changes (v1, v2, …).</li>
         <li><strong>Presented</strong> = shown to stakeholders. <strong>Final</strong> = agreed by the BA, dev builds this one. Older ones become <strong>Superseded</strong>, they stay readable.</li>
         <li><strong>Comments and new ideas</strong> become proposals (like a branch waiting to merge). They are tried on the Ideas link only. Take it: it goes into the next version. Not take it: it is kept with the reason.</li>
         <li><strong>A closed ticket that has to change</strong> gets a new Jira ticket and its own v1.</li>

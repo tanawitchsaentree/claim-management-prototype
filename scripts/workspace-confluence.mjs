@@ -62,7 +62,7 @@ for (const [epic, list] of byEpic) {
   const v = current(d.key);
   const builds = list.filter(t => role(t.key) === 'build');
   const started = builds.some(b => b.statusCategory !== 'new');
-  const state = v ? status('Green', `Agreed v${v.version} ${v.status}`) : started ? status('Red', 'Dev started, design not agreed') : status('Yellow', 'Needs a frozen version');
+  const state = v ? status('Green', `Agreed v${v.version} ${v.status}`) : started ? status('Red', 'Dev started, design not agreed') : status('Yellow', 'No saved version');
   const open = data.proposals.filter(p => p.ticket === d.key && p.status === 'open').length;
   rows.push(`<tr>
 <td><strong>${esc(issues.get(epic)?.title ?? epic)}</strong><br/>${epic.startsWith('(') ? '' : jiraMacro(epic)}</td>
@@ -82,7 +82,7 @@ const body = `
 <ul>
 <li><strong>Working copy</strong>: <a href="${SITE}">${SITE}</a>. The prototype as it is today. Changes every day. For looking and commenting, never the reference for dev.</li>
 <li><strong>Ideas</strong>: one link per proposal (comments and ideas not decided yet). Taken ideas go into the next agreed version.</li>
-<li><strong>Agreed version</strong>: one frozen link per design ticket version (v1, v2, …). Never changes. Dev, QA and BA refer to this.</li>
+<li><strong>Agreed version</strong>: one saved link per design ticket version (v1, v2, …). Never changes. Dev, QA and BA refer to this.</li>
 </ul>
 <h2>${esc(pi)}: features with a prototype</h2>
 <table><tbody>

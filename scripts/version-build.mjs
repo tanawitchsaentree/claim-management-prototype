@@ -103,7 +103,7 @@ const stamp = `<script>/* frozen prototype version, scripts/version-build.mjs */
     el.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:2147483647;display:flex;gap:8px;align-items:center;' +
       'padding:6px 10px;border-radius:999px;background:#1b1f24;color:#fff;font:600 12px/1.4 -apple-system,Segoe UI,Arial,sans-serif;' +
       'box-shadow:0 2px 8px rgba(0,0,0,.25)';
-    el.innerHTML = '<span>' + V.ticket + ' · ' + V.label + ' · ' + V.status + (V.newerCheck ? ' · frozen, never changes' : ' · idea, not agreed') + '</span>' +
+    el.innerHTML = '<span>' + V.ticket + ' · ' + V.label + ' · ' + V.status + (V.newerCheck ? ' · saved version, never changes' : ' · idea, not agreed') + '</span>' +
       '<a style="color:#9ec5ff" href="' + ROOT + 'workspace?t=' + V.ticket + '">Workspace</a>';
     document.body.appendChild(el);
     if (!V.newerCheck) return;
