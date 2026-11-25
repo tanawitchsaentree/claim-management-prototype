@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { WsDesignNote } from '../../core/models/workspace.model';
 import { WorkspaceDataService } from './workspace-data.service';
 
+// audit-exempt: section titles of the Notes tab (view definitions), not lookup data.
 const GROUPS = [
   { kind: 'assumed', title: 'Assumed', hint: 'The ticket is unclear here; the design picked a reading.' },
   { kind: 'added', title: 'Added', hint: 'Not asked for in the ticket; put in on purpose.' },
