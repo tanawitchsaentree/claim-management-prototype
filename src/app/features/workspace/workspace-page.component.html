@@ -5,8 +5,8 @@
       <div class="ws-brand">
         <span class="ws-brand-name">Prototype workspace</span>
         @if (ws.data(); as d) {
-          <span class="ws-brand-meta">
-            Jira {{ ws.jira()?.takenAt ? (ws.jira()!.takenAt | date: 'dd-MM-yyyy HH:mm') : 'not in this link' }} · repo {{ d.head }}
+          <span class="ws-brand-meta" [title]="'Repo ' + d.head + (ws.jira() ? ' · Jira snapshot ' + ws.jira()!.takenAt : ' · no Jira data on this link')">
+            Data from {{ (ws.jira()?.takenAt ?? d.generatedAt) | date: 'dd-MM-yyyy HH:mm' }}
           </span>
         }
       </div>

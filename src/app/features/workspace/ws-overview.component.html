@@ -8,25 +8,6 @@
     <strong>{{ totals().tickets }}</strong> tickets · <strong>{{ totals().proto }}</strong> with a prototype · <strong>{{ totals().agreed }}</strong> with an agreed version
   </p>
 
-  <h3 class="wo-h3">Three kinds of prototype link</h3>
-  <ol class="wo-links">
-    <li class="wo-link">
-      <span class="wo-link-tag">Working copy</span>
-      <p class="wo-link-what">The prototype as it is today. The design team works in it, so it <strong>changes every day</strong>. Use it to look around and comment. Never hand it to dev as the reference.</p>
-      <a class="wo-link-go" href="./" target="_blank" rel="noopener">Open working copy ↗</a>
-    </li>
-    <li class="wo-link">
-      <span class="wo-link-tag wo-link-tag--ideas">Ideas</span>
-      <p class="wo-link-what">Comments and new ideas being tried, <strong>not decided</strong>. A proposal that is taken goes into the next agreed version.</p>
-      <span class="wo-link-go wo-link-go--off">Set up, not published yet</span>
-    </li>
-    <li class="wo-link">
-      <span class="wo-link-tag wo-link-tag--agreed">Agreed version</span>
-      <p class="wo-link-what">One frozen link per design ticket version (v1, v2, …). It <strong>never changes</strong>. This is what dev, QA and BA refer to. Find it on the design ticket.</p>
-      <span class="wo-link-go wo-link-go--off">{{ published() }} published</span>
-    </li>
-  </ol>
-
   <h3 class="wo-h3">What needs a look</h3>
   <div class="wo-tiles">
     @for (t of tiles; track t.id) {
@@ -51,5 +32,24 @@
       }
     </ul>
   }
+  <h3 class="wo-h3">Three kinds of prototype link <span class="wo-h3-sub">read once</span></h3>
+  <ol class="wo-links">
+    <li class="wo-link">
+      <span class="wo-link-tag">Working copy</span>
+      <p class="wo-link-what">The prototype as it is today. The design team works in it, so it <strong>changes every day</strong>. Use it to look around and comment. Never hand it to dev as the reference.</p>
+      <a class="wo-link-go" href="./" target="_blank" rel="noopener">Open working copy ↗</a>
+    </li>
+    <li class="wo-link">
+      <span class="wo-link-tag wo-link-tag--ideas">Ideas</span>
+      <p class="wo-link-what">Comments and new ideas being tried, <strong>not decided</strong>. A proposal that is taken goes into the next agreed version.</p>
+      <span class="wo-link-go wo-link-go--off">Set up, not published yet</span>
+    </li>
+    <li class="wo-link">
+      <span class="wo-link-tag wo-link-tag--agreed">Agreed version</span>
+      <p class="wo-link-what">One frozen link per design ticket version (v1, v2, …). It <strong>never changes</strong>. This is what dev, QA and BA refer to. Find it on the design ticket.</p>
+      <span class="wo-link-go wo-link-go--off">{{ published() }} published</span>
+    </li>
+  </ol>
+
   <p class="wo-tip">Pick a ticket on the left to see which version dev builds from.</p>
 </section>

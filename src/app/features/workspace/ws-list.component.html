@@ -1,108 +1,84 @@
-<div class="wl-head" aria-hidden="true">
-  <span>Ticket</span><span>Jira</span><span>Prototype ACs</span><span>Agreed design</span>
-</div>
 @if (groups().length === 0) {
   <p class="wl-empty">No tickets here. Try another filter or PI.</p>
 }
+<!-- One card per feature (epic or sprint). Reading order inside a card:
+     feature name and its ONE state > design (what to refer to) > build (what dev does). -->
 @for (g of groups(); track g.id) {
   @let closed = collapsed().has(g.id) && !hasSelected(g);
-  @let d = g.id === otherWork ? null : ws.designFor(g.epic?.key ?? g.id);
+  @let isOther = g.id === otherWork;
+  @let state = isOther ? null : ws.featureState(g.epic?.key ?? g.id, g.nodes);
+  @let ds = designs(g);
+  @let bs = builds(g);
   @let b = build(g);
-  <section class="wl-group" [class.wl-group--other]="g.id === otherWork">
-    <button type="button" class="wl-group-head" (click)="toggle('collapsed', g.id)" [attr.aria-expanded]="!closed">
+  <section class="wl-card" [class.wl-card--other]="isOther" [class.is-closed]="closed">
+    <button type="button" class="wl-card-head" (click)="toggle('collapsed', g.id)" [attr.aria-expanded]="!closed">
       <span class="wl-caret" [class.is-closed]="closed" aria-hidden="true">▾</span>
-      <span class="wl-group-main">
-        <span class="wl-group-title">{{ g.label }}</span>
-        <span class="wl-group-sub">
-          @if (g.id === otherWork || !g.epic) {
-            {{ g.sublabel ?? '' }}
-          } @else {
-            Epic {{ g.epic.key }}
-          }
-        </span>
+      <span class="wl-card-name">
+        <span class="wl-card-title" [title]="g.label">{{ g.epic ? ws.cleanTitle(g.label, null).text : g.label }}</span>
+        <span class="wl-card-sub">{{ isOther || !g.epic ? (g.sublabel ?? '') : 'Epic ' + g.epic.key }}</span>
       </span>
-      @if (g.id !== otherWork) {
-        <span class="wl-group-facts">
-          @if (d?.version) {
-            <span class="wl-gfact wl-gfact--ok">Design v{{ d!.version!.version }} {{ d!.version!.status }}</span>
-          } @else if (d?.proto) {
-            <span class="wl-gfact wl-gfact--bad">Design not agreed</span>
-          } @else if (d) {
-            <span class="wl-gfact">Design in Figma only</span>
-          }
-          @if (b.total) {
-            <span class="wl-gfact">Build {{ b.done }}/{{ b.total }} done</span>
-          }
-        </span>
+      @if (state) {
+        <span class="wl-state" [class]="'wl-state wl-state--' + state.tone">{{ state.label }}</span>
       } @else {
-        <span class="wl-group-count">{{ g.nodes.length }} tickets</span>
+        <span class="wl-card-count">{{ g.nodes.length }} tickets</span>
       }
     </button>
+
     @if (!closed) {
-      @for (n of g.nodes; track n.key) {
-        @let role = ws.role(n.key);
-        @let f = ws.flags(n.key);
-        @let pr = ws.progress(n.key);
-        @let v = ws.currentVersion(n.key);
-        @let follows = role === 'build' ? ws.designFor(n.issue?.epic ?? null) : null;
-        <div class="wl-row" [class.is-on]="selected() === n.key" [class.wl-row--build]="role === 'build'">
-          <button type="button" class="wl-hit" (click)="selectKey.emit(n.key)" [attr.aria-current]="selected() === n.key" [attr.aria-label]="n.key + ' ' + n.title"></button>
-          <div class="wl-ticket">
-            <span class="wl-title" [title]="n.title">{{ n.title }}</span>
-            <span class="wl-sub">
-              <span class="wl-role" [class]="'wl-role wl-role--' + role">{{ role === 'design' ? 'Design' : 'Build' }}</span>
-              <code>{{ n.key }}</code>
-              @if (f.drift) {
-                <span class="wl-flag wl-flag--drift">changed after v{{ v?.version }}</span>
-              }
-              @if (f.waiting) {
-                <span class="wl-flag wl-flag--waiting">{{ ws.openProposals(n.key) }} waiting</span>
-              }
-              @if (pr?.differ) {
-                <span class="wl-flag">{{ pr!.differ }} differ from AC</span>
-              }
-              @if (n.children.length) {
-                <button type="button" class="wl-subs-btn" (click)="toggle('openSubs', n.key)" [attr.aria-expanded]="openSubs().has(n.key)">
-                  {{ n.children.length }} sub-task{{ n.children.length === 1 ? '' : 's' }} {{ openSubs().has(n.key) ? '▴' : '▾' }}
-                </button>
-              }
+      @if (ds.length) {
+        <p class="wl-section">Design <span>what everyone refers to</span></p>
+        @for (n of ds; track n.key) {
+          @let t = ws.cleanTitle(n.title, epicTitle(g));
+          @let pr = ws.progress(n.key);
+          @let v = ws.currentVersion(n.key);
+          <div class="wl-row wl-row--design" [class.is-on]="selected() === n.key">
+            <button type="button" class="wl-hit" (click)="selectKey.emit(n.key)" [attr.aria-current]="selected() === n.key" [attr.aria-label]="n.key + ' ' + n.title"></button>
+            <span class="wl-main">
+              <span class="wl-title" [title]="n.title">{{ t.text }}</span>
+              <span class="wl-meta">
+                <code>{{ n.key }}</code>
+                @if (pr) {
+                  <span>{{ pr.done }} of {{ pr.total }} ACs built</span>
+                  @if (pr.differ) {
+                    <span>{{ pr.differ }} differ from AC</span>
+                  }
+                } @else {
+                  <span>Figma only</span>
+                }
+                @if (ws.flags(n.key).waiting) {
+                  <span class="wl-meta-branch">{{ ws.openProposals(n.key) }} proposal waiting</span>
+                }
+                @if (ws.flags(n.key).drift) {
+                  <span class="wl-meta-warn">changed after v{{ v?.version }}</span>
+                }
+              </span>
             </span>
+            @if (v) {
+              <span class="wl-vpill" [class]="'wl-vpill wl-vpill--' + v.status.toLowerCase()">v{{ v.version }} {{ v.status }}</span>
+            } @else if (pr) {
+              <span class="wl-vnone">no version</span>
+            }
           </div>
-          <span class="wl-jira" [class]="'wl-jira wl-jira--' + jiraTone(n.issue)">{{ n.issue?.status ?? 'Not in Jira' }}</span>
-          <span class="wl-proto">
-            @if (pr) {
-              <span class="wl-bar" [attr.aria-label]="pr.done + ' of ' + pr.total + ' ACs built'"><span [style.width.%]="(pr.done / pr.total) * 100"></span></span>
-              <span class="wl-num">{{ pr.done }}/{{ pr.total }}</span>
-            } @else if (role === 'design') {
-              <span class="wl-none">Figma only</span>
-            }
-          </span>
-          <span class="wl-ver">
-            @if (role === 'design') {
-              @if (v) {
-                <span class="wl-vpill" [class]="'wl-vpill wl-vpill--' + v.status.toLowerCase()">v{{ v.version }} {{ v.status }}</span>
-              } @else if (f.proto) {
-                <span class="wl-notagreed">Not agreed</span>
-              }
-            } @else if (follows?.version) {
-              <span class="wl-follows">follows v{{ follows!.version!.version }}</span>
-            } @else if (ws.buildRisk(n.key)) {
-              <span class="wl-risk" title="Dev is moving, the design it follows is not agreed">design not agreed</span>
-            }
-          </span>
-        </div>
-        @if (openSubs().has(n.key)) {
-          @for (c of n.children; track c.key) {
-            <div class="wl-row wl-row--sub" [class.is-on]="selected() === c.key">
-              <button type="button" class="wl-hit" (click)="selectKey.emit(c.key)" [attr.aria-label]="c.key + ' ' + c.title"></button>
-              <div class="wl-ticket">
-                <span class="wl-title">{{ c.title }}</span>
-                <span class="wl-sub"><span class="wl-role">Sub-task</span><code>{{ c.key }}</code></span>
-              </div>
-              <span class="wl-jira" [class]="'wl-jira wl-jira--' + jiraTone(c.issue)">{{ c.issue?.status ?? '' }}</span>
-              <span></span><span></span>
-            </div>
-          }
+        }
+      }
+      @if (bs.length) {
+        <p class="wl-section">Build <span>{{ b.done }} of {{ b.total }} done</span></p>
+        @for (n of bs; track n.key) {
+          @let t = ws.cleanTitle(n.title, epicTitle(g));
+          <div class="wl-row wl-row--build" [class.is-on]="selected() === n.key">
+            <button type="button" class="wl-hit" (click)="selectKey.emit(n.key)" [attr.aria-current]="selected() === n.key" [attr.aria-label]="n.key + ' ' + n.title"></button>
+            <span class="wl-dot" [class]="'wl-dot wl-dot--' + jiraTone(n.issue)" aria-hidden="true"></span>
+            <span class="wl-main">
+              <span class="wl-title" [title]="n.title">
+                @for (tag of t.tags; track tag) {
+                  <span class="wl-tag">{{ tag }}</span>
+                }
+                {{ t.text }}
+              </span>
+            </span>
+            <code class="wl-key">{{ n.key }}</code>
+            <span class="wl-jira">{{ n.issue?.status ?? '' }}</span>
+          </div>
         }
       }
     }

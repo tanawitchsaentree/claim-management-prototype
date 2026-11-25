@@ -3,6 +3,7 @@
 :host {
   position: relative;
   display: block;
+  min-width: 0;
 }
 
 .pm-btn {
@@ -44,6 +45,10 @@
 
 .pm-sprint {
   @include ws.meta;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 320px; // theme-exempt: sprint line truncation
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);

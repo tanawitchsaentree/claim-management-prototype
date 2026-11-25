@@ -21,7 +21,7 @@ import { WorkspacePiService } from './workspace-pi.service';
           @if (s.active) {
             <span class="pm-live" aria-hidden="true"></span>
           }
-          {{ s.name }}{{ s.end ? (s.active ? ' · ends ' : ' · ended ') + (s.end | date: 'dd-MM-yyyy') : '' }}
+          {{ s.end ? (s.active ? 'ends ' : 'ended ') + (s.end | date: 'dd-MM') + ' · ' : '' }}{{ s.name }}
         </span>
       }
     </button>

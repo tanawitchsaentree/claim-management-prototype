@@ -1,118 +1,157 @@
-// Jira / prototype / version cells of the workspace list (split out for the 250-line limit).
+// Rows and their parts for the workspace list (split out for the 250-line limit).
 @use './ws-shared' as ws;
 
 @mixin cells {
-  .wl-jira {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    font-size: var(--ws-fs-s);
-    color: var(--ws-text);
-    white-space: nowrap;
-    pointer-events: none;
-
-    &::before {
-      content: '';
-      flex: none;
-      width: 8px; // theme-exempt: status dot
-      height: 8px; // theme-exempt: status dot
-      border-radius: 50%;
-      background: var(--ws-border-strong);
-    }
-
-    &--doing::before { background: var(--ws-presented); }
-    &--done::before { background: var(--ws-final); }
-  }
-
-  .wl-proto {
+  .wl-row {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: var(--space-sm);
-    pointer-events: none;
-  }
+    gap: var(--space-md);
+    padding: var(--space-sm) var(--space-base);
+    border-left: 3px solid transparent;
 
-  .wl-bar {
-    flex: 1;
-    height: 6px; // theme-exempt: progress bar
-    border-radius: var(--ws-radius-pill);
-    background: var(--ws-surface-2);
-    overflow: hidden;
+    &:hover {
+      background: var(--ws-surface-2);
+    }
 
-    span {
-      display: block;
-      height: 100%;
-      border-radius: inherit;
-      background: var(--ws-accent);
+    &.is-on {
+      background: var(--ws-accent-bg);
+      border-left-color: var(--ws-accent);
+    }
+
+    &--design {
+      min-height: 56px; // theme-exempt: two-line row
+    }
+
+    &--build {
+      min-height: 36px; // theme-exempt: one-line row
+      padding-top: var(--space-xs);
+      padding-bottom: var(--space-xs);
     }
   }
 
-  .wl-num {
+  // whole row clickable; content above it ignores the pointer
+  .wl-hit {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--ws-accent);
+      outline-offset: -2px;
+    }
+  }
+
+  .wl-main,
+  .wl-dot,
+  .wl-key,
+  .wl-jira,
+  .wl-vpill,
+  .wl-vnone {
+    pointer-events: none;
+  }
+
+  .wl-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px; // theme-exempt: optical gap
+    flex: 1;
+    min-width: 0;
+  }
+
+  .wl-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--ws-text);
+
+    .wl-row--design & {
+      font-size: var(--ws-fs-m);
+      font-weight: 600;
+    }
+
+    .wl-row--build & {
+      font-size: var(--ws-fs-s);
+      font-weight: 500;
+    }
+  }
+
+  .wl-tag {
+    margin-right: var(--space-xs);
+    color: var(--ws-muted);
     font-size: var(--ws-fs-xs);
     font-weight: 600;
-    font-variant-numeric: tabular-nums;
   }
 
-  .wl-none {
-    @include ws.meta;
+  .wl-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-sm);
+    color: var(--ws-muted);
     font-size: var(--ws-fs-xs);
-    opacity: 0.55;
+
+    code {
+      @include ws.code;
+    }
+
+    > * + *::before {
+      content: '·';
+      margin-right: var(--space-sm);
+    }
   }
 
-  .wl-ver {
-    pointer-events: none;
+  .wl-meta-warn { color: var(--ws-warn); font-weight: 600; }
+  .wl-meta-branch { color: var(--ws-branch); font-weight: 600; }
+
+  .wl-key {
+    @include ws.code;
+    flex: none;
+    color: var(--ws-muted);
+  }
+
+  .wl-jira {
+    flex: none;
+    width: 96px; // theme-exempt: status column
+    color: var(--ws-muted);
+    font-size: var(--ws-fs-xs);
+    text-align: right;
+  }
+
+  .wl-dot {
+    flex: none;
+    width: 8px; // theme-exempt: status dot
+    height: 8px; // theme-exempt: status dot
+    border-radius: 50%;
+    background: var(--ws-border-strong);
+
+    &--doing { background: var(--ws-presented); }
+    &--done { background: var(--ws-final); }
+  }
+
+  .wl-state {
+    @include ws.pill;
+    flex: none;
+
+    &--ok { background: var(--ws-final-bg); color: var(--ws-final); }
+    &--needs { background: var(--ws-warn-bg); color: var(--ws-warn); }
+    &--risk { background: var(--ws-danger); color: var(--ws-surface); }
+    &--muted { background: var(--ws-surface-2); color: var(--ws-muted); font-weight: 500; }
   }
 
   .wl-vpill {
     @include ws.pill;
+    flex: none;
 
     &--final { background: var(--ws-final); color: var(--ws-surface); }
     &--presented { background: var(--ws-presented); color: var(--ws-surface); }
     &--draft { background: none; border: 1px solid var(--ws-border-strong); }
   }
 
-  .wl-notagreed {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    color: var(--ws-danger);
-    font-size: var(--ws-fs-xs);
-    font-weight: 700;
-
-    &::before {
-      content: '';
-      width: 6px; // theme-exempt: warning dot
-      height: 6px; // theme-exempt: warning dot
-      border-radius: 50%;
-      background: var(--ws-danger);
-    }
-  }
-
-  .wl-role {
-    padding: 0 var(--space-xs);
-    border-radius: var(--ws-radius);
-    background: var(--ws-surface-2);
-    font-size: var(--ws-fs-xs);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+  .wl-vnone {
+    flex: none;
     color: var(--ws-muted);
-
-    &--design { background: var(--ws-accent-bg); color: var(--ws-accent); }
-  }
-
-  .wl-row--build .wl-title {
-    font-weight: 500;
-  }
-
-  .wl-follows {
     font-size: var(--ws-fs-xs);
-    font-weight: 600;
-    color: var(--ws-final);
-  }
-
-  .wl-risk {
-    font-size: var(--ws-fs-xs);
-    font-weight: 700;
-    color: var(--ws-warn);
   }
 }

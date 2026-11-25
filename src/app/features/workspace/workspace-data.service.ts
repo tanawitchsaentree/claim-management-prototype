@@ -119,6 +119,40 @@ export class WorkspaceDataService {
     };
   }
 
+  /**
+   * One state per feature (epic), so an alarm shows once, at the feature,
+   * instead of on every row. Red only when dev already started.
+   */
+  featureState(epic: string | null, nodes: WsNode[]): { tone: 'ok' | 'risk' | 'needs' | 'muted'; label: string } {
+    const d = this.designFor(epic);
+    if (d?.version) return { tone: 'ok', label: `Agreed · v${d.version.version} ${d.version.status}` };
+    const devStarted = nodes.some(n => this.role(n.key) === 'build' && n.issue && n.issue.statusCategory !== 'new');
+    const anyProto = !!d?.proto || nodes.some(n => this.data()?.repo[n.key]?.prototype);
+    if (anyProto && devStarted) return { tone: 'risk', label: 'Dev started, design not agreed' };
+    if (anyProto) return { tone: 'needs', label: 'Needs a frozen version' };
+    if (d) return { tone: 'muted', label: 'Design in Figma only' };
+    return { tone: 'muted', label: 'No design ticket' };
+  }
+
+  /** Title without what the group already says: the epic name, "Claims Commercial - Baseline -", [FE][FNOL] tags (kept apart). */
+  cleanTitle(title: string, epicTitle: string | null): { text: string; tags: string[] } {
+    const tags: string[] = [];
+    const sep = '\\s*[-\u2013\u2014:]\\s*';
+    let t = title.replace(/^\s*((\[[^\]]+\])\s*)+/, m => {
+      tags.push(...(m.match(/\[([^\]]+)\]/g) ?? []).map(x => x.slice(1, -1)));
+      return '';
+    });
+    const strip = (x: string) => x.replace(new RegExp(`^(${sep})+|(${sep})+$`, 'g'), '').trim();
+    t = strip(t).replace(new RegExp(`^(Figma Design|UI\\/UX|UX\\/UI)${sep}`, 'i'), '');
+    t = strip(t.replace(new RegExp(`^(Claims Commercial${sep})?(Baseline${sep})?`, 'i'), ''));
+    if (epicTitle) {
+      const e = strip(epicTitle.replace(new RegExp(`^(Claims Commercial${sep})?(Baseline${sep})?`, 'i'), ''));
+      const without = e.length > 6 ? strip(t.replace(new RegExp(e.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), '')) : t;
+      if (without) t = without;
+    }
+    return { text: t || title, tags };
+  }
+
   /** Build ticket in progress or done while its epic's design has a prototype but nothing agreed. */
   buildRisk(key: string): boolean {
     const i = this.issues().get(key);

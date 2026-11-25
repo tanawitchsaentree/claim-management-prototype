@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
-import { WsGroup, WsIssue } from '../../core/models/workspace.model';
+import { WsGroup, WsIssue, WsNode } from '../../core/models/workspace.model';
 import { OTHER_WORK, WorkspaceDataService } from './workspace-data.service';
 
 /**
@@ -40,6 +40,19 @@ export class WsListComponent {
   jiraTone(i: WsIssue | null): string {
     const c = i?.statusCategory;
     return c === 'done' ? 'done' : c === 'indeterminate' ? 'doing' : 'todo';
+  }
+
+  designs(g: WsGroup): WsNode[] {
+    return g.nodes.filter(n => this.ws.role(n.key) === 'design');
+  }
+
+  builds(g: WsGroup): WsNode[] {
+    return g.nodes.filter(n => this.ws.role(n.key) === 'build');
+  }
+
+  /** The epic title the rows can drop from their own titles. */
+  epicTitle(g: WsGroup): string | null {
+    return g.epic?.title ?? null;
   }
 
   /** A closed group opens by itself when the selected ticket is inside it. */

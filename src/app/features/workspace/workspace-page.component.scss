@@ -32,6 +32,18 @@
   min-width: 0;
 }
 
+.ws-bar-left {
+  flex: 1;
+}
+
+.ws-bar-right {
+  flex: none;
+}
+
+.ws-ghost {
+  white-space: nowrap;
+}
+
 .ws-logo {
   display: grid;
   place-items: center;
@@ -59,6 +71,7 @@
 .ws-brand-meta {
   @include ws.meta;
   font-size: var(--ws-fs-xs);
+  white-space: nowrap;
 }
 
 .ws-bar-divider {
@@ -71,7 +84,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-xs);
-  width: 280px; // theme-exempt: tool search width
+  width: 240px; // theme-exempt: tool search width
   height: 34px; // theme-exempt: tool control height
   padding: 0 var(--space-sm);
   border: 1px solid var(--ws-border-strong);
@@ -149,7 +162,7 @@
 
 .ws-listpane {
   overflow-y: auto;
-  background: var(--ws-surface);
+  background: var(--ws-bg);
   border-right: 1px solid var(--ws-border);
 }
 
