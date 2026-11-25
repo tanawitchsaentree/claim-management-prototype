@@ -53,7 +53,8 @@ Variant values must match `catalog.json` exactly (copy them from the `props` of 
 13. Data Display `Content=Link`: the value is the second layer named `Label` (inside the nested Link), not `Value`.
 14. Table: detach the Table and its `Columns` instance (the library says so), clone a `Column` for more columns, hide spare `Cell`s, set `Sortable` on the `Header` and `Content Type` (Text, Link, Badge) on each cell's `Content`. Truncate long cells (`textTruncation = 'ENDING'`, `maxLines = 1`).
 15. Header Basic 👔: `Actions = 'Inline Search'` gives the search field; nav item labels are the `Label` layer of `Navigation Item 1..4`; `Login#47354:21 = false` and place an Avatar 👔.
-16. Side navigation with more than 9 entries: stack `Item/Text Icon` instances (Level 1, State Active for the current page, Type Expandable for groups) and `Footer/Expanded`; swap each item's `🔗 Icon` glyph.
+16. Backgrounds: the prototype app background is #f5f5f5 = NDBX `Greyscale/025` (not `Greyscale/050`, which is #ececec). Sidebar and right rail are #f2f2f2 in the prototype; no NDBX style has that value, use `Greyscale/025`. Read colours from the live page (computed style) before choosing a style.
+17. Side navigation with more than 9 entries: stack `Item/Text Icon` instances (Level 1, State Active for the current page, Type Expandable for groups) and `Footer/Expanded`; swap each item's `🔗 Icon` glyph. Clear the raw white fill on each `Item/Text Icon` instance (`fills = []`), or the menu shows as a white block that stops after the last item.
 
 ## Full page built: Claim overview (2026-11-25)
 
