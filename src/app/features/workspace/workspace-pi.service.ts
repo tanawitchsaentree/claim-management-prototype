@@ -49,13 +49,15 @@ export class WorkspacePiService {
     return pick ? { name: pick[0], end: pick[1].end, active: pick[1].active } : null;
   }
 
-  /** Teams with tickets in a PI (Jira "Assigned Team"), most tickets first. */
-  teamsOf(pi: string): { name: string; count: number }[] {
+  /** Teams with tickets in a PI (Jira "Assigned Team"), most tickets first, with the sprint each is running. */
+  teamsOf(pi: string): { name: string; count: number; sprint: { name: string; end: string | null; active: boolean } | null }[] {
     const c = new Map<string, number>();
     for (const i of this.ws.issues().values()) {
       if (isTicket(i) && i.team && i.pis.includes(pi)) c.set(i.team, (c.get(i.team) ?? 0) + 1);
     }
-    return [...c.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count);
+    return [...c.entries()]
+      .map(([name, count]) => ({ name, count, sprint: this.sprintOf(pi, name) }))
+      .sort((a, b) => b.count - a.count);
   }
 
   /** PI menu sections: running now, planned, finished, other buckets. */
@@ -63,13 +65,14 @@ export class WorkspacePiService {
     const active = this.activePi();
     const rank = (n: string) => piRank(n);
     const all = this.pis();
-    const named = all.filter(p => rank(p.name) >= 0);
+    // the Claims CM PIs; other programmes' PIs ("PI 2026.2" without CM) go to Other
+    const named = all.filter(p => rank(p.name) >= 0 && / CM$/.test(p.name));
     const ar = active ? rank(active) : Infinity;
     return [
       { title: 'Running now', items: named.filter(p => p.name === active) },
       { title: 'Planned', items: named.filter(p => p.name !== active && rank(p.name) > ar) },
       { title: 'Finished', items: named.filter(p => p.name !== active && rank(p.name) < ar) },
-      { title: 'Other', items: all.filter(p => rank(p.name) < 0) }
+      { title: 'Other', items: all.filter(p => !named.includes(p)) }
     ].filter(sec => sec.items.length);
   });
 }

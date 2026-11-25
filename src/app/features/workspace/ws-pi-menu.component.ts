@@ -16,7 +16,9 @@ import { WorkspacePiService } from './workspace-pi.service';
     <button type="button" class="pm-btn" (click)="open.set(!open())" [attr.aria-expanded]="open()" aria-haspopup="listbox">
       <span class="pm-label">Program increment</span>
       <span class="pm-value">{{ current() }} <span class="pm-caret" aria-hidden="true">▾</span></span>
-      @if (sprint(); as s) {
+      @if (!team()) {
+        <span class="pm-sprint">{{ teamCount() }} teams · pick one below</span>
+      } @else if (sprint(); as s) {
         <span class="pm-sprint">
           @if (s.active) {
             <span class="pm-live" aria-hidden="true"></span>
@@ -49,6 +51,7 @@ export class WsPiMenuComponent {
   readonly ws = inject(WorkspacePiService);
   readonly open = signal(false);
   readonly sprint = computed(() => this.ws.sprintOf(this.current(), this.team()));
+  readonly teamCount = computed(() => this.ws.teamsOf(this.current()).length);
 
   pick(name: string): void {
     this.open.set(false);

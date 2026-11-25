@@ -33,6 +33,25 @@
     <p class="ws-notice">Jira data stays off the public link, so only prototype tickets are listed here. The full PI, sprint and epic view is on the internal link.</p>
   }
 
+  <nav class="ws-teams" aria-label="Teams">
+    <button type="button" class="ws-teamchip" [class.is-on]="!team()" [attr.aria-pressed]="!team()" (click)="setTeam(null)">
+      <span class="ws-teamchip-name">All teams</span>
+    </button>
+    @for (t of teams(); track t.name) {
+      <button type="button" class="ws-teamchip" [class.is-on]="team() === t.name" [attr.aria-pressed]="team() === t.name" (click)="setTeam(t.name)">
+        <span class="ws-teamchip-name">{{ t.name }} <span class="ws-teamchip-count">{{ t.count }}</span></span>
+        @if (t.sprint) {
+          <span class="ws-teamchip-sprint">
+            @if (t.sprint.active) {
+              <span class="ws-teamchip-live" aria-hidden="true"></span>
+            }
+            {{ t.sprint.name.replace(' Claims CM', '').replace(' - ', ' ').replace(t.name, '').trim() }}{{ t.sprint.end ? ' · ' + (t.sprint.active ? 'ends ' : 'ended ') + (t.sprint.end | date: 'dd-MM') : '' }}
+          </span>
+        }
+      </button>
+    }
+  </nav>
+
   <div class="ws-toolbar">
     <div class="ws-filters" role="tablist" aria-label="What needs a look">
       @for (f of filters; track f.id) {
@@ -40,22 +59,6 @@
           [attr.aria-selected]="filter() === f.id" [disabled]="f.id !== 'all' && !counts()[f.id]" (click)="setFilter(f.id)" [title]="f.hint">
           {{ f.label }} <span class="ws-filter-count">{{ counts()[f.id] }}</span>
         </button>
-      }
-    </div>
-    <div class="ws-team">
-      <button type="button" class="ws-team-btn" (click)="teamOpen.set(!teamOpen())" [attr.aria-expanded]="teamOpen()" aria-haspopup="listbox">
-        Team: <strong>{{ team() ?? 'All' }}</strong> ▾
-      </button>
-      @if (teamOpen()) {
-        <button type="button" class="ws-team-backdrop" aria-label="Close" (click)="teamOpen.set(false)"></button>
-        <div class="ws-team-panel" role="listbox" aria-label="Teams" (keydown.escape)="teamOpen.set(false)">
-          <button type="button" role="option" [class.is-on]="!team()" [attr.aria-selected]="!team()" (click)="setTeam(null)">All teams</button>
-          @for (t of teams(); track t.name) {
-            <button type="button" role="option" [class.is-on]="team() === t.name" [attr.aria-selected]="team() === t.name" (click)="setTeam(t.name)">
-              {{ t.name }} <span>{{ t.count }}</span>
-            </button>
-          }
-        </div>
       }
     </div>
     <div class="ws-seg" role="group" aria-label="Group the list by">

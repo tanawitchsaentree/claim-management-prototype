@@ -60,7 +60,6 @@ export class WorkspacePageComponent {
   readonly team = computed(() => this.params().get('team'));
   readonly wide = computed(() => this.params().get('wide') === '1' && !!this.selected());
   readonly teams = computed(() => (this.ws.loading() ? [] : this.piSvc.teamsOf(this.pi())));
-  readonly teamOpen = signal(false);
   readonly showGuide = signal(false);
   readonly searching = computed(() => this.queryValue().trim() !== '');
 
@@ -93,7 +92,6 @@ export class WorkspacePageComponent {
   }
 
   setTeam(team: string | null): void {
-    this.teamOpen.set(false);
     this.go({ team });
   }
 
