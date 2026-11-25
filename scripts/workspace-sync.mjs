@@ -151,9 +151,15 @@ function loadCommits() {
     });
 }
 
+// A change to what the prototype shows: app code or public data, but not our
+// own tools (workspace, tracker, DEV banner) and not docs or scripts.
+const isTool = f => /features\/(workspace|tracker)\/|claims\/dev-banner\/|styles\/_workspace|models\/(workspace|tracker)|services\/tracker/.test(f);
+const touchesScreen = c =>
+  c.files.some(f => (f.startsWith('src/') && !isTool(f)) || (f.startsWith('public/') && !f.startsWith('public/workspace/')));
+
 function commitsFor(key, ticketFile, commits) {
   const re = new RegExp(`\\b${key.replace(/[-]/g, '\\-')}\\b`, 'i');
-  return commits.filter(c => re.test(c.text) || (ticketFile && c.files.includes(ticketFile)));
+  return commits.filter(c => (re.test(c.text) && touchesScreen(c)) || (ticketFile && c.files.includes(ticketFile)));
 }
 
 // ── Versions registry, checked against git ─────────────────────────────────
@@ -172,9 +178,6 @@ function checkVersions(registry, commitsByKey) {
     // Only changes that can alter what the prototype shows: app code, the
     // ticket files, mock data. A commit that only touches scripts or docs and
     // names the ticket in its message is not a change to the screen.
-    const isTool = f => /features\/workspace\/|styles\/_workspace|models\/workspace/.test(f);
-    const touchesScreen = c =>
-      c.files.some(f => (f.startsWith('src/') && !isTool(f)) || (f.startsWith('public/') && !f.startsWith('public/workspace/')));
     const later = (commitsByKey[v.ticket] ?? []).filter(c => c.date > v.date && touchesScreen(c));
     v.changesSince = later.map(c => ({ sha: c.sha.slice(0, 8), date: c.date.slice(0, 10), subject: c.subject }));
   }

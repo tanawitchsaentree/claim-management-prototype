@@ -2,11 +2,11 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, output, si
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { WsAc } from '../../core/models/workspace.model';
-import { ToastService } from '../../shared/components/toast/toast.service';
 import { WorkspaceDataService } from './workspace-data.service';
 import { WsVersionsComponent } from './ws-versions.component';
 import { WsCompareComponent } from './ws-compare.component';
-import { copyText, jiraUrl, versionUrl } from './ws-links';
+import { WsAnswerComponent } from './ws-answer.component';
+import { jiraUrl } from './ws-links';
 
 type Tab = 'versions' | 'compare' | 'acs' | 'subs' | 'history';
 const AC_LABEL = { done: 'Built', partial: 'Partly built', todo: 'Not built' } as const;
@@ -21,7 +21,7 @@ const AC_LABEL = { done: 'Built', partial: 'Partly built', todo: 'Not built' } a
   selector: 'app-ws-ticket',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [DatePipe, RouterLink, WsVersionsComponent, WsCompareComponent],
+  imports: [DatePipe, RouterLink, WsVersionsComponent, WsCompareComponent, WsAnswerComponent],
   templateUrl: './ws-ticket.component.html',
   styleUrl: './ws-ticket.component.scss'
 })
@@ -31,7 +31,6 @@ export class WsTicketComponent {
   readonly closed = output<void>();
 
   readonly ws = inject(WorkspaceDataService);
-  private readonly toast = inject(ToastService);
 
   readonly issue = computed(() => this.ws.issues().get(this.key()) ?? null);
   readonly repo = computed(() => this.ws.data()?.repo[this.key()] ?? null);
@@ -52,12 +51,8 @@ export class WsTicketComponent {
     const s = this.issue()?.sprints ?? [];
     return s.length ? s[s.length - 1] : null;
   });
-  readonly current = computed(() => this.ws.currentVersion(this.key()));
-  readonly drift = computed(() => this.ws.driftCount(this.key()));
   readonly title = computed(() => this.issue()?.title ?? this.proto()?.title ?? this.key());
   readonly role = computed(() => this.ws.role(this.key()));
-  /** For a build ticket: the design of its epic it follows. */
-  readonly follows = computed(() => (this.role() === 'build' ? this.ws.designFor(this.issue()?.epic ?? null) : null));
   readonly tabs = computed(() => {
     const t: { id: Tab; label: string; count: string }[] = [];
     if (this.role() === 'design') t.push({ id: 'versions', label: 'Versions', count: String(this.versionCount()) });
@@ -82,7 +77,6 @@ export class WsTicketComponent {
   readonly openAc = signal<string | null>(null);
 
   readonly jiraUrl = jiraUrl;
-  readonly versionUrl = versionUrl;
 
   /** "Saentree, Tanawitch (Allianz Technology ...)" -> "Tanawitch Saentree". */
   person(name: string | null): string {
@@ -115,17 +109,4 @@ export class WsTicketComponent {
     return ac.deviation ? 'differ' : ac.buildStatus;
   }
 
-  async copy(text: string, what: string): Promise<void> {
-    if (await copyText(text)) this.toast.success(`${what} copied`, 'Paste it into the Jira ticket or the team chat.');
-    else this.toast.error('Could not copy', 'Select the text and copy it by hand.');
-  }
-
-  requestFreeze(key = this.key(), title = this.title()): string {
-    return [
-      `Please save a prototype version for ${key} (${title}).`,
-      `Status wanted: Presented / Final (circle one)`,
-      `Agreed by (BA): `,
-      `What it should show: `
-    ].join('\n');
-  }
 }

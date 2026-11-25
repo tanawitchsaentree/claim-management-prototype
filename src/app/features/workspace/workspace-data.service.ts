@@ -90,12 +90,26 @@ export class WorkspaceDataService {
 
   private readonly designByEpic = computed(() => {
     const m = new Map<string, string[]>();
+    const add = (epic: string, key: string) => m.set(epic, [...(m.get(epic) ?? []), key]);
     for (const i of this.issues().values()) {
-      if (!i.epic || !isTicket(i) || this.role(i.key) !== 'design') continue;
-      m.set(i.epic, [...(m.get(i.epic) ?? []), i.key]);
+      if (i.epic && isTicket(i) && this.role(i.key) === 'design') add(i.epic, i.key);
+    }
+    // Prototype ticket files without a Jira key (FNOL-CBI-FIELDS, GG-1, ...)
+    // belong to the epic their file names.
+    for (const k of this.protoOnlyKeys()) {
+      const e = this.data()?.repo[k]?.prototype?.epicId;
+      if (e) add(e, k);
     }
     return m;
   });
+
+  /** Other prototype files of the same feature (for a design ticket that has none itself). */
+  featurePrototypes(epic: string | null, except: string): { key: string; title: string }[] {
+    if (!epic) return [];
+    return (this.designByEpic().get(epic) ?? [])
+      .filter(k => k !== except && this.data()?.repo[k]?.prototype)
+      .map(k => ({ key: k, title: this.issues().get(k)?.title ?? this.data()!.repo[k].prototype!.title }));
+  }
 
   /**
    * The design an epic's build tickets follow: the design ticket with an
@@ -113,7 +127,7 @@ export class WorkspaceDataService {
     const key = [...keys].sort((a, b) => score(b) - score(a))[0];
     return {
       key,
-      title: this.issues().get(key)?.title ?? key,
+      title: this.issues().get(key)?.title ?? this.data()?.repo[key]?.prototype?.title ?? key,
       proto: !!this.data()?.repo[key]?.prototype,
       version: this.currentVersion(key)
     };
@@ -218,6 +232,14 @@ export class WorkspaceDataService {
       const [id, label, sublabel, epic] = view === 'epic' ? this.epicGroup(t) : this.sprintGroup(t);
       if (!groups.has(id)) groups.set(id, { id, label, sublabel, epic, nodes: [] });
       groups.get(id)!.nodes.push(node);
+    }
+    if (view === 'epic') {
+      for (const k of this.protoOnlyKeys()) {
+        const e = this.data()?.repo[k]?.prototype?.epicId;
+        const g = e ? groups.get(e) : undefined;
+        const n = this.node(k, null);
+        if (g && this.matches(n, q)) g.nodes.push(n);
+      }
     }
     const list = [...groups.values()];
     const roleRank = (k: string) => (this.role(k) === 'design' ? 0 : 1);
