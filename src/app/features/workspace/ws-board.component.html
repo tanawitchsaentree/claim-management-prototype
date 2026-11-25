@@ -1,6 +1,10 @@
 @if (columns().length < 2) {
   <p class="wb-empty">One picture set so far. Options show up here once a ticket has ideas or more than one version.</p>
 } @else {
+  <div class="wb-bar">
+    <span class="wb-bar-text">{{ columns().length }} options · baseline first</span>
+    <button type="button" class="wb-wide" (click)="toggleWide()" [attr.aria-pressed]="wide()">{{ wide() ? 'Back to the list' : 'Full width' }}</button>
+  </div>
   <!-- audit-exempt: only drawn with 2+ picture sets; every set has a row per photographed AC, the 1-set case shows the empty message above -->
   <div class="wb-scroll" tabindex="0" aria-label="Options side by side">
     <table class="wb">

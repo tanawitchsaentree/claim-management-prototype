@@ -6,6 +6,10 @@
   max-width: 880px; // theme-exempt: tool reading width
 }
 
+:host-context(.is-wide) {
+  max-width: none;
+}
+
 .wt-top {
   display: flex;
   justify-content: space-between;

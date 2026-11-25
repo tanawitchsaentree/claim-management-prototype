@@ -57,7 +57,7 @@ export class WsTicketComponent {
   readonly role = computed(() => this.ws.role(this.key()));
   readonly tabs = computed(() => {
     const t: { id: Tab; label: string; count: string }[] = [];
-    if (this.role() === 'design') t.push({ id: 'versions', label: 'Versions', count: String(this.versionCount()) });
+    if (this.role() === 'design') t.push({ id: 'versions', label: 'Versions & ideas', count: String(this.versionCount()) });
     const notes = this.proto()?.designNotes ?? [];
     // same count as the answer box: assumed + open notes nobody decided yet
     if (this.proto()) t.push({ id: 'notes', label: 'Notes', count: String(notes.filter(n => n.kind !== 'added' && n.status === 'waiting').length) + ' to decide' });

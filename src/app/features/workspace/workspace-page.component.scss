@@ -160,6 +160,14 @@
   min-height: 0;
 }
 
+.ws-split.is-wide {
+  grid-template-columns: minmax(0, 1fr);
+
+  .ws-listpane {
+    display: none;
+  }
+}
+
 .ws-listpane {
   overflow-y: auto;
   background: var(--ws-bg);

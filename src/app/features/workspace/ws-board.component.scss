@@ -9,6 +9,21 @@
   @include ws.meta;
 }
 
+.wb-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-sm);
+}
+
+.wb-bar-text {
+  @include ws.meta;
+}
+
+.wb-wide {
+  @include ws.btn;
+}
+
 .wb-scroll {
   @include ws.card;
   overflow-x: auto;

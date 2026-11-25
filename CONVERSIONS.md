@@ -1323,3 +1323,12 @@ Open: scripts/audit-ac-logic.mjs still reads `buttonEnabled` / `tooltipContains`
 - **Scope:** was only label CX/UX_CommercialClaims, so FE/BE stories and the UX QA review sub-tasks the designer is assigned were missing (6 of 9 in the 25-11 review request). Now also every Story/Task of those epics and their sub-tasks with "UX" in the summary (bugs, dev sub-tasks and test cases stay out): 2,711 issues. UX reviews show under the build ticket they review. Sync retries dropped connections.
 - **Split for size:** title cleaning (`ws-text.ts`) and BA filters (`ws-filters.ts`) moved out of WorkspaceDataService.
 
+## 2026-11-25: design notes (schema v2.8), Options board, demo ideas for BMPCC-22666
+
+- **Why:** the team must see what the design took from the ticket, what it assumed where the ticket was unclear, what it added and what is still open, before comparing an example with the real thing.
+- **Schema v2.8:** optional `designNotes[]` (assumed / added / open, why, ACs, askWho, waiting / confirmed / rejected) and `aheadOfTicket` on a ticket file (PROJECT.md). `proto-version.mjs` refuses Final while an assumed or open note waits, and lists them. Proposals can be `--based-on` another.
+- **BMPCC-22666** notes drafted from its accepted deviations and docs/ux: 5 assumed, 4 added, 2 open; aheadOfTicket.
+- **Workspace:** Notes tab, notes line above the answer ("7 waiting for a decision, no Final until then"), Options board (baseline + every version and idea side by side per AC, same-as-baseline faded, headers with status, built-on and notes counts, Full width mode). Jira comment and Confluence page carry the notes ("To decide" column).
+- **Pictures:** review-shots freezes the browser clock (SHOTS_TIME, default 25-11-2026 09:00), so sets taken minutes or days apart compare pixel by pixel; before, "Data from 15:30 / 15:32" made every dashboard AC look changed.
+- **Demo ideas (labelled "Demo for the team, 25-11"):** P-BMPCC-22666-1 Take claim as a button, -2 shorter reason, -3 both as buttons built on -1. Branches idea/bmpcc-22666-1..3 are local; pictures show exactly the ACs each changes (A: AC-03, B: AC-04, C: AC-02, 03, 07 to 10). Remove with `proto:version -- reject P-BMPCC-22666-n --reason demo` and `git branch -D idea/bmpcc-22666-n`.
+

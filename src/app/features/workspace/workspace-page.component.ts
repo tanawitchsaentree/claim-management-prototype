@@ -58,6 +58,7 @@ export class WorkspacePageComponent {
   });
 
   readonly team = computed(() => this.params().get('team'));
+  readonly wide = computed(() => this.params().get('wide') === '1' && !!this.selected());
   readonly teams = computed(() => (this.ws.loading() ? [] : this.piSvc.teamsOf(this.pi())));
   readonly teamOpen = signal(false);
   readonly showGuide = signal(false);

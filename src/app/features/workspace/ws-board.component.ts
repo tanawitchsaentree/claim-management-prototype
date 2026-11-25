@@ -1,4 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { WsNotesSummary } from '../../core/models/workspace.model';
 import { WorkspaceDataService } from './workspace-data.service';
 
@@ -30,6 +32,14 @@ interface Column {
 export class WsBoardComponent {
   readonly key = input.required<string>();
   private readonly ws = inject(WorkspaceDataService);
+  private readonly router = inject(Router);
+  private readonly params = toSignal(inject(ActivatedRoute).queryParamMap, { requireSync: true });
+  /** Full width: the page hides the ticket list (?wide=1) so all options fit. */
+  readonly wide = computed(() => this.params().get('wide') === '1');
+
+  toggleWide(): void {
+    this.router.navigate([], { queryParams: { wide: this.wide() ? null : '1' }, queryParamsHandling: 'merge' });
+  }
 
   private readonly sets = computed(() => this.ws.data()?.repo[this.key()]?.shots ?? {});
 

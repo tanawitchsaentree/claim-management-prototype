@@ -146,6 +146,9 @@ for (const ac of acs) {
       });
     }
     await page.addInitScript(() => localStorage.setItem('app:access-granted', '1'));
+    // One fixed clock for every picture, so two sets taken minutes or days apart
+    // can be compared pixel by pixel ("Data from 15:30" vs "15:32" is not a change).
+    await page.clock.setFixedTime(new Date(process.env.SHOTS_TIME ?? '2026-11-25T09:00:00'));
     const errors = [];
     page.on('pageerror', e => errors.push(String(e).slice(0, 200)));
     page.on('console', m => m.type() === 'error' && !IGNORE.test(m.text()) && errors.push(m.text().slice(0, 200)));

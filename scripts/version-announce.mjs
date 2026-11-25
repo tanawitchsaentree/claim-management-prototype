@@ -14,6 +14,7 @@
  * Posting is outward-facing (everyone on the ticket is notified): run --send
  * only after the designer has read the preview.
  */
+import { execFileSync } from 'child_process';
 import { readFileSync, existsSync } from 'fs';
 import { homedir } from 'os';
 import { join } from 'path';
@@ -57,6 +58,26 @@ function acChanges() {
 }
 
 const changes = acChanges();
+
+/** Design notes as the ticket file was at this version (schema v2.8). */
+function notesAtVersion() {
+  try {
+    const git = (...a) => execFileSync('git', a, { encoding: 'utf8' });
+    const index = JSON.parse(git('show', `${v.commit}:public/tickets/index.json`)).tickets;
+    const entry = index.find(t => t.id.toUpperCase() === key);
+    return entry ? (JSON.parse(git('show', `${v.commit}:public/tickets/${entry.file}`)).designNotes ?? []) : [];
+  } catch {
+    return [];
+  }
+}
+const notes = notesAtVersion();
+const notesBlock = kind => {
+  const list = notes.filter(n => n.kind === kind);
+  const label = { assumed: 'Assumed (the ticket is unclear here)', added: 'Added (not asked for in the ticket)', open: 'Open questions' }[kind];
+  return list.length
+    ? `\n${label}:\n${list.map(n => `* ${n.id} ${n.text}${n.askWho ? ` (ask ${n.askWho})` : ''} [${n.status === 'waiting' ? 'waiting for your decision' : n.status}${n.decidedBy ? ` by ${n.decidedBy}` : ''}]`).join('\n')}`
+    : '';
+};
 const merged = reg.proposals.filter(p => v.includes.includes(p.id));
 const remoteLink = {
   globalId: `proto-version:${key}:v${n}`,
@@ -73,6 +94,9 @@ const comment = [
   '',
   v.summary,
   merged.length ? `\nTaken in this version:\n${merged.map(p => `* ${p.id}: ${p.title}`).join('\n')}` : '',
+  notesBlock('assumed'),
+  notesBlock('added'),
+  notesBlock('open'),
   changes ? `\nWhat looks different from v${prev.version}, AC by AC:\n${changes.length ? changes.map(c => `* ${c}`).join('\n') : '* nothing visible'}` : '',
   '',
   v.status === 'Final'

@@ -73,7 +73,7 @@
     </p>
   }
 
-  <div class="ws-split">
+  <div class="ws-split" [class.is-wide]="wide()">
     <section class="ws-listpane" aria-label="Tickets">
       @if (ws.loading()) {
         <p class="ws-empty">Loading…</p>

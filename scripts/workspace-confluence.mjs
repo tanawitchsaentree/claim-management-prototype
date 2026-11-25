@@ -64,11 +64,15 @@ for (const [epic, list] of byEpic) {
   const started = builds.some(b => b.statusCategory !== 'new');
   const state = v ? status('Green', `Agreed v${v.version} ${v.status}`) : started ? status('Red', 'Dev started, design not agreed') : status('Yellow', 'No saved version');
   const open = data.proposals.filter(p => p.ticket === d.key && p.status === 'open').length;
+  const dn = data.repo[d.key]?.prototype?.designNotes ?? [];
+  const toDecide = dn.filter(n => n.kind !== 'added' && n.status === 'waiting');
+  const added = dn.filter(n => n.kind === 'added').length;
   rows.push(`<tr>
 <td><strong>${esc(issues.get(epic)?.title ?? epic)}</strong><br/>${epic.startsWith('(') ? '' : jiraMacro(epic)}</td>
 <td>${jiraMacro(d.key)}</td>
 <td>${v && v.published ? `<a href="${esc(SITE + v.path)}">v${v.version} ${esc(v.status)}</a>${v.decidedBy ? `<br/>agreed by ${esc(v.decidedBy)}` : ''}` : v ? `v${v.version} ${esc(v.status)} (not published)` : 'none'}</td>
 <td>${state}</td>
+<td>${toDecide.length ? `${toDecide.length} waiting: ${toDecide.map(n => esc(n.id)).join(', ')}` : '-'}${added ? `<br/>${added} added by design` : ''}</td>
 <td>${builds.length ? `${builds.filter(b => b.statusCategory === 'done').length} of ${builds.length} done` : 'no build tickets'}</td>
 <td>${open ? `${open} waiting` : '-'}</td>
 </tr>`);
@@ -86,7 +90,7 @@ const body = `
 </ul>
 <h2>${esc(pi)}: features with a prototype</h2>
 <table><tbody>
-<tr><th>Feature (epic)</th><th>Design ticket</th><th>Agreed version</th><th>State</th><th>Build</th><th>Proposals</th></tr>
+<tr><th>Feature (epic)</th><th>Design ticket</th><th>Agreed version</th><th>State</th><th>To decide</th><th>Build</th><th>Proposals</th></tr>
 ${rows.join('\n')}
 </tbody></table>`;
 
