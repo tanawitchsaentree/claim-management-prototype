@@ -1,0 +1,274 @@
+{
+  "_note": "Reviewed text for the generated doc pages. Everything else (description, properties, variants, anatomy) is read from the master at generation time. Order = order on the page.",
+  "pages": [
+    "📘 Cover",
+    "📖 Read me",
+    "🎨 Foundations",
+    "⚛️ Atoms",
+    "🧬 Molecules",
+    "🧩 Organisms",
+    "🖼 Templates",
+    "📄 Screens",
+    "🧪 Playground",
+    "🛠 Doc kit",
+    "🗄 Archive"
+  ],
+  "docs": [
+    {
+      "target": "CO/Status Badge",
+      "page": "⚛️ Atoms",
+      "level": "Atom",
+      "status": "Stable",
+      "wraps": "NDBX Badge",
+      "usage": [
+        {
+          "type": "Do",
+          "title": "Pick a meaning",
+          "body": "Choose Status (Open, Done, Risk 2/5). The variant decides the NDBX intent and label."
+        },
+        {
+          "type": "Don't",
+          "title": "Override the badge",
+          "body": "Never change the label or intent on a screen. Add a Status variant here instead."
+        },
+        {
+          "type": "Decision",
+          "title": "Risk score is a status",
+          "body": "Risk 1/5 to 5/5 are variants so the score colour follows one rule: 1-2 Positive, 3 Warning, 4-5 Critical."
+        }
+      ]
+    },
+    {
+      "target": "CO/Nav Item",
+      "page": "⚛️ Atoms",
+      "level": "Atom",
+      "status": "Stable",
+      "wraps": "NDBX Side Navigation Item",
+      "usage": [
+        {
+          "type": "Do",
+          "title": "Active page",
+          "body": "Set State=Active on the item of the current page; only one per menu."
+        },
+        {
+          "type": "Note",
+          "title": "Label and icon",
+          "body": "Both are overrides on the exposed NDBX item. Swap the glyph inside Icon Functional, not the Expand chevron."
+        },
+        {
+          "type": "Decision",
+          "title": "No white fill",
+          "body": "The NDBX item fill is cleared so the menu sits on Greyscale/025 like the product."
+        }
+      ]
+    },
+    {
+      "target": "CO/Field",
+      "page": "🧬 Molecules",
+      "level": "Molecule",
+      "status": "Stable",
+      "wraps": "NDBX Data Display, Link",
+      "usage": [
+        {
+          "type": "Do",
+          "title": "One value type per field",
+          "body": "Kind=Text for plain values, Link for ids that open a page, Status for anything with a CO/Status Badge."
+        },
+        {
+          "type": "Do",
+          "title": "Action under the value",
+          "body": "Turn Action on for Take claim or Start investigation; set the link text on the exposed NDBX Link."
+        },
+        {
+          "type": "Don't",
+          "title": "Build a field by hand",
+          "body": "A label plus a text layer drifts from the NDBX Data Display type scale. Use this field."
+        }
+      ]
+    },
+    {
+      "target": "CO/Card Header",
+      "page": "🧬 Molecules",
+      "level": "Molecule",
+      "status": "Stable",
+      "wraps": "NDBX Link, Icons",
+      "usage": [
+        {
+          "type": "Do",
+          "title": "Type follows the card",
+          "body": "Static for cards that never fold, Collapsed and Expanded for the accordion cards."
+        },
+        {
+          "type": "Note",
+          "title": "Title style",
+          "body": "Title is a text property on Claims/Card title (Allianz Neo Bold 20/28, Greyscale/500)."
+        }
+      ]
+    },
+    {
+      "target": "CO/Card",
+      "page": "🧩 Organisms",
+      "level": "Organism",
+      "status": "Stable",
+      "wraps": "NDBX Card (as Surface)",
+      "usage": [
+        {
+          "type": "Do",
+          "title": "Content through Body",
+          "body": "Swap Body to a CO/Body component. Collapsed cards show the Summary line instead."
+        },
+        {
+          "type": "Decision",
+          "title": "Surface underneath",
+          "body": "Properties inside the NDBX Card slot cannot be exposed, so the NDBX Card sits under our content as an absolute, stretched Surface. Its State, Error and Highlight stay exposed."
+        },
+        {
+          "type": "Don't",
+          "title": "Detach the card",
+          "body": "A detached card stops following the kit. Add a CO/Body or a property instead."
+        }
+      ]
+    },
+    {
+      "target": "CO/Body/General information",
+      "page": "🧩 Organisms",
+      "level": "Organism",
+      "status": "Stable",
+      "wraps": "CO/Field",
+      "usage": [
+        {
+          "type": "Note",
+          "title": "Five columns",
+          "body": "Fields are 185 wide with 16 gaps, five per row, matching the product grid."
+        }
+      ]
+    },
+    {
+      "target": "CO/Body/Text + Button",
+      "page": "🧩 Organisms",
+      "level": "Organism",
+      "status": "Stable",
+      "wraps": "NDBX Button",
+      "usage": [
+        {
+          "type": "Do",
+          "title": "Primary or Secondary",
+          "body": "Pick the button Type on the exposed NDBX Button; turn Button off for text-only cards."
+        }
+      ]
+    },
+    {
+      "target": "CO/Body/Task table",
+      "page": "🧩 Organisms",
+      "level": "Organism",
+      "status": "Beta",
+      "wraps": "NDBX Table (detached)",
+      "usage": [
+        {
+          "type": "Decision",
+          "title": "Detached on purpose",
+          "body": "The NDBX Table says to detach it to set columns. Every cell is still an NDBX cell instance."
+        }
+      ]
+    },
+    {
+      "target": "CO/App Shell",
+      "page": "🖼 Templates",
+      "level": "Template",
+      "status": "Stable",
+      "wraps": "NDBX Header Basic, Input, Avatar",
+      "usage": [
+        {
+          "type": "Do",
+          "title": "Content area",
+          "body": "Put a vertical Content frame at x 312, y 88, width 1040 and fill it with CO/Card instances."
+        },
+        {
+          "type": "Decision",
+          "title": "Header variant",
+          "body": "Actions=Icons keeps the navigation; Inline Search drops it, so search is an NDBX Input (Expert) on top."
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "name": "Claim overview",
+      "page": "📄 Screens",
+      "section": "Claim overview · annotated",
+      "frame": "Claim overview / CLM-2024-001",
+      "blockers": [
+        "Header (NDBX)",
+        "Search field",
+        "Avatar (NDBX)",
+        "Side menu"
+      ],
+      "expand": [
+        "Right rail",
+        "Content"
+      ],
+      "notes": [
+        {
+          "target": "Header (NDBX)",
+          "type": "Note",
+          "title": "CO/App Shell · Header",
+          "body": "NDBX Header Basic (Actions=Icons) with an NDBX Input as search. Exposed on the shell."
+        },
+        {
+          "target": "Side menu",
+          "type": "Note",
+          "title": "CO/App Shell · Side menu",
+          "body": "10 × CO/Nav Item. Claim overview is State=Active, Financial is Group=Yes."
+        },
+        {
+          "target": "Card / General information",
+          "type": "Note",
+          "title": "CO/Card · General information",
+          "body": "State=Expanded · Body=CO/Body/General information · Header Action link on (Edit claim details). Risk score uses Status=Risk 2/5."
+        },
+        {
+          "target": "Card / FNOL acknowledgement",
+          "type": "Note",
+          "title": "CO/Card · FNOL acknowledgement",
+          "body": "State=Expanded · Body=CO/Body/Text + Button · Button Type=Primary."
+        },
+        {
+          "target": "Card / Large loss Heads-Up",
+          "type": "Note",
+          "title": "CO/Card · Large loss Heads-Up",
+          "body": "State=Expanded · Body=CO/Body/Text + Button · Button Type=Secondary."
+        },
+        {
+          "target": "Card / Trade Sanctions",
+          "type": "Note",
+          "title": "CO/Card · Trade Sanctions",
+          "body": "State=Collapsed · Summary set. Not answered yet."
+        },
+        {
+          "target": "Card / Recovery potential",
+          "type": "Note",
+          "title": "CO/Card · Recovery potential",
+          "body": "State=Collapsed · Summary with the answer in bold."
+        },
+        {
+          "target": "Card / File restriction",
+          "type": "Note",
+          "title": "CO/Card · File restriction",
+          "body": "State=Collapsed · Summary: restriction, users with access, reason."
+        },
+        {
+          "target": "Card / All tasks done",
+          "type": "Note",
+          "title": "CO/Card · All tasks done",
+          "body": "State=Expanded · Header Type=Expanded, More menu on · Body=CO/Body/Task table."
+        },
+        {
+          "target": "Card / Recent activities",
+          "type": "Note",
+          "title": "CO/Card · Recent activities",
+          "body": "State=Collapsed · Show summary=false (empty list)."
+        }
+      ]
+    }
+  ]
+}
