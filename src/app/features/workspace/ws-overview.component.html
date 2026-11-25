@@ -14,13 +14,12 @@
       <button type="button" class="wo-tile" [class]="'wo-tile wo-tile--' + t.id" [disabled]="!counts()[t.id]" (click)="pickFilter.emit(t.id)">
         <span class="wo-num">{{ counts()[t.id] }}</span>
         <span class="wo-tile-label">{{ t.label }}</span>
-        <span class="wo-tile-hint">{{ t.hint }}</span>
-      </button>
+              </button>
     }
   </div>
 
   @if (startHere().length) {
-    <h3 class="wo-h3">Start here <span class="wo-h3-sub">in progress in Jira, prototype exists, nothing agreed</span></h3>
+    <h3 class="wo-h3">Start here <span class="wo-h3-sub">in progress, nothing agreed</span></h3>
     <ul class="wo-list">
       @for (n of startHere(); track n.key) {
         <li>
@@ -32,24 +31,23 @@
       }
     </ul>
   }
-  <h3 class="wo-h3">Three kinds of prototype link <span class="wo-h3-sub">read once</span></h3>
+  <h3 class="wo-h3">Prototype links</h3>
   <ol class="wo-links">
     <li class="wo-link">
       <span class="wo-link-tag">Working copy</span>
-      <p class="wo-link-what">The prototype as it is today. The design team works in it, so it <strong>changes every day</strong>. Use it to look around and comment. Never hand it to dev as the reference.</p>
+      <p class="wo-link-what"><strong>Changes every day.</strong> For looking and commenting, not for dev.</p>
       <a class="wo-link-go" href="./" target="_blank" rel="noopener">Open working copy ↗</a>
     </li>
     <li class="wo-link">
       <span class="wo-link-tag wo-link-tag--ideas">Ideas</span>
-      <p class="wo-link-what">Comments and new ideas being tried, <strong>not decided</strong>. A proposal that is taken goes into the next agreed version.</p>
+      <p class="wo-link-what"><strong>Not decided.</strong> Comments and ideas being tried.</p>
       <span class="wo-link-go wo-link-go--off">Set up, not published yet</span>
     </li>
     <li class="wo-link">
       <span class="wo-link-tag wo-link-tag--agreed">Agreed version</span>
-      <p class="wo-link-what">One frozen link per design ticket version (v1, v2, …). It <strong>never changes</strong>. This is what dev, QA and BA refer to. Find it on the design ticket.</p>
+      <p class="wo-link-what"><strong>Never changes.</strong> What dev, QA and BA refer to.</p>
       <span class="wo-link-go wo-link-go--off">{{ published() }} published</span>
     </li>
   </ol>
 
-  <p class="wo-tip">Pick a ticket on the left to see which version dev builds from.</p>
 </section>

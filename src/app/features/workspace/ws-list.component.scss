@@ -69,6 +69,13 @@
   line-height: 1.3;
 }
 
+.wl-card-key {
+  @include ws.code;
+  margin-left: var(--space-sm);
+  color: var(--ws-muted);
+  font-weight: 400;
+}
+
 .wl-card-sub,
 .wl-card-count {
   @include ws.meta;

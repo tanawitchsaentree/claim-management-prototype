@@ -14,8 +14,10 @@
     <button type="button" class="wl-card-head" (click)="toggle('collapsed', g.id)" [attr.aria-expanded]="!closed">
       <span class="wl-caret" [class.is-closed]="closed" aria-hidden="true">▾</span>
       <span class="wl-card-name">
-        <span class="wl-card-title" [title]="g.label">{{ g.epic ? ws.cleanTitle(g.label, null).text : g.label }}</span>
-        <span class="wl-card-sub">{{ isOther || !g.epic ? (g.sublabel ?? '') : 'Epic ' + g.epic.key }}</span>
+        <span class="wl-card-title" [title]="g.label">{{ g.epic ? ws.cleanTitle(g.label, null).text : g.label }} @if (g.epic) {<code class="wl-card-key">{{ g.epic.key }}</code>}</span>
+        @if (isOther) {
+          <span class="wl-card-sub">{{ g.sublabel }}</span>
+        }
       </span>
       @if (state) {
         <span class="wl-state" [class]="'wl-state wl-state--' + state.tone">{{ state.label }}</span>
@@ -26,7 +28,7 @@
 
     @if (!closed) {
       @if (ds.length) {
-        <p class="wl-section">Design <span>what everyone refers to</span></p>
+        <p class="wl-section">Design</p>
         @for (n of ds; track n.key) {
           @let t = ws.cleanTitle(n.title, epicTitle(g));
           @let pr = ws.progress(n.key);
@@ -38,10 +40,7 @@
               <span class="wl-meta">
                 <code>{{ n.key }}</code>
                 @if (pr) {
-                  <span>{{ pr.done }} of {{ pr.total }} ACs built</span>
-                  @if (pr.differ) {
-                    <span>{{ pr.differ }} differ from AC</span>
-                  }
+                  <span>{{ pr.done }}/{{ pr.total }} ACs</span>
                 } @else {
                   <span>Figma only</span>
                 }
@@ -55,8 +54,6 @@
             </span>
             @if (v) {
               <span class="wl-vpill" [class]="'wl-vpill wl-vpill--' + v.status.toLowerCase()">v{{ v.version }} {{ v.status }}</span>
-            } @else if (pr) {
-              <span class="wl-vnone">no version</span>
             }
           </div>
         }
@@ -67,7 +64,7 @@
           @let t = ws.cleanTitle(n.title, epicTitle(g));
           <div class="wl-row wl-row--build" [class.is-on]="selected() === n.key">
             <button type="button" class="wl-hit" (click)="selectKey.emit(n.key)" [attr.aria-current]="selected() === n.key" [attr.aria-label]="n.key + ' ' + n.title"></button>
-            <span class="wl-dot" [class]="'wl-dot wl-dot--' + jiraTone(n.issue)" aria-hidden="true"></span>
+            <span class="wl-dot" [class]="'wl-dot wl-dot--' + jiraTone(n.issue)" [title]="n.issue?.status ?? ''" role="img" [attr.aria-label]="n.issue?.status ?? ''"></span>
             <span class="wl-main">
               <span class="wl-title" [title]="n.title">
                 @for (tag of t.tags; track tag) {
@@ -77,7 +74,6 @@
               </span>
             </span>
             <code class="wl-key">{{ n.key }}</code>
-            <span class="wl-jira">{{ n.issue?.status ?? '' }}</span>
           </div>
         }
       }

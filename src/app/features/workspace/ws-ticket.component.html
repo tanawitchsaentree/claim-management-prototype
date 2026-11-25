@@ -5,7 +5,7 @@
   <div class="wt-top">
     <nav class="wt-crumbs" aria-label="Where this ticket sits">
       @if (epic(); as e) {
-        <button type="button" class="wt-crumb" (click)="selectKey.emit(e.key)">{{ e.title }}</button>
+        <button type="button" class="wt-crumb" (click)="selectKey.emit(e.key)">{{ ws.cleanTitle(e.title, null).text }}</button>
         <span aria-hidden="true">/</span>
       }
       @if (parent(); as par) {
@@ -22,7 +22,7 @@
     @if (i) {
       <span>{{ i.type }}</span>
       <span class="wt-status">{{ i.status }}</span>
-      <span>{{ i.assignee ?? 'Unassigned' }}</span>
+      <span>{{ person(i.assignee) }}</span>
       @if (sprint(); as s) {
         <span>{{ s.name }}</span>
       }
@@ -35,7 +35,6 @@
   <!-- The answer a BA comes for. Design ticket: which version dev builds
        from. Build ticket: which agreed design it follows. -->
   @if (role() === 'design') {
-    <p class="wt-role wt-role--design">Design ticket · the prototype for this feature lives here</p>
     @if (current(); as v) {
       <section class="wt-answer wt-answer--ok" aria-label="Agreed version">
         <p class="wt-answer-label">Dev builds from</p>
@@ -66,7 +65,7 @@
         <div class="wt-answer-row">
           <div>
             <p class="wt-answer-big">No agreed version yet</p>
-            <p class="wt-answer-text">Only the working copy exists, and it changes every day. Freeze a version before dev starts, so everyone points at the same thing.</p>
+            <p class="wt-answer-text">Freeze one before dev starts.</p>
           </div>
           <div class="wt-answer-actions">
             <button type="button" class="ws-btn ws-btn--danger" (click)="copy(requestFreeze(), 'Request')">Copy freeze request</button>
@@ -77,17 +76,16 @@
       <section class="wt-answer" aria-label="Figma only">
         <p class="wt-answer-label">Dev builds from</p>
         <p class="wt-answer-big wt-answer-big--muted">The Figma file</p>
-        <p class="wt-answer-text">This design ticket has no prototype, so there is nothing to freeze here. Refer to the Figma link in the Jira ticket.</p>
+        <p class="wt-answer-text">No prototype. Use the Figma link in Jira.</p>
       </section>
     }
     @if (p) {
       <div class="wt-mainlink">
-        <span><strong>Working copy</strong> · the prototype as it is today, changes daily, not a reference for dev{{ r?.lastChange ? ' · last change ' + (r!.lastChange | date: 'dd-MM-yyyy') : '' }}</span>
-        <a class="wt-textlink" [routerLink]="'/dashboard'" [queryParams]="{ pt: key() }" target="_blank">Open working copy ↗</a>
+        <span><strong>Working copy</strong> · changes daily{{ r?.lastChange ? ' · last change ' + (r!.lastChange | date: 'dd-MM-yyyy') : '' }}</span>
+        <a class="wt-textlink" [routerLink]="'/dashboard'" [queryParams]="{ pt: key() }" target="_blank">Open ↗</a>
       </div>
     }
   } @else {
-    <p class="wt-role">Build ticket · dev builds this, it has no prototype of its own</p>
     @if (follows(); as d) {
       @if (d.version) {
         <section class="wt-answer wt-answer--ok" aria-label="Design it follows">
@@ -95,7 +93,7 @@
           <div class="wt-answer-row">
             <div>
               <p class="wt-answer-big">{{ d.key }} · v{{ d.version.version }} {{ d.version.status }}</p>
-              <p class="wt-answer-text">{{ d.title }}</p>
+              <p class="wt-answer-text">{{ ws.cleanTitle(d.title, null).text }}</p>
             </div>
             <div class="wt-answer-actions">
               @if (d.version.published) {
@@ -111,7 +109,7 @@
           <div class="wt-answer-row">
             <div>
               <p class="wt-answer-big">{{ d.key }} has no agreed version</p>
-              <p class="wt-answer-text">{{ d.title }}. Until a version is frozen, dev can only look at the working copy, which keeps changing.</p>
+              <p class="wt-answer-text">{{ ws.cleanTitle(d.title, null).text }}</p>
             </div>
             <div class="wt-answer-actions">
               <button type="button" class="ws-btn" (click)="selectKey.emit(d.key)">Go to design ticket</button>
@@ -123,7 +121,7 @@
         <section class="wt-answer" aria-label="Design in Figma">
           <p class="wt-answer-label">Follows the design</p>
           <p class="wt-answer-big wt-answer-big--muted">{{ d.key }} (Figma only)</p>
-          <p class="wt-answer-text">{{ d.title }}. No prototype for this feature: refer to Figma.</p>
+          <p class="wt-answer-text">{{ ws.cleanTitle(d.title, null).text }}</p>
           <button type="button" class="ws-btn wt-answer-inline" (click)="selectKey.emit(d.key)">Go to design ticket</button>
         </section>
       }
@@ -131,7 +129,7 @@
       <section class="wt-answer" aria-label="No design">
         <p class="wt-answer-label">Follows the design</p>
         <p class="wt-answer-big wt-answer-big--muted">No design ticket in this epic</p>
-        <p class="wt-answer-text">Built from the Jira and Confluence description only. Nothing in the prototype to refer to.</p>
+        <p class="wt-answer-text">Built from the Jira description only.</p>
       </section>
     }
   }

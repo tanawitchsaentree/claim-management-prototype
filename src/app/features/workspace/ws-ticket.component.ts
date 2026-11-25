@@ -84,6 +84,14 @@ export class WsTicketComponent {
   readonly jiraUrl = jiraUrl;
   readonly versionUrl = versionUrl;
 
+  /** "Saentree, Tanawitch (Allianz Technology ...)" -> "Tanawitch Saentree". */
+  person(name: string | null): string {
+    if (!name) return 'Unassigned';
+    const base = name.replace(/\s*\(.*$/, '').trim();
+    const [last, first] = base.split(',').map(x => x.trim());
+    return first ? `${first} ${last}` : base;
+  }
+
   setTab(tab: Tab): void {
     this.tabPick.set({ key: this.key(), tab });
   }
