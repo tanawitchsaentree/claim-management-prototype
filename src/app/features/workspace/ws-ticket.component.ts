@@ -7,9 +7,10 @@ import { WsVersionsComponent } from './ws-versions.component';
 import { WsCompareComponent } from './ws-compare.component';
 import { WsAnswerComponent } from './ws-answer.component';
 import { WsNotesComponent } from './ws-notes.component';
+import { WsBoardComponent } from './ws-board.component';
 import { jiraUrl } from './ws-links';
 
-type Tab = 'versions' | 'notes' | 'compare' | 'acs' | 'subs' | 'history';
+type Tab = 'versions' | 'notes' | 'options' | 'compare' | 'acs' | 'subs' | 'history';
 const AC_LABEL = { done: 'Built', partial: 'Partly built', todo: 'Not built' } as const;
 
 /**
@@ -22,7 +23,7 @@ const AC_LABEL = { done: 'Built', partial: 'Partly built', todo: 'Not built' } a
   selector: 'app-ws-ticket',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [DatePipe, RouterLink, WsVersionsComponent, WsCompareComponent, WsAnswerComponent, WsNotesComponent],
+  imports: [DatePipe, RouterLink, WsVersionsComponent, WsCompareComponent, WsAnswerComponent, WsNotesComponent, WsBoardComponent],
   templateUrl: './ws-ticket.component.html',
   styleUrl: './ws-ticket.component.scss'
 })
@@ -61,6 +62,7 @@ export class WsTicketComponent {
     // same count as the answer box: assumed + open notes nobody decided yet
     if (this.proto()) t.push({ id: 'notes', label: 'Notes', count: String(notes.filter(n => n.kind !== 'added' && n.status === 'waiting').length) + ' to decide' });
     const shotSets = Object.keys(this.repo()?.shots ?? {}).length;
+    if (shotSets > 1) t.push({ id: 'options', label: 'Options', count: String(shotSets) });
     if (shotSets) t.push({ id: 'compare', label: 'Compare', count: String(shotSets) });
     const pr = this.progress();
     if (pr) t.push({ id: 'acs', label: 'ACs', count: `${pr.done}/${pr.total}` });

@@ -1,0 +1,52 @@
+@if (columns().length < 2) {
+  <p class="wb-empty">One picture set so far. Options show up here once a ticket has ideas or more than one version.</p>
+} @else {
+  <!-- audit-exempt: only drawn with 2+ picture sets; every set has a row per photographed AC, the 1-set case shows the empty message above -->
+  <div class="wb-scroll" tabindex="0" aria-label="Options side by side">
+    <table class="wb">
+      <thead>
+        <tr>
+          <th class="wb-ac" scope="col">AC</th>
+          @for (c of columns(); track c.set; let first = $first) {
+            <th scope="col" class="wb-col" [class]="'wb-col wb-col--' + c.tone" [class.is-base]="first">
+              <span class="wb-col-title">{{ c.title }}{{ first ? ' · baseline' : '' }}</span>
+              @if (c.status) {
+                <span class="wb-col-status">{{ c.status }}</span>
+              }
+              <span class="wb-col-sub" [title]="c.sub">{{ c.sub }}</span>
+              @if (c.basedOn) {
+                <span class="wb-col-based">built on {{ c.basedOn }}</span>
+              }
+              @if (c.notes) {
+                <span class="wb-col-notes" [class.has-wait]="c.notes.waiting">
+                  {{ c.notes.assumed }} assumed · {{ c.notes.added }} added · {{ c.notes.open }} open
+                </span>
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of rows(); track r.ac) {
+          <tr>
+            <th scope="row" class="wb-ac">
+              <code>{{ r.ac }}</code>
+              <span class="wb-see" [title]="r.see">{{ r.see }}</span>
+            </th>
+            @for (cell of r.cells; track $index) {
+              <td class="wb-cell" [class.is-same]="cell.same" [class.is-flag]="cell.shot?.flagged">
+                @if (cell.url) {
+                  <a [href]="cell.url" target="_blank" rel="noopener"><img [src]="cell.url" [alt]="r.ac" loading="lazy" /></a>
+                  <span class="wb-cell-note">{{ $index === 0 ? '' : cell.shot?.flagged ? "can't tell" : cell.same ? 'same' : 'changed' }}</span>
+                } @else {
+                  <span class="wb-none">not in this option</span>
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="wb-tip">Faded = looks the same as the baseline. Click a picture to open it full size; use Compare for two options in detail.</p>
+}
