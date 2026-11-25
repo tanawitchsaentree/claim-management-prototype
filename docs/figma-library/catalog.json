@@ -6,6 +6,8 @@
   "NDBX colours are paint STYLES (e.g. Primary/Action/500): apply with fillStyleId. A1 tokens are VARIABLES.",
   "Button has no TEXT property: set the label on the nested text node (load its font first).",
   "Icons: instance from NDBX 🌎 Icons by name; never redraw.",
+  "Icons: place the NDBX 🌎 Icons instance from catalog.icons (prototype name -> library icon); 24px functional, 40px illustrative.",
+  "A1: use componentsA1. ⚛️ partials only inside their parent, 📦 patterns may be detached, never 🚧 WIP / 🔭 PREVIEW / ⛔️ DEPRECATED.",
   "Prefer a 📘 Blueprint (blueprints below) over assembling by hand; never use 🛑 vN frames (deprecated).",
   "Card: do not detach. Build the card body as a local auto-layout component and swap it into the Card's nested 'Content' instance (Card set 203473c8..., child INSTANCE:Content).",
   "Date Field, Dropdown, Input, Phone Input, Timefield, License Plate: Retail form fields are no longer recommended; use the Expert (👔) expression.",
@@ -2401,6 +2403,2724 @@
    }
   ]
  },
+ "componentsA1": {
+  "nxButton": [
+   {
+    "name": "Contained Button",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "ad79c4eec46da78308a37b9126a35a16b9abf0d0",
+    "variants": 768,
+    "props": {
+     "Label#6411:0": "TEXT=Button",
+     "Focus#6768:0": "BOOLEAN=false",
+     "↪️ Icon#7018:0": "INSTANCE_SWAP",
+     "Indicator#10668:2": "BOOLEAN=false",
+     "Elevated#34575:49": "BOOLEAN=false",
+     "Prominence": [
+      "Primary",
+      "Secondary",
+      "Tertiary"
+     ],
+     "Type": [
+      "Accent Attention",
+      "Critical",
+      "Default",
+      "On-Accent Attention"
+     ],
+     "Size": [
+      "S",
+      "M"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled"
+     ],
+     "Icon": [
+      "None",
+      "Before",
+      "After",
+      "Only"
+     ]
+    },
+    "texts": [
+     "Label: Button"
+    ]
+   }
+  ],
+  "nxIconButton": [
+   {
+    "name": "Contained Button",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "ad79c4eec46da78308a37b9126a35a16b9abf0d0",
+    "variants": 768,
+    "props": {
+     "Label#6411:0": "TEXT=Button",
+     "Focus#6768:0": "BOOLEAN=false",
+     "↪️ Icon#7018:0": "INSTANCE_SWAP",
+     "Indicator#10668:2": "BOOLEAN=false",
+     "Elevated#34575:49": "BOOLEAN=false",
+     "Prominence": [
+      "Primary",
+      "Secondary",
+      "Tertiary"
+     ],
+     "Type": [
+      "Accent Attention",
+      "Critical",
+      "Default",
+      "On-Accent Attention"
+     ],
+     "Size": [
+      "S",
+      "M"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled"
+     ],
+     "Icon": [
+      "None",
+      "Before",
+      "After",
+      "Only"
+     ]
+    },
+    "texts": [
+     "Label: Button"
+    ]
+   }
+  ],
+  "nxPlainButton": [
+   {
+    "name": "Plain Button",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "0e325c0cd17042e941c7103bfee225ad4aac2bb4",
+    "variants": 256,
+    "props": {
+     "Label#9260:0": "TEXT=Button",
+     "↪️ Icon#9260:2": "INSTANCE_SWAP",
+     "Focus#9260:3": "BOOLEAN=false",
+     "Indicator#10685:0": "BOOLEAN=false",
+     "Prominence": [
+      "Primary",
+      "Secondary"
+     ],
+     "Type": [
+      "Critical",
+      "Default",
+      "On-Accent Attention",
+      "On-Brand"
+     ],
+     "Size": [
+      "S",
+      "M"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ],
+     "Icon": [
+      "None",
+      "Before",
+      "After",
+      "Only"
+     ]
+    },
+    "texts": [
+     "Label: Button"
+    ]
+   }
+  ],
+  "nx-signal-button": [
+   {
+    "name": "Signal Button",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "169eb6fc2288037f273e0dfacf7a7925d426940c",
+    "variants": 32,
+    "props": {
+     "Focus#34046:0": "BOOLEAN=false",
+     "Size": [
+      "M",
+      "S"
+     ],
+     "Type": [
+      "Positive",
+      "Warning",
+      "Critical",
+      "Info"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled"
+     ]
+    },
+    "texts": []
+   }
+  ],
+  "nx-toggle-button": [
+   {
+    "name": "Toggle Button",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "5bb557986b6f80b2058143462ab5a560b7264370",
+    "variants": 16,
+    "props": {
+     "Label#7615:51": "TEXT=Yes",
+     "Focus#7615:85": "BOOLEAN=false",
+     "Selected": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled",
+      "Read-Only",
+      "Critical Resting",
+      "Critical Hover",
+      "Critical Active"
+     ]
+    },
+    "texts": [
+     "Label: Yes"
+    ]
+   }
+  ],
+  "nx-toggle-button-group": [
+   {
+    "name": "Toggle Button Group Pattern 📦",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component",
+    "key": "8d1fce774f143dd5f7789eecf5e1ec0081095453",
+    "variants": 1,
+    "props": {
+     "Hint#7866:71": "BOOLEAN=false",
+     "Label#9362:48": "BOOLEAN=true",
+     "Option 3#14100:1": "BOOLEAN=false",
+     "Option 4#14100:3": "BOOLEAN=false",
+     "Option 5#14100:5": "BOOLEAN=false",
+     "Message#14100:7": "BOOLEAN=false"
+    },
+    "texts": [
+     "Label: Label",
+     "Label: Yes",
+     "Label: No"
+    ]
+   },
+   {
+    "name": "Segmented Toggle Button",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "8a35db95dba1a59142620674f0c29b2188813e07",
+    "variants": 8,
+    "props": {
+     "Option 3#3059:42": "BOOLEAN=true",
+     "Option 4#3059:45": "BOOLEAN=true",
+     "Option 5#3059:48": "BOOLEAN=true",
+     "State": [
+      "Resting",
+      "Disabled",
+      "Read-Only",
+      "Critical Resting"
+     ],
+     "Size": [
+      "S",
+      "M"
+     ]
+    },
+    "texts": [
+     "Label: Toggle"
+    ]
+   }
+  ],
+  "nx-formfield": [
+   {
+    "name": "Text Input",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "b45e213c1c1eb17f190bf9972f6432a934549660",
+    "variants": 60,
+    "props": {
+     "Postfix#7132:362": "BOOLEAN=false",
+     "↪️ Input#7132:724": "TEXT=Input",
+     "Hint#7133:1448": "BOOLEAN=false",
+     "Filled#7133:1810": "BOOLEAN=false",
+     "Prefix#7133:2899": "BOOLEAN=false",
+     "↪️ Prefix#7140:9": "TEXT=$",
+     "↪️ Postfix#7140:15": "TEXT=%",
+     "Action#7140:21": "BOOLEAN=false",
+     "Label#7711:0": "BOOLEAN=true",
+     "Placeholder#12493:0": "BOOLEAN=false",
+     "↪️ Placeholder#18844:52": "TEXT=Placeholder",
+     "Flyout#27619:15": "BOOLEAN=false",
+     "↪️ Flyout#27620:0": "INSTANCE_SWAP",
+     "Phone Prefix#28081:25": "BOOLEAN=false",
+     "Icon#28327:0": "BOOLEAN=false",
+     "Message#32742:154": "BOOLEAN=true",
+     "State": [
+      "Resting",
+      "Focus",
+      "Disabled",
+      "Read-Only",
+      "Critical Resting",
+      "Critical Focus",
+      "Warning Resting",
+      "Warning Focus",
+      "Positive Resting",
+      "Positive Focus",
+      "Info Resting",
+      "Info Focus"
+     ],
+     "Size": [
+      "M",
+      "S"
+     ],
+     "Content Size": [
+      "M",
+      "S"
+     ],
+     "Inline": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: Label"
+    ]
+   }
+  ],
+  "nxInput": [
+   {
+    "name": "Text Input",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "b45e213c1c1eb17f190bf9972f6432a934549660",
+    "variants": 60,
+    "props": {
+     "Postfix#7132:362": "BOOLEAN=false",
+     "↪️ Input#7132:724": "TEXT=Input",
+     "Hint#7133:1448": "BOOLEAN=false",
+     "Filled#7133:1810": "BOOLEAN=false",
+     "Prefix#7133:2899": "BOOLEAN=false",
+     "↪️ Prefix#7140:9": "TEXT=$",
+     "↪️ Postfix#7140:15": "TEXT=%",
+     "Action#7140:21": "BOOLEAN=false",
+     "Label#7711:0": "BOOLEAN=true",
+     "Placeholder#12493:0": "BOOLEAN=false",
+     "↪️ Placeholder#18844:52": "TEXT=Placeholder",
+     "Flyout#27619:15": "BOOLEAN=false",
+     "↪️ Flyout#27620:0": "INSTANCE_SWAP",
+     "Phone Prefix#28081:25": "BOOLEAN=false",
+     "Icon#28327:0": "BOOLEAN=false",
+     "Message#32742:154": "BOOLEAN=true",
+     "State": [
+      "Resting",
+      "Focus",
+      "Disabled",
+      "Read-Only",
+      "Critical Resting",
+      "Critical Focus",
+      "Warning Resting",
+      "Warning Focus",
+      "Positive Resting",
+      "Positive Focus",
+      "Info Resting",
+      "Info Focus"
+     ],
+     "Size": [
+      "M",
+      "S"
+     ],
+     "Content Size": [
+      "M",
+      "S"
+     ],
+     "Inline": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: Label"
+    ]
+   }
+  ],
+  "nx-error": [
+   {
+    "name": "Text Input Combined Message Pattern 📦",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component",
+    "key": "69e7434af8acfaf5dbfbe923b066c7bfc3768138",
+    "variants": 1,
+    "props": {
+     "Message#32742:214": "BOOLEAN=false"
+    },
+    "texts": [
+     "Label: Zipcode",
+     "Label: Town"
+    ]
+   }
+  ],
+  "nxFormfieldError": [
+   {
+    "name": "Text Input Combined Message Pattern 📦",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component",
+    "key": "69e7434af8acfaf5dbfbe923b066c7bfc3768138",
+    "variants": 1,
+    "props": {
+     "Message#32742:214": "BOOLEAN=false"
+    },
+    "texts": [
+     "Label: Zipcode",
+     "Label: Town"
+    ]
+   }
+  ],
+  "nx-hint": [
+   {
+    "name": "Hint",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "d59c9ffbf832beb6903be41777f8b2af3c873cd2",
+    "variants": 4,
+    "props": {
+     "Text#8669:10": "TEXT=This is a hint",
+     "State": [
+      "Resting",
+      "Disabled"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: This is a hint"
+    ]
+   }
+  ],
+  "nxLabel": [
+   {
+    "name": "Label",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "c500e14419690accfd7d580a585d2ada54d4da6b",
+    "variants": 4,
+    "props": {
+     "Text#8669:10": "TEXT=Label",
+     "Optional#9985:21": "BOOLEAN=false",
+     "↪️ Optional#9985:24": "TEXT=(optional)",
+     "Info#9985:27": "BOOLEAN=false",
+     "State": [
+      "Resting",
+      "Disabled"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: Label"
+    ]
+   }
+  ],
+  "nx-dropdown": [
+   {
+    "name": "Dropdown",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "03e24b49f2631eda8e5ab79676b8cb8bc9c44801",
+    "variants": 17,
+    "props": {
+     "↪️ Input#7132:724": "TEXT=Selected Option",
+     "Hint#7133:1448": "BOOLEAN=false",
+     "Filled#7133:1810": "BOOLEAN=false",
+     "Focus#7208:0": "BOOLEAN=false",
+     "↪️ Overflow#7752:48": "BOOLEAN=false",
+     "Opened#9298:30": "BOOLEAN=false",
+     "Label#18844:78": "BOOLEAN=true",
+     "↪️ Flyout#22362:0": "INSTANCE_SWAP",
+     "Placeholder#27250:0": "BOOLEAN=false",
+     "↪️ Placeholder#28123:9": "TEXT=Placeholder",
+     "Message#32742:196": "BOOLEAN=true",
+     "State": [
+      "Resting",
+      "Disabled",
+      "Read-Only",
+      "Critical Resting",
+      "Warning Resting",
+      "Positive Resting",
+      "Info Resting"
+     ],
+     "Size": [
+      "M",
+      "S"
+     ],
+     "Inline": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: Label"
+    ]
+   }
+  ],
+  "nx-dropdown-item": [
+   {
+    "name": "Dropdown Single Select Item ⚛️",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "9c58fc8a55cb72c1f841673c00a388cbfac19d83",
+    "variants": 8,
+    "props": {
+     "Label#7705:0": "TEXT=Option",
+     "Focus#7705:7": "BOOLEAN=false",
+     "Selected": [
+      "True",
+      "False"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled"
+     ]
+    },
+    "texts": [
+     "Label: Option"
+    ]
+   }
+  ],
+  "nx-multi-select": [
+   {
+    "name": "Dropdown",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "03e24b49f2631eda8e5ab79676b8cb8bc9c44801",
+    "variants": 17,
+    "props": {
+     "↪️ Input#7132:724": "TEXT=Selected Option",
+     "Hint#7133:1448": "BOOLEAN=false",
+     "Filled#7133:1810": "BOOLEAN=false",
+     "Focus#7208:0": "BOOLEAN=false",
+     "↪️ Overflow#7752:48": "BOOLEAN=false",
+     "Opened#9298:30": "BOOLEAN=false",
+     "Label#18844:78": "BOOLEAN=true",
+     "↪️ Flyout#22362:0": "INSTANCE_SWAP",
+     "Placeholder#27250:0": "BOOLEAN=false",
+     "↪️ Placeholder#28123:9": "TEXT=Placeholder",
+     "Message#32742:196": "BOOLEAN=true",
+     "State": [
+      "Resting",
+      "Disabled",
+      "Read-Only",
+      "Critical Resting",
+      "Warning Resting",
+      "Positive Resting",
+      "Info Resting"
+     ],
+     "Size": [
+      "M",
+      "S"
+     ],
+     "Inline": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: Label"
+    ]
+   }
+  ],
+  "nxDatefield": [
+   {
+    "name": "Date Input",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "a60e34d0dd7fa3ad3076ccb8920c8d1cf1206b25",
+    "variants": 4,
+    "props": {
+     "Filled": [
+      "Empty",
+      "Start Filled",
+      "End Filled",
+      "All Filled"
+     ]
+    },
+    "texts": [
+     "Label: Label",
+     "Placeholder: MM/DD/YYYY"
+    ]
+   }
+  ],
+  "nx-datepicker": [
+   {
+    "name": "Date Picker",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "aa33e402c34565686694c101b87cace32188acbc",
+    "variants": 3,
+    "props": {
+     "Footer#27610:12": "BOOLEAN=false",
+     "Selection": [
+      "Day",
+      "Month",
+      "Year"
+     ]
+    },
+    "texts": [
+     "Label: 2025",
+     "Label: Choose month and year"
+    ]
+   }
+  ],
+  "nx-timefield": [
+   {
+    "name": "Time Input Pattern 📦",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "c3aa9d74871220c1bfa3bb31b2cb8153f54e3aef",
+    "variants": 8,
+    "props": {
+     "AM PM Control#28121:1": "BOOLEAN=false",
+     "State": [
+      "Empty",
+      "Start Filled",
+      "End Filled",
+      "All Filled"
+     ],
+     "Size": [
+      "M",
+      "S"
+     ]
+    },
+    "texts": [
+     "Label: Time",
+     "Value: hh : mm"
+    ]
+   }
+  ],
+  "nx-checkbox": [
+   {
+    "name": "Checkbox",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "b715f32eca4c90b8d2b5a1fddfd051a12c846ec7",
+    "variants": 48,
+    "props": {
+     "Focus#7703:71": "BOOLEAN=false",
+     "↪️ Label#7703:102": "TEXT=Checkbox",
+     "Hint#34575:0": "BOOLEAN=false",
+     "Checked": [
+      "False",
+      "True"
+     ],
+     "Indeterminate": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled",
+      "Read-Only",
+      "Critical Resting",
+      "Critical Hover",
+      "Critical Active"
+     ],
+     "Label": [
+      "True",
+      "False"
+     ]
+    },
+    "texts": [
+     "Label: Checkbox"
+    ]
+   }
+  ],
+  "nx-radio": [
+   {
+    "name": "Radio Button",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "b123ef7c464521bdfd396bb787bf2bf607cf8134",
+    "variants": 96,
+    "props": {
+     "↪️ Label#6468:0": "TEXT=Radio Button",
+     "Focus#6469:0": "BOOLEAN=false",
+     "Hint#7544:21": "BOOLEAN=false",
+     "Selected": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled",
+      "Read-Only"
+     ],
+     "Color-Scheme": [
+      "Default",
+      "Critical",
+      "On-Accent Attention",
+      "On-Brand Static",
+      "On-Selection",
+      "On-Selection Critical"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ],
+     "Label": [
+      "True",
+      "False"
+     ]
+    },
+    "texts": [
+     "Label: Radio Button"
+    ]
+   }
+  ],
+  "nx-radio-group": [
+   {
+    "name": "Radio Button Group Pattern 📦",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "21c04121411f0ec890f6e7265e06cd5ccf078bdf",
+    "variants": 2,
+    "props": {
+     "Option 3#6998:12": "BOOLEAN=false",
+     "Option 4#6998:8": "BOOLEAN=false",
+     "Option 5#6998:11": "BOOLEAN=false",
+     "Option 6#6998:9": "BOOLEAN=false",
+     "Option 7#6998:10": "BOOLEAN=false",
+     "Hint#7866:80": "BOOLEAN=false",
+     "Message#10175:0": "BOOLEAN=false",
+     "Label#10175:1": "BOOLEAN=true",
+     "Layout": [
+      "Row",
+      "Column"
+     ]
+    },
+    "texts": [
+     "Label: Label",
+     "Label: Radio Button"
+    ]
+   }
+  ],
+  "nx-switcher": [
+   {
+    "name": "Switch",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "0df111c4e63f0a068d8bbc78a8b993469d7838e1",
+    "variants": 48,
+    "props": {
+     "↪️ Label#7753:100": "TEXT=Switch",
+     "Focus#7883:0": "BOOLEAN=false",
+     "Hint#13209:17": "BOOLEAN=false",
+     "Selected": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled",
+      "Read-Only",
+      "Critical Resting",
+      "Critical Hover",
+      "Critical Active"
+     ],
+     "Label": [
+      "After",
+      "None",
+      "Before"
+     ]
+    },
+    "texts": [
+     "Label: Switch"
+    ]
+   }
+  ],
+  "nx-radio-toggle": [
+   {
+    "name": "Segmented Toggle Button",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "8a35db95dba1a59142620674f0c29b2188813e07",
+    "variants": 8,
+    "props": {
+     "Option 3#3059:42": "BOOLEAN=true",
+     "Option 4#3059:45": "BOOLEAN=true",
+     "Option 5#3059:48": "BOOLEAN=true",
+     "State": [
+      "Resting",
+      "Disabled",
+      "Read-Only",
+      "Critical Resting"
+     ],
+     "Size": [
+      "S",
+      "M"
+     ]
+    },
+    "texts": [
+     "Label: Toggle"
+    ]
+   }
+  ],
+  "nx-radio-toggle-button": [
+   {
+    "name": "Segmented Toggle Button",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "8a35db95dba1a59142620674f0c29b2188813e07",
+    "variants": 8,
+    "props": {
+     "Option 3#3059:42": "BOOLEAN=true",
+     "Option 4#3059:45": "BOOLEAN=true",
+     "Option 5#3059:48": "BOOLEAN=true",
+     "State": [
+      "Resting",
+      "Disabled",
+      "Read-Only",
+      "Critical Resting"
+     ],
+     "Size": [
+      "S",
+      "M"
+     ]
+    },
+    "texts": [
+     "Label: Toggle"
+    ]
+   }
+  ],
+  "nxTable": [
+   {
+    "name": "Table",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "5d27c45746d68da2e30ddfe4fc057d9df9dfb509",
+    "variants": 2,
+    "props": {
+     "Footer#28126:4": "BOOLEAN=false",
+     "Overflow Start#28126:7": "BOOLEAN=false",
+     "Overflow End#28126:10": "BOOLEAN=false",
+     "Condensed": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Header",
+     "Text: Text"
+    ]
+   }
+  ],
+  "nxCell": [
+   {
+    "name": "Table Body Cell ⚛️",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "999a72bbd801596882fc1b59cd2cc5f0c1eece0d",
+    "variants": 120,
+    "props": {
+     "Text#28123:27": "TEXT=Text",
+     "Type": [
+      "Text",
+      "Link",
+      "Badge",
+      "Action",
+      "Input",
+      "Slot",
+      "Selectable",
+      "Checkable",
+      "Expandable",
+      "Expanded"
+     ],
+     "State": [
+      "Resting",
+      "Hover"
+     ],
+     "Zebra": [
+      "False",
+      "True"
+     ],
+     "Selected": [
+      "False",
+      "True"
+     ],
+     "Condensed": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Text"
+    ]
+   }
+  ],
+  "nxHeaderCell": [
+   {
+    "name": "Table Header Cell ⚛️",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "af5c5a4706a4ec409117256ad48c3d14da71d559",
+    "variants": 16,
+    "props": {
+     "Text#28123:0": "TEXT=Header",
+     "Type": [
+      "Default",
+      "Sortable",
+      "Sort Up",
+      "Sort Down",
+      "Checkable",
+      "Expandable",
+      "Expandable Expanded",
+      "Empty"
+     ],
+     "Condensed": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Header"
+    ]
+   }
+  ],
+  "nxSortHeaderCell": [
+   {
+    "name": "Table Sortable Pattern 📦",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component",
+    "key": "fb620a2ecc1b1d8e4f4a7d962aa6d0b942d314ae",
+    "variants": 1,
+    "props": {},
+    "texts": [
+     "Text: Header",
+     "Text: Text"
+    ]
+   }
+  ],
+  "nx-pagination": [
+   {
+    "name": "Pagination Grouped",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "8a8ac2de9d68614e5b78966fa4fbaa132bbf8963",
+    "variants": 12,
+    "props": {
+     "First Last Controls#22284:16": "BOOLEAN=false",
+     "Type": [
+      "Label",
+      "Navigation"
+     ],
+     "Distribute Content": [
+      "False",
+      "True"
+     ],
+     "Control Position": [
+      "Start",
+      "End",
+      "Start and End"
+     ]
+    },
+    "texts": [
+     "Current: 1",
+     "Suffix: of 20"
+    ]
+   },
+   {
+    "name": "Pagination Controls",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component",
+    "key": "499977182c4f48b183ec283c5732a64b1cc24eac",
+    "variants": 1,
+    "props": {
+     "First Last#22284:17": "BOOLEAN=false"
+    },
+    "texts": []
+   }
+  ],
+  "nx-message": [
+   {
+    "name": "Contained Message",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "bbc0dafb94599d1116b7d8f94477273bbd0f6a24",
+    "variants": 4,
+    "props": {
+     "Closable#27453:5": "BOOLEAN=true",
+     "Icon#27453:6": "BOOLEAN=true",
+     "↪️ Headline#27453:7": "TEXT=Notification",
+     "Headline#27453:8": "BOOLEAN=true",
+     "Message#27453:9": "TEXT",
+     "Actions#41078:139": "BOOLEAN=false",
+     "Type": [
+      "Critical",
+      "Warning",
+      "Info",
+      "Positive"
+     ]
+    },
+    "texts": [
+     "Headline: Notification",
+     "Message: Place your notification messag"
+    ]
+   },
+   {
+    "name": "Plain Message",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "8ded05c5d9b3e94a4a3ea0ce84dc2858291e77df",
+    "variants": 8,
+    "props": {
+     "Text#7002:0": "TEXT=This is a message",
+     "Type": [
+      "Critical",
+      "Warning",
+      "Positive",
+      "Info"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Message: This is a message"
+    ]
+   },
+   {
+    "name": "Banner Message",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "12ce3a62ece0a492adce13e6f8d5b08c8ca866b6",
+    "variants": 8,
+    "props": {
+     "Closable#27453:5": "BOOLEAN=true",
+     "Icon#27453:6": "BOOLEAN=false",
+     "↪️ Headline#27453:7": "TEXT=Notification",
+     "Headline#27453:8": "BOOLEAN=true",
+     "Message#27453:9": "TEXT",
+     "Actions#27456:0": "BOOLEAN=false",
+     "Type": [
+      "Critical",
+      "Warning",
+      "Info",
+      "Positive"
+     ],
+     "Actions Layout": [
+      "Vertical",
+      "Horizontal"
+     ]
+    },
+    "texts": [
+     "Headline: Notification",
+     "Message: Place your notification messag"
+    ]
+   }
+  ],
+  "nx-context-menu": [
+   {
+    "name": "Context Menu",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "f06564aa811088071b6ad2715488aa71670469ac",
+    "variants": 3,
+    "props": {
+     "Item 3#27470:0": "BOOLEAN=true",
+     "Item 4#27470:3": "BOOLEAN=true",
+     "Item 5#27470:6": "BOOLEAN=true",
+     "Group 2 Item 3#27470:9": "BOOLEAN=true",
+     "Group 2 Item 4#27470:12": "BOOLEAN=true",
+     "Group 2 Item 5#27470:15": "BOOLEAN=true",
+     "Grouped": [
+      "False",
+      "True"
+     ],
+     "Group Header": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Item: Item"
+    ]
+   }
+  ],
+  "nxContextMenuItem": [
+   {
+    "name": "Context Menu Item ⚛️",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "3f2740ec5db0423dfd5820209393ead96fd5f10a",
+    "variants": 21,
+    "props": {
+     "Label#7705:0": "TEXT=Item",
+     "Focus#7705:7": "BOOLEAN=false",
+     "Indicator#27465:5": "BOOLEAN=false",
+     "Icon#27465:28": "BOOLEAN=false",
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled",
+      "Dragged"
+     ],
+     "Type": [
+      "Default",
+      "Submenu Indicator",
+      "Selectable",
+      "Checkable",
+      "Checkable Draggable Pattern 📦"
+     ]
+    },
+    "texts": [
+     "Item: Item"
+    ]
+   }
+  ],
+  "nx-context-menu-header": [
+   {
+    "name": "Context Menu Group Header ⚛️",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "976a92c199b83fa6b1836a0a9eaf731e4bbcecb1",
+    "variants": 2,
+    "props": {
+     "Label#8618:0": "TEXT=Group Name",
+     "First": [
+      "True",
+      "False"
+     ]
+    },
+    "texts": [
+     "Headline: Group Name"
+    ]
+   }
+  ],
+  "nx-expansion-panel": [
+   {
+    "name": "Accordion Item M ⚛️",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "ad0ec869f3beeffd9bded6f4e785f5a30781e580",
+    "variants": 7,
+    "props": {
+     "Text#11347:0": "BOOLEAN=true",
+     "Content Slot#11347:2": "BOOLEAN=true",
+     "Headline#11350:11": "TEXT=Accordion Item",
+     "Focus#14898:25": "BOOLEAN=false",
+     "Headline Slot#19163:0": "BOOLEAN=false",
+     "↪️ Headline Slot#19163:8": "INSTANCE_SWAP",
+     "↪️ Content Slot#19163:16": "INSTANCE_SWAP",
+     "Opened": [
+      "True",
+      "False"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled"
+     ]
+    },
+    "texts": [
+     "Title: Accordion Item",
+     "Text: Body Text"
+    ]
+   }
+  ],
+  "nx-accordion": [
+   {
+    "name": "Accordion",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "72eb85c803bf92efc79c395b1b68bf824b2700c1",
+    "variants": 2,
+    "props": {
+     "Item 4#7459:3": "BOOLEAN=false",
+     "Item 5#7459:2": "BOOLEAN=false",
+     "Item 6#7459:1": "BOOLEAN=false",
+     "Item 7#7459:0": "BOOLEAN=false",
+     "Size": [
+      "M",
+      "L"
+     ]
+    },
+    "texts": [
+     "Title: Accordion Item"
+    ]
+   }
+  ],
+  "nx-tab-group": [
+   {
+    "name": "Tab Bar",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "f61e1a65b8eab5a89070fbe419d48bb3f3333d8d",
+    "variants": 8,
+    "props": {
+     "Tab 3#35:0": "BOOLEAN=true",
+     "Tab 4#35:8": "BOOLEAN=true",
+     "Tab 5#35:16": "BOOLEAN=true",
+     "Tab 6#35:24": "BOOLEAN=true",
+     "Tab 7#35:32": "BOOLEAN=true",
+     "Overflow": [
+      "None",
+      "Left",
+      "Right",
+      "Both"
+     ],
+     "Inverse": [
+      "false",
+      "true"
+     ]
+    },
+    "texts": [
+     "Label: Tab"
+    ]
+   }
+  ],
+  "nx-tab": [
+   {
+    "name": "Tab Item ⚛️",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "a8ae615b651e9fa5e40b3bb1ae1fabc2fa330310",
+    "variants": 16,
+    "props": {
+     "Closeable#25:0": "BOOLEAN=false",
+     "↪️ Icon#214:4": "INSTANCE_SWAP",
+     "Icon#214:8": "BOOLEAN=false",
+     "Label#214:14": "TEXT=Tab",
+     "Focus#10470:0": "BOOLEAN=false",
+     "Indicator#11582:41": "BOOLEAN=false",
+     "Selected": [
+      "True",
+      "False"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: Tab"
+    ]
+   }
+  ],
+  "nx-card": [
+   {
+    "name": "Card",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "140a369694fa01f25ed1200d3c15200979f1c96f",
+    "variants": 14,
+    "props": {
+     "Focus#27461:9": "BOOLEAN=false",
+     "Slot#27461:10": "INSTANCE_SWAP",
+     "Promotional Element#27461:11": "BOOLEAN=false",
+     "Style": [
+      "Outline",
+      "Elevated (🚧 WIP)"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled",
+      "Critical Resting",
+      "Critical Hover",
+      "Critical Active"
+     ]
+    },
+    "texts": [
+     "Text: Slot"
+    ]
+   }
+  ],
+  "nx-badge": [
+   {
+    "name": "Badge",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "117b648bc68954c481ca1d6c6e1d823e0bb55ae7",
+    "variants": 44,
+    "props": {
+     "Text#7753:50": "TEXT=Badge",
+     "Type": [
+      "Accent",
+      "Brand",
+      "Signal Positive",
+      "Signal Warning",
+      "Signal Critical",
+      "Signal Info"
+     ],
+     "Prominence": [
+      "Subtle",
+      "Attention",
+      "Default (Brand Only)"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Resting",
+      "Disabled"
+     ]
+    },
+    "texts": [
+     "Text: Badge"
+    ]
+   }
+  ],
+  "nx-link": [
+   {
+    "name": "Link",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "f7ac3485f81d1416a752105bc0b4868842e66a1f",
+    "variants": 256,
+    "props": {
+     "Focus#6989:25": "BOOLEAN=false",
+     "Text#6989:41": "TEXT=Link ",
+     "↪️ Icon#9493:0": "INSTANCE_SWAP",
+     "Type": [
+      "Primary",
+      "Secondary"
+     ],
+     "Size": [
+      "S",
+      "M"
+     ],
+     "Prominence": [
+      "Default",
+      "Subtle"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ],
+     "Icon": [
+      "None",
+      "Before",
+      "After",
+      "Only"
+     ]
+    },
+    "texts": [
+     "Label: Link "
+    ]
+   }
+  ],
+  "nx-data-display": [
+   {
+    "name": "Data Display",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "1edc928dbd13c6d6c08c10d02e4016311b2123e1",
+    "variants": 18,
+    "props": {
+     "Label Text#27473:28": "TEXT=Label",
+     "Value Text#27473:35": "TEXT=Value",
+     "Type": [
+      "Text",
+      "Link",
+      "List"
+     ],
+     "Layout": [
+      "Vertical",
+      "Horizontal Inline",
+      "Horizontal Column"
+     ],
+     "Size": [
+      "S",
+      "M"
+     ]
+    },
+    "texts": [
+     "Label: Label",
+     "Value: Value"
+    ]
+   },
+   {
+    "name": "Data Display Group Pattern 📦",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "35eeb5a847ffc646451412e36d91f7fd09d5730a",
+    "variants": 4,
+    "props": {
+     "Size": [
+      "M",
+      "S"
+     ],
+     "Layout": [
+      "Vertical",
+      "Horizontal"
+     ]
+    },
+    "texts": [
+     "Label: Label",
+     "Value: Value"
+    ]
+   }
+  ],
+  "nxTooltip": [
+   {
+    "name": "Tooltip",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "0440ed35f0ff134e3c05a730f14c5606b5e67615",
+    "variants": 26,
+    "props": {
+     "Pointer": [
+      "None",
+      "1 o'clock",
+      "2 o'clock",
+      "3 o'clock",
+      "4 o'clock",
+      "5 o'clock",
+      "6 o'clock",
+      "7 o'clock",
+      "8 o'clock",
+      "9 o'clock",
+      "10 o'clock",
+      "11 o'clock",
+      "12 o'clock"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Tooltip"
+    ]
+   }
+  ],
+  "nxPopoverTrigger": [
+   {
+    "name": "Popover",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "208a9571b0ec5f4d5aa0871949e7bf380803de0f",
+    "variants": 26,
+    "props": {
+     "Pointer": [
+      "None",
+      "1 o'clock",
+      "2 o'clock",
+      "3 o'clock",
+      "4 o'clock",
+      "5 o'clock",
+      "6 o'clock",
+      "7 o'clock",
+      "8 o'clock",
+      "9 o'clock",
+      "10 o'clock",
+      "11 o'clock",
+      "12 o'clock"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Lorem ipsum"
+    ]
+   }
+  ],
+  "nx-popover": [
+   {
+    "name": "Popover",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "208a9571b0ec5f4d5aa0871949e7bf380803de0f",
+    "variants": 26,
+    "props": {
+     "Pointer": [
+      "None",
+      "1 o'clock",
+      "2 o'clock",
+      "3 o'clock",
+      "4 o'clock",
+      "5 o'clock",
+      "6 o'clock",
+      "7 o'clock",
+      "8 o'clock",
+      "9 o'clock",
+      "10 o'clock",
+      "11 o'clock",
+      "12 o'clock"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Lorem ipsum"
+    ]
+   }
+  ],
+  "nx-spinner": [
+   {
+    "name": "Loading Spinner",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "f5e073c4b330467c1800b2bd72b7fc2ba6021e9d",
+    "variants": 24,
+    "props": {
+     "Size": [
+      "S",
+      "M",
+      "L"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ],
+     "Rotation": [
+      "0°",
+      "90°",
+      "180°",
+      "270°"
+     ]
+    },
+    "texts": []
+   }
+  ],
+  "nx-progressbar": [
+   {
+    "name": "Progress Bar",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "0503a09938cc54c54c3a40bd2b4df4d72ec24a0b",
+    "variants": 4,
+    "props": {
+     "Color-Scheme": [
+      "Default",
+      "Positive (🚧 WIP)"
+     ],
+     "Transparent Background": [
+      "False",
+      "True (🚧 WIP)"
+     ]
+    },
+    "texts": []
+   }
+  ],
+  "nxBreadcrumb": [
+   {
+    "name": "Breadcrumb",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "47936377d5aade61e03cdd1ca8e45a2b56e83e5a",
+    "variants": 4,
+    "props": {
+     "Level 2#24684:0": "BOOLEAN=true",
+     "Level 3#24713:0": "BOOLEAN=true",
+     "Level 4#24713:3": "BOOLEAN=false",
+     "Level 5#24713:6": "BOOLEAN=false",
+     "Color-Scheme": [
+      "Primary",
+      "Secondary"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: Home",
+     "Label: Page Link",
+     "Current: Current"
+    ]
+   }
+  ],
+  "nxBreadcrumbItem": [
+   {
+    "name": "Breadcrumb",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "47936377d5aade61e03cdd1ca8e45a2b56e83e5a",
+    "variants": 4,
+    "props": {
+     "Level 2#24684:0": "BOOLEAN=true",
+     "Level 3#24713:0": "BOOLEAN=true",
+     "Level 4#24713:3": "BOOLEAN=false",
+     "Level 5#24713:6": "BOOLEAN=false",
+     "Color-Scheme": [
+      "Primary",
+      "Secondary"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: Home",
+     "Label: Page Link",
+     "Current: Current"
+    ]
+   }
+  ],
+  "nx-modal": [
+   {
+    "name": "Modal",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "c428678bbecaf930fcbb48199049b9ed8491265e",
+    "variants": 4,
+    "props": {
+     "Fullscreen": [
+      "False",
+      "True"
+     ],
+     "Slot": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Headline: Modal Headline",
+     "Text: Lorem ipsum",
+     "Label: Close"
+    ]
+   }
+  ],
+  "nx-tag": [
+   {
+    "name": "Tag",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "b717ab721298ace788778c03f261658ea64e5aa7",
+    "variants": 26,
+    "props": {
+     "Count#352:0": "BOOLEAN=false",
+     "Text#7735:78": "TEXT=Tag",
+     "Focus#7903:0": "BOOLEAN=false",
+     "↪️ Count#14174:0": "TEXT=2",
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled",
+      "Read-Only"
+     ],
+     "Invers": [
+      "False",
+      "True"
+     ],
+     "Selected": [
+      "False",
+      "True"
+     ],
+     "Deletable": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Tag"
+    ]
+   }
+  ],
+  "nx-autocomplete": [
+   {
+    "name": "Autocomplete Menu",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component",
+    "key": "c6438111e44eda41f834184edb0113f1e38dbeae",
+    "variants": 1,
+    "props": {
+     "Item 3#27470:1": "BOOLEAN=true",
+     "Item 4#27470:4": "BOOLEAN=true",
+     "Item 5#27470:7": "BOOLEAN=true"
+    },
+    "texts": [
+     "Item: Item"
+    ]
+   }
+  ],
+  "nxAutocomplete": [
+   {
+    "name": "Autocomplete Pattern 📦",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component",
+    "key": "651166d19dda63c2651ce2c8e14004cd6af9fde5",
+    "variants": 1,
+    "props": {},
+    "texts": [
+     "Label: Label",
+     "Value: Chi",
+     "Item: Chimpanzee"
+    ]
+   }
+  ],
+  "nx-rating": [
+   {
+    "name": "Star Rating",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "48516354e39ba515acbfc558e08dc64b45bc7fab",
+    "variants": 20,
+    "props": {
+     "Rating": [
+      "0.5",
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4",
+      "4.5",
+      "5"
+     ],
+     "Size": [
+      "S",
+      "M"
+     ]
+    },
+    "texts": []
+   }
+  ],
+  "nxAvatar": [
+   {
+    "name": "Avatar Initials",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "d7380a2a13a87d3865ba529ad7f09f73f4698709",
+    "variants": 64,
+    "props": {
+     "Indicator#899:6": "BOOLEAN=false",
+     "Text#12195:0": "TEXT=SL",
+     "Focus#59088:0": "BOOLEAN=false",
+     "Size": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "Prominence": [
+      "Attention",
+      "Subtle"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Disabled",
+      "Active"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: SL"
+    ]
+   }
+  ],
+  "nx-indicator": [
+   {
+    "name": "Count Indicator",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "632ae7092093ab2161560130024968e486f750b3",
+    "variants": 72,
+    "props": {
+     "Text#9822:0": "TEXT=1",
+     "Overflow Indicator#9822:1": "BOOLEAN=false",
+     "Type": [
+      "Critical",
+      "Warning",
+      "Positive",
+      "Info"
+     ],
+     "Size": [
+      "Content S",
+      "Content M",
+      "Component 800",
+      "Component 1000",
+      "Component 1200",
+      "Component 1400",
+      "Component 1600",
+      "Component 1800",
+      "Component 2000"
+     ],
+     "2+ Digits": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: 1"
+    ]
+   }
+  ],
+  "nx-notification-panel": [
+   {
+    "name": "Notification Panel",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "a07a4c31e83e636587a9de419f6bef43ed956346",
+    "variants": 2,
+    "props": {
+     "Header#28096:13": "BOOLEAN=true",
+     "Slot 1 Content#28096:15": "INSTANCE_SWAP",
+     "Slot 2#28096:22": "BOOLEAN=true",
+     "Slot 3#28096:21": "BOOLEAN=true",
+     "Slot 4#28096:20": "BOOLEAN=true",
+     "Slot 5#28096:19": "BOOLEAN=true",
+     "Empty": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Title: Unread",
+     "Label: Mark all as read"
+    ]
+   }
+  ],
+  "nx-notification-panel-item": [
+   {
+    "name": "Notification",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "001be02ad555491c047e2fe824c43bb8dad32013",
+    "variants": 6,
+    "props": {
+     "State": [
+      "Default",
+      "Hover",
+      "Active"
+     ],
+     "Unread": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Context: Group Financial Results",
+     "Age: 3m",
+     "Text: (message)"
+    ]
+   }
+  ],
+  "nxList": [
+   {
+    "name": "List",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "acd28766de7c8dff3f43a97fbc8ad63d5850b11a",
+    "variants": 32,
+    "props": {
+     "Item 3#182:33": "BOOLEAN=true",
+     "Item 4#182:34": "BOOLEAN=false",
+     "Item 5#182:36": "BOOLEAN=false",
+     "Item 6#182:35": "BOOLEAN=false",
+     "Item 7#182:32": "BOOLEAN=false",
+     "Size": [
+      "M",
+      "S"
+     ],
+     "Style": [
+      "Unordered",
+      "Ordered",
+      "Ordered Contained",
+      "Icon"
+     ],
+     "Type": [
+      "Primary",
+      "Secondary"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Number: 1.",
+     "Label: List"
+    ]
+   }
+  ],
+  "nxHeadline": [
+   {
+    "name": "Headline",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "b1c974d0924efffc541e677454d028dc3a98fe92",
+    "variants": 36,
+    "props": {
+     "Text#9712:0": "TEXT=Headline",
+     "Size": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL",
+      "5XL",
+      "6XL"
+     ],
+     "Type": [
+      "Primary",
+      "Secondary"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Headline"
+    ]
+   }
+  ],
+  "nxBodyText": [
+   {
+    "name": "Body Text",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "049b59720e222b373eb93fc7dc9dee8f9987aed8",
+    "variants": 12,
+    "props": {
+     "Text#9712:0": "TEXT=Body Text",
+     "Size": [
+      "S",
+      "M",
+      "L"
+     ],
+     "Type": [
+      "Primary",
+      "Secondary"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Body Text"
+    ]
+   }
+  ],
+  "nxUtilityText": [
+   {
+    "name": "Utility Text",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "f5e56f4c82c63d2bf374bee8a20265ee535e6ba4",
+    "variants": 24,
+    "props": {
+     "Text#9712:0": "TEXT=Utility Text",
+     "Size": [
+      "S",
+      "M",
+      "L"
+     ],
+     "Type": [
+      "Primary",
+      "Secondary"
+     ],
+     "Attention": [
+      "False",
+      "True"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Utility Text"
+    ]
+   }
+  ],
+  "nxEyebrow": [
+   {
+    "name": "Eyebrow Text",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "e3c5e682570f53a224d518df386ea7d9f2a6ebb3",
+    "variants": 4,
+    "props": {
+     "Text#9712:0": "TEXT=Eyebrow",
+     "Size": [
+      "M",
+      "S"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Eyebrow"
+    ]
+   }
+  ],
+  "nx-icon": [
+   {
+    "name": "Functional Icon",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "a18bd818e8a25512fc68acc3bee1179a8cc0044d",
+    "variants": 80,
+    "props": {
+     "Icon#10024:0": "INSTANCE_SWAP",
+     "Type": [
+      "Primary",
+      "Secondary",
+      "Accent Attention",
+      "Accent Subtle"
+     ],
+     "Size": [
+      "S",
+      "M"
+     ],
+     "Contained": [
+      "False",
+      "True"
+     ],
+     "↪️ Surface": [
+      "None",
+      "Default",
+      "Emphasis",
+      "Accent Subtle",
+      "Accent Attention"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Resting",
+      "Disabled"
+     ]
+    },
+    "texts": []
+   },
+   {
+    "name": "Illustrative Icon",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "4c3699f99e4258f6e9b6c28f01fbe50194c8fa15",
+    "variants": 120,
+    "props": {
+     "Icon#10028:8": "INSTANCE_SWAP",
+     "Type": [
+      "Primary",
+      "Secondary",
+      "Accent Attention",
+      "Accent Subtle (WIP 🚧)"
+     ],
+     "Size": [
+      "L",
+      "XL",
+      "2XL"
+     ],
+     "Contained": [
+      "False",
+      "True"
+     ],
+     "↪️ Surface": [
+      "None",
+      "Default",
+      "Emphasis",
+      "Accent Attention",
+      "Accent Subtle"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Resting",
+      "Disabled"
+     ]
+    },
+    "texts": []
+   }
+  ],
+  "app-shell-header": [
+   {
+    "name": "Header",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "55e24a6cdd1e7b53fe9c98dec2ae1997d3098482",
+    "variants": 2,
+    "props": {
+     "Second Row#40565:14": "BOOLEAN=true",
+     "Max-Width Content": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Slot"
+    ]
+   }
+  ],
+  "app-shell-sidebar": [
+   {
+    "name": "Side Navigation",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "d1301605e1f7ab5084463c19da91fe2cbafd1721",
+    "variants": 4,
+    "props": {
+     "Resize Handle#28345:0": "BOOLEAN=false",
+     "Footer#28345:1": "BOOLEAN=true",
+     "Navigation#28345:2": "INSTANCE_SWAP",
+     "Color-Scheme": [
+      "Default",
+      "Emphasis"
+     ],
+     "Collapsed": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Slot"
+    ]
+   },
+   {
+    "name": "Side Navigation Item ⚛️",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "14dfeef3b41ba8a7544415b62f0c7b59828083b9",
+    "variants": 39,
+    "props": {
+     "↪️ Label#7705:0": "TEXT=Item",
+     "Focus#7705:7": "BOOLEAN=false",
+     "Indicator#27465:5": "BOOLEAN=false",
+     "Icon Placeholder#28339:12": "BOOLEAN=false",
+     "Icon#28339:49": "BOOLEAN=false",
+     "Expand Placeholder#28339:86": "BOOLEAN=false",
+     "Label#28345:29": "BOOLEAN=true",
+     "Selected": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active"
+     ],
+     "Level": [
+      "1",
+      "2",
+      "0"
+     ],
+     "Expandable": [
+      "No",
+      "Closed",
+      "Opened"
+     ],
+     "On Background": [
+      "All",
+      "Default",
+      "Emphasis"
+     ]
+    },
+    "texts": [
+     "Item: Item"
+    ]
+   }
+  ],
+  "page-toolbar": [
+   {
+    "name": "Toolbar",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "5c3438b748b544580ee043e3281d22330a84b9e0",
+    "variants": 4,
+    "props": {
+     "↪️ First Slot#28120:4": "INSTANCE_SWAP",
+     "First Slot#28120:7": "BOOLEAN=true",
+     "Middle Slot#28297:0": "BOOLEAN=true",
+     "↪️ Middle Slot#28300:3": "INSTANCE_SWAP",
+     "Last Slot#28120:5": "BOOLEAN=true",
+     "↪️ Last Slot#28120:6": "INSTANCE_SWAP",
+     "Color-Scheme": [
+      "Default",
+      "Emphasis"
+     ],
+     "Max-Width Content": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Slot"
+    ]
+   }
+  ]
+ },
+ "a1File": {
+  "fileKey": "lp7p5wPxcwF1IvsbLlSkW1",
+  "legend": {
+   "📁": "folder page: grouped assets",
+   "⚛️": "partial: part of a component, not used stand-alone",
+   "📦": "pattern/example: composition of components, OK to detach and modify",
+   "🚧 WIP": "work in progress, preview only, DO NOT USE",
+   "🔭 PREVIEW": "preview, not stable",
+   "🚫": "do not change (helper)",
+   "⛔️ DEPRECATED": "marked for deletion, replace if still in use"
+  },
+  "readme": "Beta: components, structure, styles and variables might change; Figma and Angular Brand Kit may differ while in beta. Official docs: one.allianz.com. '10 Golden Rules for A1 in Figma' is the quick start.",
+  "pages": [
+   [
+    "1:166",
+    "⚛️ Partials 📁"
+   ],
+   [
+    "1:348",
+    "Accordion"
+   ],
+   [
+    "620:8410",
+    "Avatar"
+   ],
+   [
+    "5:1127",
+    "Badge"
+   ],
+   [
+    "24684:3715",
+    "Breadcrumb"
+   ],
+   [
+    "1:1452",
+    "Button 📁"
+   ],
+   [
+    "27457:41268",
+    "Card"
+   ],
+   [
+    "27465:54635",
+    "Context Menu"
+   ],
+   [
+    "27470:18238",
+    "Data Display"
+   ],
+   [
+    "5:911",
+    "Divider"
+   ],
+   [
+    "27839:42637",
+    "Expand Pattern 📦"
+   ],
+   [
+    "27334:3546",
+    "File Upload"
+   ],
+   [
+    "27482:991",
+    "Footer"
+   ],
+   [
+    "5:1716",
+    "Forms 📁"
+   ],
+   [
+    "3:469",
+    "Grid"
+   ],
+   [
+    "27620:17443",
+    "Header"
+   ],
+   [
+    "1:1270",
+    "Icon"
+   ],
+   [
+    "18760:25252",
+    "Image"
+   ],
+   [
+    "5:1270",
+    "Link"
+   ],
+   [
+    "150:1503",
+    "List"
+   ],
+   [
+    "28081:17648",
+    "Menu"
+   ],
+   [
+    "27452:10746",
+    "Notifications 📁"
+   ],
+   [
+    "25247:64694",
+    "Overlays 📁"
+   ],
+   [
+    "22049:6156",
+    "Pagination"
+   ],
+   [
+    "21713:38442",
+    "Price"
+   ],
+   [
+    "29153:6801",
+    "Product Table"
+   ],
+   [
+    "28955:5189",
+    "Product Tile"
+   ],
+   [
+    "28101:21525",
+    "Progress 📁"
+   ],
+   [
+    "20557:17894",
+    "Rating"
+   ],
+   [
+    "28127:15238",
+    "Side Navigation"
+   ],
+   [
+    "28126:12640",
+    "Side Panel"
+   ],
+   [
+    "28127:15236",
+    "Slider"
+   ],
+   [
+    "28127:15237",
+    "Small Stage"
+   ],
+   [
+    "28122:22278",
+    "Table"
+   ],
+   [
+    "14:4116",
+    "Tabs"
+   ],
+   [
+    "3:350",
+    "Tag"
+   ],
+   [
+    "1:5014",
+    "Text"
+   ],
+   [
+    "28120:21672",
+    "Toolbar"
+   ],
+   [
+    "60842:13559",
+    "Examples"
+   ]
+  ]
+ },
+ "icons": {
+  "arrow-left": {
+   "name": "Arrow Left",
+   "key": "ed15a58750133939415e7b1fa5d7152d548b907b",
+   "size": 24
+  },
+  "arrow-right": {
+   "name": "Arrow Right",
+   "key": "6ca72fada146a050ea73e65e8781434d7580917e",
+   "size": 24
+  },
+  "arrow-upload": {
+   "name": "Upload",
+   "key": "61780bf1c88564eecaaa9b84d8fa26b3618937bb",
+   "size": 24
+  },
+  "upload": {
+   "name": "Upload",
+   "key": "61780bf1c88564eecaaa9b84d8fa26b3618937bb",
+   "size": 24
+  },
+  "bell-o": {
+   "name": "Bell Outline",
+   "key": "3583d0bbaaae67fe01a234005a96da1e40164d6c",
+   "size": 24
+  },
+  "bolt": {
+   "name": "Bolt Filled",
+   "key": "4f7fd742052cab5b0809c1bda05691df08b21ff9",
+   "size": 24
+  },
+  "bolt-o": {
+   "name": "Bolt Outline",
+   "key": "5c9dc3bca743bfc30da1ce31fb32c8b4b490654a",
+   "size": 24
+  },
+  "calendar-o": {
+   "name": "Calendar Default Outline",
+   "key": "205f582f3d1cefe296419c4626d5abdd1361099d",
+   "size": 24
+  },
+  "card-o": {
+   "name": "Cards",
+   "key": "f954a1a8c166dd08f5e5f72856af513acce6c12e",
+   "size": 24
+  },
+  "check": {
+   "name": "Check",
+   "key": "b347b88f078b486b16c699fdeb0fd6e08e9dc011",
+   "size": 24
+  },
+  "check-circle": {
+   "name": "Check Circle Checked Filled",
+   "key": "0b85651a53236a14bf9d06e935dc0cb3d63e5163",
+   "size": 24
+  },
+  "check-circle-o": {
+   "name": "Check Circle Outline",
+   "key": "8485c97a7a783220133a019136e109641668c681",
+   "size": 24
+  },
+  "chevron-down": {
+   "name": "Chevron-Large Down",
+   "key": "2a2e1ba037cdb0f61fb424a6049c236cff5507b2",
+   "size": 24
+  },
+  "chevron-left": {
+   "name": "Chevron-Large Left",
+   "key": "b3805ebc2f63999b7d0fa771eb6587aa006447b0",
+   "size": 24
+  },
+  "chevron-right": {
+   "name": "Chevron-Large Right",
+   "key": "00e86009493ef81315a52544f9dbca17c1330466",
+   "size": 24
+  },
+  "chevron-down-small": {
+   "name": "Chevron-Small Down",
+   "key": "d87ac7320f789b4f0d90dae043c69a14610c067e",
+   "size": 24
+  },
+  "chevron-left-small": {
+   "name": "Chevron-Small Left",
+   "key": "2d6351223db39547599e60680b875f10eb79011b",
+   "size": 24
+  },
+  "chevron-right-small": {
+   "name": "Chevron-Small Right",
+   "key": "aa1cba1f9835347235f216c606a83a0c746b9f90",
+   "size": 24
+  },
+  "clock-o": {
+   "name": "Clock Outline",
+   "key": "8699aa200bb418dcffe75a2a59fa36626a8efb15",
+   "size": 24
+  },
+  "close": {
+   "name": "Close",
+   "key": "58ed8425eb1b2050e41e5ffeaebc55bae7fb32dd",
+   "size": 24
+  },
+  "edit": {
+   "name": "Edit",
+   "key": "78cfb27a69234a817f0ef4990291ec5c95e7578a",
+   "size": 24
+  },
+  "ellipsis-h": {
+   "name": "Ellipsis Horizontal",
+   "key": "09296ecd120b1ab03090bbc018403eeb3a182b36",
+   "size": 24
+  },
+  "ellipsis-v": {
+   "name": "Ellipsis Vertical",
+   "key": "a18f865b5880766f3b253719e661b9549110471a",
+   "size": 24
+  },
+  "exclamation-circle-o": {
+   "name": "Exclamation Circle Outline",
+   "key": "1f9c2e6acb33b62cf1f847a5bbf115f4a5650f33",
+   "size": 24
+  },
+  "exclamation-triangle": {
+   "name": "Exclamation Triangle Filled",
+   "key": "570f4d29059c77a8b05d2ecf6e868e689485029b",
+   "size": 24
+  },
+  "exclamation-triangle-o": {
+   "name": "Exclamation Triangle Outline",
+   "key": "f3495bf807101acd1320ba15b4d0f262ae1809fc",
+   "size": 24
+  },
+  "warning-o": {
+   "name": "Exclamation Triangle Outline",
+   "key": "f3495bf807101acd1320ba15b4d0f262ae1809fc",
+   "size": 24
+  },
+  "file-arrow": {
+   "name": "File Arrow",
+   "key": "bb75eefc947d59f83d79df70537f90a527a9f643",
+   "size": 24
+  },
+  "file-text": {
+   "name": "File Text",
+   "key": "d083d851c54b1f0365395ccc50d94ec4a5e618f9",
+   "size": 24
+  },
+  "filter": {
+   "name": "Filter",
+   "key": "2f70185f8729cc1ad4341f838537cae040bd04a0",
+   "size": 24
+  },
+  "globe": {
+   "name": "Globe",
+   "key": "3be12baa0971fc910376ada16de07a545fa19d64",
+   "size": 24
+  },
+  "grid": {
+   "name": "App Launcher",
+   "key": "730abfc4c1dc75620f3005a40db5eb9cb34c3d79",
+   "size": 24
+  },
+  "home": {
+   "name": "Home",
+   "key": "a1ba30c86314654479a4c2f02dffb4b505c9ca4f",
+   "size": 24
+  },
+  "info-circle-o": {
+   "name": "Info Outline",
+   "key": "e060f9d6c030a73a247cf0734eb8a3ea7794c7bc",
+   "size": 24
+  },
+  "launch": {
+   "name": "Launch",
+   "key": "be4faa3d08e8958f850888229d0dd77901fed8de",
+   "size": 24
+  },
+  "link": {
+   "name": "Link",
+   "key": "b27356e3deb323acc21591f00a75e764db6b2daa",
+   "size": 24
+  },
+  "lock": {
+   "name": "Lock-Locked Filled",
+   "key": "c43a0708dc857606d23973bc27af6ad643b49346",
+   "size": 24
+  },
+  "lock-unlock": {
+   "name": "Lock-Unlocked Outline",
+   "key": "379e2abe54bdeb8c9de37d1b1f7cce0ea3a0542e",
+   "size": 24
+  },
+  "minus-circle": {
+   "name": "Minus Circle Filled",
+   "key": "53cc976304e38fd0036605d3c8b0db431b00a8ef",
+   "size": 24
+  },
+  "paperclip": {
+   "name": "Paperclip",
+   "key": "7081608cdd1cfad84eb6d93b49b11f13e15f65b8",
+   "size": 24
+  },
+  "plus": {
+   "name": "Plus",
+   "key": "83cadb70a0d880c2703fd927411de7fb46b4bffa",
+   "size": 24
+  },
+  "plus-circle": {
+   "name": "Plus Circle Filled",
+   "key": "23b35853a85ed9221b10fd885251144d049b087a",
+   "size": 24
+  },
+  "policy-processing-03": {
+   "name": "Policy Processing 03",
+   "key": "5a6de630c9279e6afece5b705f48f35248ec619a",
+   "size": 24
+  },
+  "refresh": {
+   "name": "Refresh",
+   "key": "3a1f855711ed0ad52def4b51bc03898c88966ddd",
+   "size": 24
+  },
+  "search": {
+   "name": "Search",
+   "key": "a365c036b6478ec14ee5bbec38b282b35286ee8c",
+   "size": 24
+  },
+  "setting": {
+   "name": "Setting Filled",
+   "key": "04cd8df5a858c1275c02cf21d2a17dbc0fc88e5e",
+   "size": 24
+  },
+  "shield-o": {
+   "name": "Shield Outline",
+   "key": "f6b25f605c3a108839dabf8163dab02b44e589fc",
+   "size": 24
+  },
+  "shield-warning": {
+   "name": "Shield Warning Filled",
+   "key": "1026ad97a113ddafcea83221b10afc72c51760e4",
+   "size": 24
+  },
+  "speech-bubble-o": {
+   "name": "Speech Bubble Outline",
+   "key": "7d4f387fb13a9815db992e76092375d9edeb0f4f",
+   "size": 24
+  },
+  "trash-o": {
+   "name": "Trash Outline",
+   "key": "e3d2a1626e54976687e248b33acbc0e135e930eb",
+   "size": 24
+  },
+  "user-o": {
+   "name": "User Outline",
+   "key": "b60bcc24c61cd998bb990bc14e5f4a4009d604a6",
+   "size": 24
+  },
+  "users-o": {
+   "name": "Users Outline",
+   "key": "3912991764984337728b6764e952fa2b943862b3",
+   "size": 24
+  },
+  "arrow-right-o": {
+   "name": "Chevron-Circle Right Outline",
+   "key": "0fdc686e5e7518be5eff24563a916bb9f2a8ae94",
+   "size": 24
+  },
+  "manager": {
+   "name": "Manager",
+   "key": "3c96080e4c81996b04c375edb03291e2feb6411e",
+   "size": 40
+  },
+  "product-board-paper-note": {
+   "name": "Board Paper Note",
+   "key": "aeb74bfe043c04e0383402a5fbc5cca6909b52f0",
+   "size": 40
+  },
+  "product-check-paper": {
+   "name": "Check Paper",
+   "key": "16ef10133361a6f8ec251bc4aa96a69d270b0a12",
+   "size": 40
+  },
+  "product-clock": {
+   "name": "Clock",
+   "key": "c12d719143d5a6b4cd611a76530fc7ff4b2ced59",
+   "size": 40
+  },
+  "product-coins-money": {
+   "name": "Coins Money",
+   "key": "4c02fa89f45743fe02fc17b646a3d2df3f4b90cc",
+   "size": 40
+  },
+  "product-guide-navigation": {
+   "name": "Guide Navigation",
+   "key": "a72d75362d197220574573e7f0f5ea80e7adfc1e",
+   "size": 40
+  },
+  "product-important-info": {
+   "name": "Important Information",
+   "key": "a516c705240c849a694179247ac2c1c5fe0526bd",
+   "size": 40
+  },
+  "product-legal-protection": {
+   "name": "Legal Protection",
+   "key": "1ac3c216d70b0d2a521e443137a37f6fa5447d3b",
+   "size": 40
+  },
+  "product-search-document": {
+   "name": "Search Document",
+   "key": "e7c557f09d06a27cf84e2309c67dc02516537315",
+   "size": 40
+  },
+  "product-share-graph-arrow-up": {
+   "name": "Share Graph Arrow Up",
+   "key": "58909f10755844c947c81bd29ea19256f77c3894",
+   "size": 40
+  },
+  "product-shield-money": {
+   "name": "Shield Money",
+   "key": "bd0d9bbab5db537aa795f3ea63ae9089f97d6688",
+   "size": 40
+  },
+  "product-to-do-list": {
+   "name": "To Do List",
+   "key": "f10129218bf3d3bcc391fa79051f0198eab50f21",
+   "size": 40
+  },
+  "product-world-globe": {
+   "name": "World Globe",
+   "key": "8c9310c64e177407cd6dd231b6c724c0f1859a77",
+   "size": 40
+  },
+  "product-artificial-intelligence": null
+ },
+ "iconsFile": "tpV5MXk9BqKoWnPvKHH6Ny",
  "styles": [
   {
    "name": "Greyscale/025",

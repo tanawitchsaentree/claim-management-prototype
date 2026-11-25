@@ -59,9 +59,26 @@ Opened read-only from the link the user gave (fileKey `9y6ELcWWB89H6SZct3UbKN`).
 - 📄 Documentation: usage recipes (mostly Figma prototyping: Open overlay for Modal, Popover, Sidepanel, Tooltip)
 - 🛑 vN: deprecated
 
+## Icons (NDBX 🌎 Icons, fileKey `tpV5MXk9BqKoWnPvKHH6Ny`)
+
+Read with `get_metadata` (the file is view-only for `use_figma`). `icon-map.json` pairs every prototype `nx-icon` name (67) with a library icon: 51 functional (24px), 16 illustrative (40px), keys verified by importing all of them. `product-artificial-intelligence` has no library icon (keep the brand-kit SVG). Check, Plus and Search exist in both sizes; the map holds the 24px ones.
+
+- `icon('edit', 24)`: a standalone icon instance.
+- `swapIcon(linkInstance, 'edit')`: swaps the glyph inside an NDBX component. NDBX nests Icon > Color (colour style) > `🔗 Icon`; swap the `🔗 Icon` layer or the colour is lost.
+
+## A1 Components 5.4.0-beta (fileKey `lp7p5wPxcwF1IvsbLlSkW1`)
+
+Read-only scan of all 44 pages (`raw/a1-components-file.json`), 73 components probed (`raw/probe-a1.json`), mapped per prototype tag in `componentsA1` (`scripts/figma-catalog-maps.mjs` `MAP_A1`). Build with `prelude --a1 <tags>`.
+
+- Legend from the library README: ⚛️ partial (only inside its parent), 📦 pattern (OK to detach), 🚧 WIP and 🔭 PREVIEW (do not use), ⛔️ DEPRECATED (replace).
+- A1 components have real TEXT, BOOLEAN and INSTANCE_SWAP properties: use `prop(inst, { Label: 'Close Claim' })`. NDBX mostly does not (use `setText`).
+- A1 colours and spacing come pre-bound to A1 Theme variables (15 of the test card's layers were bound with no extra work).
+- 5 partials are not published and cannot be imported: Dropdown Multiselect Item, Dropdown Group Header, Breadcrumb Item, Modal Header, Modal Footer. Use the parent.
+- It is a beta: Figma and the Angular Brand Kit may differ.
+
 ## What it cannot reach
 
-- The A1 library files' pages (no link yet). Same method works once a link is shared: `get_metadata` with the fileKey lists pages, a read-only `use_figma` reads them.
+- A1 Theme file pages (no link yet; its variables are already in the catalog through the team library).
 - Libraries not added to the file (e.g. "Claims x A1"). Add them in Figma first.
 
 ## Refresh

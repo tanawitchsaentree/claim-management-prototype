@@ -4,10 +4,10 @@
 // instead of drawing boxes. See docs/figma-library/README.md for the full refresh loop.
 //
 //   node scripts/figma-catalog.mjs build          merge raw/*.json into catalog.json
-//   node scripts/figma-catalog.mjs probe [n]      print a use_figma script that reads variant
+//   node scripts/figma-catalog.mjs probe [n] [a1] print a use_figma script that reads variant
 //                                                 props of mapped components (batch n, 15 per batch)
 //   node scripts/figma-catalog.mjs coverage       list nx tags in src/app that have no mapping
-//   node scripts/figma-catalog.mjs prelude <tag..> print helper JS to paste at the top of a use_figma
+//   node scripts/figma-catalog.mjs prelude [--a1] <tag..> print helper JS to paste at the top of a use_figma
 //                                                 build: only the keys those tags need (stays small)
 //
 // Raw inputs (saved MCP results, never hand-edited):
@@ -23,86 +23,7 @@ import { execSync } from 'node:child_process';
 const DIR = new URL('../docs/figma-library/', import.meta.url);
 const RAW = new URL('raw/', DIR);
 
-// Prototype tag -> Figma component name in "NDBX 🌎 Web". 👔 = Expert (what the prototype runs,
-// NxExpertModule), 🛍 = Retail: never pick 🛍. Names must match the library exactly.
-// ASSUMPTION [FC-1]: nx-message maps to Inline Notification (Message Banner is the page-wide one).
-// ASSUMPTION [FC-2]: nx-multi-select maps to Selection Menu 👔 (no Multi Select component exists).
-// ASSUMPTION [FC-3]: nxIconButton and nxPlainButton are variants of Button (Type/Icon), not own sets.
-export const MAP = {
-  nxButton: ['Button'],
-  nxIconButton: ['Button'],
-  nxPlainButton: ['Button'],
-  'nx-toggle-button': ['Toggle Button'],
-  'nx-formfield': ['Input 👔'],
-  nxInput: ['Input 👔'],
-  'nx-error': ['Error Message 👔'],
-  nxFormfieldError: ['Input Error 👔'],
-  'nx-dropdown': ['Dropdown 👔'],
-  'nx-dropdown-item': ['Dropdown Flyout 👔'],
-  'nx-multi-select': ['Selection Menu 👔'],
-  nxDatefield: ['Date Field 👔'],
-  'nx-datepicker': ['Date Picker'],
-  'nx-timefield': ['Timefield 👔'],
-  'nx-checkbox': ['Checkbox'],
-  'nx-radio': ['Radio Button'],
-  'nx-radio-group': ['Radio Group Horizontal 👔', 'Radio Group Vertical 👔'],
-  'nx-switcher': ['Switcher'],
-  nxTable: ['Table', 'Table Condensed'],
-  nxCell: ['Cell Content/Body'],
-  nxHeaderCell: ['Table'],
-  nxSortHeaderCell: ['Table Sortable'],
-  'nx-pagination': ['Pagination'],
-  'nx-message': ['Inline Notification', 'Message Banner'],
-  'nx-context-menu': ['Context Menu 👔'],
-  nxContextMenuItem: ['Context Menu/Item'],
-  'nx-context-menu-header': ['Context Menu Header'],
-  'nx-expansion-panel': ['Accordion 👔', 'Accordion Light 👔'],
-  'nx-accordion': ['Accordion 👔', 'Accordion Light 👔'],
-  'nx-tab-group': ['Tabs 👔'],
-  'nx-tab': ['👔 Tab'],
-  'nx-card': ['Card'],
-  'nx-badge': ['Badge'],
-  'nx-link': ['Link'],
-  'nx-data-display': ['Data Display 👔'],
-  nxTooltip: ['Tooltip'],
-  nxPopoverTrigger: ['Popover'],
-  'nx-spinner': ['Spinner'],
-  nxBreadcrumbItem: ['Breadcrumb'],
-  'nx-modal': ['Modal 👔'],
-  'nx-tag': ['Tag'],
-  'nx-autocomplete': ['Autocomplete 👔'],
-  nxAutocomplete: ['Autocomplete Input 👔'],
-  'nx-popover': ['Popover'],
-  'nx-progressbar': ['Progress Bar'],
-  'nx-radio-toggle': ['Circle Toggle Radio 👔'],
-  'nx-radio-toggle-button': ['Circle Toggle Radio 👔'],
-  'nx-rating': ['Rating'],
-  'nx-signal-button': ['Success Button', 'Warning Button', 'Error Button', 'Signal Button with Popover'],
-  'nx-toggle-button-group': ['Toggle Button'],
-  nxAvatar: ['Avatar 👔'],
-  'nx-indicator': ['Indicator'],
-  'nx-notification-panel': ['Notification Panel 👔'],
-  'nx-notification-panel-item': ['Notification Panel/Item'],
-  nxList: ['List'],
-  nxBreadcrumb: ['Breadcrumb'],
-  'app-shell-header': ['Header Basic 👔'],
-  'app-shell-sidebar': ['Side Navigation 👔'],
-  'page-toolbar': ['Toolbar 👔'],
-};
-// Two library components are both named "Item"; the raw files store them as "Context Menu/Item" and
-// "Notification Panel/Item" so a name lookup cannot pick the wrong one.
-// Layout and behaviour only, nothing to draw (parts render inside their parent component).
-const NO_VISUAL = new Set(['nxLayout', 'nxRow', 'nxCol', 'nxTableRow', 'nxTableCell', 'nxFormfieldHint',
-  'nxFormfieldSuffix', 'nxContextMenuTriggerFor', 'nxContextMenu', 'nxIconPositionStart', 'nx-hint',
-  'nx-datepicker-toggle', 'nx-expansion-panel-title', 'nx-expansion-panel-header', 'nxTabLabel',
-  'nxTooltipPosition', 'nxSize', 'nx-icon', 'nx-dropdown-group', 'nx-info-icon', 'nx-notification-header',
-  'nx-notification-item-content', 'nx-notification-item-metadata', 'nxAction', 'nxActionIcon', 'nxAutocompleteDebounce',
-  'nxAutocompleteItems', 'nxCardMainLink', 'nxClosedLabel', 'nxIconPositionEnd', 'nxLabel', 'nxListIcon', 'nxModalActions',
-  'nxModalClose', 'nxModalContent', 'nxModalTitle', 'nxNotificationPanelTriggerFor', 'nxPopoverActions', 'nxPopoverCloseable',
-  'nxPopoverDirection', 'nxPopoverMainContent', 'nxPopoverModal', 'nxPopoverScrollStrategy', 'nxPopoverShow',
-  'nxPopoverShowChange', 'nxPopoverTitle', 'nxPopoverTriggerFor', 'nxSort', 'nxSurface', 'nxHeadline', 'nxUtilityText', 'nxEyebrow', 'nxBodyText']);
-// nx-icon is handled per glyph through the "NDBX 🌎 Icons" library (see README); text directives
-// (nxHeadline etc.) use NDBX text styles, not components.
+import { MAP, NO_VISUAL, MAP_A1 } from './figma-catalog-maps.mjs';
 
 const readJson = (f) => JSON.parse(readFileSync(new URL(f, RAW), 'utf8'));
 const rawFiles = (prefix) => (existsSync(RAW) ? readdirSync(RAW).filter((f) => f.startsWith(prefix)) : []);
@@ -135,6 +56,21 @@ function build() {
   const unprobed = Object.values(mapping).flat().filter((m) => m.key && !m.props).map((m) => m.name);
 
   const libFile = existsSync(new URL('ndbx-web-library-file.json', RAW)) ? readJson('ndbx-web-library-file.json') : null;
+  const a1File = readJson('a1-components-file.json');
+  const mappingA1 = {};
+  for (const [tag, names] of Object.entries(MAP_A1)) {
+    mappingA1[tag] = names.map((n) => {
+      const hit = a1File.components[n];
+      if (!hit) { missing.push('A1 ' + tag + ' -> ' + n); return { name: n, key: null }; }
+      const p = probes.get(hit[1]);
+      return { name: n, library: 'A1 Components 5.4.0-beta', type: hit[0], key: hit[1], variants: hit[2], props: p?.props ?? null, texts: p?.texts ?? null };
+    });
+  }
+  const iconMap = JSON.parse(readFileSync(new URL('icon-map.json', DIR), 'utf8'));
+  const icons = {};
+  for (const [group, size] of [['functional', 24], ['illustrative', 40]]) {
+    for (const [proto, name] of Object.entries(iconMap[group])) icons[proto] = name ? { name, key: iconMap.keys[name], size } : null;
+  }
   const catalog = {
     generated: new Date().toISOString().slice(0, 10),
     rules: [
@@ -143,6 +79,8 @@ function build() {
       'NDBX colours are paint STYLES (e.g. Primary/Action/500): apply with fillStyleId. A1 tokens are VARIABLES.',
       'Button has no TEXT property: set the label on the nested text node (load its font first).',
       'Icons: instance from NDBX 🌎 Icons by name; never redraw.',
+      'Icons: place the NDBX 🌎 Icons instance from catalog.icons (prototype name -> library icon); 24px functional, 40px illustrative.',
+      'A1: use componentsA1. ⚛️ partials only inside their parent, 📦 patterns may be detached, never 🚧 WIP / 🔭 PREVIEW / ⛔️ DEPRECATED.',
       'Prefer a 📘 Blueprint (blueprints below) over assembling by hand; never use 🛑 vN frames (deprecated).',
       ...(libFile ? libFile.docRules : []),
     ],
@@ -150,6 +88,10 @@ function build() {
     blueprints: libFile ? libFile.blueprintsExpert : {},
     libraries: JSON.parse(readFileSync(new URL('libraries.json', DIR), 'utf8')),
     components: mapping,
+    componentsA1: mappingA1,
+    a1File: { fileKey: a1File.fileKey, legend: a1File.legend, readme: a1File.readme, pages: a1File.pages },
+    icons,
+    iconsFile: iconMap.iconsLibraryFileKey,
     styles: [...styles.values()].sort((a, b) => a.name.localeCompare(b.name)),
     variableCollections: variables,
     missing,
@@ -159,14 +101,15 @@ function build() {
   const mapped = Object.values(mapping).flat();
   console.log(`catalog.json: ${Object.keys(mapping).length} tags, ${mapped.filter((m) => m.key).length}/${mapped.length} names resolved, ` +
     `${mapped.filter((m) => m.props).length} probed, ${catalog.styles.length} styles, ` +
-    `${variables.length} variable collections (${variables.reduce((n, c) => n + c.count, 0)} variables)`);
+    `${Object.values(mappingA1).flat().filter((m) => m.key).length} A1 names (${Object.values(mappingA1).flat().filter((m) => m.props).length} probed), ` +
+    `${Object.values(icons).filter(Boolean).length} icons, ${variables.length} variable collections (${variables.reduce((n, c) => n + c.count, 0)} variables)`);
   if (missing.length) console.log('unresolved:\n  ' + missing.join('\n  '));
 }
 
-function probe(batch = 0) {
+function probe(batch = 0, theme = 'ndbx') {
   const cat = JSON.parse(readFileSync(new URL('catalog.json', DIR), 'utf8'));
   const seen = new Map();
-  for (const list of Object.values(cat.components)) for (const m of list) if (m.key && !seen.has(m.key)) seen.set(m.key, m.type);
+  for (const list of Object.values(theme === 'a1' ? cat.componentsA1 : cat.components)) for (const m of list) if (m.key && !seen.has(m.key)) seen.set(m.key, m.type);
   const items = [...seen].slice(batch * 15, batch * 15 + 15);
   if (!items.length) { console.error('no items in batch ' + batch); process.exit(1); }
   // Imports each component, reads its property definitions and the text layers a build must
@@ -197,7 +140,14 @@ return { components: out };`);
 function coverage() {
   const tags = execSync(String.raw`find src/app -name "*.html" -print0 | xargs -0 grep -ohE "<nx-[a-z-]+|\bnx[A-Z][A-Za-z]+" | sed 's/^<//' | sort -u`, { encoding: 'utf8' }).trim().split('\n');
   const gaps = tags.filter((t) => !MAP[t] && !NO_VISUAL.has(t));
-  console.log(gaps.length ? 'nx tags with no Figma mapping:\n  ' + gaps.join('\n  ') : 'every nx tag is mapped or marked layout-only');
+  console.log(gaps.length ? 'nx tags with no NDBX mapping:\n  ' + gaps.join('\n  ') : 'NDBX: every nx tag is mapped or marked layout-only');
+  const gapsA1 = tags.filter((t) => MAP[t] && !MAP_A1[t]);
+  console.log(gapsA1.length ? 'NDBX-mapped tags with no A1 mapping:\n  ' + gapsA1.join('\n  ') : 'A1: every NDBX-mapped tag has an A1 mapping');
+  const iconMap = JSON.parse(readFileSync(new URL('icon-map.json', DIR), 'utf8'));
+  const known = new Set([...Object.keys(iconMap.functional), ...Object.keys(iconMap.illustrative)]);
+  const used = execSync(String.raw`find src/app -name "*.html" -print0 | xargs -0 grep -ohE "<nx-icon[^>]*\bname=\"[a-z0-9-]+\"" | grep -oE 'name="[a-z0-9-]+"' | sed 's/name="//;s/"//' | sort -u`, { encoding: 'utf8' }).trim().split('\n');
+  const iconGaps = used.filter((n) => n && !known.has(n));
+  console.log(iconGaps.length ? 'icons with no library pairing (add to icon-map.json):\n  ' + iconGaps.join('\n  ') : 'icons: every nx-icon name is paired');
 }
 
 // Helper code for a use_figma build. Paste the output first, then write the build with:
@@ -205,11 +155,13 @@ function coverage() {
 //   await setText(btn, 'Label', 'Close Claim');
 //   frame.fillStyleId = await style('Greyscale/White');
 //   frame.setBoundVariable('itemSpacing', await a1var('semantic/gap/all/static/400'));
-function prelude(tags) {
+function prelude(args) {
+  const a1 = args[0] === '--a1';
+  const tags = a1 ? args.slice(1) : args;
   const cat = JSON.parse(readFileSync(new URL('catalog.json', DIR), 'utf8'));
   const comps = {};
   for (const t of tags) {
-    const list = cat.components[t];
+    const list = (a1 ? cat.componentsA1 : cat.components)[t];
     if (!list) { console.error('unknown tag ' + t + ' (see catalog.json components)'); process.exit(1); }
     comps[t] = list.filter((m) => m.key).map((m) => ({ name: m.name, key: m.key, type: m.type }));
   }
@@ -219,6 +171,7 @@ function prelude(tags) {
 const __C = ${JSON.stringify(comps)};
 const __S = ${JSON.stringify(styles)};
 const __V = ${JSON.stringify(cols)};
+const __I = ${JSON.stringify(Object.fromEntries(Object.entries(cat.icons).filter(([, v]) => v).map(([k, v]) => [k, v.key])))};
 const __cache = {};
 // Instance of the first (or named) library component for a prototype tag, variant picked by props.
 async function ndbx(tag, variant = {}, which = 0) {
@@ -277,12 +230,40 @@ async function cardWith(bodyComponent, width) {
   if (width) card.resize(width, card.height);
   return card;
 }
+// NDBX icon instance by the PROTOTYPE name (nx-icon name="edit" -> 'edit'). Optional size.
+async function icon(protoName, size) {
+  if (!__I[protoName]) throw new Error('icon not paired in icon-map.json: ' + protoName);
+  const c = __cache['i:' + protoName] ||= await figma.importComponentByKeyAsync(__I[protoName]);
+  const inst = c.createInstance(); if (size) inst.resize(size, size); return inst;
+}
+// Swap the icon inside an NDBX instance (Link, Button, Menu item) to the prototype's icon. NDBX nests
+// Icon (wrapper) > Color (carries the colour style) > '🔗 Icon' (the glyph): swap the GLYPH, or the
+// colour style is lost and the icon turns black (found 2026-11-25).
+async function swapIcon(inst, protoName, layerName = '🔗 Icon') {
+  const target = inst.findOne((n) => n.type === 'INSTANCE' && n.name === layerName);
+  if (!target) throw new Error('no icon slot in ' + inst.name);
+  const c = __cache['i:' + protoName] ||= await figma.importComponentByKeyAsync(__I[protoName]);
+  target.swapComponent(c); return target;
+}
+// A1 way: set component properties by their short name ('Label', 'Text', 'Icon'), the '#id' suffix
+// is matched automatically. TEXT, BOOLEAN and INSTANCE_SWAP (pass a component id) all work.
+// Loads the instance fonts first: A1 text layers throw 'unloaded font' on append otherwise.
+async function prop(inst, values) {
+  for (const t of inst.findAllWithCriteria({ types: ['TEXT'] })) for (const f of t.getRangeAllFontNames(0, Math.max(1, t.characters.length))) await figma.loadFontAsync(f);
+  const defs = inst.componentProperties, out = {};
+  for (const [short, v] of Object.entries(values)) {
+    const k = Object.keys(defs).find((d) => d.replace(/^↪️ /, '').split('#')[0] === short);
+    if (!k) throw new Error('no property ' + short + ' on ' + inst.name + ' (has ' + Object.keys(defs).join(', ') + ')');
+    out[k] = v;
+  }
+  inst.setProperties(out); return inst;
+}
 // --- end prelude ---`);
 }
 
 const [cmd, arg] = process.argv.slice(2);
 if (cmd === 'build') build();
-else if (cmd === 'probe') probe(Number(arg || 0));
+else if (cmd === 'probe') probe(Number(arg || 0), process.argv[4]);
 else if (cmd === 'coverage') coverage();
 else if (cmd === 'prelude') prelude(process.argv.slice(3));
 else { console.error('usage: figma-catalog.mjs build | probe [batch] | coverage | prelude <tag...>'); process.exit(1); }
