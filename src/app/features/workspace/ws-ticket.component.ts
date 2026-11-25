@@ -6,9 +6,10 @@ import { WorkspaceDataService } from './workspace-data.service';
 import { WsVersionsComponent } from './ws-versions.component';
 import { WsCompareComponent } from './ws-compare.component';
 import { WsAnswerComponent } from './ws-answer.component';
+import { WsNotesComponent } from './ws-notes.component';
 import { jiraUrl } from './ws-links';
 
-type Tab = 'versions' | 'compare' | 'acs' | 'subs' | 'history';
+type Tab = 'versions' | 'notes' | 'compare' | 'acs' | 'subs' | 'history';
 const AC_LABEL = { done: 'Built', partial: 'Partly built', todo: 'Not built' } as const;
 
 /**
@@ -21,7 +22,7 @@ const AC_LABEL = { done: 'Built', partial: 'Partly built', todo: 'Not built' } a
   selector: 'app-ws-ticket',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [DatePipe, RouterLink, WsVersionsComponent, WsCompareComponent, WsAnswerComponent],
+  imports: [DatePipe, RouterLink, WsVersionsComponent, WsCompareComponent, WsAnswerComponent, WsNotesComponent],
   templateUrl: './ws-ticket.component.html',
   styleUrl: './ws-ticket.component.scss'
 })
@@ -56,12 +57,15 @@ export class WsTicketComponent {
   readonly tabs = computed(() => {
     const t: { id: Tab; label: string; count: string }[] = [];
     if (this.role() === 'design') t.push({ id: 'versions', label: 'Versions', count: String(this.versionCount()) });
+    const notes = this.proto()?.designNotes ?? [];
+    // same count as the answer box: assumed + open notes nobody decided yet
+    if (this.proto()) t.push({ id: 'notes', label: 'Notes', count: String(notes.filter(n => n.kind !== 'added' && n.status === 'waiting').length) + ' to decide' });
     const shotSets = Object.keys(this.repo()?.shots ?? {}).length;
     if (shotSets) t.push({ id: 'compare', label: 'Compare', count: String(shotSets) });
     const pr = this.progress();
-    if (pr) t.push({ id: 'acs', label: 'Acceptance criteria', count: `${pr.done}/${pr.total}` });
+    if (pr) t.push({ id: 'acs', label: 'ACs', count: `${pr.done}/${pr.total}` });
     if (this.subtasks().length) t.push({ id: 'subs', label: 'Sub-tasks', count: String(this.subtasks().length) });
-    if (this.repo()?.commitCount) t.push({ id: 'history', label: 'Prototype history', count: String(this.repo()!.commitCount) });
+    if (this.repo()?.commitCount) t.push({ id: 'history', label: 'History', count: String(this.repo()!.commitCount) });
     return t;
   });
   readonly versionCount = computed(() => this.ws.versionsFor(this.key()).length + this.ws.proposalsFor(this.key()).length);

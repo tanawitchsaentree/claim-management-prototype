@@ -3,6 +3,17 @@
 <!-- The answer a BA comes for. Design ticket: which version dev builds
      from. Build ticket: which agreed design it follows. -->
 @if (role() === 'design') {
+  @if (p?.designNotes?.length || p?.aheadOfTicket) {
+    <p class="wt-notesline">
+      @if (p!.aheadOfTicket) {
+        <span class="wt-notes-ahead">Ahead of ticket</span>
+      }
+      {{ noteCount('assumed') }} assumed · {{ noteCount('added') }} added · {{ noteCount('open') }} open
+      @if (waiting()) {
+        <span class="wt-notes-wait">· {{ waiting() }} waiting for a decision, no Final until then</span>
+      }
+    </p>
+  }
   @if (current(); as v) {
     <section class="wt-answer wt-answer--ok" aria-label="Agreed version">
       <p class="wt-answer-label">Dev builds from</p>

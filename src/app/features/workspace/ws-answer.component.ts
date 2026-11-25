@@ -17,7 +17,7 @@ import { copyText, versionUrl } from './ws-links';
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [DatePipe, RouterLink],
   templateUrl: './ws-answer.component.html',
-  styleUrl: './ws-ticket.component.scss'
+  styleUrl: './ws-answer.component.scss'
 })
 export class WsAnswerComponent {
   readonly key = input.required<string>();
@@ -35,6 +35,12 @@ export class WsAnswerComponent {
   readonly drift = computed(() => this.ws.driftCount(this.key()));
   readonly follows = computed(() => (this.role() === 'build' ? this.ws.designFor(this.issue()?.epic ?? null) : null));
   private readonly title = computed(() => this.issue()?.title ?? this.proto()?.title ?? this.key());
+
+  readonly waiting = computed(() => (this.proto()?.designNotes ?? []).filter(n => n.kind !== 'added' && n.status === 'waiting').length);
+
+  noteCount(kind: 'assumed' | 'added' | 'open'): number {
+    return (this.proto()?.designNotes ?? []).filter(n => n.kind === kind).length;
+  }
 
   readonly versionUrl = versionUrl;
 
