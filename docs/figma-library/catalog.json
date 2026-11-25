@@ -4625,7 +4625,8 @@
    "🚧 WIP": "work in progress, preview only, DO NOT USE",
    "🔭 PREVIEW": "preview, not stable",
    "🚫": "do not change (helper)",
-   "⛔️ DEPRECATED": "marked for deletion, replace if still in use"
+   "⛔️ DEPRECATED": "marked for deletion, replace if still in use",
+   "🟦": "interim design based on NDBX components (hidden note in the README legend layer; seen on Autocomplete Menu Item ⚛️ 🟦)"
   },
   "readme": "Beta: components, structure, styles and variables might change; Figma and Angular Brand Kit may differ while in beta. Official docs: one.allianz.com. '10 Golden Rules for A1 in Figma' is the quick start.",
   "pages": [
