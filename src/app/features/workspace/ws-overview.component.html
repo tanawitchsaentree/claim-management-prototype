@@ -1,6 +1,6 @@
 <section class="wo">
   <p class="wo-label">Program increment</p>
-  <h2 class="wo-h2">{{ pi() }}</h2>
+  <h2 class="wo-h2">{{ pi() }}{{ team() ? ' · ' + team() : '' }}</h2>
   @if (sprint(); as s) {
     <p class="wo-sprint">{{ s.active ? 'Running now: ' : 'Last sprint: ' }}{{ s.name }}{{ s.end ? ' · ends ' + (s.end | date: 'dd-MM-yyyy') : '' }}</p>
   }

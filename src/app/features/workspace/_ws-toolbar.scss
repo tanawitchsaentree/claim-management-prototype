@@ -105,4 +105,58 @@
     text-decoration: underline;
     cursor: pointer;
   }
+
+  .ws-team {
+    position: relative;
+    margin-left: auto;
+    margin-right: var(--space-md);
+    margin-bottom: var(--space-sm);
+  }
+
+  .ws-team-btn {
+    @include ws.btn;
+    font-weight: 500;
+  }
+
+  .ws-team-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    border: 0;
+    background: none;
+  }
+
+  .ws-team-panel {
+    @include ws.card;
+    position: absolute;
+    right: 0;
+    top: calc(100% + var(--space-xs));
+    z-index: 11;
+    display: flex;
+    flex-direction: column;
+    min-width: 200px; // theme-exempt: menu width
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: var(--space-xs);
+    box-shadow: var(--ws-shadow-pop);
+
+    button {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm);
+      border: 0;
+      border-radius: var(--ws-radius);
+      background: none;
+      font: inherit;
+      color: var(--ws-text);
+      text-align: left;
+      cursor: pointer;
+
+      &:hover { background: var(--ws-surface-2); }
+      &.is-on { background: var(--ws-accent-bg); color: var(--ws-accent); font-weight: 600; }
+
+      span { color: var(--ws-muted); }
+    }
+  }
 }

@@ -11,7 +11,7 @@
         }
       </div>
       <span class="ws-bar-divider" aria-hidden="true"></span>
-      <app-ws-pi-menu [current]="pi()" (picked)="setPi($event)"></app-ws-pi-menu>
+      <app-ws-pi-menu [current]="pi()" [team]="team()" (picked)="setPi($event)"></app-ws-pi-menu>
     </div>
     <div class="ws-bar-right">
       <label class="ws-search">
@@ -42,6 +42,22 @@
         </button>
       }
     </div>
+    <div class="ws-team">
+      <button type="button" class="ws-team-btn" (click)="teamOpen.set(!teamOpen())" [attr.aria-expanded]="teamOpen()" aria-haspopup="listbox">
+        Team: <strong>{{ team() ?? 'All' }}</strong> ▾
+      </button>
+      @if (teamOpen()) {
+        <button type="button" class="ws-team-backdrop" aria-label="Close" (click)="teamOpen.set(false)"></button>
+        <div class="ws-team-panel" role="listbox" aria-label="Teams" (keydown.escape)="teamOpen.set(false)">
+          <button type="button" role="option" [class.is-on]="!team()" [attr.aria-selected]="!team()" (click)="setTeam(null)">All teams</button>
+          @for (t of teams(); track t.name) {
+            <button type="button" role="option" [class.is-on]="team() === t.name" [attr.aria-selected]="team() === t.name" (click)="setTeam(t.name)">
+              {{ t.name }} <span>{{ t.count }}</span>
+            </button>
+          }
+        </div>
+      }
+    </div>
     <div class="ws-seg" role="group" aria-label="Group the list by">
       <button type="button" [class.is-on]="view() === 'epic'" [attr.aria-pressed]="view() === 'epic'" (click)="setView('epic')">Epic</button>
       <button type="button" [class.is-on]="view() === 'sprint'" [attr.aria-pressed]="view() === 'sprint'" (click)="setView('sprint')">Sprint</button>
@@ -62,7 +78,7 @@
       @if (ws.loading()) {
         <p class="ws-empty">Loading…</p>
       } @else {
-        <app-ws-list [groups]="groups()" [selected]="selected()" (selectKey)="select($event)"></app-ws-list>
+        <app-ws-list [groups]="groups()" [showTeam]="!team()" [selected]="selected()" (selectKey)="select($event)"></app-ws-list>
       }
     </section>
     <section class="ws-detailpane" aria-label="Details">
@@ -73,7 +89,7 @@
       } @else if (selected(); as key) {
         <app-ws-ticket [key]="key" (selectKey)="select($event)" (closed)="select(null)"></app-ws-ticket>
       } @else {
-        <app-ws-overview [pi]="pi()" [groups]="groups()" [counts]="counts()" (selectKey)="select($event)" (pickFilter)="setFilter($event)"></app-ws-overview>
+        <app-ws-overview [team]="team()" [pi]="pi()" [groups]="groups()" [counts]="counts()" (selectKey)="select($event)" (pickFilter)="setFilter($event)"></app-ws-overview>
       }
     </section>
   </div>

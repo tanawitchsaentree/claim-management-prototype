@@ -20,6 +20,7 @@ import { WorkspacePiService } from './workspace-pi.service';
 })
 export class WsOverviewComponent {
   readonly pi = input.required<string>();
+  readonly team = input<string | null>(null);
   readonly groups = input.required<WsGroup[]>();
   readonly counts = input.required<Record<WsFilter, number>>();
   readonly selectKey = output<string>();
@@ -28,7 +29,7 @@ export class WsOverviewComponent {
   private readonly piSvc = inject(WorkspacePiService);
 
   readonly tiles = WS_FILTERS.filter(f => f.id !== 'all');
-  readonly sprint = computed(() => this.piSvc.sprintOf(this.pi()));
+  readonly sprint = computed(() => this.piSvc.sprintOf(this.pi(), this.team()));
   private readonly nodes = computed(() => this.groups().flatMap(g => g.nodes));
 
   readonly totals = computed(() => {

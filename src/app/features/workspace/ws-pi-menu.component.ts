@@ -44,10 +44,11 @@ import { WorkspacePiService } from './workspace-pi.service';
 })
 export class WsPiMenuComponent {
   readonly current = input.required<string>();
+  readonly team = input<string | null>(null);
   readonly picked = output<string>();
   readonly ws = inject(WorkspacePiService);
   readonly open = signal(false);
-  readonly sprint = computed(() => this.ws.sprintOf(this.current()));
+  readonly sprint = computed(() => this.ws.sprintOf(this.current(), this.team()));
 
   pick(name: string): void {
     this.open.set(false);

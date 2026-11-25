@@ -6,6 +6,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { NxInputModule } from '@allianz/ng-aquila/input';
 import { NO_PI, PROTO_ONLY, WS_FILTERS, WorkspaceDataService, WsFilter, WsView } from './workspace-data.service';
 import { WorkspacePiService } from './workspace-pi.service';
+import { countFilters, filterGroups } from './ws-filters';
 import { WsListComponent } from './ws-list.component';
 import { WsTicketComponent } from './ws-ticket.component';
 import { WsOverviewComponent } from './ws-overview.component';
@@ -56,6 +57,9 @@ export class WorkspacePageComponent {
     return f && WS_FILTERS.some(x => x.id === f) ? f : 'all';
   });
 
+  readonly team = computed(() => this.params().get('team'));
+  readonly teams = computed(() => (this.ws.loading() ? [] : this.piSvc.teamsOf(this.pi())));
+  readonly teamOpen = signal(false);
   readonly showGuide = signal(false);
   readonly searching = computed(() => this.queryValue().trim() !== '');
 
@@ -72,10 +76,10 @@ export class WorkspacePageComponent {
   });
 
   private readonly allGroups = computed(() =>
-    this.ws.loading() ? [] : this.ws.groups(this.pi(), this.view(), this.queryValue())
+    this.ws.loading() ? [] : this.ws.groups(this.pi(), this.view(), this.queryValue(), this.team())
   );
-  readonly counts = computed(() => this.ws.counts(this.allGroups()));
-  readonly groups = computed(() => this.ws.filtered(this.allGroups(), this.filter()));
+  readonly counts = computed(() => countFilters(this.ws, this.allGroups()));
+  readonly groups = computed(() => filterGroups(this.ws, this.allGroups(), this.filter()));
   readonly noJira = computed(() => !this.ws.loading() && this.ws.jira() === null);
   readonly activeHint = computed(() => WS_FILTERS.find(f => f.id === this.filter())?.hint ?? '');
 
@@ -85,6 +89,11 @@ export class WorkspacePageComponent {
 
   setView(view: WsView): void {
     this.go({ view });
+  }
+
+  setTeam(team: string | null): void {
+    this.teamOpen.set(false);
+    this.go({ team });
   }
 
   setFilter(f: WsFilter): void {

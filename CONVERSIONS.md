@@ -1317,3 +1317,9 @@ Open: scripts/audit-ac-logic.mjs still reads `buttonEnabled` / `tooltipContains`
 - **Proposals are branches:** `propose` creates `idea/<key>-<n>`; `merge` really merges it (main only, clean tree); `version-build.mjs P-KEY-n` builds and publishes `ideas/p-<key>-<n>/` with an "idea, not agreed" stamp.
 - **Hand-off scripts, preview by default:** `npm run proto:announce -- KEY N [--send]` (Jira web link + comment with the AC change list), `npm run workspace:confluence [--send --parent|--page]` (overview page in space BMPC). Nothing was sent.
 
+## 2026-11-25: workspace by team, wider Jira scope
+
+- **Team:** Jira "Assigned Team" (customfield_28308, set on every ticket; sprint names carry the team on only some) is synced as `team`. A Team picker next to Epic / Sprint filters the list to one team's tickets plus the design tickets of the features that team builds; build rows show the team when all teams are listed; the sprint line follows the team.
+- **Scope:** was only label CX/UX_CommercialClaims, so FE/BE stories and the UX QA review sub-tasks the designer is assigned were missing (6 of 9 in the 25-11 review request). Now also every Story/Task of those epics and their sub-tasks with "UX" in the summary (bugs, dev sub-tasks and test cases stay out): 2,711 issues. UX reviews show under the build ticket they review. Sync retries dropped connections.
+- **Split for size:** title cleaning (`ws-text.ts`) and BA filters (`ws-filters.ts`) moved out of WorkspaceDataService.
+

@@ -73,8 +73,21 @@
                 {{ t.text }}
               </span>
             </span>
+            @if (showTeam() && n.issue?.team) {
+              <span class="wl-team">{{ n.issue!.team }}</span>
+            }
             <code class="wl-key">{{ n.key }}</code>
           </div>
+          <!-- UX sub-tasks (UX QA review) under the build ticket they review -->
+          @for (c of n.children; track c.key) {
+            <div class="wl-row wl-row--review" [class.is-on]="selected() === c.key">
+              <button type="button" class="wl-hit" (click)="selectKey.emit(c.key)" [attr.aria-label]="c.key + ' ' + c.title"></button>
+              <span class="wl-review-tag">UX review</span>
+              <span class="wl-main"><span class="wl-title">{{ c.issue?.assignee ? person(c.issue!.assignee) : 'Unassigned' }}</span></span>
+              <span class="wl-review-status" [class.is-done]="c.issue?.statusCategory === 'done'">{{ c.issue?.status }}</span>
+              <code class="wl-key">{{ c.key }}</code>
+            </div>
+          }
         }
       }
     }

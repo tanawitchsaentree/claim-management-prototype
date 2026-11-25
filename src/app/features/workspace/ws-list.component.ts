@@ -23,6 +23,8 @@ import { OTHER_WORK, WorkspaceDataService } from './workspace-data.service';
 export class WsListComponent {
   readonly groups = input.required<WsGroup[]>();
   readonly selected = input<string | null>(null);
+  /** Show the team on build rows (off when the list is already one team). */
+  readonly showTeam = input(true);
   readonly selectKey = output<string>();
 
   readonly ws = inject(WorkspaceDataService);
@@ -35,6 +37,12 @@ export class WsListComponent {
     if (s.has(id)) s.delete(id);
     else s.add(id);
     this[which].set(s);
+  }
+
+  /** "Saentree, Tanawitch (Allianz ...)" -> "Tanawitch Saentree". */
+  person(name: string): string {
+    const [last, first] = name.replace(/\s*\(.*$/, '').split(',').map(x => x.trim());
+    return first ? `${first} ${last}` : last;
   }
 
   jiraTone(i: WsIssue | null): string {

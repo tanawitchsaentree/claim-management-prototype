@@ -154,4 +154,49 @@
     color: var(--ws-muted);
     font-size: var(--ws-fs-xs);
   }
+
+  .wl-team {
+    flex: none;
+    pointer-events: none;
+    color: var(--ws-muted);
+    font-size: var(--ws-fs-xs);
+    font-weight: 600;
+  }
+
+  .wl-row--review {
+    min-height: 30px; // theme-exempt: compact sub-row
+    padding-top: 2px; // theme-exempt: compact sub-row
+    padding-bottom: 2px; // theme-exempt: compact sub-row
+    padding-left: calc(var(--space-base) + var(--space-xl));
+
+    .wl-title {
+      font-size: var(--ws-fs-xs);
+      font-weight: 400;
+      color: var(--ws-muted);
+    }
+  }
+
+  .wl-review-tag {
+    flex: none;
+    pointer-events: none;
+    padding: 0 var(--space-xs);
+    border-radius: var(--ws-radius);
+    background: var(--ws-accent-bg);
+    color: var(--ws-accent);
+    font-size: var(--ws-fs-xs);
+    font-weight: 700;
+  }
+
+  .wl-review-status {
+    flex: none;
+    pointer-events: none;
+    font-size: var(--ws-fs-xs);
+    font-weight: 700;
+    color: var(--ws-warn);
+
+    &.is-done {
+      color: var(--ws-final);
+      font-weight: 500;
+    }
+  }
 }

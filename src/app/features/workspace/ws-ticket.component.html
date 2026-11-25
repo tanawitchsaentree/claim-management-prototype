@@ -21,6 +21,9 @@
   <div class="wt-meta">
     @if (i) {
       <span>{{ i.type }}</span>
+      @if (i.team) {
+        <span>Team {{ i.team }}</span>
+      }
       <span class="wt-status">{{ i.status }}</span>
       <span>{{ person(i.assignee) }}</span>
       @if (sprint(); as s) {

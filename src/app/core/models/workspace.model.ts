@@ -22,6 +22,8 @@ export interface WsIssue {
   parent: string | null;
   updated: string | null;
   priority: string | null;
+  /** Jira "Assigned Team" without the "Claims CM - " prefix: Rangers, Ninja, UX/UI, ... */
+  team?: string | null;
 }
 
 export interface WsJira {

@@ -11,6 +11,7 @@ import {
   WsProposal,
   WsVersion
 } from '../../core/models/workspace.model';
+import { cleanTitle } from './ws-text';
 
 export type WsView = 'epic' | 'sprint';
 /** BA task filters, in the order shown. */
@@ -148,23 +149,9 @@ export class WorkspaceDataService {
     return { tone: 'muted', label: 'No design ticket' };
   }
 
-  /** Title without what the group already says: the epic name, "Claims Commercial - Baseline -", [FE][FNOL] tags (kept apart). */
+  /** Title without what the card already says (see ws-text.ts). */
   cleanTitle(title: string, epicTitle: string | null): { text: string; tags: string[] } {
-    const tags: string[] = [];
-    const sep = '\\s*[-\u2013\u2014:]\\s*';
-    let t = title.replace(/^\s*((\[[^\]]+\])\s*)+/, m => {
-      tags.push(...(m.match(/\[([^\]]+)\]/g) ?? []).map(x => x.slice(1, -1)));
-      return '';
-    });
-    const strip = (x: string) => x.replace(new RegExp(`^(${sep})+|(${sep})+$`, 'g'), '').trim();
-    t = strip(t).replace(new RegExp(`^(Figma Design|UI\\/UX|UX\\/UI)${sep}`, 'i'), '');
-    t = strip(t.replace(new RegExp(`^(Claims Commercial${sep})?(Baseline${sep})?`, 'i'), ''));
-    if (epicTitle) {
-      const e = strip(epicTitle.replace(new RegExp(`^(Claims Commercial${sep})?(Baseline${sep})?`, 'i'), ''));
-      const without = e.length > 6 ? strip(t.replace(new RegExp(e.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), '')) : t;
-      if (without) t = without;
-    }
-    return { text: t || title, tags };
+    return cleanTitle(title, epicTitle);
   }
 
   /** Build ticket in progress or done while its epic's design has a prototype but nothing agreed. */
@@ -193,24 +180,7 @@ export class WorkspaceDataService {
     return { done: acs.filter(a => a.buildStatus === 'done').length, total: acs.length, differ: acs.filter(a => a.deviation).length };
   }
 
-  filtered(groups: WsGroup[], filter: WsFilter): WsGroup[] {
-    if (filter === 'all') return groups;
-    return groups
-      .map(g => ({ ...g, nodes: g.nodes.filter(n => this.flags(n.key)[filter]) }))
-      .filter(g => g.nodes.length);
-  }
-
-  counts(groups: WsGroup[]): Record<WsFilter, number> {
-    const nodes = groups.flatMap(g => g.nodes);
-    const c = { all: nodes.length, unagreed: 0, drift: 0, waiting: 0, differ: 0 };
-    for (const n of nodes) {
-      const f = this.flags(n.key);
-      (['unagreed', 'drift', 'waiting', 'differ'] as const).forEach(k => f[k] && c[k]++);
-    }
-    return c;
-  }
-
-  groups(pi: string, view: WsView, query: string): WsGroup[] {
+  groups(pi: string, view: WsView, query: string, team: string | null = null): WsGroup[] {
     const q = query.trim().toLowerCase();
     if (pi === PROTO_ONLY) {
       const nodes = this.protoOnlyKeys()
@@ -222,9 +192,14 @@ export class WorkspaceDataService {
     }
     // A search looks in every PI: a BA searching a key or a word should not
     // have to know which PI the ticket is in first.
-    const tickets = [...this.issues().values()].filter(
+    let tickets = [...this.issues().values()].filter(
       i => isTicket(i) && (q !== '' || (pi === NO_PI ? i.pis.length === 0 : i.pis.includes(pi)))
     );
+    // One team: its tickets, plus the design tickets of the features it builds.
+    if (team) {
+      const epics = new Set(tickets.filter(t => t.team === team).map(t => t.epic));
+      tickets = tickets.filter(t => t.team === team || (this.role(t.key) === 'design' && epics.has(t.epic)));
+    }
     const groups = new Map<string, WsGroup>();
     for (const t of tickets) {
       const node = this.node(t.key, t);

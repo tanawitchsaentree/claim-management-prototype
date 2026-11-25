@@ -37,7 +37,8 @@ const FIELDS = [
   'customfield_16101',
   'parent',
   'updated',
-  'priority'
+  'priority',
+  'customfield_28308'
 ].join(',');
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
@@ -47,7 +48,17 @@ async function jiraSearch(token, jql) {
   const out = [];
   for (let startAt = 0; ; startAt += 100) {
     const url = `${JIRA}/rest/api/2/search?jql=${encodeURIComponent(jql)}&fields=${FIELDS}&startAt=${startAt}&maxResults=100`;
-    const res = await fetch(url, { headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' } });
+    let res;
+    for (let attempt = 1; ; attempt++) {
+      try {
+        res = await fetch(url, { headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' } });
+        break;
+      } catch (e) {
+        // a dropped connection, not an answer: try again a few times
+        if (attempt === 6) throw new Error(`${e.cause?.code ?? e.message} for ${jql.slice(0, 80)}`);
+        await new Promise(r => setTimeout(r, 3000 * attempt));
+      }
+    }
     if (!res.ok) throw new Error(`Jira ${res.status} for ${jql.slice(0, 80)}`);
     const body = await res.json();
     out.push(...body.issues);
@@ -84,7 +95,9 @@ function toIssue(i) {
     epic: f.customfield_16101 ?? null,
     parent: f.parent?.key ?? null,
     updated: f.updated?.slice(0, 10) ?? null,
-    priority: f.priority?.name ?? null
+    priority: f.priority?.name ?? null,
+    // "Assigned Team": Claims CM - Rangers / Ninja / UX/UI ... (set on every ticket)
+    team: (f.customfield_28308?.value ?? null)?.replace(/^Claims CM\s*-\s*/, '') ?? null
   };
 }
 
@@ -95,6 +108,20 @@ async function loadJira(protoKeys) {
   const keyList = protoKeys.filter(k => /^BMPCC-\d+$/.test(k));
   const jql = `labels = "${LABEL}"${keyList.length ? ` OR key in (${keyList.join(',')})` : ''}`;
   const issues = (await jiraSearch(token, jql)).map(toIssue);
+  // Scope, wider than the label: every ticket of the labelled tickets' epics
+  // (stories and tasks: the FE/BE/TECH build work) and their UX sub-tasks
+  // (UX QA reviews). Bugs, dev sub-tasks and test cases stay out.
+  const seen = new Set(issues.map(i => i.key));
+  const addAll = list => list.forEach(i => !seen.has(i.key) && (seen.add(i.key), issues.push(i)));
+  const epics = [...new Set(issues.map(i => (i.type === 'Epic' ? i.key : i.epic)).filter(Boolean))];
+  for (let i = 0; i < epics.length; i += 50) {
+    addAll((await jiraSearch(token, `"Epic Link" in (${epics.slice(i, i + 50).join(',')}) AND issuetype in (Story, Task)`)).map(toIssue));
+  }
+  const parents = issues.filter(i => i.type !== 'Epic' && i.type !== 'Sub-Task').map(i => i.key);
+  for (let i = 0; i < parents.length; i += 80) {
+    // only the design side of sub-tasks (UX QA review, UX check), not dev tasks or test cases
+    addAll((await jiraSearch(token, `parent in (${parents.slice(i, i + 80).join(',')}) AND summary ~ "UX"`)).map(toIssue));
+  }
   const have = new Set(issues.map(i => i.key));
   const missingEpics = [...new Set(issues.map(i => i.epic).filter(k => k && !have.has(k)))];
   const missingParents = [...new Set(issues.map(i => i.parent).filter(k => k && !have.has(k)))];

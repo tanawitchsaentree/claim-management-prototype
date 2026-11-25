@@ -32,10 +32,10 @@ export class WorkspacePiService {
   });
 
   /** The sprint running now in a PI (most tickets), else its latest one. */
-  sprintOf(pi: string): { name: string; end: string | null; active: boolean } | null {
+  sprintOf(pi: string, team: string | null = null): { name: string; end: string | null; active: boolean } | null {
     const counts = new Map<string, { n: number; end: string | null; active: boolean; start: string }>();
     for (const i of this.ws.issues().values()) {
-      if (!i.pis.includes(pi)) continue;
+      if (!i.pis.includes(pi) || (team && i.team !== team)) continue;
       for (const s of i.sprints) {
         if (!s.name) continue;
         const cur = counts.get(s.name) ?? { n: 0, end: s.end, active: s.state === 'ACTIVE', start: s.start ?? '' };
@@ -47,6 +47,15 @@ export class WorkspacePiService {
     const active = list.filter(([, v]) => v.active).sort((a, b) => b[1].n - a[1].n)[0];
     const pick = active ?? list.sort((a, b) => b[1].start.localeCompare(a[1].start))[0];
     return pick ? { name: pick[0], end: pick[1].end, active: pick[1].active } : null;
+  }
+
+  /** Teams with tickets in a PI (Jira "Assigned Team"), most tickets first. */
+  teamsOf(pi: string): { name: string; count: number }[] {
+    const c = new Map<string, number>();
+    for (const i of this.ws.issues().values()) {
+      if (isTicket(i) && i.team && i.pis.includes(pi)) c.set(i.team, (c.get(i.team) ?? 0) + 1);
+    }
+    return [...c.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count);
   }
 
   /** PI menu sections: running now, planned, finished, other buckets. */
