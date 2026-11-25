@@ -9,7 +9,12 @@
  *   npm run shots -- BMPCC-22665 --live          # + the deployed team link, side by side
  *   npm run shots -- BMPCC-22665 --ac AC-03      # one scenario
  *
+ *   npm run shots -- BMPCC-22665 --from-dir <built dist> --out <dir>
+ *                                                # pictures of a frozen version (scripts/version-build.mjs)
+ *
  * Output: review/<ticket>/index.html (+ PNGs). review/ is git-ignored.
+ * Every run also writes shots.json (AC, file, md5, flags) next to the PNGs;
+ * the workspace Compare tab reads it.
  * Each scenario opens <route>?pt=<ticket>&ac=<AC> (PrototypeEntryService), so
  * the same link works on the dev server and on the deployed build. Overlays that
  * are not part of the product (DEV banner, arrival panel, tour) are hidden in the
@@ -17,13 +22,21 @@
  * "undefined"/"NaN", or the landed route differs from the AC's route.
  */
 import { chromium } from 'playwright';
-import { readFileSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { existsSync, readFileSync, mkdirSync, writeFileSync, rmSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { execSync } from 'node:child_process';
 
 const args = process.argv.slice(2);
-const ticketArg = args.find(a => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--ac');
+const VALUE_FLAGS = ['--ac', '--from-dir', '--out'];
+const ticketArg = args.find((a, i) => !a.startsWith('--') && !VALUE_FLAGS.includes(args[i - 1]));
+const flagValue = f => (args.includes(f) ? args[args.indexOf(f) + 1] : null);
+// --from-dir: a built prototype folder (a frozen version). It is served from
+// disk at a fake origin with its own base path, the way GitHub Pages serves it.
+const FROM_DIR = flagValue('--from-dir');
+const FROM_BASE = FROM_DIR
+  ? (readFileSync(join(FROM_DIR, 'index.html'), 'utf8').match(/<base href="([^"]+)"/)?.[1] ?? '/')
+  : null;
 const onlyAc = args.includes('--ac') ? args[args.indexOf('--ac') + 1] : null;
 const withLive = args.includes('--live');
 if (!ticketArg) {
@@ -31,21 +44,25 @@ if (!ticketArg) {
   process.exit(1);
 }
 
-const DEV = (process.env.BASE_URL ?? 'http://localhost:4200').replace(/\/$/, '');
+const DEV = FROM_DIR
+  ? `https://frozen.local${FROM_BASE}`.replace(/\/$/, '')
+  : (process.env.BASE_URL ?? 'http://localhost:4200').replace(/\/$/, '');
 const LIVE = 'https://tanawitchsaentree.github.io/claim-management-prototype';
-const index = JSON.parse(readFileSync('public/tickets/index.json', 'utf8')).tickets;
+const TICKETS = FROM_DIR ? join(FROM_DIR, 'tickets') : 'public/tickets';
+const index = JSON.parse(readFileSync(join(TICKETS, 'index.json'), 'utf8')).tickets;
 const entry = index.find(t => t.id.toLowerCase() === ticketArg.toLowerCase());
 if (!entry) {
   console.error(`No ticket "${ticketArg}" in public/tickets/index.json`);
   process.exit(1);
 }
-const ticket = JSON.parse(readFileSync(join('public/tickets', entry.file), 'utf8'));
+const ticket = JSON.parse(readFileSync(join(TICKETS, entry.file), 'utf8'));
 const acs = ticket.acceptanceCriteria.filter(a => (onlyAc ? a.id === onlyAc : a.buildStatus !== 'todo'));
-const outDir = join('review', ticket.ticketId);
+const outDir = flagValue('--out') ?? join('review', ticket.ticketId);
 if (!onlyAc) rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
 
-const HIDE = '.dev-banner-row, app-arrival-panel, app-tour-step-renderer, .exploration-banner { display: none !important; }';
+const HIDE =
+  '.dev-banner-row, app-arrival-panel, app-tour-step-renderer, .exploration-banner, app-working-copy-stamp, #proto-version-stamp { display: none !important; }';
 const IGNORE = /ERR_NAME_NOT_RESOLVED|ERR_INTERNET_DISCONNECTED|supabase|Failed to load resource/i;
 const targets = [{ key: 'dev', label: 'This computer', base: DEV }];
 if (withLive) targets.push({ key: 'live', label: 'Team link', base: LIVE });
@@ -120,6 +137,14 @@ for (const ac of acs) {
   const shots = [];
   for (const t of targets) {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    if (FROM_DIR) {
+      await page.route('https://frozen.local/**', r => {
+        const path = decodeURIComponent(new URL(r.request().url()).pathname).slice(FROM_BASE.length);
+        let file = join(FROM_DIR, path);
+        if (!path || !existsSync(file) || statSync(file).isDirectory()) file = join(FROM_DIR, 'index.html');
+        return r.fulfill({ path: file });
+      });
+    }
     await page.addInitScript(() => localStorage.setItem('app:access-granted', '1'));
     const errors = [];
     page.on('pageerror', e => errors.push(String(e).slice(0, 200)));
@@ -128,11 +153,11 @@ for (const ac of acs) {
     await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 }).catch(e => errors.push(String(e).slice(0, 200)));
     await page.addStyleTag({ content: HIDE }).catch(() => {});
     const text = await settled(page);
-    const landed = new URL(page.url()).pathname.replace(/^\/claim-management-prototype/, '');
+    const landed = '/' + new URL(page.url()).pathname.replace(FROM_BASE ?? /^\/claim-management-prototype\//, '').replace(/^\//, '');
     const flags = [...errors];
     if (text.length < 100) flags.push('blank or almost empty page');
     if (/\bundefined\b|\bNaN\b/.test(text)) flags.push('"undefined" or "NaN" on screen');
-    if (landed !== route) flags.push(`landed on ${landed}, expected ${route}`);
+    if (landed !== route.split('?')[0]) flags.push(`landed on ${landed}, expected ${route}`);
     const steps = ac.howToTest?.steps ?? [];
     const errorsBefore = errors.length;
     for (const [i, step] of steps.entries()) {
@@ -208,6 +233,24 @@ ${r.ac.howToTest?.steps?.length ? `<div class="route">Picture taken after: ${esc
 </section>`).join('')}
 </body></html>`;
 writeFileSync(join(outDir, 'index.html'), html);
+writeFileSync(
+  join(outDir, 'shots.json'),
+  JSON.stringify(
+    {
+      ticket: ticket.ticketId,
+      takenAt: new Date().toISOString(),
+      source: FROM_DIR ? `frozen build ${FROM_BASE}` : DEV,
+      acs: results.map(r => ({
+        ac: r.ac.id,
+        file: r.shots[0].file,
+        md5: createHash('md5').update(readFileSync(join(outDir, r.shots[0].file))).digest('hex'),
+        flags: r.shots[0].flags
+      }))
+    },
+    null,
+    1
+  ) + '\n'
+);
 console.log(`\n${results.length} scenario(s), ${flagged} flagged, ${needsClick} same as another until clicked. Review page: ${join(outDir, 'index.html')}`);
 if (!process.env.NO_OPEN) {
   try { execSync(`open "${join(outDir, 'index.html')}"`); } catch { /* not macOS */ }

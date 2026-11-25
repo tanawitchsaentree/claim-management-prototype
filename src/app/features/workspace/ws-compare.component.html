@@ -1,0 +1,66 @@
+@if (names().length < 2) {
+  <div class="wc-empty">
+    <p><strong>Nothing to compare yet.</strong></p>
+    <p>Pictures of every AC are taken when a version is frozen. Two sets (for example v1 and the working copy) are needed to compare.</p>
+  </div>
+} @else {
+  <div class="wc-bar">
+    <div class="wc-pick">
+      <span class="wc-pick-label">From</span>
+      @for (n of names(); track n) {
+        <button type="button" [class.is-on]="left() === n" [disabled]="right() === n" (click)="set('left', n)">{{ label(n) }}</button>
+      }
+    </div>
+    <span class="wc-arrow" aria-hidden="true">→</span>
+    <div class="wc-pick">
+      <span class="wc-pick-label">To</span>
+      @for (n of names(); track n) {
+        <button type="button" [class.is-on]="right() === n" [disabled]="left() === n" (click)="set('right', n)">{{ label(n) }}</button>
+      }
+    </div>
+    <span class="wc-sum">{{ changedCount() }} of {{ rows().length }} ACs look different</span>
+  </div>
+  @if (unsureCount()) {
+    <p class="wc-warn">
+      {{ unsureCount() }} AC{{ unsureCount() === 1 ? '' : 's' }} could not be pictured on their own in one of these sets: versions made before
+      24-11-2026 open a ticket at its first AC only. Those rows say "Can't tell"; open both links and check by eye.
+    </p>
+  }
+
+  @for (r of rows(); track r.ac) {
+    <section class="wc-row" [class]="'wc-row wc-row--' + r.state">
+      <header class="wc-head">
+        <code>{{ r.ac }}</code>
+        <span class="wc-state">{{ r.state === 'unsure' ? "Can't tell" : r.state === 'same' ? 'Same' : r.state === 'changed' ? 'Changed' : r.state === 'new' ? 'New in ' + label(right()) : 'Not in ' + label(right()) }}</span>
+        <span class="wc-see">{{ r.see }}</span>
+        @if (r.state === 'changed') {
+          <button type="button" class="wc-toggle" (click)="showDiff.set(showDiff() === r.ac ? null : r.ac)" [attr.aria-pressed]="showDiff() === r.ac">
+            {{ showDiff() === r.ac ? 'Side by side' : 'Show differences' }}
+          </button>
+        }
+      </header>
+      @if (showDiff() === r.ac && r.left && r.right) {
+        <app-ws-diff-canvas [a]="url(left(), r.left.file)" [b]="url(right(), r.right.file)"></app-ws-diff-canvas>
+      } @else if (r.state !== 'same' && r.state !== 'unsure') {
+        <div class="wc-pair">
+          <figure>
+            <figcaption>{{ label(left()) }} · {{ takenAt(left()) | date: 'dd-MM-yyyy' }}</figcaption>
+            @if (r.left) {
+              <a [href]="url(left(), r.left.file)" target="_blank" rel="noopener"><img [src]="url(left(), r.left.file)" [alt]="r.ac + ' in ' + label(left())" loading="lazy" /></a>
+            } @else {
+              <p class="wc-none">Not in this version</p>
+            }
+          </figure>
+          <figure>
+            <figcaption>{{ label(right()) }} · {{ takenAt(right()) | date: 'dd-MM-yyyy' }}</figcaption>
+            @if (r.right) {
+              <a [href]="url(right(), r.right.file)" target="_blank" rel="noopener"><img [src]="url(right(), r.right.file)" [alt]="r.ac + ' in ' + label(right())" loading="lazy" /></a>
+            } @else {
+              <p class="wc-none">Not in this version</p>
+            }
+          </figure>
+        </div>
+      }
+    </section>
+  }
+}

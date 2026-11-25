@@ -56,11 +56,25 @@ export interface WsCommit {
   subject: string;
 }
 
+export interface WsShot {
+  ac: string;
+  file: string;
+  md5: string;
+  flagged: boolean;
+}
+
+/** One picture set of a ticket: "v1", "v2" (frozen) or "working" (working copy). */
+export interface WsShotSet {
+  takenAt: string;
+  acs: WsShot[];
+}
+
 export interface WsRepoEntry {
   prototype: WsPrototype | null;
   commitCount: number;
   lastChange: string | null;
   commits: WsCommit[];
+  shots?: Record<string, WsShotSet>;
 }
 
 export type WsVersionStatus = 'Draft' | 'Presented' | 'Final' | 'Superseded';
@@ -94,6 +108,13 @@ export interface WsProposal {
   decidedBy: string | null;
   reason: string | null;
   mergedInto: number | null;
+  /** git branch the idea is built on (idea/<key>-<n>) and its own link. */
+  branch?: string;
+  ideasPath?: string;
+  published?: boolean;
+  branchExists?: boolean;
+  /** Commits on the branch that main does not have yet. */
+  ahead?: number;
 }
 
 export interface WsData {

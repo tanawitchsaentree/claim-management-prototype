@@ -3,7 +3,7 @@
 // frozen version (.../v/<ticket>-vN/).
 export function prototypeRoot(): string {
   const base = new URL(document.baseURI);
-  const path = base.pathname.replace(/(exploration|v\/[^/]+)\/?$/, '');
+  const path = base.pathname.replace(/(exploration|(v|ideas)\/[^/]+)\/?$/, '');
   return `${base.origin}${path.endsWith('/') ? path : path + '/'}`;
 }
 

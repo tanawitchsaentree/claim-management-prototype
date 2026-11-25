@@ -24,7 +24,15 @@
             @if (p.source) {
               <p class="ws-meta">From: {{ p.source }}</p>
             }
+            @if (p.branch) {
+              <p class="ws-meta">
+                Branch <code>{{ p.branch }}</code> · {{ p.ahead ? p.ahead + ' change' + (p.ahead === 1 ? '' : 's') + ' not in the working copy' : 'nothing built on it yet' }}
+              </p>
+            }
             <div class="wv-actions">
+              @if (p.published && p.ideasPath) {
+                <a class="ws-btn" [href]="versionUrl(p.ideasPath)" target="_blank" rel="noopener">Open idea ↗</a>
+              }
               <button type="button" class="ws-btn" (click)="copy(decideText(p, 'take'))">Copy: take it</button>
               <button type="button" class="ws-btn" (click)="copy(decideText(p, 'not take'))">Copy: do not take it</button>
             </div>

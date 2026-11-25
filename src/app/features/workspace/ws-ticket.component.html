@@ -151,6 +151,9 @@
       @case ('versions') {
         <app-ws-versions [key]="key()"></app-ws-versions>
       }
+      @case ('compare') {
+        <app-ws-compare [key]="key()"></app-ws-compare>
+      }
       @case ('acs') {
         <ul class="wt-acs">
           @for (ac of p?.acs ?? []; track ac.id) {

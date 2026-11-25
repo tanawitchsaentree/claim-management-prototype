@@ -5,7 +5,9 @@
  *
  *   npm run proto:version -- list [KEY]
  *   npm run proto:version -- propose KEY "What changes" --source "Comment by X, 24-11"
- *   npm run proto:version -- merge P-KEY-1            (accepted: goes into the next version)
+ *                                                     (also creates git branch idea/<key>-<n>)
+ *   npm run proto:version -- merge P-KEY-1            (accepted: git merge of idea/<key>-<n> into main,
+ *                                                     goes into the next frozen version)
  *   npm run proto:version -- reject P-KEY-1 --reason "Not in scope"
  *   npm run proto:version -- freeze KEY --summary "What this version shows" [--status Draft|Presented|Final] [--decided-by "BA name"] [--commit SHA]
  *   npm run proto:version -- set KEY 2 Final --decided-by "BA name"
@@ -69,7 +71,14 @@ switch (cmd) {
     const key = keyOf(pos[0]);
     if (!key || !pos[1]) fail('propose KEY "title" --source "..."');
     const n = reg.proposals.filter(p => p.ticket === key).length + 1;
+    // A proposal is a real branch: the idea is built there and gets its own
+    // Ideas link (version-build.mjs P-KEY-n), the working copy stays as it is.
+    const branch = `idea/${key.toLowerCase()}-${n}`;
+    git('branch', branch, 'main');
     reg.proposals.push({
+      branch,
+      ideasPath: `ideas/p-${key.toLowerCase()}-${n}/`,
+      published: false,
       id: `P-${key}-${n}`,
       ticket: key,
       title: pos[1],
@@ -90,6 +99,15 @@ switch (cmd) {
     const p = reg.proposals.find(x => x.id === pos[0]);
     if (!p) fail(`no proposal ${pos[0]}`);
     if (p.status !== 'open') fail(`${p.id} is already ${p.status}`);
+    if (cmd === 'merge' && p.branch) {
+      if (git('rev-parse', '--abbrev-ref', 'HEAD') !== 'main') fail('switch to main before merging');
+      // (the stray Chrome cache folder at the repo root is tracked by mistake and always dirty: ignored here)
+      const dirty = git('status', '--porcelain', '--untracked-files=no').split('\n').filter(l => l && !l.includes('local_app_data'));
+      if (dirty.length) fail('main has uncommitted changes; commit them first');
+      const ahead = Number(git('rev-list', '--count', `main..${p.branch}`));
+      if (ahead) git('merge', '--no-ff', p.branch, '-m', `Merge ${p.id}: ${p.title}`);
+      p.mergeCommits = ahead;
+    }
     p.status = cmd === 'merge' ? 'merged' : 'rejected';
     p.decidedAt = today();
     p.decidedBy = flags['decided-by'] ?? null;

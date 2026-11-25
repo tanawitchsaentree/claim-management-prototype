@@ -2,6 +2,23 @@
 
 Status: built 2026-11-24 (page `/workspace`, scripts below). D1 and D2 still open; no real version frozen yet.
 
+## Team process (2026-11-25)
+
+The BA should not need our tool: things show up where they already work.
+- **Rule:** dev builds from the "Prototype vN · Final" web link in the Jira ticket only. No link = do not start.
+- **Jira** is where decisions are written (comments), so Thailand and Germany (about 6 h apart, overlap about 14:00 to 18:00 Thai time) never wait for a meeting. Teams only notifies.
+- **Confluence** "Prototype versions - <PI>" (space BMPC) is the BA's overview, generated, inside the company login.
+- **Proposal = git branch** `idea/<key>-<n>` with its own Ideas link; taking it = git merge into main, then the next freeze. Undecided comments are never edited into the working copy.
+- **Diff = pictures:** every AC is photographed at freeze (and on demand for the working copy); the Compare tab shows Same / Changed / New / Removed and paints changed pixels red. Versions made before 24-11-2026 cannot open single ACs (no `?ac=` link yet), so those rows say "Can't tell".
+
+## Per version, step by step
+
+1. `npm run proto:version -- freeze KEY --summary "..." --status Presented|Final [--decided-by "BA"]`
+2. `node scripts/version-build.mjs KEY N --publish` (builds, photographs every AC, publishes `v/<key>-vN/`)
+3. `npm run proto:announce -- KEY N` (preview), then `--send` after the designer read it: Jira web link + comment with the AC-by-AC change list
+4. `npm run workspace:confluence` (preview), then `--send --page <id>`
+5. Proposal: `npm run proto:version -- propose KEY "..." --source "..."`, build on `idea/<key>-<n>`, `node scripts/version-build.mjs P-KEY-n --publish`; decide with `merge` / `reject`.
+
 ## How to run it
 
 - `npm run workspace:sync`: Jira (PI, sprint, epic, ticket, sub-task) + repo facts + versions -> `public/workspace/data.json` (repo, safe to publish) and `jira.json` (company data, git-ignored, removed from every deployed build). Deploy runs it first.

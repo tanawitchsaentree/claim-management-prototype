@@ -178,6 +178,14 @@ function checkVersions(registry, commitsByKey) {
     const later = (commitsByKey[v.ticket] ?? []).filter(c => c.date > v.date && touchesScreen(c));
     v.changesSince = later.map(c => ({ sha: c.sha.slice(0, 8), date: c.date.slice(0, 10), subject: c.subject }));
   }
+  // Proposals are branches (proto-version.mjs): how far each one is from main.
+  const branches = new Set(git('branch', '--list', 'idea/*', '--format=%(refname:short)').split('\n').filter(Boolean));
+  for (const p of registry.proposals) {
+    if (!p.branch) continue;
+    p.branchExists = branches.has(p.branch);
+    p.ahead = p.branchExists ? Number(git('rev-list', '--count', `main..${p.branch}`).trim()) : 0;
+    if (!p.branchExists && p.status === 'open') problems.push(`${p.id}: branch ${p.branch} not found`);
+  }
   return problems;
 }
 
@@ -220,6 +228,25 @@ for (const key of keys) {
     lastChange: list[0]?.date.slice(0, 10) ?? null,
     commits: list.slice(0, 40).map(c => ({ sha: c.sha.slice(0, 8), date: c.date.slice(0, 10), subject: c.subject }))
   };
+}
+
+// Per-AC picture sets (Compare tab): public/workspace/shots/<KEY>/<set>/shots.json,
+// set = v<n> (frozen, version-build.mjs) or working (workspace-shots.mjs).
+const SHOTS = join(OUT_DIR, 'shots');
+if (existsSync(SHOTS)) {
+  for (const key of readdirSync(SHOTS)) {
+    const sets = {};
+    for (const set of readdirSync(join(SHOTS, key))) {
+      const f = join(SHOTS, key, set, 'shots.json');
+      if (existsSync(f)) {
+        const m = JSON.parse(readFileSync(f, 'utf8'));
+        sets[set] = { takenAt: m.takenAt, acs: m.acs.map(a => ({ ac: a.ac, file: a.file, md5: a.md5, flagged: a.flags.length > 0 })) };
+      }
+    }
+    if (!Object.keys(sets).length) continue;
+    repo[key] ??= { prototype: proto[key] ?? null, commitCount: 0, lastChange: null, commits: [] };
+    repo[key].shots = sets;
+  }
 }
 
 mkdirSync(OUT_DIR, { recursive: true });

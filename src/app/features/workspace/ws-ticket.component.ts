@@ -5,9 +5,10 @@ import { WsAc } from '../../core/models/workspace.model';
 import { ToastService } from '../../shared/components/toast/toast.service';
 import { WorkspaceDataService } from './workspace-data.service';
 import { WsVersionsComponent } from './ws-versions.component';
+import { WsCompareComponent } from './ws-compare.component';
 import { copyText, jiraUrl, versionUrl } from './ws-links';
 
-type Tab = 'versions' | 'acs' | 'subs' | 'history';
+type Tab = 'versions' | 'compare' | 'acs' | 'subs' | 'history';
 const AC_LABEL = { done: 'Built', partial: 'Partly built', todo: 'Not built' } as const;
 
 /**
@@ -20,7 +21,7 @@ const AC_LABEL = { done: 'Built', partial: 'Partly built', todo: 'Not built' } a
   selector: 'app-ws-ticket',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [DatePipe, RouterLink, WsVersionsComponent],
+  imports: [DatePipe, RouterLink, WsVersionsComponent, WsCompareComponent],
   templateUrl: './ws-ticket.component.html',
   styleUrl: './ws-ticket.component.scss'
 })
@@ -60,6 +61,8 @@ export class WsTicketComponent {
   readonly tabs = computed(() => {
     const t: { id: Tab; label: string; count: string }[] = [];
     if (this.role() === 'design') t.push({ id: 'versions', label: 'Versions', count: String(this.versionCount()) });
+    const shotSets = Object.keys(this.repo()?.shots ?? {}).length;
+    if (shotSets) t.push({ id: 'compare', label: 'Compare', count: String(shotSets) });
     const pr = this.progress();
     if (pr) t.push({ id: 'acs', label: 'Acceptance criteria', count: `${pr.done}/${pr.total}` });
     if (this.subtasks().length) t.push({ id: 'subs', label: 'Sub-tasks', count: String(this.subtasks().length) });
