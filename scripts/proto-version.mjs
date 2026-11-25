@@ -4,7 +4,7 @@
  * merge, a version is a tag that never moves.
  *
  *   npm run proto:version -- list [KEY]
- *   npm run proto:version -- propose KEY "What changes" --source "Comment by X, 24-11"
+ *   npm run proto:version -- propose KEY "What changes" --source "Comment by X, 24-11" [--based-on P-KEY-1]
  *                                                     (also creates git branch idea/<key>-<n>)
  *   npm run proto:version -- merge P-KEY-1            (accepted: git merge of idea/<key>-<n> into main,
  *                                                     goes into the next frozen version)
@@ -15,7 +15,8 @@
  * Rules (docs/ux/prototype-versions.md):
  *   - freeze creates an annotated git tag proto/KEY/vN on the commit and
  *     records it; the tag is the proof of what vN looked like.
- *   - Final needs --decided-by (the BA who agreed, decision D1).
+ *   - Final needs --decided-by (the BA who agreed, decision D1) and no
+ *     assumed / open design note of the ticket still waiting (schema v2.8).
  *   - When a newer version of a ticket becomes Presented or Final, older
  *     Presented/Final versions become Superseded. Nothing is ever deleted.
  *   - Merged proposals are listed in the next frozen version ("includes").
@@ -48,6 +49,29 @@ const today = () => new Date().toISOString();
 const keyOf = k => (k ?? '').toUpperCase();
 const slug = (key, n) => `${key.toLowerCase()}-v${n}`;
 
+/**
+ * Final needs every assumed / open design note of the ticket decided, as the
+ * ticket file was at that commit (ticket schema v2.8). Returns what is still
+ * waiting, so the refusal can name it.
+ */
+function waitingNotes(key, commit) {
+  const index = JSON.parse(git('show', `${commit}:public/tickets/index.json`)).tickets;
+  const entry = index.find(t => t.id.toUpperCase() === key);
+  if (!entry) return [];
+  const t = JSON.parse(git('show', `${commit}:public/tickets/${entry.file}`));
+  return (t.designNotes ?? []).filter(n => n.kind !== 'added' && n.status === 'waiting');
+}
+
+function guardFinal(key, commit) {
+  const waiting = waitingNotes(key, commit);
+  if (!waiting.length) return;
+  fail(
+    `${key} cannot be Final yet: ${waiting.length} design note(s) still waiting for a decision:\n` +
+      waiting.map(n => `  ${n.id} ${n.text}`).join('\n') +
+      `\nConfirm or reject them in public/tickets (designNotes[].status), or save as Presented.`
+  );
+}
+
 function supersedeOlder(key, n) {
   for (const v of reg.versions) {
     if (v.ticket === key && v.version < n && (v.status === 'Presented' || v.status === 'Final')) {
@@ -74,7 +98,10 @@ switch (cmd) {
     // A proposal is a real branch: the idea is built there and gets its own
     // Ideas link (version-build.mjs P-KEY-n), the working copy stays as it is.
     const branch = `idea/${key.toLowerCase()}-${n}`;
-    git('branch', branch, 'main');
+    // --based-on P-KEY-1: this idea starts from another idea's branch (C = A + something)
+    const base = flags['based-on'] ? reg.proposals.find(x => x.id === flags['based-on'])?.branch : 'main';
+    if (!base) fail(`no proposal ${flags['based-on']} to build on`);
+    git('branch', branch, base);
     reg.proposals.push({
       branch,
       ideasPath: `ideas/p-${key.toLowerCase()}-${n}/`,
@@ -88,7 +115,8 @@ switch (cmd) {
       decidedAt: null,
       decidedBy: null,
       reason: null,
-      mergedInto: null
+      mergedInto: null,
+      basedOn: flags['based-on'] ?? null
     });
     save();
     console.log(`proposal P-${key}-${n} opened`);
@@ -123,6 +151,7 @@ switch (cmd) {
     if (!STATUSES.includes(status) || status === 'Superseded') fail(`status must be Draft, Presented or Final`);
     if (status === 'Final' && !flags['decided-by']) fail('Final needs --decided-by "BA name"');
     const commit = git('rev-parse', flags.commit ?? 'HEAD');
+    if (status === 'Final') guardFinal(key, commit);
     const n = Math.max(0, ...reg.versions.filter(v => v.ticket === key).map(v => v.version)) + 1;
     const tag = `proto/${key}/v${n}`;
     git('tag', '-a', tag, commit, '-m', `${key} v${n} (${status}): ${flags.summary}`);
@@ -155,6 +184,7 @@ switch (cmd) {
     if (!v) fail(`no ${key} v${pos[1]}`);
     if (!STATUSES.includes(status)) fail(`status must be one of ${STATUSES.join(', ')}`);
     if (status === 'Final' && !flags['decided-by'] && !v.decidedBy) fail('Final needs --decided-by "BA name"');
+    if (status === 'Final') guardFinal(key, v.commit);
     v.status = status;
     if (flags['decided-by']) v.decidedBy = flags['decided-by'];
     if (status === 'Presented' || status === 'Final') supersedeOlder(key, v.version);

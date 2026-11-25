@@ -155,7 +155,9 @@ function loadPrototypeTickets() {
       epicId: t.epicId ?? null,
       route: Array.isArray(t.pages) && typeof t.pages[0] === 'string' ? t.pages[0] : null,
       acs,
-      uxDoc: existsSync(`docs/ux/${t.ticketId.toLowerCase()}.md`) ? `docs/ux/${t.ticketId.toLowerCase()}.md` : null
+      uxDoc: existsSync(`docs/ux/${t.ticketId.toLowerCase()}.md`) ? `docs/ux/${t.ticketId.toLowerCase()}.md` : null,
+      designNotes: t.designNotes ?? [],
+      aheadOfTicket: !!t.aheadOfTicket
     };
   }
   return out;
@@ -189,8 +191,27 @@ function commitsFor(key, ticketFile, commits) {
   return commits.filter(c => (re.test(c.text) && touchesScreen(c)) || (ticketFile && c.files.includes(ticketFile)));
 }
 
+// ── Design notes as they were at a version / on an idea branch ─────────────
+function notesAt(ref, file) {
+  if (!file) return null;
+  try {
+    const t = JSON.parse(git('show', `${ref}:${file}`));
+    const n = t.designNotes ?? [];
+    const count = k => n.filter(x => x.kind === k).length;
+    return {
+      assumed: count('assumed'),
+      added: count('added'),
+      open: count('open'),
+      waiting: n.filter(x => x.kind !== 'added' && x.status === 'waiting').length,
+      ids: n.map(x => x.id)
+    };
+  } catch {
+    return null; // file not there at that point
+  }
+}
+
 // ── Versions registry, checked against git ─────────────────────────────────
-function checkVersions(registry, commitsByKey) {
+function checkVersions(registry, commitsByKey, proto = {}) {
   const problems = [];
   const tags = new Set(git('tag', '--list', 'proto/*').split('\n').filter(Boolean));
   for (const v of registry.versions) {
@@ -206,6 +227,7 @@ function checkVersions(registry, commitsByKey) {
     // ticket files, mock data. A commit that only touches scripts or docs and
     // names the ticket in its message is not a change to the screen.
     const later = (commitsByKey[v.ticket] ?? []).filter(c => c.date > v.date && touchesScreen(c));
+    v.notes = notesAt(v.commit, proto[v.ticket]?.file);
     v.changesSince = later.map(c => ({ sha: c.sha.slice(0, 8), date: c.date.slice(0, 10), subject: c.subject }));
   }
   // Proposals are branches (proto-version.mjs): how far each one is from main.
@@ -214,6 +236,7 @@ function checkVersions(registry, commitsByKey) {
     if (!p.branch) continue;
     p.branchExists = branches.has(p.branch);
     p.ahead = p.branchExists ? Number(git('rev-list', '--count', `main..${p.branch}`).trim()) : 0;
+    p.notes = p.branchExists ? notesAt(p.branch, proto[p.ticket]?.file) : null;
     if (!p.branchExists && p.status === 'open') problems.push(`${p.id}: branch ${p.branch} not found`);
   }
   return problems;
@@ -245,7 +268,7 @@ for (const key of keys) {
   const list = commitsFor(key, proto[key]?.file, commits);
   if (list.length) commitsByKey[key] = list;
 }
-const problems = checkVersions(registry, commitsByKey);
+const problems = checkVersions(registry, commitsByKey, proto);
 
 const repo = {};
 for (const key of keys) {

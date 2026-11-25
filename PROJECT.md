@@ -2,7 +2,7 @@
 project: claim-management-prototype
 domain: insurance-claims
 modules: [Claims, FNOL]
-schema-version: v2.7
+schema-version: v2.8
 deployed: https://tanawitchsaentree.github.io/claim-management-prototype/
 
 ticket-schema:
@@ -103,8 +103,25 @@ interface DevTicket {
   pages: PreconditionPage[]; // routes the user will visit
   walkthroughSteps: string[];
   acceptanceCriteria: AC[];
+  // v2.8 (2026-11-25), optional, read by /workspace and the Jira hand-off only:
+  designNotes?: DesignNote[]; // what the design assumed / added / still asks, beyond the ticket
+  aheadOfTicket?: boolean; // designed before the ACs were settled: no Final version until assumed/open notes are decided
+}
+
+interface DesignNote {
+  id: string; // "AN-1" assumed, "AD-1" added, "OQ-1" open question
+  kind: 'assumed' | 'added' | 'open';
+  text: string; // plain words, what the prototype does or asks
+  why?: string;
+  acs?: string[]; // ["AC-02"]
+  askWho?: string; // open questions: PO / BA / dev / business
+  status: 'waiting' | 'confirmed' | 'rejected';
+  decidedBy?: string;
+  decidedAt?: string; // ISO date
 }
 ```
+
+`[accepted-deviation]` notes inside an AC stay as they are; `designNotes` is the ticket-level list a BA confirms item by item. A version can only be saved as **Final** when no `assumed` or `open` note is still `waiting` (`scripts/proto-version.mjs` refuses otherwise).
 
 ### AC
 

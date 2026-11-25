@@ -125,6 +125,31 @@ export interface DevTicket {
   // element; a plain string becomes an untargeted, centered narrative step.
   walkthroughSteps: (string | TourStep)[];
   acceptanceCriteria: TicketAC[];
+  /**
+   * v2.8 (2026-11-25): what the design did beyond the literal ticket, so a BA
+   * sees what was assumed, added or is still open before anything is agreed.
+   * Read by the workspace (/workspace) and the Jira hand-off; the app ignores it.
+   */
+  designNotes?: DesignNote[];
+  /** v2.8: designed before the ticket's ACs were settled. Such a ticket's versions cannot be Final until its assumed/open notes are decided. */
+  aheadOfTicket?: boolean;
+}
+
+/** v2.8. One thing the design decided or added that the ticket does not say. */
+export interface DesignNote {
+  /** "AN-1" (assumed), "AD-1" (added), "OQ-1" (open question). */
+  id: string;
+  /** assumed: the ticket is unclear, the design picked a reading. added: not asked for, put in on purpose. open: needs an answer. */
+  kind: 'assumed' | 'added' | 'open';
+  text: string;
+  why?: string;
+  /** ACs this note is about. */
+  acs?: string[];
+  /** open questions: who has to answer (PO, BA, dev, business). */
+  askWho?: string;
+  status: 'waiting' | 'confirmed' | 'rejected';
+  decidedBy?: string;
+  decidedAt?: string;
 }
 
 export interface TicketIndexEntry {

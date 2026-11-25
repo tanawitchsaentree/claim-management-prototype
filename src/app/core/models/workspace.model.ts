@@ -50,6 +50,31 @@ export interface WsPrototype {
   route: string | null;
   acs: WsAc[];
   uxDoc: string | null;
+  designNotes: WsDesignNote[];
+  aheadOfTicket: boolean;
+}
+
+/** Same shape as DesignNote in dev-ticket.model.ts (ticket schema v2.8). */
+export interface WsDesignNote {
+  id: string;
+  kind: 'assumed' | 'added' | 'open';
+  text: string;
+  why?: string;
+  acs?: string[];
+  askWho?: string;
+  status: 'waiting' | 'confirmed' | 'rejected';
+  decidedBy?: string;
+  decidedAt?: string;
+}
+
+/** Counts of a ticket's design notes as they were at a version or on an idea branch. */
+export interface WsNotesSummary {
+  assumed: number;
+  added: number;
+  open: number;
+  /** assumed + open notes nobody decided yet (they block Final). */
+  waiting: number;
+  ids: string[];
 }
 
 export interface WsCommit {
@@ -96,6 +121,7 @@ export interface WsVersion {
   includes: string[];
   supersededBy: number | null;
   check?: 'ok' | 'missing-tag' | 'tag-moved';
+  notes?: WsNotesSummary | null;
   changesSince?: WsCommit[];
 }
 
@@ -117,6 +143,9 @@ export interface WsProposal {
   branchExists?: boolean;
   /** Commits on the branch that main does not have yet. */
   ahead?: number;
+  /** Proposal this idea was built on top of (C based on A). */
+  basedOn?: string | null;
+  notes?: WsNotesSummary | null;
 }
 
 export interface WsData {
