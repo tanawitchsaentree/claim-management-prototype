@@ -6,6 +6,9 @@ Built 2026-11-25 from the scratch file `EjNi6o8f17n4Xg9CbKpQ8N` (user's drafts, 
 
 ## Files
 
+Project UI kit (atomic masters over these libraries, how screens are built): see `ui-kit.md`.
+
+
 | File | What |
 | --- | --- |
 | `catalog.json` | Generated. Tag to component (key, variant props, text layer names, styles it uses), NDBX styles, A1 collections, rules |
