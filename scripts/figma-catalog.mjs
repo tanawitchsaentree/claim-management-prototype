@@ -222,7 +222,10 @@ async function fitWidth(inst, width) {
 }
 // NDBX Card the documented way: build the body as a local component, swap it into the Card's
 // 'Content' slot. Never detach the card.
+// The Card's placeholder has layers named 'Title' and 'Text'; swapComponent keeps overrides by layer
+// name, so body layers with those names show 'Place your content by replacing me'. Renamed here.
 async function cardWith(bodyComponent, width) {
+  for (const t of bodyComponent.findAll((n) => n.type === 'TEXT' && (n.name === 'Text' || n.name === 'Title'))) t.name = 'Card ' + t.name.toLowerCase();
   const set = await figma.importComponentSetByKeyAsync('203473c8e0d559d99c39a39ef8dc223a19667379');
   const v = set.children.find((c) => { const p = c.variantProperties || {}; return p.State === 'Default' && p.Error === 'False' && p.Highlight === 'False'; }) || set.defaultVariant;
   const card = v.createInstance();

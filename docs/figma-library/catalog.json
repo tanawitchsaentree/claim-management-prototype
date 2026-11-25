@@ -2372,6 +2372,50 @@
      "Greyscale/White",
      "Greyscale/200"
     ]
+   },
+   {
+    "name": "Item/Text Icon",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "e246f64e8ca662d78562c8477ea1b0eafda0ebad",
+    "description": "🧩 Side Navigation\n\n\n\n\n\n\n· Type: Item\n\n\n· Variant: Text and Icon",
+    "props": {
+     "Level": [
+      "1",
+      "2",
+      "3"
+     ],
+     "Type": [
+      "Static",
+      "Expandable",
+      "Expanded"
+     ],
+     "State": [
+      "Default",
+      "Hover",
+      "Active"
+     ]
+    },
+    "texts": [
+     "Label: Label "
+    ],
+    "fillStyles": []
+   },
+   {
+    "name": "Footer/Expanded",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "09e6d2d43a89cf402bdabccc75007376868e2c31",
+    "description": "🧩 Side Navigation\n\n\n\n\n\n\n· Type: Footer\n\n\n· State: Expanded",
+    "props": {
+     "Type": [
+      "Expand",
+      "Settings",
+      "Settings & Expand"
+     ]
+    },
+    "texts": [],
+    "fillStyles": []
    }
   ],
   "page-toolbar": [

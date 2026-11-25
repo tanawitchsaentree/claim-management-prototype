@@ -63,7 +63,7 @@ export const MAP = {
   nxList: ['List'],
   nxBreadcrumb: ['Breadcrumb'],
   'app-shell-header': ['Header Basic 👔'],
-  'app-shell-sidebar': ['Side Navigation 👔'],
+  'app-shell-sidebar': ['Side Navigation 👔', 'Item/Text Icon', 'Footer/Expanded'],
   'page-toolbar': ['Toolbar 👔'],
 };
 // Two library components are both named "Item"; the raw files store them as "Context Menu/Item" and

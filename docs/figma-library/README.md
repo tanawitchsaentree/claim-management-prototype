@@ -49,6 +49,25 @@ Variant values must match `catalog.json` exactly (copy them from the `props` of 
 10. Cards: never detach. Build the body as a local component and swap it into the Card's `Content` slot (`cardWith()` in the prelude). This is the library's own documented recipe.
 11. Prefer a 📘 Blueprint over assembling by hand (`catalog.json` `blueprints`: Data Display Group 👔, Table Paginated, Toolbar with Breadcrumb 👔, error-state variants). Never use frames named 🛑 vN, they are deprecated.
 
+12. Card body layers must not be named `Title` or `Text`: the Card placeholder override lands on them ("Place your content by replacing me"). `cardWith()` renames them.
+13. Data Display `Content=Link`: the value is the second layer named `Label` (inside the nested Link), not `Value`.
+14. Table: detach the Table and its `Columns` instance (the library says so), clone a `Column` for more columns, hide spare `Cell`s, set `Sortable` on the `Header` and `Content Type` (Text, Link, Badge) on each cell's `Content`. Truncate long cells (`textTruncation = 'ENDING'`, `maxLines = 1`).
+15. Header Basic 👔: `Actions = 'Inline Search'` gives the search field; nav item labels are the `Label` layer of `Navigation Item 1..4`; `Login#47354:21 = false` and place an Avatar 👔.
+16. Side navigation with more than 9 entries: stack `Item/Text Icon` instances (Level 1, State Active for the current page, Type Expandable for groups) and `Footer/Expanded`; swap each item's `🔗 Icon` glyph.
+
+## Full page built: Claim overview (2026-11-25)
+
+Frame `Claim overview (NDBX library build)` in the scratch file, card bodies as local components in `Card bodies (components)` next to it. Header, 10-item side navigation, right rail, 8 cards (General information, FNOL acknowledgement, Large loss Heads-Up, Trade Sanctions, Recovery potential, File restriction, All tasks done with a 7-column table, Recent activities). Matches the live page (localhost, CLM-2024-001) section by section.
+
+| | Capture | Library build |
+| --- | --- | --- |
+| Library instances | 0 of 495 | 67 of 116 own layers (Header, Avatar, Side Navigation items, 8 Cards, 16 Data Display, Badges, Buttons, Links, 7 Table columns, 12 icons) |
+| Fills on an NDBX style | 0 of 240 | 17 of 17, plus all 13 own text layers |
+| Auto layout | 79% | 33 of 36 frames |
+| Named layers | 66% | 116 of 116 |
+
+Known differences: Data Display links render underlined (library style), the badge colours are the library's Soft palette, the Mass Event info icon and the Risk score refresh icon are not placed (Data Display has no icon slot).
+
 ## The NDBX Web library file
 
 Opened read-only from the link the user gave (fileKey `9y6ELcWWB89H6SZct3UbKN`). Nothing was edited there. `raw/ndbx-web-library-file.json` holds all 65 page ids, the documented rules and the Expert blueprint keys. Every page follows one layout:
@@ -76,9 +95,14 @@ Read-only scan of all 44 pages (`raw/a1-components-file.json`), 73 components pr
 - 5 partials are not published and cannot be imported: Dropdown Multiselect Item, Dropdown Group Header, Breadcrumb Item, Modal Header, Modal Footer. Use the parent.
 - It is a beta: Figma and the Angular Brand Kit may differ.
 
+## A1 Local Screen Collection (fileKey `KxE2vwYKWNqsGmaBteziAU`)
+
+Tribe example screens in A1, all still 🚧 except an empty "Final" page. Useful part is the grid (`raw/a1-screen-collection.json`): desktop 12 columns, gutter 32, margin 64 up to 1472px; centered 1408 max width above; expert screens with a side panel use 12 columns, gutter 24, margin 28 for the inner content. Grids there are bound to the A1 Grid variables.
+
 ## What it cannot reach
 
-- A1 Theme file pages (no link yet; its variables are already in the catalog through the team library).
+- A1 Theme file pages (no link; its 1,531 variables are already in the catalog through the team library).
+- The "10 Golden Rules for A1 in Figma" on one.allianz.com (JavaScript app, no text over a plain fetch; not mirrored in Confluence).
 - Libraries not added to the file (e.g. "Claims x A1"). Add them in Figma first.
 
 ## Refresh
