@@ -30,6 +30,7 @@ export class WsOverviewComponent {
 
   readonly tiles = WS_FILTERS.filter(f => f.id !== 'all');
   readonly sprint = computed(() => this.piSvc.sprintOf(this.pi(), this.team()));
+  readonly teamCount = computed(() => this.piSvc.teamsOf(this.pi()).length);
   private readonly nodes = computed(() => this.groups().flatMap(g => g.nodes));
 
   readonly totals = computed(() => {

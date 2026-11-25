@@ -180,7 +180,7 @@ export class WorkspaceDataService {
     return { done: acs.filter(a => a.buildStatus === 'done').length, total: acs.length, differ: acs.filter(a => a.deviation).length };
   }
 
-  groups(pi: string, view: WsView, query: string, team: string | null = null): WsGroup[] {
+  groups(pi: string, view: WsView, query: string, team: string | null = null, who: string | null = null): WsGroup[] {
     const q = query.trim().toLowerCase();
     if (pi === PROTO_ONLY) {
       const nodes = this.protoOnlyKeys()
@@ -200,9 +200,15 @@ export class WorkspaceDataService {
       const epics = new Set(tickets.filter(t => t.team === team).map(t => t.epic));
       tickets = tickets.filter(t => t.team === team || (this.role(t.key) === 'design' && epics.has(t.epic)));
     }
+    // One person: only their tickets, and the tickets they review (UX review sub-task assigned to them).
+    if (who) {
+      const reviews = new Set([...this.issues().values()].filter(i => i.type === 'Sub-Task' && i.assignee === who && i.parent).map(i => i.parent));
+      tickets = tickets.filter(t => t.assignee === who || reviews.has(t.key));
+    }
     const groups = new Map<string, WsGroup>();
     for (const t of tickets) {
       const node = this.node(t.key, t);
+      if (who) node.children = node.children.filter(c => c.issue?.assignee === who);
       if (!this.matches(node, q)) continue;
       const [id, label, sublabel, epic] = view === 'epic' ? this.epicGroup(t) : this.sprintGroup(t);
       if (!groups.has(id)) groups.set(id, { id, label, sublabel, epic, nodes: [] });

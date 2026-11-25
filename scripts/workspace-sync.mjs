@@ -210,6 +210,30 @@ function notesAt(ref, file) {
   }
 }
 
+// ── Commit messages for people ─────────────────────────────────────────────
+// Commit messages are written for developers: "fix: every ticket in the DEV
+// banner now tells ... (long)". The workspace shows a type and the first
+// sentence as a one-line headline; the rest is the detail behind a click.
+function readable(c, key) {
+  const m = c.subject.match(/^(\w+)(\([^)]*\))?!?:\s*(.*)$/);
+  const type = m ? m[1].toLowerCase() : '';
+  const text = (m ? m[3] : c.subject).trim();
+  const cut = text.search(/(?<=[a-z0-9)'"])\.\s|;\s/i);
+  const headline = (cut > 0 ? text.slice(0, cut) : text).replace(/\.$/, '');
+  const ticketFiles = c.files.filter(f => f.startsWith('public/tickets/') && f !== 'public/tickets/index.json').length;
+  const named = new RegExp(`\\b${key}\\b`, 'i').test(c.text);
+  return {
+    sha: c.sha.slice(0, 8),
+    date: c.date.slice(0, 10),
+    kind: { feat: 'New', fix: 'Fix', docs: 'Docs', chore: 'Chores', refactor: 'Tidy-up', style: 'Look' }[type] ?? 'Change',
+    headline: headline.charAt(0).toUpperCase() + headline.slice(1),
+    detail: cut > 0 ? text.slice(cut + 1).trim() : '',
+    // a sweep across many tickets that does not name this one: shown apart
+    bulk: !named && ticketFiles > 3 ? ticketFiles : 0,
+    subject: c.subject
+  };
+}
+
 // ── Versions registry, checked against git ─────────────────────────────────
 function checkVersions(registry, commitsByKey, proto = {}) {
   const problems = [];
@@ -279,7 +303,7 @@ for (const key of keys) {
     prototype: p ?? null,
     commitCount: list.length,
     lastChange: list[0]?.date.slice(0, 10) ?? null,
-    commits: list.slice(0, 40).map(c => ({ sha: c.sha.slice(0, 8), date: c.date.slice(0, 10), subject: c.subject }))
+    commits: list.slice(0, 40).map(c => readable(c, key))
   };
 }
 

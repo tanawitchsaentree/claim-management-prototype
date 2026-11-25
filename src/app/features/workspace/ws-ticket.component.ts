@@ -81,6 +81,15 @@ export class WsTicketComponent {
     return ids.find(id => id !== 'versions') ?? ids[0] ?? 'versions';
   });
   readonly openAc = signal<string | null>(null);
+  readonly openCommit = signal<string | null>(null);
+  readonly showSweeps = signal(false);
+  /** History: changes made for this ticket; sweeps across many tickets kept apart. */
+  readonly ownCommits = computed(() => (this.repo()?.commits ?? []).filter(c => !c.bulk));
+  readonly sweepCommits = computed(() => (this.repo()?.commits ?? []).filter(c => c.bulk));
+
+  toggleCommit(sha: string): void {
+    this.openCommit.set(this.openCommit() === sha ? null : sha);
+  }
 
   readonly jiraUrl = jiraUrl;
 

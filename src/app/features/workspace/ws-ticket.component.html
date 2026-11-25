@@ -92,12 +92,35 @@
       }
       @case ('history') {
         <ul class="wt-rows">
-          @for (c of r?.commits ?? []; track c.sha) {
-            <li class="wt-hist">
-              <span class="wt-rowmeta">{{ c.date | date: 'dd-MM-yyyy' }}</span><span class="wt-rowtitle">{{ c.subject }}</span>
+          @for (c of ownCommits(); track c.sha) {
+            <li>
+              <button type="button" class="wt-hist" (click)="toggleCommit(c.sha)" [attr.aria-expanded]="openCommit() === c.sha">
+                <span class="wt-rowmeta">{{ c.date | date: 'dd-MM-yyyy' }}</span>
+                <span class="wt-kind" [class]="'wt-kind wt-kind--' + (c.kind ?? 'Change').toLowerCase()">{{ c.kind ?? 'Change' }}</span>
+                <span class="wt-hist-head" [class.is-open]="openCommit() === c.sha">{{ c.headline ?? c.subject }}</span>
+              </button>
+              @if (openCommit() === c.sha && c.detail) {
+                <p class="wt-hist-detail">{{ c.detail }}</p>
+              }
             </li>
           }
         </ul>
+        @if (sweepCommits().length) {
+          <button type="button" class="wt-sweep" (click)="showSweeps.set(!showSweeps())" [attr.aria-expanded]="showSweeps()">
+            {{ sweepCommits().length }} change{{ sweepCommits().length === 1 ? '' : 's' }} made across many tickets at once {{ showSweeps() ? '▴' : '▾' }}
+          </button>
+          @if (showSweeps()) {
+            <ul class="wt-rows wt-rows--sweep">
+              @for (c of sweepCommits(); track c.sha) {
+                <li class="wt-hist">
+                  <span class="wt-rowmeta">{{ c.date | date: 'dd-MM-yyyy' }}</span>
+                  <span class="wt-kind">{{ c.bulk }} tickets</span>
+                  <span class="wt-hist-head">{{ c.headline ?? c.subject }}</span>
+                </li>
+              }
+            </ul>
+          }
+        }
       }
     }
   </div>

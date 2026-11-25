@@ -1,0 +1,29 @@
+<button type="button" class="pp-btn" [class.is-on]="!!who()" (click)="open.set(!open())" [attr.aria-expanded]="open()" aria-haspopup="listbox">
+  <span class="pp-label">Person</span>
+  <span class="pp-value">{{ who() ? personName(who()) : 'Anyone' }} ▾</span>
+</button>
+@if (who()) {
+  <button type="button" class="pp-clear" (click)="pick(null)" [attr.aria-label]="'Show everyone, not only ' + personName(who())">✕</button>
+}
+@if (open()) {
+  <button type="button" class="pp-backdrop" aria-label="Close" (click)="open.set(false)"></button>
+  <div class="pp-panel" (keydown.escape)="open.set(false)">
+    <label class="pp-search">
+      <input nxInput type="search" [formControl]="search" placeholder="Find a person" aria-label="Find a person" />
+    </label>
+    <div class="pp-list" role="listbox" aria-label="People">
+      <button type="button" role="option" class="pp-item" [class.is-on]="!who()" [attr.aria-selected]="!who()" (click)="pick(null)">Anyone</button>
+      @for (g of groups(); track g.team) {
+        <p class="pp-team">{{ g.team }}</p>
+        @for (p of g.people; track p.name) {
+          <button type="button" role="option" class="pp-item" [class.is-on]="who() === p.name" [attr.aria-selected]="who() === p.name" (click)="pick(p.name)">
+            <span>{{ personName(p.name) }}</span>
+            <span class="pp-count">{{ p.count }}</span>
+          </button>
+        }
+      } @empty {
+        <p class="pp-empty">Nobody matches.</p>
+      }
+    </div>
+  </div>
+}

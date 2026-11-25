@@ -60,6 +60,39 @@ export class WorkspacePiService {
       .sort((a, b) => b.count - a.count);
   }
 
+  /**
+   * People with work in a PI (ticket or UX review assignee), each listed once
+   * under their home team: the team of the stories and tasks they hold (a
+   * designer reviewing a Rangers story is still UX/UI), most work first.
+   */
+  peopleOf(pi: string): { team: string; people: { name: string; count: number }[] }[] {
+    const count = new Map<string, number>();
+    const own = new Map<string, Map<string, number>>(); // name -> team -> own tickets
+    const seen = new Map<string, string>(); // name -> any team, if no own ticket
+    const issues = this.ws.issues();
+    for (const i of issues.values()) {
+      if (!i.assignee) continue;
+      const host = i.type === 'Sub-Task' && i.parent ? issues.get(i.parent) : i;
+      if (!host || !isTicket(host) || !host.pis.includes(pi)) continue;
+      count.set(i.assignee, (count.get(i.assignee) ?? 0) + 1);
+      const team = i.team ?? host.team ?? 'No team';
+      if (i.type !== 'Sub-Task') {
+        const m = own.get(i.assignee) ?? new Map<string, number>();
+        m.set(team, (m.get(team) ?? 0) + 1);
+        own.set(i.assignee, m);
+      } else if (!seen.has(i.assignee)) seen.set(i.assignee, team);
+    }
+    const byTeam = new Map<string, { name: string; count: number }[]>();
+    for (const [name, n] of count) {
+      const m = own.get(name);
+      const home = m ? [...m.entries()].sort((a, b) => b[1] - a[1])[0][0] : (seen.get(name) ?? 'No team');
+      byTeam.set(home, [...(byTeam.get(home) ?? []), { name, count: n }]);
+    }
+    return [...byTeam.entries()]
+      .map(([team, people]) => ({ team, people: people.sort((a, b) => b.count - a.count) }))
+      .sort((a, b) => a.team.localeCompare(b.team));
+  }
+
   /** PI menu sections: running now, planned, finished, other buckets. */
   readonly piSections = computed(() => {
     const active = this.activePi();

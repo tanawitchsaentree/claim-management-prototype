@@ -1,0 +1,139 @@
+@use './ws-shared' as ws;
+
+:host {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex: none;
+}
+
+.pp-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px; // theme-exempt: optical gap
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--ws-border);
+  border-radius: var(--ws-radius);
+  background: var(--ws-surface);
+  font: inherit;
+  color: var(--ws-text);
+  text-align: left;
+  cursor: pointer;
+
+  &.is-on {
+    border-color: var(--ws-accent);
+    background: var(--ws-accent-bg);
+  }
+}
+
+.pp-label {
+  @include ws.meta;
+  font-size: var(--ws-fs-xs);
+}
+
+.pp-value {
+  font-size: var(--ws-fs-s);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pp-clear {
+  @include ws.btn;
+  border-color: transparent;
+  background: none;
+  color: var(--ws-muted);
+}
+
+.pp-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  border: 0;
+  background: none;
+}
+
+.pp-panel {
+  @include ws.card;
+  position: absolute;
+  top: calc(100% + var(--space-xs));
+  right: 0;
+  z-index: 11;
+  width: 280px; // theme-exempt: menu width
+  box-shadow: var(--ws-shadow-pop);
+}
+
+.pp-search {
+  display: block;
+  padding: var(--space-sm);
+  border-bottom: 1px solid var(--ws-border);
+
+  // same reset as the workspace search (navbar.scss:170)
+  input {
+    width: 100%;
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--ws-border-strong);
+    border-radius: var(--ws-radius);
+    font: inherit;
+    font-size: var(--ws-fs-s);
+    color: var(--ws-text);
+    background: var(--ws-surface);
+    outline: none;
+
+    &::placeholder {
+      color: var(--ws-muted);
+      font-size: inherit;
+      font-weight: inherit;
+      letter-spacing: inherit;
+      line-height: inherit;
+    }
+
+    &:focus {
+      border-color: var(--ws-accent);
+    }
+  }
+}
+
+.pp-list {
+  max-height: 55vh;
+  overflow-y: auto;
+  padding: var(--space-xs);
+}
+
+.pp-team {
+  @include ws.meta;
+  margin: var(--space-sm) var(--space-sm) var(--space-xs);
+  font-size: var(--ws-fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pp-item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  width: 100%;
+  padding: var(--space-sm);
+  border: 0;
+  border-radius: var(--ws-radius);
+  background: none;
+  font: inherit;
+  font-size: var(--ws-fs-s);
+  color: var(--ws-text);
+  text-align: left;
+  cursor: pointer;
+
+  &:hover { background: var(--ws-surface-2); }
+  &.is-on { background: var(--ws-accent-bg); color: var(--ws-accent); font-weight: 600; }
+}
+
+.pp-count,
+.pp-empty {
+  @include ws.meta;
+}
+
+.pp-empty {
+  padding: var(--space-sm);
+}

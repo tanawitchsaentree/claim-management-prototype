@@ -106,13 +106,22 @@
     cursor: pointer;
   }
 
+  .ws-teambar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 0 var(--space-lg) 0 0;
+    background: var(--ws-surface);
+    border-bottom: 1px solid var(--ws-border);
+  }
+
   .ws-teams {
     display: flex;
+    flex: 1;
+    min-width: 0;
     gap: var(--space-sm);
     overflow-x: auto;
     padding: var(--space-sm) var(--space-lg);
-    background: var(--ws-surface);
-    border-bottom: 1px solid var(--ws-border);
   }
 
   .ws-teamchip {
@@ -173,5 +182,47 @@
     height: 6px; // theme-exempt: live dot
     border-radius: 50%;
     background: var(--ws-final);
+  }
+
+  .ws-teamchip-wrap {
+    position: relative;
+    display: flex;
+    flex: none;
+
+    .ws-teamchip {
+      padding-right: var(--space-xl);
+    }
+
+    &.is-pinned .ws-teamchip:not(.is-on) {
+      border-color: var(--ws-warn);
+    }
+  }
+
+  .ws-pin {
+    position: absolute;
+    top: var(--space-xs);
+    right: var(--space-xs);
+    padding: 0 2px; // theme-exempt: icon hit area
+    border: 0;
+    background: none;
+    font-size: var(--ws-fs-s);
+    line-height: 1;
+    color: var(--ws-border-strong);
+    cursor: pointer;
+
+    &:hover,
+    &.is-on {
+      color: var(--ws-warn);
+    }
+
+    .ws-teamchip.is-on + & {
+      color: var(--ws-surface);
+    }
+  }
+
+  .ws-people {
+    flex: none;
+    padding-left: var(--space-sm);
+    border-left: 1px solid var(--ws-border);
   }
 }

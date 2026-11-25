@@ -81,6 +81,12 @@ export interface WsCommit {
   sha: string;
   date: string;
   subject: string;
+  /** For people (workspace-sync.mjs readable()): New / Fix / Docs ..., first sentence, the rest. */
+  kind?: string;
+  headline?: string;
+  detail?: string;
+  /** > 0: a sweep across this many ticket files that does not name this ticket. */
+  bulk?: number;
 }
 
 export interface WsShot {

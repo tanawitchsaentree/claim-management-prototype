@@ -12,6 +12,7 @@ import { WsTicketComponent } from './ws-ticket.component';
 import { WsOverviewComponent } from './ws-overview.component';
 import { WsGuideComponent } from './ws-guide.component';
 import { WsPiMenuComponent } from './ws-pi-menu.component';
+import { WsPeopleMenuComponent } from './ws-people-menu.component';
 
 /**
  * /workspace (2026-11-24): the team's map of the work, for BA and design.
@@ -34,12 +35,14 @@ import { WsPiMenuComponent } from './ws-pi-menu.component';
     WsTicketComponent,
     WsOverviewComponent,
     WsGuideComponent,
-    WsPiMenuComponent
+    WsPiMenuComponent,
+    WsPeopleMenuComponent
   ],
   templateUrl: './workspace-page.component.html',
   styleUrl: './workspace-page.component.scss'
 })
 export class WorkspacePageComponent {
+  private static readonly PIN_KEY = 'ws:pinned-teams';
   readonly ws = inject(WorkspaceDataService);
   private readonly piSvc = inject(WorkspacePiService);
   private readonly route = inject(ActivatedRoute);
@@ -59,7 +62,14 @@ export class WorkspacePageComponent {
 
   readonly team = computed(() => this.params().get('team'));
   readonly wide = computed(() => this.params().get('wide') === '1' && !!this.selected());
-  readonly teams = computed(() => (this.ws.loading() ? [] : this.piSvc.teamsOf(this.pi())));
+  readonly who = computed(() => this.params().get('who'));
+  /** Teams pinned by this person stay first in the bar (kept in this browser). */
+  readonly pinned = signal<string[]>(JSON.parse(localStorage.getItem(WorkspacePageComponent.PIN_KEY) ?? '[]'));
+  readonly teams = computed(() => {
+    const list = this.ws.loading() ? [] : this.piSvc.teamsOf(this.pi());
+    const pins = this.pinned();
+    return [...list].sort((a, b) => Number(pins.includes(b.name)) - Number(pins.includes(a.name)));
+  });
   readonly showGuide = signal(false);
   readonly searching = computed(() => this.queryValue().trim() !== '');
 
@@ -76,7 +86,7 @@ export class WorkspacePageComponent {
   });
 
   private readonly allGroups = computed(() =>
-    this.ws.loading() ? [] : this.ws.groups(this.pi(), this.view(), this.queryValue(), this.team())
+    this.ws.loading() ? [] : this.ws.groups(this.pi(), this.view(), this.queryValue(), this.team(), this.who())
   );
   readonly counts = computed(() => countFilters(this.ws, this.allGroups()));
   readonly groups = computed(() => filterGroups(this.ws, this.allGroups(), this.filter()));
@@ -93,6 +103,16 @@ export class WorkspacePageComponent {
 
   setTeam(team: string | null): void {
     this.go({ team });
+  }
+
+  setWho(who: string | null): void {
+    this.go({ who });
+  }
+
+  togglePin(team: string): void {
+    const pins = this.pinned().includes(team) ? this.pinned().filter(t => t !== team) : [...this.pinned(), team];
+    this.pinned.set(pins);
+    localStorage.setItem(WorkspacePageComponent.PIN_KEY, JSON.stringify(pins));
   }
 
   setFilter(f: WsFilter): void {

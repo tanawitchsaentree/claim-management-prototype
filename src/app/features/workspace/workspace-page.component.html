@@ -33,11 +33,14 @@
     <p class="ws-notice">Jira data stays off the public link, so only prototype tickets are listed here. The full PI, sprint and epic view is on the internal link.</p>
   }
 
+  <div class="ws-teambar">
   <nav class="ws-teams" aria-label="Teams">
     <button type="button" class="ws-teamchip" [class.is-on]="!team()" [attr.aria-pressed]="!team()" (click)="setTeam(null)">
       <span class="ws-teamchip-name">All teams</span>
     </button>
     @for (t of teams(); track t.name) {
+      @let isPinned = pinned().includes(t.name);
+      <div class="ws-teamchip-wrap" [class.is-pinned]="isPinned">
       <button type="button" class="ws-teamchip" [class.is-on]="team() === t.name" [attr.aria-pressed]="team() === t.name" (click)="setTeam(t.name)">
         <span class="ws-teamchip-name">{{ t.name }} <span class="ws-teamchip-count">{{ t.count }}</span></span>
         @if (t.sprint) {
@@ -49,8 +52,12 @@
           </span>
         }
       </button>
+      <button type="button" class="ws-pin" [class.is-on]="isPinned" (click)="togglePin(t.name)" [attr.aria-pressed]="isPinned" [attr.aria-label]="(isPinned ? 'Unpin ' : 'Pin ') + t.name" [title]="isPinned ? 'Unpin' : 'Pin to the front'">{{ isPinned ? '★' : '☆' }}</button>
+      </div>
     }
   </nav>
+  <app-ws-people-menu class="ws-people" [pi]="pi()" [team]="team()" [who]="who()" (picked)="setWho($event)"></app-ws-people-menu>
+  </div>
 
   <div class="ws-toolbar">
     <div class="ws-filters" role="tablist" aria-label="What needs a look">

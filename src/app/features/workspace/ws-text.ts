@@ -18,3 +18,10 @@ export function cleanTitle(title: string, epicTitle: string | null): { text: str
   }
   return { text: t || title, tags };
 }
+
+/** Jira display name "Saentree, Tanawitch (Allianz Technology ...)" -> "Tanawitch Saentree". */
+export function personName(name: string | null | undefined): string {
+  if (!name) return 'Unassigned';
+  const [last, first] = name.replace(/\s*\(.*$/, '').split(',').map(x => x.trim());
+  return first ? `${first} ${last}` : last;
+}
