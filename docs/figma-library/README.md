@@ -46,10 +46,22 @@ Variant values must match `catalog.json` exactly (copy them from the `props` of 
 7. `figma.createAutoLayout()` adds a white fill. Use `box()`.
 8. Data Display text is WIDTH_AND_HEIGHT and gets clipped in a fixed column. Use `fitWidth()`.
 9. `use_figma` returns at most 48 KB. Big reads must be split (the A1 dump took 4 calls).
+10. Cards: never detach. Build the body as a local component and swap it into the Card's `Content` slot (`cardWith()` in the prelude). This is the library's own documented recipe.
+11. Prefer a 📘 Blueprint over assembling by hand (`catalog.json` `blueprints`: Data Display Group 👔, Table Paginated, Toolbar with Breadcrumb 👔, error-state variants). Never use frames named 🛑 vN, they are deprecated.
+
+## The NDBX Web library file
+
+Opened read-only from the link the user gave (fileKey `9y6ELcWWB89H6SZct3UbKN`). Nothing was edited there. `raw/ndbx-web-library-file.json` holds all 65 page ids, the documented rules and the Expert blueprint keys. Every page follows one layout:
+
+- 🧬 Master: the main component set
+- 🧩 Elements: its parts (Item, Cell, Crumb), placed only through the master
+- 📘 Blueprints: published compositions
+- 📄 Documentation: usage recipes (mostly Figma prototyping: Open overlay for Modal, Popover, Sidepanel, Tooltip)
+- 🛑 vN: deprecated
 
 ## What it cannot reach
 
-- Pages and frames inside the library source files. Importing gives the component, not its page. To read a library's page structure, open its file by URL with `get_metadata` (needs the file link and view access; not tried).
+- The A1 library files' pages (no link yet). Same method works once a link is shared: `get_metadata` with the fileKey lists pages, a read-only `use_figma` reads them.
 - Libraries not added to the file (e.g. "Claims x A1"). Add them in Figma first.
 
 ## Refresh
@@ -62,7 +74,7 @@ Variant values must match `catalog.json` exactly (copy them from the `props` of 
 
 | | Capture (`generate_figma_design`) | Library build (this catalog) |
 | --- | --- | --- |
-| Real library instances | 0 of 495 nodes | 17 of 26 own layers |
+| Real library instances | 0 of 495 nodes | 17 of 26 own layers, inside a real NDBX Card |
 | Fills on a design-system style or variable | 0 of 240 | 4 of 4 |
 | Frames with auto layout | 79% | 5 of 6 (the 6th is a spacer) |
 | Meaningful layer names | 66% | 26 of 26 |

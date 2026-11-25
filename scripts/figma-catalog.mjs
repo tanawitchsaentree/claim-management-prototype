@@ -13,6 +13,8 @@
 // Raw inputs (saved MCP results, never hand-edited):
 //   raw/search-*.json   search_design_system results  {results:[{query, components|styles|variables}]}
 //   raw/probe-*.json    use_figma probe results       {components:[{key, props, texts, ...}]}
+//   raw/ndbx-web-library-file.json  read-only scan of the NDBX Web library file: pages, page
+//                       convention, documented rules, Expert blueprints (ready-made compositions)
 //   raw/a1-variables-index.json  teamLibrary index    {collections:[{lib, col, colKey, count, families}]}
 //   (A1 variables are resolved by NAME at build time, so no per-variable key goes stale.)
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
@@ -132,6 +134,7 @@ function build() {
   for (const f of rawFiles('a1-variables-')) for (const col of readJson(f).collections) variables.push(col);
   const unprobed = Object.values(mapping).flat().filter((m) => m.key && !m.props).map((m) => m.name);
 
+  const libFile = existsSync(new URL('ndbx-web-library-file.json', RAW)) ? readJson('ndbx-web-library-file.json') : null;
   const catalog = {
     generated: new Date().toISOString().slice(0, 10),
     rules: [
@@ -140,7 +143,11 @@ function build() {
       'NDBX colours are paint STYLES (e.g. Primary/Action/500): apply with fillStyleId. A1 tokens are VARIABLES.',
       'Button has no TEXT property: set the label on the nested text node (load its font first).',
       'Icons: instance from NDBX 🌎 Icons by name; never redraw.',
+      'Prefer a 📘 Blueprint (blueprints below) over assembling by hand; never use 🛑 vN frames (deprecated).',
+      ...(libFile ? libFile.docRules : []),
     ],
+    libraryFile: libFile ? { fileKey: libFile.fileKey, pageConvention: libFile.pageConvention, pages: libFile.pages } : null,
+    blueprints: libFile ? libFile.blueprintsExpert : {},
     libraries: JSON.parse(readFileSync(new URL('libraries.json', DIR), 'utf8')),
     components: mapping,
     styles: [...styles.values()].sort((a, b) => a.name.localeCompare(b.name)),
@@ -259,6 +266,16 @@ async function fitWidth(inst, width) {
     t.textAutoResize = 'HEIGHT';
   }
   return inst;
+}
+// NDBX Card the documented way: build the body as a local component, swap it into the Card's
+// 'Content' slot. Never detach the card.
+async function cardWith(bodyComponent, width) {
+  const set = await figma.importComponentSetByKeyAsync('203473c8e0d559d99c39a39ef8dc223a19667379');
+  const v = set.children.find((c) => { const p = c.variantProperties || {}; return p.State === 'Default' && p.Error === 'False' && p.Highlight === 'False'; }) || set.defaultVariant;
+  const card = v.createInstance();
+  card.findOne((n) => n.type === 'INSTANCE' && n.name === 'Content').swapComponent(bodyComponent);
+  if (width) card.resize(width, card.height);
+  return card;
 }
 // --- end prelude ---`);
 }
