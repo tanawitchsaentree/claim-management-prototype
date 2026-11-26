@@ -4,6 +4,13 @@ Append-only log of ticket → JSON conversions. Newest at top. Each entry should
 
 ---
 
+## 2026-11-26 · Workspace PI plan (Confluence open points, PI 2026.5)
+
+- Source: Confluence page 3360032687 "Claims Management- PI 2026.5 - UI/UX Alignment Open Points" (v20, 13 rows). Read by `scripts/workspace-open-points.mjs` during `workspace:sync`, columns matched by header text, Jira keys from the jira macros, stored in `jira.json` (git-ignored, stripped at deploy).
+- Decision (designer, 2026-11-26): Confluence is the source of truth for priority; the workspace reads and links, never writes. Supabase was rejected because it would put company planning data outside Allianz on a public link.
+- UI: `ws-plan.component` at the top of the overview (copies `.wo-h3` / `.wo-list` rows, `ws.pill` danger/warn/accent, new neutral `ws-pill--none`), plan pill on `ws-ticket`. Unnumbered rows and "to be created" ticket cells are kept as shown on the page.
+- Failure mode: Confluence down or offline run keeps the previous plan; Jira down but Confluence read refreshes only the plan.
+
 ## 2026-11-23 · FNOL-RESERVES-MULTI (prototype ticket, no Jira source)
 
 - **Source:** production page object `claims-management-main/testing/src/pages/ReservesPage.ts` and the FNOL smoke spec (the Reserves MFE `finance-service-reserve` itself is not in the local copy). UX basis: `docs/ux/fnol-reserves-multi-claim.md` (scenarios RES-01..09, decisions RES-D1..D11).

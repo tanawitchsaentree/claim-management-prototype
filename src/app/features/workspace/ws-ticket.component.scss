@@ -62,6 +62,25 @@
   letter-spacing: -0.01em;
 }
 
+.wt-plan {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-sm);
+  margin: var(--space-sm) 0 0;
+  font-size: var(--ws-fs-s);
+
+  a {
+    color: var(--ws-accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+}
+
+.wt-plan-prio {
+  @include ws.pill;
+}
+
 .wt-meta {
   @include ws.meta;
   display: flex;

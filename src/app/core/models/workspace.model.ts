@@ -30,6 +30,41 @@ export interface WsJira {
   takenAt: string;
   jql: string;
   issues: WsIssue[];
+  /** PI plans read from Confluence (company data, travels with jira.json). */
+  openPoints?: WsOpenPointPage[];
+}
+
+export type WsPriority = 'High' | 'Medium' | 'Low' | null;
+
+/** One row of a "UI/UX Alignment Open Points" table on Confluence. */
+export interface WsOpenPoint {
+  no: string | null;
+  context: string;
+  topic: string;
+  openPoint: string;
+  status: string;
+  priority: WsPriority;
+  sprint: string;
+  epics: string[];
+  uxTickets: string[];
+  /** Free text in a ticket cell, e.g. "to be created". */
+  ticketNote: string;
+  figma: string[];
+  resolution: string;
+  comment: string;
+}
+
+/** The Confluence page is the source of truth; people edit priority there. */
+export interface WsOpenPointPage {
+  pi: string;
+  pageId: string;
+  title: string;
+  url: string;
+  version: number;
+  editedAt: string;
+  editedBy: string;
+  takenAt: string;
+  rows: WsOpenPoint[];
 }
 
 export interface WsAc {

@@ -20,6 +20,7 @@
   &.ws-pill--danger { background: var(--ws-danger-bg); color: var(--ws-danger); }
   &.ws-pill--branch { background: var(--ws-branch-bg); color: var(--ws-branch); }
   &.ws-pill--accent { background: var(--ws-accent-bg); color: var(--ws-accent); }
+  &.ws-pill--none { background: var(--ws-surface-2); color: var(--ws-muted); }
 }
 
 @mixin btn {

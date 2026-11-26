@@ -3,6 +3,7 @@ import { DatePipe } from '@angular/common';
 import { WsGroup } from '../../core/models/workspace.model';
 import { WS_FILTERS, WorkspaceDataService, WsFilter } from './workspace-data.service';
 import { WorkspacePiService } from './workspace-pi.service';
+import { WsPlanComponent } from './ws-plan.component';
 
 /**
  * Right pane when no ticket is picked: the PI at a glance. The four tiles are
@@ -14,7 +15,7 @@ import { WorkspacePiService } from './workspace-pi.service';
   selector: 'app-ws-overview',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [DatePipe],
+  imports: [DatePipe, WsPlanComponent],
   templateUrl: './ws-overview.component.html',
   styleUrl: './ws-overview.component.scss'
 })

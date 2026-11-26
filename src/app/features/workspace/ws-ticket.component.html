@@ -35,6 +35,14 @@
     }
   </div>
 
+  @for (pp of planPoints(); track pp.row.topic) {
+    <p class="wt-plan">
+      <span class="wt-plan-prio" [class]="'wt-plan-prio ' + priorityClass(pp.row.priority)">{{ priorityLabel(pp.row.priority) }}</span>
+      PI {{ pp.page.pi }} plan: {{ pp.row.topic }}{{ pp.row.sprint ? ', ' + pp.row.sprint : '' }}
+      <a [href]="pp.page.url" target="_blank" rel="noopener">Change in Confluence ↗</a>
+    </p>
+  }
+
   <app-ws-answer [key]="key()" (selectKey)="selectKey.emit($event)" (showVersions)="setTab('versions')"></app-ws-answer>
 
   @if (tabs().length) {

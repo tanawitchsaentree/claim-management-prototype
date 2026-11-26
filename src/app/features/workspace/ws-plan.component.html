@@ -1,0 +1,68 @@
+@if (page(); as p) {
+  <section class="wp" aria-labelledby="wp-title">
+    <div class="wp-head">
+      <div>
+        <h3 class="wp-h3" id="wp-title">PI plan <span class="wp-h3-sub">UI/UX open points, highest priority first</span></h3>
+        <p class="wp-source">
+          From Confluence, version {{ p.version }}, last edited by {{ p.editedBy }} on {{ p.editedAt | date: 'dd-MM-yyyy HH:mm' }}.
+          Read here {{ p.takenAt | date: 'dd-MM-yyyy HH:mm' }}.
+        </p>
+      </div>
+      <a class="wp-edit" [href]="p.url" target="_blank" rel="noopener">Change priority in Confluence ↗</a>
+    </div>
+    <p class="wp-how">
+      Priority and sprint are set on the Confluence page, so everyone works from the same table.
+      @if (unset()) {
+        <strong>{{ unset() }} {{ unset() === 1 ? 'point has' : 'points have' }} no priority yet.</strong>
+      }
+    </p>
+
+    @for (g of groups(); track g.priority) {
+      <div class="wp-group">
+        <p class="wp-group-head">
+          <span class="wp-prio" [class]="'wp-prio ' + pillClass(g.priority)">{{ label(g.priority) }}</span>
+          <span class="wp-count">{{ g.rows.length }}</span>
+        </p>
+        <ul class="wp-list">
+          @for (r of g.rows; track r.topic) {
+            <li class="wp-row">
+              <div class="wp-row-main">
+                <span class="wp-topic">{{ r.topic }}</span>
+                <span class="wp-meta">
+                  {{ r.sprint || 'No sprint yet' }} · {{ r.status || 'No status' }}{{ r.no ? ' · Row ' + r.no : '' }}
+                </span>
+              </div>
+              <div class="wp-tickets">
+                @for (k of r.uxTickets; track k) {
+                  @if (known(k)) {
+                    <button type="button" class="wp-key" (click)="selectKey.emit(k)" [title]="title(k)"><code>{{ k }}</code> {{ title(k) }}</button>
+                  } @else {
+                    <a class="wp-key" [href]="jiraUrl(k)" target="_blank" rel="noopener"><code>{{ k }}</code> Open in Jira ↗</a>
+                  }
+                } @empty {
+                  <span class="wp-missing">{{ r.ticketNote ? 'UI/UX ticket ' + r.ticketNote : 'No UI/UX ticket' }}</span>
+                }
+                @for (k of r.epics; track k) {
+                  <a class="wp-epic" [href]="jiraUrl(k)" target="_blank" rel="noopener" [title]="title(k) || 'Epic in Jira'">Epic {{ k }} ↗</a>
+                }
+              </div>
+              @if (r.openPoint || r.resolution || r.comment) {
+                <div class="wp-notes">
+                  @if (r.openPoint) {
+                    <p><span class="wp-note-label">Open point</span> {{ r.openPoint }}</p>
+                  }
+                  @if (r.resolution) {
+                    <p><span class="wp-note-label">Resolution</span> {{ r.resolution }}</p>
+                  }
+                  @if (r.comment) {
+                    <p><span class="wp-note-label">Comment</span> {{ r.comment }}</p>
+                  }
+                </div>
+              }
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </section>
+}

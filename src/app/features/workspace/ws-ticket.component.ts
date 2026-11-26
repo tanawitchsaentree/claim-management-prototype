@@ -9,6 +9,7 @@ import { WsAnswerComponent } from './ws-answer.component';
 import { WsNotesComponent } from './ws-notes.component';
 import { WsBoardComponent } from './ws-board.component';
 import { jiraUrl } from './ws-links';
+import { pointsOf, priorityClass, priorityLabel } from './ws-plan';
 
 type Tab = 'versions' | 'notes' | 'options' | 'compare' | 'acs' | 'subs' | 'history';
 const AC_LABEL = { done: 'Built', partial: 'Partly built', todo: 'Not built' } as const;
@@ -49,6 +50,11 @@ export class WsTicketComponent {
   readonly subtasks = computed(() =>
     [...this.ws.issues().values()].filter(i => i.type === 'Sub-Task' && i.parent === this.key())
   );
+  /** PI plan rows (Confluence open points) that name this ticket. */
+  readonly planPoints = computed(() => pointsOf(this.ws.jira(), this.key()));
+  readonly priorityLabel = priorityLabel;
+  readonly priorityClass = priorityClass;
+
   readonly sprint = computed(() => {
     const s = this.issue()?.sprints ?? [];
     return s.length ? s[s.length - 1] : null;

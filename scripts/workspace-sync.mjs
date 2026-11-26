@@ -23,6 +23,7 @@ import { execFileSync } from 'child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'fs';
 import { homedir } from 'os';
 import { join } from 'path';
+import { loadOpenPoints } from './workspace-open-points.mjs';
 
 const JIRA = 'https://jmp.allianz.net';
 const LABEL = 'CX/UX_CommercialClaims';
@@ -286,6 +287,20 @@ try {
   if (jira.error !== 'offline run') console.warn(`[workspace] Jira not reached (${jira.error}); kept the previous Jira snapshot.`);
 }
 
+// PI plans (Confluence open points). Kept from the last snapshot when offline
+// or when Confluence is not reached, so a bad sync never empties the plan.
+const prevJira = existsSync(join(OUT_DIR, 'jira.json')) ? JSON.parse(readFileSync(join(OUT_DIR, 'jira.json'), 'utf8')) : null;
+let openPoints = prevJira?.openPoints ?? [];
+let openPointsFresh = false;
+if (!process.argv.includes('--offline')) {
+  try {
+    openPoints = await loadOpenPoints();
+    openPointsFresh = true;
+  } catch (e) {
+    console.warn(`[workspace] Confluence open points not read (${e.message ?? e}); kept the previous plan.`);
+  }
+}
+
 const keys = new Set([...Object.keys(proto), ...jira.issues.map(i => i.key)]);
 const commitsByKey = {};
 for (const key of keys) {
@@ -344,11 +359,15 @@ writeFileSync(join(OUT_DIR, 'data.json'), JSON.stringify(data, null, 1) + '\n');
 if (!jira.error) {
   writeFileSync(
     join(OUT_DIR, 'jira.json'),
-    JSON.stringify({ takenAt: new Date().toISOString(), jql: jira.jql, issues: jira.issues }, null, 1) + '\n'
+    JSON.stringify({ takenAt: new Date().toISOString(), jql: jira.jql, issues: jira.issues, openPoints }, null, 1) + '\n'
   );
+} else if (openPointsFresh && prevJira) {
+  // Jira down but the plan was read: keep the old Jira part, refresh the plan.
+  writeFileSync(join(OUT_DIR, 'jira.json'), JSON.stringify({ ...prevJira, openPoints }, null, 1) + '\n');
 }
 console.log(
-  `[workspace] ${jira.issues.length} Jira issues, ${Object.keys(proto).length} prototype tickets, ` +
+  `[workspace] ${openPoints.reduce((n, p) => n + p.rows.length, 0)} PI plan points${openPointsFresh ? '' : ' (kept)'}, ` +
+  `${jira.issues.length} Jira issues,${Object.keys(proto).length} prototype tickets, ` +
     `${Object.keys(repo).length} with repo history, ${registry.versions.length} versions, ` +
     `${registry.proposals.length} proposals, ${problems.length} problems -> ${OUT_DIR}/data.json`
 );
