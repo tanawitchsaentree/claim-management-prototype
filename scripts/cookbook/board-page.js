@@ -43,6 +43,7 @@ async function zoned(frameName, zones, scale) {
     const r = figma.createRectangle(); canvas.appendChild(r); r.name = 'Zone ' + z.key; r.x = x; r.y = y; r.resize(w, h); r.cornerRadius = 6;
     r.fillStyleId = await st(z.tone + '050'); r.opacity = 1; r.blendMode = 'MULTIPLY';
     r.strokes = [{ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }]; r.strokeStyleId = await st(z.tone + '500'); r.strokeWeight = 1.5; r.dashPattern = [6, 4];
+    if (!z.key) continue;
     const badge = figma.createEllipse(); canvas.appendChild(badge); badge.name = 'Badge ' + z.key; badge.resize(28, 28); badge.x = x - 14; badge.y = y - 14; badge.fillStyleId = await st(z.tone + '500');
     const bt = await T(z.key, 'Doc/Label', 'white'); canvas.appendChild(bt); bt.textAlignHorizontal = 'CENTER'; bt.resize(28, bt.height); bt.x = x - 14; bt.y = y - 14 + (28 - bt.height) / 2;
   }
@@ -109,7 +110,8 @@ if (R.story && R.story.length) {
     const step = box('VERTICAL', { name: 'Step ' + (i + 1), itemSpacing: 16 }); step.resize(SW, 10); step.primaryAxisSizingMode = 'AUTO'; step.counterAxisSizingMode = 'FIXED'; row.appendChild(step);
     step.appendChild(await T(`${i + 1}  ${s.title}`, 'Doc/Heading', 'g500', SW));
     const st2 = box('VERTICAL', { name: 'Step stage', paddingLeft: 16, paddingRight: 16, paddingTop: 16, paddingBottom: 16 }); st2.fillStyleId = await st('g025'); st2.cornerRadius = 8; step.appendChild(st2);
-    const hz = (s.highlight || []).map((h) => ({ key: h.key, target: h.target, tone: (zones.find((z) => z.key === h.key) || { tone: 'info' }).tone }));
+    // a highlight with a key reuses that part's colour and letter; without a key (a dialog, a whole column) it is a plain blue dashed box
+    const hz = (s.highlight || []).map((h) => ({ key: h.key || '', target: h.target, tone: h.key ? zones.find((z) => z.key === h.key).tone : 'info' }));
     const cv = await zoned(s.frame, hz, 1); st2.appendChild(cv); if (cv.width > SW - 32) cv.rescale((SW - 32) / cv.width);
     step.appendChild(await T(s.caption, 'Doc/Body', 'g500', SW));
     for (const t of s.rules || []) step.appendChild(await ruleLine(t, SW));

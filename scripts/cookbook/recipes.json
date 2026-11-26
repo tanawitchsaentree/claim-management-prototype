@@ -1081,7 +1081,6 @@
           "caption": "Nothing is lost and nothing is carried over: CC-2 asks first. Keep editing returns to step 3, Discard opens the row that was clicked.",
           "highlight": [
             {
-              "key": "C",
               "target": "CC-2 dialog"
             }
           ],
@@ -1096,7 +1095,6 @@
           "caption": "The detail takes the full width and a link replaces the list. The link says where it goes and how many items there are.",
           "highlight": [
             {
-              "key": "D",
               "target": "Detail · 8 columns"
             }
           ],
