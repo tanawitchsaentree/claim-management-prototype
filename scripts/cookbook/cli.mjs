@@ -1,0 +1,33 @@
+#!/usr/bin/env node
+// Commercial Claims cookbook in the Claims UI Kit (Figma). Prints one use_figma script.
+//
+//   node scripts/cookbook/cli.mjs list                 chapters and recipes, in order, with status
+//   node scripts/cookbook/cli.mjs pages                creates missing cookbook pages + page headers
+//   node scripts/cookbook/cli.mjs recipe CC-1          one recipe page
+//   node scripts/cookbook/cli.mjs chapter change       every recipe of one chapter
+//   node scripts/cookbook/cli.mjs index                regenerates the Start here page (index of every recipe)
+//
+// Reviewed text lives in recipes.json. Measured numbers come from scan.mjs (see README in PLAN.md).
+import { readFileSync } from 'node:fs';
+
+const DIR = new URL('./', import.meta.url);
+const book = JSON.parse(readFileSync(new URL('recipes.json', DIR), 'utf8'));
+const [cmd, arg] = process.argv.slice(2);
+const byId = Object.fromEntries(book.recipes.map((r) => [r.id, r]));
+const fill = (file, map) => Object.entries(map).reduce((s, [k, v]) => s.replace(k, JSON.stringify(v)), readFileSync(new URL(file, DIR), 'utf8'));
+
+if (cmd === 'list') {
+  for (const c of book.chapters) {
+    console.log(`${c.page}`);
+    for (const id of c.recipes) { const r = byId[id]; console.log(`  ${id.padEnd(6)} ${(r ? r.status : 'planned').padEnd(11)} ${r ? r.title : '(not written)'}`); }
+  }
+} else if (cmd === 'recipe' || cmd === 'chapter') {
+  const list = cmd === 'recipe' ? [byId[arg]].filter(Boolean) : book.recipes.filter((r) => r.chapter === arg);
+  if (!list.length) { console.error('nothing for ' + arg); process.exit(1); }
+  console.log(fill('recipe-page.js', { __RECIPES__: list, __CHAPTERS__: book.chapters }));
+} else if (cmd === 'pages' || cmd === 'index') {
+  console.log(fill('index-page.js', { __BOOK__: { mode: cmd, start: book.start, chapters: book.chapters, recipes: book.recipes.map(({ id, chapter, title, rule, status, updated }) => ({ id, chapter, title, rule, status, updated })) } }));
+} else {
+  console.error('usage: cli.mjs list | pages | index | recipe <id> | chapter <chapterId>');
+  process.exit(1);
+}

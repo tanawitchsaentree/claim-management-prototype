@@ -106,6 +106,30 @@
       ]
     },
     {
+      "target": "CO/Summary Row",
+      "page": "🧬 Molecules",
+      "level": "Molecule",
+      "status": "Beta",
+      "wraps": "Kit text styles (NDBX Data Display label is locked at 78)",
+      "usage": [
+        {
+          "type": "Do",
+          "title": "Pick the kind",
+          "body": "Text for words, Amount for money and counts, Total for the last line. The kind decides alignment and weight."
+        },
+        {
+          "type": "Do",
+          "title": "Stack, max 480",
+          "body": "Stack rows with 16 between them. Never stretch a block wider than 480; use two blocks instead."
+        },
+        {
+          "type": "Decision",
+          "title": "Cookbook CC-10",
+          "body": "Money format, empty values and when to use label beside instead of label above live in recipe CC-10."
+        }
+      ]
+    },
+    {
       "target": "CO/Card",
       "page": "🧩 Organisms",
       "level": "Organism",
@@ -168,6 +192,30 @@
           "type": "Decision",
           "title": "Detached on purpose",
           "body": "The NDBX Table says to detach it to set columns. Every cell is still an NDBX cell instance."
+        }
+      ]
+    },
+    {
+      "target": "CO/Confirm Dialog",
+      "page": "🧩 Organisms",
+      "level": "Organism",
+      "status": "Beta",
+      "wraps": "NDBX Modal (Expert)",
+      "usage": [
+        {
+          "type": "Do",
+          "title": "Pick a tone",
+          "body": "Routine for saves, Cannot undo for approvals and sends, Delete for anything destructive. The tone decides the icon and the Danger button."
+        },
+        {
+          "type": "Do",
+          "title": "Edit the words, not the parts",
+          "body": "Change the title, message and confirm label on the exposed Modal. Cancel always stays Cancel."
+        },
+        {
+          "type": "Decision",
+          "title": "Cookbook CC-1",
+          "body": "When to confirm, the wording and the button order live in recipe CC-1 on the Changing data page."
         }
       ]
     },

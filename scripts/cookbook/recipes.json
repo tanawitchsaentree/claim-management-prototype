@@ -1,0 +1,718 @@
+{
+  "_note": "Reviewed text of the Commercial Claims cookbook. Pages in Figma are generated from this file by cli.mjs; edit here, never on the canvas. Numbers in meter[] come from scan.mjs and the inventories of 2026-11-26 (docs/cookbook/PLAN.md). No em dash in any text.",
+  "start": {
+    "page": "📕 Cookbook · Start here",
+    "divider": "---   ",
+    "title": "Commercial Claims cookbook",
+    "lead": "One way to do each thing, for every Commercial Claims app. A recipe says the rule, shows it built from Kit components, gives the words, and counts how many other ways the apps still do it.",
+    "how": [
+      {
+        "type": "Note",
+        "title": "Find a recipe",
+        "body": "Recipes are grouped by what the user is doing: changing data, waiting or failing, reading data, and the frame and words around it. The table below is generated, so it is always complete."
+      },
+      {
+        "type": "Decision",
+        "title": "Status",
+        "body": "Draft = proposed, not agreed. Presented = shown to the team. Final = agreed, follow it. Superseded = replaced, kept for history. Only Final is binding."
+      },
+      {
+        "type": "Do",
+        "title": "Change a rule",
+        "body": "Comment on the recipe. The owner updates recipes.json and regenerates the page; the change log says what changed and why. Nobody edits a recipe page by hand."
+      },
+      {
+        "type": "Note",
+        "title": "Commercial UW cookbook",
+        "body": "Rules that match the AGCS Cook Book link to it. Where Claims differs, the Sources table says why."
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "id": "change",
+      "page": "📕 1 · Changing data",
+      "title": "Changing data",
+      "lead": "Every action has four moments: before (confirm), during (working), after it worked, after it failed.",
+      "recipes": [
+        "CC-1",
+        "CC-2",
+        "CC-3",
+        "CC-4"
+      ],
+      "planned": {
+        "CC-2": "Leaving with unsaved changes",
+        "CC-3": "Telling the user it is done",
+        "CC-4": "Telling the user it failed"
+      }
+    },
+    {
+      "id": "state",
+      "page": "📕 2 · Telling state",
+      "title": "Telling state",
+      "lead": "Field errors, loading and empty: the user always knows what is going on and what to do next.",
+      "recipes": [
+        "CC-5",
+        "CC-6",
+        "CC-7"
+      ],
+      "planned": {
+        "CC-5": "Field error messages",
+        "CC-6": "Loading",
+        "CC-7": "Nothing to show"
+      }
+    },
+    {
+      "id": "data",
+      "page": "📕 3 · Showing data",
+      "title": "Showing data",
+      "lead": "The same value looks the same in every app: status, dates, money, tables.",
+      "recipes": [
+        "CC-8",
+        "CC-9",
+        "CC-10",
+        "CC-11"
+      ],
+      "planned": {
+        "CC-8": "Status",
+        "CC-9": "Dates and times",
+        "CC-10": "Money, numbers and empty values",
+        "CC-11": "Tables"
+      }
+    },
+    {
+      "id": "frame",
+      "page": "📕 4 · Frame and words",
+      "title": "Frame and words",
+      "lead": "Buttons, links, headers, spacing and the words on them.",
+      "recipes": [
+        "CC-12",
+        "CC-13",
+        "CC-14",
+        "CC-15",
+        "CC-16"
+      ],
+      "planned": {
+        "CC-12": "Buttons: kind, size, order",
+        "CC-13": "Link or button",
+        "CC-14": "Page and section headers",
+        "CC-15": "Spacing",
+        "CC-16": "Words on buttons and messages"
+      }
+    }
+  ],
+  "recipes": [
+    {
+      "id": "CC-1",
+      "chapter": "change",
+      "title": "Confirm before a change that matters",
+      "rule": "Before anything is saved, sent, approved or deleted, show one confirm dialog that says in plain words what will change, with Cancel on the left and the same verb as the title on the right.",
+      "status": "Draft",
+      "owner": "Claims UX",
+      "updated": "2026-11-26",
+      "affects": [
+        "all 6 apps",
+        "prototype"
+      ],
+      "when": {
+        "use": [
+          "Saving or submitting record data: claim, loss information, reserve, payment, party, limits.",
+          "Anything that cannot be undone or tells someone else: approve, reject, delete, remove, unlink, close claim, send for approval.",
+          "An autosave that changes the record, such as a toggle or a Yes/No answer: confirm it, or make it a normal edit with Save."
+        ],
+        "not": [
+          "Moving between FNOL wizard steps: nothing is a record until Submit.",
+          "Filters, sorting, views, opening or closing panels.",
+          "An action that already opens its own form dialog: that dialog's primary button is the confirm. Do not stack a second one.",
+          "Leaving with unsaved changes: that is CC-2."
+        ]
+      },
+      "example": {
+        "frame": "CO/Confirm Dialog",
+        "caption": "CO/Confirm Dialog in the Kit (Organisms). Tone Routine, Cannot undo, Delete. Built from the NDBX Modal (Expert) and Button; width 440."
+      },
+      "rules": [
+        {
+          "type": "Do",
+          "title": "Title is the action",
+          "body": "Verb + object, sentence case: Save changes, Approve payment, Delete reserve line. No question mark, no Are you sure."
+        },
+        {
+          "type": "Do",
+          "title": "Message says what changes",
+          "body": "One or two sentences that name the thing and the effect: which claim, which amount, who is told. Add This cannot be undone. only when it is true."
+        },
+        {
+          "type": "Do",
+          "title": "Buttons: Cancel | verb",
+          "body": "Secondary Cancel on the left, primary on the right with the same verb as the title. Cancel is always Cancel."
+        },
+        {
+          "type": "Don't",
+          "title": "Yes, No, OK, Continue, Proceed",
+          "body": "The primary never says Yes, OK, Continue or Proceed, and never Yes, write off. The user must read what the button does."
+        },
+        {
+          "type": "Do",
+          "title": "Delete uses Danger",
+          "body": "Delete, remove and other destructive actions: the primary is the NDBX Button with Danger on. Never a hand-made red class."
+        },
+        {
+          "type": "Decision",
+          "title": "Three tones",
+          "body": "Routine: no icon. Cannot undo: notification icon. Delete: notification icon and Danger button. Matches the AGCS rule of icon by severity."
+        },
+        {
+          "type": "Do",
+          "title": "While it sends",
+          "body": "After the user confirms, the primary shows a spinner and both buttons are disabled until the answer comes back. Then CC-3 or CC-4 takes over."
+        },
+        {
+          "type": "Decision",
+          "title": "Edit claim shows the diff",
+          "body": "Edit claim alone keeps the Field / Original / Updated table, title Confirm loss information changes, buttons Back to editing | Confirm changes. Everything else uses the plain message."
+        },
+        {
+          "type": "Note",
+          "title": "Open: button size",
+          "body": "ASSUMPTION CC-1-a: the NDBX Modal footer uses Small Medium buttons, the prototype uses Small. The Kit follows NDBX until the team decides."
+        }
+      ],
+      "copy": [
+        {
+          "situation": "Save edited data",
+          "title": "Save changes",
+          "message": "The loss information of claim CL-2026-0142 will be updated.",
+          "buttons": "Cancel | Save changes"
+        },
+        {
+          "situation": "Approve money",
+          "title": "Approve payment",
+          "message": "EUR 12,500.00 will be paid to Muller Bau GmbH. This cannot be undone.",
+          "buttons": "Cancel | Approve payment"
+        },
+        {
+          "situation": "Delete",
+          "title": "Delete reserve line",
+          "message": "The reserve line Property damage, EUR 4,000.00, will be deleted. This cannot be undone.",
+          "buttons": "Cancel | Delete (Danger)"
+        },
+        {
+          "situation": "Close a claim",
+          "title": "Close claim",
+          "message": "Claim CL-2026-0142 will be closed. You can reopen it from the claim overview.",
+          "buttons": "Cancel | Close claim"
+        },
+        {
+          "situation": "Unlink",
+          "title": "Unlink mass event",
+          "message": "Claim CL-2026-0142 will no longer be part of mass event Storm Bernd.",
+          "buttons": "Cancel | Unlink mass event"
+        },
+        {
+          "situation": "Send to someone",
+          "title": "Send for approval",
+          "message": "The payment goes to your approver. You cannot change it while it waits.",
+          "buttons": "Cancel | Send for approval"
+        }
+      ],
+      "dev": [
+        "One shared component in libs/common: ConfirmDialog, opened with NxDialogService.open(ConfirmDialog, { data, width: '440px', maxWidth: '92vw' }). It returns afterClosed() as true or false. Do not create a new dialog component per flow.",
+        "data: { title, message, confirmLabel, tone: 'routine' | 'irreversible' | 'delete', changes? }. cancelLabel is not a parameter: it is always Cancel.",
+        "Buttons: nxButton=\"secondary small-medium\" Cancel, then nxButton=\"primary small-medium\" confirm; tone delete adds the NDBX danger modifier (nxButton=\"primary small-medium danger\").",
+        "While the request runs: set the confirm button loading and disable both; close the dialog only when the request settles, then show CC-3 (success) or keep it open with an nx-message context=\"error\" (CC-4)."
+      ],
+      "meter": [
+        {
+          "measure": "Confirm dialog implementations",
+          "real": "about 30 (3 never used)",
+          "proto": "1 shared + 3 own",
+          "target": "1"
+        },
+        {
+          "measure": "Label pairs for leave or confirm",
+          "real": "12 or more",
+          "proto": "25 confirm, 9 cancel labels",
+          "target": "Cancel | verb"
+        },
+        {
+          "measure": "Changes with no confirm",
+          "real": "14 flows (all Approve in finance approval)",
+          "proto": "not measured yet",
+          "target": "0"
+        },
+        {
+          "measure": "Destructive button styles",
+          "real": "4",
+          "proto": "1 hand-made class",
+          "target": "NDBX Danger"
+        }
+      ],
+      "sources": [
+        {
+          "source": "AGCS Cook Book, Modals",
+          "says": "Primary right, secondary left of it; form modal title [Action] + [Entity]; confirmation uses warning or error icon by severity",
+          "relation": "Same",
+          "why": "Claims follows it"
+        },
+        {
+          "source": "AGCS Cook Book, Modals",
+          "says": "Confirm button label Confirm on Delete file",
+          "relation": "Different",
+          "why": "Claims repeats the verb (Delete) so the button can be read alone"
+        },
+        {
+          "source": "NDBX Modal (Expert)",
+          "says": "Footer with secondary and primary Small Medium buttons, notification headline icon",
+          "relation": "Same",
+          "why": "The Kit master is built from it"
+        },
+        {
+          "source": "Prototype ConfirmDialog",
+          "says": "One shared dialog, 440 wide, plain message, Edit claim diff table",
+          "relation": "Same",
+          "why": "User decision 2026-09-24 and 2026-10-20"
+        }
+      ],
+      "log": [
+        {
+          "date": "2026-11-26",
+          "change": "First draft from the inventory of 6 repos and the prototype",
+          "by": "Claims UX"
+        }
+      ]
+    },
+    {
+      "id": "CC-10",
+      "chapter": "data",
+      "title": "Money, numbers and empty values",
+      "rule": "Decide by what the number is for: an amount you compare or add is right-aligned when values stack in a column, an ID or a date is text and stays left, and every amount reads EUR 12,500.00.",
+      "status": "Draft",
+      "owner": "Claims UX",
+      "updated": "2026-11-26",
+      "affects": [
+        "all 6 apps",
+        "prototype"
+      ],
+      "when": {
+        "use": [
+          "Any amount, count, percentage or score on screen: fields, summaries, tables, dialogs, KPI tiles, emails.",
+          "Any value that can be missing.",
+          "Typing an amount in a form."
+        ],
+        "not": [
+          "Dates and times: CC-9.",
+          "Table columns, headers and totals: CC-11 (it uses the same number rules)."
+        ]
+      },
+      "examples": [
+        {
+          "frame": "CC-10 / Stacked fields · Do",
+          "kind": "Do",
+          "caption": "Label above the value (NDBX Data Display, Vertical): every value is left-aligned, the amount too. Claim ID is an identifier, so it is plain text."
+        },
+        {
+          "frame": "CC-10 / Summary rows · Do",
+          "kind": "Do",
+          "caption": "Label and value on one line (CO/Summary Row): text left, amounts right, rows at most 480 wide, total under a divider in bold. Missing deductible shows -."
+        },
+        {
+          "frame": "CC-10 / Summary rows · Don't",
+          "kind": "Don't",
+          "caption": "What the apps do today: value glued to the label, symbol, code after the number, brackets for minus, N/A, no decimals."
+        }
+      ],
+      "rules": [
+        {
+          "type": "Decision",
+          "title": "Four kinds of value",
+          "body": "Amount (money, count, percent, days, score): right-aligned when it stacks. ID (claim, policy, payment, IBAN, phone, postcode): text, left, no separators. Date: left (CC-9). Text and status: left."
+        },
+        {
+          "type": "Do",
+          "title": "Label above: all left",
+          "body": "When the label sits above the value, the value is left-aligned whatever it is. A single value has nothing to line up with."
+        },
+        {
+          "type": "Do",
+          "title": "Label beside: amounts right",
+          "body": "When label and value share a line and rows stack, amounts end at the right edge so the decimals line up. Text values start at the value column. Keep the block at most 480 wide; wider space gets two blocks."
+        },
+        {
+          "type": "Do",
+          "title": "Money format",
+          "body": "Currency code, space, number: EUR 12,500.00. Comma for thousands, point for decimals, always two decimals (EUR 500.00). Currencies with no minor unit, such as JPY, have none. Never a symbol (€, $)."
+        },
+        {
+          "type": "Do",
+          "title": "Minus, not colour",
+          "body": "Negative is a minus sign before the number: EUR -1,250.00. No brackets, no red. The label says what it is (Correction, Recovered)."
+        },
+        {
+          "type": "Decision",
+          "title": "Zero and missing differ",
+          "body": "Zero shows 0.00. No value, unknown or not applicable all show one hyphen: -. Never N/A, NA, an em dash, an en dash or an empty space."
+        },
+        {
+          "type": "Do",
+          "title": "Totals",
+          "body": "A total sits last, under a 1px divider, in bold, aligned like the values above it. Its label names the result (Outstanding, Total)."
+        },
+        {
+          "type": "Do",
+          "title": "Percent and units",
+          "body": "12.50% with no space and the same decimals in one list. Other units after the number with a space: 14 days. In tables the unit goes in the header (CC-11)."
+        },
+        {
+          "type": "Do",
+          "title": "Typing an amount",
+          "body": "The currency code is the field prefix. The number is left-aligned like every field in a form; on blur it gets separators and two decimals. Typing with or without commas is accepted. A range is two fields, Min and Max."
+        },
+        {
+          "type": "Do",
+          "title": "Big numbers stay whole",
+          "body": "Write the full amount everywhere. Only a dashboard KPI tile may shorten (EUR 1.2m), with the full amount in its tooltip."
+        },
+        {
+          "type": "Don't",
+          "title": "Default currency",
+          "body": "Never fall back to EUR when the data has no currency. Show - and let the gap be seen."
+        },
+        {
+          "type": "Note",
+          "title": "Digits of equal width",
+          "body": "Amounts that stack use tabular figures (font-variant-numeric: tabular-nums) so 1 and 8 take the same width and columns stay straight."
+        }
+      ],
+      "copy": [
+        {
+          "situation": "Amount",
+          "title": "Reserve",
+          "message": "EUR 12,500.00",
+          "buttons": "right when stacked"
+        },
+        {
+          "situation": "Negative",
+          "title": "Correction",
+          "message": "EUR -250.00",
+          "buttons": "right when stacked"
+        },
+        {
+          "situation": "Zero",
+          "title": "Paid to date",
+          "message": "EUR 0.00",
+          "buttons": "amount"
+        },
+        {
+          "situation": "Missing",
+          "title": "Deductible",
+          "message": "-",
+          "buttons": "same side as values"
+        },
+        {
+          "situation": "Identifier",
+          "title": "Claim ID",
+          "message": "123456 (no separators)",
+          "buttons": "left"
+        },
+        {
+          "situation": "Percent",
+          "title": "Share",
+          "message": "12.50%",
+          "buttons": "right when stacked"
+        },
+        {
+          "situation": "Unit",
+          "title": "Indemnity period",
+          "message": "14 days",
+          "buttons": "right when stacked"
+        },
+        {
+          "situation": "KPI tile",
+          "title": "Open reserves",
+          "message": "EUR 1.2m, tooltip EUR 1,204,350.00",
+          "buttons": "left under label"
+        }
+      ],
+      "dev": [
+        "One money pipe in libs/common replaces financeNumber (copied in finance-approval and finance-service) and every local currency / number pipe: amount | ccMoney:currency gives 'EUR 12,500.00', minor units from the currency, '-' when the amount or the currency is null. Locale is the UI language, not the URL.",
+        "One placeholder: the pipes and the empty-value helper return '-'. Remove ?? 'N/A', the em dash and en dash fallbacks, 'NA' and blank cells.",
+        "Read-only pairs: nx-data-display. Label above = default layout. Label beside = horizontal-columns; add the shared class cc-value-amount on amount values (text-align: end; font-variant-numeric: tabular-nums).",
+        "Inputs: nx-formfield with nxFormfieldPrefix showing the currency code; format on blur with the same pipe. Never hardcode 'EUR' as a default."
+      ],
+      "meter": [
+        {
+          "measure": "Empty-value placeholders",
+          "real": "5 kinds, 78 places: hyphen, em dash, en dash, NA, N/A, 0",
+          "proto": "3 kinds, 172 places",
+          "target": "1 (-)"
+        },
+        {
+          "measure": "Hardcoded currency",
+          "real": "37 (EUR 30)",
+          "proto": "46",
+          "target": "0"
+        },
+        {
+          "measure": "Number formatters",
+          "real": "1 pipe copied twice, locale from URL",
+          "proto": "15 formats, symbol and no decimals in 21",
+          "target": "1 pipe"
+        },
+        {
+          "measure": "Amount and currency placement",
+          "real": "5 ways",
+          "proto": "symbol (€)",
+          "target": "EUR 12,500.00"
+        },
+        {
+          "measure": "Read-only pair layouts",
+          "real": "5",
+          "proto": "not measured",
+          "target": "2 (above, beside)"
+        }
+      ],
+      "sources": [
+        {
+          "source": "AGCS Cook Book, Forms",
+          "says": "Use abbreviation instead of symbol; currency as prefix inside the input; put currency before the value in data display",
+          "relation": "Same",
+          "why": "Claims follows it"
+        },
+        {
+          "source": "AGCS Cook Book, Forms",
+          "says": "Data display example EUR 100.000,00 (German separators)",
+          "relation": "Different",
+          "why": "Claims uses the UI language separators, 100,000.00, everywhere"
+        },
+        {
+          "source": "AGCS Cook Book, Forms",
+          "says": "Typing k, m, b, t expands high values",
+          "relation": "Different",
+          "why": "Not needed in Claims yet; typing full amounts with or without commas"
+        },
+        {
+          "source": "NDBX Data Display",
+          "says": "Vertical, Horizontal Inline, Horizontal Column layouts",
+          "relation": "Same",
+          "why": "Above = Vertical, beside = Horizontal Column; Inline is not used for amounts"
+        },
+        {
+          "source": "Prototype",
+          "says": "currency pipe with symbol and 1.0-0",
+          "relation": "Different",
+          "why": "Changes to code + two decimals"
+        }
+      ],
+      "log": [
+        {
+          "date": "2026-11-26",
+          "change": "First draft: the four kinds of value, placement by layout, one format and one placeholder",
+          "by": "Claims UX"
+        }
+      ],
+      "copyHead": [
+        "Situation",
+        "Label",
+        "Shows",
+        "Alignment"
+      ]
+    },
+    {
+      "id": "CC-11",
+      "chapter": "data",
+      "title": "Tables",
+      "rule": "A column takes the alignment of what it holds: amount columns are right-aligned with their header, everything else is left, units go in the header, and the total row closes the table.",
+      "status": "Draft",
+      "owner": "Claims UX",
+      "updated": "2026-11-26",
+      "affects": [
+        "all 6 apps",
+        "prototype"
+      ],
+      "when": {
+        "use": [
+          "Every list of records: reserves, payments, claims, parties, tasks, sections, approvals.",
+          "Tables inside dialogs and side panels."
+        ],
+        "not": [
+          "A single record: use fields (CC-10).",
+          "Toolbar, filters and paging above and below the table: they come in the table toolbar recipe after CC-11."
+        ]
+      },
+      "examples": [
+        {
+          "frame": "CC-11 / Amount table · Do",
+          "kind": "Do",
+          "caption": "One currency: the code is in the headers, cells hold numbers only, amount columns and their headers end on the right, the total row is bold. 0.00 is a real zero."
+        },
+        {
+          "frame": "CC-11 / Amount table · Don't",
+          "kind": "Don't",
+          "caption": "Today: amounts left, code in the cell before or after, decimals missing or German, NA and a dash for empty."
+        },
+        {
+          "frame": "CC-11 / Several currencies · Do",
+          "kind": "Do",
+          "caption": "Currencies differ per row: a Currency column (left) right before the amount. Payment ID is an identifier: left."
+        }
+      ],
+      "rules": [
+        {
+          "type": "Do",
+          "title": "Header follows the column",
+          "body": "Amount column: cells and header right-aligned. Any other column: both left. A sortable header keeps label and sort icon together on the same side."
+        },
+        {
+          "type": "Do",
+          "title": "Units in the header",
+          "body": "One currency for the whole column: Reserve, EUR. Percent and other units the same way: Share, %; Duration, days. Cells hold the number only."
+        },
+        {
+          "type": "Do",
+          "title": "Several currencies",
+          "body": "When the currency changes per row, add a Currency column, left-aligned, directly left of the amount. Never put the code inside amount cells."
+        },
+        {
+          "type": "Do",
+          "title": "Total row",
+          "body": "Last row, bold, under the table's own row line, label Total (or what it is) in the first column, each total aligned like its column."
+        },
+        {
+          "type": "Do",
+          "title": "Column order",
+          "body": "Identifier first, then describing text, then status, then dates, then amounts; row actions always last on the right."
+        },
+        {
+          "type": "Don't",
+          "title": "Cut numbers",
+          "body": "Never truncate an amount or an ID. Widen the column or let the header wrap. Long text may be cut with an ellipsis and a tooltip."
+        },
+        {
+          "type": "Do",
+          "title": "Empty cells",
+          "body": "A missing value is -, on the same side as the column's values. A real zero is 0.00."
+        },
+        {
+          "type": "Do",
+          "title": "Sorting",
+          "body": "Amount and date columns sort by value, not by the text on screen."
+        },
+        {
+          "type": "Decision",
+          "title": "NDBX table, no raw table",
+          "body": "Use nxTable. The Figma library has no numeric column, so in Figma the cell and header content are aligned right by override; in code the shared class does it."
+        }
+      ],
+      "copy": [
+        {
+          "situation": "Header, one currency",
+          "title": "Reserve, EUR",
+          "message": "12,500.00",
+          "buttons": "right"
+        },
+        {
+          "situation": "Header, unit",
+          "title": "Share, %",
+          "message": "12.50",
+          "buttons": "right"
+        },
+        {
+          "situation": "Currency per row",
+          "title": "Currency",
+          "message": "EUR",
+          "buttons": "left, before the amount"
+        },
+        {
+          "situation": "Missing value",
+          "title": "Paid to date, EUR",
+          "message": "-",
+          "buttons": "right"
+        },
+        {
+          "situation": "Total row",
+          "title": "Total",
+          "message": "16,550.50",
+          "buttons": "bold, right"
+        },
+        {
+          "situation": "Identifier",
+          "title": "Payment ID",
+          "message": "PAY-2026-0042",
+          "buttons": "left"
+        }
+      ],
+      "dev": [
+        "nxTable only (no raw <table>). Amount columns get the shared class cc-col-amount on both th and td: text-align: end; font-variant-numeric: tabular-nums. No per-component text-align.",
+        "Cells use the money pipe from CC-10 without the code when the header carries it: amount | ccMoney:currency:'number'. Empty cells come from the same pipe ('-').",
+        "Total row: a last tr with class cc-row-total (font-weight bold), computed from the same values the rows show.",
+        "Sort amount and date columns on the raw value (sortingDataAccessor), never on the formatted string."
+      ],
+      "meter": [
+        {
+          "measure": "Raw <table> instead of nxTable",
+          "real": "4",
+          "proto": "8",
+          "target": "0"
+        },
+        {
+          "measure": "Currency inside amount cells",
+          "real": "5 placements",
+          "proto": "symbol in cells",
+          "target": "header or Currency column"
+        },
+        {
+          "measure": "Empty-cell placeholders",
+          "real": "5 kinds",
+          "proto": "3 kinds",
+          "target": "1 (-)"
+        },
+        {
+          "measure": "Table toolbars",
+          "real": "9",
+          "proto": "not measured",
+          "target": "table toolbar recipe"
+        }
+      ],
+      "sources": [
+        {
+          "source": "AGCS Cook Book, Tables",
+          "says": "Units in the header (Retention value, EUR; TSI, %), all units right-aligned; one currency in the header, several currencies get a currency column",
+          "relation": "Same",
+          "why": "Claims follows it"
+        },
+        {
+          "source": "AGCS Cook Book, Tables",
+          "says": "Name and sort icon aligned for right-aligned numeric columns",
+          "relation": "Same",
+          "why": "NDBX header keeps them together"
+        },
+        {
+          "source": "NDBX Table (Figma)",
+          "says": "No numeric column variant",
+          "relation": "Different",
+          "why": "Kit aligns by override; code uses the shared class"
+        },
+        {
+          "source": "Prototype BLESSED tables",
+          "says": "nxTable base, empty state required",
+          "relation": "Same",
+          "why": "Empty tables are CC-7"
+        }
+      ],
+      "log": [
+        {
+          "date": "2026-11-26",
+          "change": "First draft: alignment by column, units in the header, currency column, total row",
+          "by": "Claims UX"
+        }
+      ],
+      "copyHead": [
+        "Situation",
+        "Header",
+        "Cell",
+        "Alignment"
+      ]
+    }
+  ]
+}
