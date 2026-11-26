@@ -6,25 +6,28 @@ import { WorkspaceDataService } from './workspace-data.service';
 import { WsVersionsComponent } from './ws-versions.component';
 import { WsCompareComponent } from './ws-compare.component';
 import { WsAnswerComponent } from './ws-answer.component';
+import { WsAcFilter, WsTicketSummaryComponent, WsTicketTab } from './ws-ticket-summary.component';
+import { ToastService } from '../../shared/components/toast/toast.service';
 import { WsNotesComponent } from './ws-notes.component';
 import { WsBoardComponent } from './ws-board.component';
-import { jiraUrl } from './ws-links';
+import { copyText, jiraUrl } from './ws-links';
 import { pointsOf, priorityClass, priorityLabel } from './ws-plan';
 
-type Tab = 'versions' | 'notes' | 'options' | 'compare' | 'acs' | 'subs' | 'history';
+type Tab = WsTicketTab;
 const AC_LABEL = { done: 'Built', partial: 'Partly built', todo: 'Not built' } as const;
 
 /**
- * Details of one ticket, ordered by the BA's questions:
- *   1. What is it (title, Jira facts)            header
- *   2. Which prototype does dev build from?       answer box, the biggest thing
- *   3. Versions / ACs / Sub-tasks / History       tabs, one at a time
+ * Details of one ticket, ordered by the BA's questions (redesigned 2026-11-26):
+ *   1. What is it            title, one meta line (Jira facts + PI plan priority), Jira / Confluence links
+ *   2. Try it / Is it right? / What changed    ws-ticket-summary (design ticket with a prototype),
+ *                            else ws-answer (build ticket: which agreed design it follows)
+ *   3. ACs / Changes / Versions / Notes / ...  tabs, ACs first
  */
 @Component({
   selector: 'app-ws-ticket',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [DatePipe, RouterLink, WsVersionsComponent, WsCompareComponent, WsAnswerComponent, WsNotesComponent, WsBoardComponent],
+  imports: [DatePipe, RouterLink, WsVersionsComponent, WsCompareComponent, WsAnswerComponent, WsTicketSummaryComponent, WsNotesComponent, WsBoardComponent],
   templateUrl: './ws-ticket.component.html',
   styleUrl: './ws-ticket.component.scss'
 })
@@ -34,6 +37,7 @@ export class WsTicketComponent {
   readonly closed = output<void>();
 
   readonly ws = inject(WorkspaceDataService);
+  private readonly toast = inject(ToastService);
 
   readonly issue = computed(() => this.ws.issues().get(this.key()) ?? null);
   readonly repo = computed(() => this.ws.data()?.repo[this.key()] ?? null);
@@ -63,17 +67,20 @@ export class WsTicketComponent {
   readonly role = computed(() => this.ws.role(this.key()));
   readonly tabs = computed(() => {
     const t: { id: Tab; label: string; count: string }[] = [];
-    if (this.role() === 'design') t.push({ id: 'versions', label: 'Versions & ideas', count: String(this.versionCount()) });
+    const pr = this.progress();
+    if (pr) t.push({ id: 'acs', label: 'ACs', count: String(pr.total) });
+    if (this.repo()?.commitCount) t.push({ id: 'history', label: 'Changes', count: String(this.repo()!.commitCount) });
+    if (this.role() === 'design') {
+      const ideas = this.ws.proposalsFor(this.key()).length;
+      t.push({ id: 'versions', label: 'Versions', count: String(this.ws.versionsFor(this.key()).length) + (ideas ? ` + ${ideas} ideas` : '') });
+    }
     const notes = this.proto()?.designNotes ?? [];
-    // same count as the answer box: assumed + open notes nobody decided yet
+    // same count as the summary: assumed + open notes nobody decided yet
     if (this.proto()) t.push({ id: 'notes', label: 'Notes', count: String(notes.filter(n => n.kind !== 'added' && n.status === 'waiting').length) + ' to decide' });
     const shotSets = Object.keys(this.repo()?.shots ?? {}).length;
-    if (shotSets > 1) t.push({ id: 'options', label: 'Options', count: String(shotSets) });
     if (shotSets) t.push({ id: 'compare', label: 'Compare', count: String(shotSets) });
-    const pr = this.progress();
-    if (pr) t.push({ id: 'acs', label: 'ACs', count: `${pr.done}/${pr.total}` });
+    if (shotSets > 1) t.push({ id: 'options', label: 'Options', count: String(shotSets) });
     if (this.subtasks().length) t.push({ id: 'subs', label: 'Sub-tasks', count: String(this.subtasks().length) });
-    if (this.repo()?.commitCount) t.push({ id: 'history', label: 'History', count: String(this.repo()!.commitCount) });
     return t;
   });
   readonly versionCount = computed(() => this.ws.versionsFor(this.key()).length + this.ws.proposalsFor(this.key()).length);
@@ -82,11 +89,14 @@ export class WsTicketComponent {
   readonly tab = computed<Tab>(() => {
     const pick = this.tabPick();
     if (pick?.key === this.key()) return pick.tab;
-    const ids = this.tabs().map(t => t.id);
-    if (this.versionCount() && ids.includes('versions')) return 'versions';
-    return ids.find(id => id !== 'versions') ?? ids[0] ?? 'versions';
+    return this.tabs()[0]?.id ?? 'versions';
   });
   readonly openAc = signal<string | null>(null);
+  readonly acFilter = signal<WsAcFilter>(null);
+  readonly shownAcs = computed(() => {
+    const f = this.acFilter();
+    return (this.proto()?.acs ?? []).filter(a => !f || (f === 'differ' ? a.deviation : !a.deviation && a.buildStatus === f));
+  });
   readonly openCommit = signal<string | null>(null);
   readonly showSweeps = signal(false);
   /** History: changes made for this ticket; sweeps across many tickets kept apart. */
@@ -109,6 +119,24 @@ export class WsTicketComponent {
 
   setTab(tab: Tab): void {
     this.tabPick.set({ key: this.key(), tab });
+    this.acFilter.set(null);
+  }
+
+  /** From the summary rows: open a tab, the ACs tab already filtered. */
+  openTab(tab: Tab, filter: WsAcFilter = null): void {
+    this.setTab(tab);
+    this.acFilter.set(filter ?? null);
+  }
+
+  async copyFreezeRequest(): Promise<void> {
+    const text = [
+      `Please save a prototype version for ${this.key()} (${this.title()}).`,
+      'Status wanted: Presented / Final (circle one)',
+      'Agreed by (BA): ',
+      'What it should show: '
+    ].join('\n');
+    if (await copyText(text)) this.toast.success('Request copied', 'Paste it into the Jira ticket or the team chat.');
+    else this.toast.error('Could not copy', 'Select the text and copy it by hand.');
   }
 
   toggleAc(id: string): void {

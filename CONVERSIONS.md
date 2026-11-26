@@ -4,6 +4,12 @@ Append-only log of ticket → JSON conversions. Newest at top. Each entry should
 
 ---
 
+## 2026-11-26 · Workspace ticket details redesigned for the BA
+
+- Designer: "ไม่เป็นระเบียบ กูเองยังดูไม่รู้เรื่อง". Old stack: meta, plan line, red "no agreed version" box aimed at the designer, working-copy line with a tiny Open link, tabs opening on an empty Notes; two AC numbers that disagreed (tab 10/11 = built, Notes 3 of 11 = built as written).
+- Now (design ticket with a prototype, `ws-ticket-summary`): Try it (one primary button: agreed version if published, else the ticket's prototype), Is it right? (one AC count split as written / differently / partly / not built, each row opens the ACs tab filtered; design notes waiting in their own row), What changed (saved version + drift + ideas, change log). Priority + sprint lead the meta line; Jira and Confluence links sit in the top row. Tabs: ACs (default), Changes, Versions (count = versions + ideas), Notes, Compare, Options, Sub-tasks.
+- The "save a version" request moved into the Versions tab as a warn note (designer's task). Build tickets keep `ws-answer` (which agreed design they follow).
+
 ## 2026-11-26 · Workspace PI plan (Confluence open points, PI 2026.5)
 
 - Source: Confluence page 3360032687 "Claims Management- PI 2026.5 - UI/UX Alignment Open Points" (v20, 13 rows). Read by `scripts/workspace-open-points.mjs` during `workspace:sync`, columns matched by header text, Jira keys from the jira macros, stored in `jira.json` (git-ignored, stripped at deploy).

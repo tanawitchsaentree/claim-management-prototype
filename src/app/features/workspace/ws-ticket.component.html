@@ -1,6 +1,5 @@
 @let i = issue();
 @let p = proto();
-@let r = repo();
 <article class="wt">
   <div class="wt-top">
     <nav class="wt-crumbs" aria-label="Where this ticket sits">
@@ -14,36 +13,47 @@
       }
       <code>{{ key() }}</code>
     </nav>
+    <div class="wt-extlinks">
+      @if (i) {
+        <a [href]="jiraUrl(key())" target="_blank" rel="noopener">Jira ↗</a>
+      }
+      @if (planPoints()[0]; as pp) {
+        <a [href]="pp.page.url" target="_blank" rel="noopener" title="Priority and sprint are changed on this page">Confluence ↗</a>
+      }
+    </div>
     <button type="button" class="wt-close" (click)="closed.emit()" aria-label="Close details">✕</button>
   </div>
 
   <h2 class="wt-title">{{ title() }}</h2>
-  <div class="wt-meta">
-    @if (i) {
-      <span>{{ i.type }}</span>
-      @if (i.team) {
-        <span>Team {{ i.team }}</span>
+  <div class="wt-metarow">
+    <div class="wt-meta">
+      @for (pp of planPoints(); track pp.row.topic) {
+        <span class="wt-plan" [title]="'PI ' + pp.page.pi + ' plan: ' + pp.row.topic">
+          <span class="wt-plan-prio" [class]="'wt-plan-prio ' + priorityClass(pp.row.priority)">{{ priorityLabel(pp.row.priority) }}</span>
+          {{ pp.row.sprint || 'No sprint yet' }} (PI {{ pp.page.pi }})
+        </span>
       }
-      <span class="wt-status">{{ i.status }}</span>
-      <span>{{ person(i.assignee) }}</span>
-      @if (sprint(); as s) {
-        <span>{{ s.name }}</span>
+      @if (i) {
+        <span>{{ i.type }}</span>
+        @if (i.team) {
+          <span>Team {{ i.team }}</span>
+        }
+        <span class="wt-status">{{ i.status }}</span>
+        <span>{{ person(i.assignee) }}</span>
+        @if (sprint(); as s) {
+          <span>{{ s.name }}</span>
+        }
+      } @else {
+        <span>Prototype ticket file only, not in Jira ({{ p?.file }})</span>
       }
-      <a class="wt-jira" [href]="jiraUrl(key())" target="_blank" rel="noopener">Open in Jira ↗</a>
-    } @else {
-      <span>Prototype ticket file only, not in Jira ({{ p?.file }})</span>
-    }
+    </div>
   </div>
 
-  @for (pp of planPoints(); track pp.row.topic) {
-    <p class="wt-plan">
-      <span class="wt-plan-prio" [class]="'wt-plan-prio ' + priorityClass(pp.row.priority)">{{ priorityLabel(pp.row.priority) }}</span>
-      PI {{ pp.page.pi }} plan: {{ pp.row.topic }}{{ pp.row.sprint ? ', ' + pp.row.sprint : '' }}
-      <a [href]="pp.page.url" target="_blank" rel="noopener">Change in Confluence ↗</a>
-    </p>
+  @if (role() === 'design' && p) {
+    <app-ws-ticket-summary [key]="key()" (openTab)="openTab($event.tab, $event.filter)"></app-ws-ticket-summary>
+  } @else {
+    <app-ws-answer [key]="key()" (selectKey)="selectKey.emit($event)" (showVersions)="setTab('versions')"></app-ws-answer>
   }
-
-  <app-ws-answer [key]="key()" (selectKey)="selectKey.emit($event)" (showVersions)="setTab('versions')"></app-ws-answer>
 
   @if (tabs().length) {
     <div class="wt-tabs" role="tablist" aria-label="Ticket sections">
@@ -58,6 +68,12 @@
   <div class="wt-panel" role="tabpanel" [hidden]="!tabs().length">
     @switch (tab()) {
       @case ('versions') {
+        @if (role() === 'design' && p && !ws.currentVersion(key())) {
+          <div class="wt-save">
+            <p><strong>No saved version yet.</strong> Dev should not start until the designer saves one. Designer: tell Claude "save version of {{ key() }}".</p>
+            <button type="button" class="wt-save-btn" (click)="copyFreezeRequest()">Copy request for designer</button>
+          </div>
+        }
         <app-ws-versions [key]="key()"></app-ws-versions>
       }
       @case ('notes') {
@@ -70,8 +86,11 @@
         <app-ws-compare [key]="key()"></app-ws-compare>
       }
       @case ('acs') {
+        @if (acFilter()) {
+          <p class="wt-acfilter">Showing {{ shownAcs().length }} of {{ p?.acs?.length }} ACs. <button type="button" class="wt-linkbtn" (click)="acFilter.set(null)">Show all</button></p>
+        }
         <ul class="wt-acs">
-          @for (ac of p?.acs ?? []; track ac.id) {
+          @for (ac of shownAcs(); track ac.id) {
             @let parts = acParts(ac);
             <li class="wt-ac" [class]="'wt-ac wt-ac--' + acTone(ac)">
               <button type="button" class="wt-ac-main" (click)="toggleAc(ac.id)" [attr.aria-expanded]="openAc() === ac.id">

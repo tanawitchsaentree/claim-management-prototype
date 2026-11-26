@@ -62,23 +62,8 @@
   letter-spacing: -0.01em;
 }
 
-.wt-plan {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-xs) var(--space-sm);
-  margin: var(--space-sm) 0 0;
-  font-size: var(--ws-fs-s);
-
-  a {
-    color: var(--ws-accent);
-    font-weight: 600;
-    text-decoration: none;
-  }
-}
-
-.wt-plan-prio {
-  @include ws.pill;
+.wt-metarow {
+  display: block;
 }
 
 .wt-meta {
@@ -88,10 +73,77 @@
   flex-wrap: wrap;
   gap: var(--space-xs) var(--space-md);
 
-  span + span::before {
+  > span + span::before {
     content: '·';
     margin-right: var(--space-md);
   }
+}
+
+.wt-plan {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--ws-text);
+}
+
+.wt-plan-prio {
+  @include ws.pill;
+}
+
+.wt-extlinks {
+  display: flex;
+  flex: none;
+  margin-left: auto;
+  gap: var(--space-md);
+  font-size: var(--ws-fs-s);
+
+  a {
+    color: var(--ws-accent);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// Designer's task, kept in the Versions tab (was the red box on top).
+.wt-save {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-base);
+  margin-bottom: var(--space-base);
+  padding: var(--space-md) var(--space-base);
+  border-radius: var(--ws-radius);
+  background: var(--ws-warn-bg);
+  font-size: var(--ws-fs-s);
+  line-height: 1.5;
+
+  p {
+    margin: 0;
+  }
+}
+
+.wt-save-btn {
+  @include ws.btn;
+  flex: none;
+}
+
+.wt-acfilter {
+  @include ws.meta;
+  margin: 0 0 var(--space-sm);
+}
+
+.wt-linkbtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ws-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .wt-status {
@@ -99,7 +151,6 @@
   font-weight: 600;
 }
 
-.wt-jira,
 .wt-textlink {
   margin-left: auto;
   color: var(--ws-accent);

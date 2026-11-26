@@ -1,0 +1,134 @@
+@use './ws-shared' as ws;
+
+// Copies: .wl-section eyebrow (ws-list), .wo-list / .wo-row card rows
+// (ws-overview), AC status colours (.wt-ac--* in _ws-ticket-panels),
+// ws.btn--primary for the one main action.
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.ts-label {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin: 0 0 var(--space-sm);
+  color: var(--ws-muted);
+  font-size: var(--ws-fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  span {
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}
+
+.ts-try {
+  @include ws.card;
+  display: flex;
+  align-items: center;
+  gap: var(--space-base);
+  padding: var(--space-base);
+}
+
+.ts-btn {
+  @include ws.btn;
+  flex: none;
+  text-decoration: none;
+}
+
+.ts-try-text {
+  margin: 0;
+  font-size: var(--ws-fs-s);
+  line-height: 1.5;
+  color: var(--ws-muted);
+
+  strong {
+    color: var(--ws-text);
+  }
+}
+
+.ts-link {
+  margin-left: var(--space-xs);
+  color: var(--ws-accent);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.ts-list {
+  @include ws.card;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+
+  li + li {
+    border-top: 1px solid var(--ws-border);
+  }
+}
+
+.ts-list--notes {
+  margin-top: var(--space-sm);
+}
+
+.ts-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  padding: var(--space-md) var(--space-base);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--ws-fs-s);
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--ws-surface-2);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ws-accent);
+    outline-offset: -2px;
+  }
+}
+
+.ts-dot {
+  flex: none;
+  width: 10px; // theme-exempt: AC status mark, same as .wt-ac-icon
+  height: 10px; // theme-exempt: AC status mark, same as .wt-ac-icon
+  border-radius: 50%;
+  border: 2px solid var(--ws-border-strong);
+
+  &--done { background: var(--ws-final); border-color: var(--ws-final); }
+  &--differ { background: var(--ws-warn); border-color: var(--ws-warn); }
+  &--space { visibility: hidden; }
+  &--partial { border-color: var(--ws-presented); background: linear-gradient(90deg, var(--ws-presented) 50%, transparent 50%); }
+}
+
+.ts-num {
+  min-width: 2ch;
+  font-weight: 800;
+  text-align: right;
+}
+
+.ts-row-text {
+  flex: 1;
+  line-height: 1.5;
+}
+
+.ts-go {
+  color: var(--ws-muted);
+  font-size: var(--ws-fs-l);
+}

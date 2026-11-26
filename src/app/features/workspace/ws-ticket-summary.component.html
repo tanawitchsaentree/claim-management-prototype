@@ -1,0 +1,78 @@
+@let r = repo();
+@let v = current();
+<section class="ts-block" aria-labelledby="ts-try">
+  <p class="ts-label" id="ts-try">Try it</p>
+  <div class="ts-try">
+    @if (v?.published) {
+      <a class="ts-btn ws-btn--primary" [href]="versionUrl(v!.path)" target="_blank" rel="noopener">Open v{{ v!.version }} · {{ v!.status }} ↗</a>
+      <p class="ts-try-text">
+        <strong>Agreed version.</strong> Never changes. Dev builds from this.
+        <a class="ts-link" [routerLink]="'/dashboard'" [queryParams]="{ pt: key() }" target="_blank">Latest design ↗</a>
+      </p>
+    } @else {
+      <a class="ts-btn ws-btn--primary" [routerLink]="'/dashboard'" [queryParams]="{ pt: key() }" target="_blank">Open prototype of this ticket ↗</a>
+      <p class="ts-try-text">
+        <strong>Not agreed yet.</strong> Latest design, changes daily{{ r?.lastChange ? '. Last change ' + (r!.lastChange | date: 'dd-MM-yyyy') : '' }}.
+      </p>
+    }
+  </div>
+</section>
+
+<section class="ts-block" aria-labelledby="ts-right">
+  <p class="ts-label" id="ts-right">Is it right? <span>{{ acTotal() }} ACs</span></p>
+  <ul class="ts-list">
+    @for (row of acRows(); track row.id) {
+      <li>
+        <button type="button" class="ts-row" (click)="openTab.emit({ tab: 'acs', filter: row.id })">
+          <span class="ts-dot" [class]="'ts-dot ts-dot--' + row.id" aria-hidden="true"></span>
+          <span class="ts-num">{{ row.n }}</span>
+          <span class="ts-row-text">{{ row.label }}</span>
+          <span class="ts-go" aria-hidden="true">›</span>
+        </button>
+      </li>
+    }
+  </ul>
+  @if (waiting()) {
+    <ul class="ts-list ts-list--notes">
+      <li>
+        <button type="button" class="ts-row" (click)="openTab.emit({ tab: 'notes' })">
+          <span class="ts-dot ts-dot--space" aria-hidden="true"></span>
+          <span class="ts-num">{{ waiting() }}</span>
+          <span class="ts-row-text">design {{ waiting() === 1 ? 'note waits' : 'notes wait' }} for a decision (assumed or open, not in the ticket)</span>
+          <span class="ts-go" aria-hidden="true">›</span>
+        </button>
+      </li>
+    </ul>
+  }
+</section>
+
+<section class="ts-block" aria-labelledby="ts-changed">
+  <p class="ts-label" id="ts-changed">What changed</p>
+  <ul class="ts-list">
+    <li>
+      <button type="button" class="ts-row" (click)="openTab.emit({ tab: 'versions' })">
+        <span class="ts-row-text">
+          @if (v) {
+            <strong>v{{ v.version }} {{ v.status }}</strong> from {{ v.date | date: 'dd-MM-yyyy' }}{{ drift() ? ', latest design changed ' + drift() + ' time' + (drift() === 1 ? '' : 's') + ' since' : ', nothing changed since' }}
+          } @else {
+            <strong>No saved version yet.</strong> Nothing to compare against.
+          }
+          @if (ideas()) {
+            {{ ideas() }} {{ ideas() === 1 ? 'idea' : 'ideas' }} waiting for a decision.
+          }
+        </span>
+        <span class="ts-go" aria-hidden="true">›</span>
+      </button>
+    </li>
+    @if (r?.commitCount) {
+      <li>
+        <button type="button" class="ts-row" (click)="openTab.emit({ tab: 'history' })">
+          <span class="ts-row-text">
+            <strong>{{ r!.commitCount }} {{ r!.commitCount === 1 ? 'change' : 'changes' }}</strong> to the prototype{{ r!.lastChange ? ', last on ' + (r!.lastChange | date: 'dd-MM-yyyy') : '' }}
+          </span>
+          <span class="ts-go" aria-hidden="true">›</span>
+        </button>
+      </li>
+    }
+  </ul>
+</section>
