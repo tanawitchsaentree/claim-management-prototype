@@ -14,6 +14,9 @@
     <button type="button" class="wl-card-head" (click)="toggle('collapsed', g.id)" [attr.aria-expanded]="!closed">
       <span class="wl-caret" [class.is-closed]="closed" aria-hidden="true">▾</span>
       <span class="wl-card-name">
+        @if (g.epic) {
+          <span class="wl-card-kind">Epic</span>
+        }
         <span class="wl-card-title" [title]="g.label">{{ g.epic ? ws.cleanTitle(g.label, null).text : g.label }} @if (g.epic) {<code class="wl-card-key">{{ g.epic.key }}</code>}</span>
         @if (isOther) {
           <span class="wl-card-sub">{{ g.sublabel }}</span>
