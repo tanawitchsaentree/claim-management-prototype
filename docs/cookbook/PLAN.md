@@ -130,4 +130,6 @@
 - แก้ข้อบกพร่องของ Kit: แถวตารางในหน้าคู่มือกว้างรวม 1304 ในกรอบ 1280 คอลัมน์สุดท้ายจึงโดนตัด แก้ที่ `Doc/Prop Row` แล้ว ตัวตรวจ Kit ผ่าน (12 ตัว 0 ปัญหา)
 - สิ่งที่ผมเลือกเองให้ทีมยืนยัน: ASSUMPTION CC-1-a ปุ่มใน modal ใช้ขนาด Small Medium ตาม NDBX (prototype ใช้ Small)
 
+- CC-17 รายการซ้ายรายละเอียดขวา: ไล่จาก 6 จอในแอป (production 3, prototype 3) และ 6 ส่วนในไฟล์ Figma ของทีม (Collapsed table) ผู้ใช้ทำงาน 4 แบบ ตัวอย่างอยู่ใน section `Examples · CC-17` สร้างจาก `scripts/cookbook/examples/list-detail.js` ผลการไล่หาอยู่ที่ `../cc-src/_scan/D-list-detail.md`
+
 ถัดไป: CC-2 ออกจากหน้าตอนยังไม่บันทึก, CC-3 บอกว่าเสร็จแล้ว, CC-4 บอกว่าพลาด แล้วต่อด้วย CC-8 สถานะ และ CC-9 วันที่

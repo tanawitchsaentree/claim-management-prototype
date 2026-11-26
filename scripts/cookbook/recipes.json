@@ -71,13 +71,15 @@
         "CC-8",
         "CC-9",
         "CC-10",
-        "CC-11"
+        "CC-11",
+        "CC-17"
       ],
       "planned": {
         "CC-8": "Status",
         "CC-9": "Dates and times",
         "CC-10": "Money, numbers and empty values",
-        "CC-11": "Tables"
+        "CC-11": "Tables",
+        "CC-17": "List and detail side by side"
       }
     },
     {
@@ -717,6 +719,260 @@
         "Header",
         "Cell",
         "Alignment"
+      ]
+    },
+    {
+      "id": "CC-17",
+      "chapter": "data",
+      "title": "List and detail side by side",
+      "rule": "When the user works through several items of the same kind, the list stays on the left in 4 grid columns and the open item fills the right 8, titled with its own name, its key facts in one summary box, with one way to open, close and save.",
+      "status": "Draft",
+      "owner": "Claims UX",
+      "updated": "2026-11-26",
+      "affects": [
+        "claims-management",
+        "finance-service",
+        "prototype",
+        "team Figma: Litigation, Provider management"
+      ],
+      "jobs": [
+        {
+          "job": "Choose the entities that were hit and describe their damage",
+          "where": "FNOL Entities & Damages: claims-management, prototype, team Figma",
+          "often": "Every FNOL",
+          "list": "Entities grouped by Material damage, Financial loss, Bodily injury; a checkbox means affected"
+        },
+        {
+          "job": "Set the reserve for each section",
+          "where": "FNOL Reserves and Reserve details: finance-service, team Figma",
+          "often": "Every claim",
+          "list": "Sections: party and damage type"
+        },
+        {
+          "job": "Keep damaged items and section facts up to date",
+          "where": "Claim file Sections: claims-management, prototype, team Figma",
+          "often": "Some claims, many visits",
+          "list": "Sections and their damaged items"
+        },
+        {
+          "job": "Run a case that belongs to the claim",
+          "where": "Litigation, Provider management: team Figma",
+          "often": "Some claims",
+          "list": "Litigations or provider instructions of this claim"
+        }
+      ],
+      "when": {
+        "use": [
+          "Several items of the same kind inside one claim, and the user goes through them one after another or switches back and forth.",
+          "Each item needs more than a few fields, so a row in a table is too small to work in."
+        ],
+        "not": [
+          "One item only: give it its own page.",
+          "A quick look at one record, such as who a party is: a modal or the app's right side panel.",
+          "Comparing many items across many columns: keep the full table (CC-11).",
+          "Notes, tasks, documents and history: they live in the app's right side panel, not here."
+        ]
+      },
+      "examples": [
+        {
+          "frame": "CC-17 / List and detail · Do",
+          "kind": "Do",
+          "caption": "List in 4 columns with one action (Add item) and the open row highlighted. Detail in 8 columns: the row's own name as title, X back to the full table, one summary box with status first and money per CC-10, tabs for the areas of work, then the area's content."
+        }
+      ],
+      "rules": [
+        {
+          "type": "Decision",
+          "title": "4 and 8 columns",
+          "body": "List = 4 of the 12 grid columns, detail = 8, gutter 32. Below Large (1280) the detail takes the full width and a link Back to all damaged items (4) replaces the list."
+        },
+        {
+          "type": "Do",
+          "title": "The list stays",
+          "body": "Never hide the list while an item is open on a wide screen. The list and the detail scroll on their own; the page header and the list header stay put."
+        },
+        {
+          "type": "Do",
+          "title": "One column in the list",
+          "body": "The item's name, a second line only when names repeat (type or ID), a status badge only if the job needs it. Groups as header rows, one level deep. No horizontal scroll: truncate with a tooltip."
+        },
+        {
+          "type": "Do",
+          "title": "One action above the list",
+          "body": "The Add button for this kind of item (Add item, Create litigation, Assign provider) sits on the right of the list header. Other list actions go in its context menu, filters behind a filter icon. Show selected only appears only where the job is choosing."
+        },
+        {
+          "type": "Do",
+          "title": "Open by the row",
+          "body": "A click anywhere on a row opens that item and highlights the row (NDBX selected row). A checkbox, where there is one, only means affected: it never opens or closes anything."
+        },
+        {
+          "type": "Decision",
+          "title": "What opens first",
+          "body": "When every item needs work (reserves, entities with damage) the first item opens with the page. When the user is choosing, nothing is open and the detail says Select a damaged item on the left to see its details."
+        },
+        {
+          "type": "Do",
+          "title": "Title is the item",
+          "body": "The detail title is the row's own name, the same words as in the list. When names repeat add the type: Otto Kaufmann: Material damage. Never a generic Litigation summary; a new item is New litigation until it has a number."
+        },
+        {
+          "type": "Do",
+          "title": "One summary box",
+          "body": "Under the title, one bordered box, at most 4 facts, status first, money per CC-10 (Limit EUR 50,000.00, never Currency and Limit as two facts). The same record type shows the same facts everywhere."
+        },
+        {
+          "type": "Do",
+          "title": "Areas as tabs",
+          "body": "Several areas of work on the item (damage, assessment, financials, documents) are NDBX tabs under the summary box. One area is a form with section headings. No accordions inside the detail."
+        },
+        {
+          "type": "Do",
+          "title": "Close",
+          "body": "An X at the top right only when the list was a full table before it narrowed; X brings the full table back. A list that is always narrow has no X: picking another row switches."
+        },
+        {
+          "type": "Decision",
+          "title": "One save model",
+          "body": "Cancel and Save appear in the detail header once something changes; Save follows CC-1. In FNOL the step's Next saves instead. Never save on X, never carry a draft over to the next item."
+        },
+        {
+          "type": "Do",
+          "title": "Leaving with changes",
+          "body": "Picking another row, pressing X or leaving the page with unsaved changes opens CC-2 (Discard, Keep editing)."
+        },
+        {
+          "type": "Do",
+          "title": "Empty",
+          "body": "No items yet: the CC-7 empty state in the list, with the Add button. The open item has no data: one sentence and the actions in the detail, No damaged items yet. with Add item and Upload items."
+        }
+      ],
+      "copyHead": [
+        "Situation",
+        "Where",
+        "Says",
+        "Note"
+      ],
+      "copy": [
+        {
+          "situation": "Nothing open yet",
+          "title": "Detail",
+          "message": "Select a damaged item on the left to see its details.",
+          "buttons": "Only when the user is choosing"
+        },
+        {
+          "situation": "Open item, no data",
+          "title": "Detail",
+          "message": "No damaged items yet.",
+          "buttons": "Add item, Upload items"
+        },
+        {
+          "situation": "New item",
+          "title": "Detail title",
+          "message": "New litigation",
+          "buttons": "Until it has a number"
+        },
+        {
+          "situation": "Names repeat",
+          "title": "Detail title",
+          "message": "Otto Kaufmann: Material damage",
+          "buttons": "Name, colon, type"
+        },
+        {
+          "situation": "Narrow screen",
+          "title": "Above the detail",
+          "message": "Back to all damaged items (4)",
+          "buttons": "Link"
+        },
+        {
+          "situation": "List action",
+          "title": "List header",
+          "message": "Add item",
+          "buttons": "Secondary button, right"
+        }
+      ],
+      "dev": [
+        "One shared shell in libs/common, cc-list-detail, with a list slot and a detail slot, [selectedId], (selectedIdChange), (closed). nxLayout grid: list nxCol=\"12,12,12,4\", detail nxCol=\"12,12,12,8\"; below Large the list is hidden while an item is open and the shell shows the back link.",
+        "The open item lives in the URL (?item=<id>) so refresh and Back keep it. Selection and the affected checkbox are separate fields.",
+        "Before switching item, closing or leaving, the shell asks the detail canLeave(); when it returns false it opens the CC-2 dialog.",
+        "Both columns scroll on their own (overflow: auto, height from the viewport minus the page header). The list keeps its scroll position when the detail changes."
+      ],
+      "meter": [
+        {
+          "measure": "Screens using it",
+          "real": "3 (Entities & Damages, Sections, Reserve details)",
+          "proto": "3, plus team Figma Litigation and Provider management",
+          "target": "1 shared shell"
+        },
+        {
+          "measure": "Column widths",
+          "real": "4/8 grid, 30/70%, 20/80%",
+          "proto": "280 to 340px, 300px; team Figma 408px",
+          "target": "4/8 grid"
+        },
+        {
+          "measure": "Ways to open an item",
+          "real": "row menu View details, route plus auto-select",
+          "proto": "View details, Edit",
+          "target": "row click"
+        },
+        {
+          "measure": "Save models",
+          "real": "none, save on X, header Cancel/Save",
+          "proto": "inline per item, modals",
+          "target": "header Cancel/Save"
+        },
+        {
+          "measure": "Unsaved changes when switching",
+          "real": "asks (one screen), kept in store, carried to next item",
+          "proto": "form reset without asking",
+          "target": "CC-2 every time"
+        },
+        {
+          "measure": "Item has no data, wording",
+          "real": "2 wordings",
+          "proto": "2 more",
+          "target": "1"
+        }
+      ],
+      "sources": [
+        {
+          "source": "AGCS Cook Book, Collapsed tables",
+          "says": "Table shrinks to the left as sub-navigation, actions move to a context menu, filters to an icon, one content column, no horizontal scroll, X back to the full table, headline = first column value",
+          "relation": "Same",
+          "why": "Claims follows it"
+        },
+        {
+          "source": "AGCS Cook Book, Collapsed tables",
+          "says": "The two containers can be resized",
+          "relation": "Different",
+          "why": "Fixed 4/8 grid: resizing adds a control nobody asked for and breaks the widths of the detail"
+        },
+        {
+          "source": "Team Figma file",
+          "says": "Collapsed table frame 408 wide in Entities, Sections, Litigation, Provider management, Reserves",
+          "relation": "Same idea",
+          "why": "408 becomes 4 grid columns so it follows the screen width"
+        },
+        {
+          "source": "claims-management",
+          "says": "NDBX 4/8 split in Entities & Damages and Sections",
+          "relation": "Same",
+          "why": "The rule takes the production layout"
+        },
+        {
+          "source": "finance-service",
+          "says": "30/70 or 20/80 split, first row auto-selected",
+          "relation": "Different",
+          "why": "Moves to 4/8; auto-select stays because every section needs a reserve"
+        }
+      ],
+      "log": [
+        {
+          "date": "2026-11-26",
+          "change": "First draft from 6 product screens (3 production, 3 prototype) and 6 areas of the team Figma file",
+          "by": "Claims UX"
+        }
       ]
     }
   ]

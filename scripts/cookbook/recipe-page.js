@@ -55,6 +55,9 @@ async function renderRecipe(R) {
   label('When');
   notes([{ type: 'Do', title: 'Use it when', body: R.when.use.join(' ') }, { type: "Don't", title: 'Not for', body: R.when.not.join(' ') }], 'When');
 
+  // 2b. Jobs: what the user is trying to get done wherever the recipe applies (optional)
+  if (R.jobs && R.jobs.length) { label('User jobs'); table(['Job', 'How often', 'The list holds', 'Where today'], R.jobs.map((j) => [j.job, j.often, j.list, j.where]), 'Jobs'); }
+
   // 3. Examples: frames built on Kit pages, copied here on a grey stage (never redrawn by hand).
   // R.example = one frame; R.examples = [{ frame, kind: 'Do' | "Don't" | 'Note', caption }], one stage each.
   const exList = R.examples || (R.example ? [R.example] : []);

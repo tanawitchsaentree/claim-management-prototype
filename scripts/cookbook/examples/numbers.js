@@ -59,7 +59,7 @@ const FIELD = (() => { const s = mol.findOne((n) => n.type === 'COMPONENT_SET' &
 // 2. examples page and section
 const page = figma.root.children.find((p) => p.name === '📕 3 · Showing data'); await figma.setCurrentPageAsync(page);
 const oldSec = page.children.find((n) => n.name === 'Examples · CC-10 and CC-11'); if (oldSec) oldSec.remove();
-const sec = figma.createSection(); sec.name = 'Examples · CC-10 and CC-11'; page.appendChild(sec); sec.x = 6560; sec.y = 640;
+const sec = figma.createSection(); sec.name = 'Examples · CC-10 and CC-11'; page.appendChild(sec); sec.x = 8160; sec.y = 640;
 let cursorY = 80;
 const place = (f) => { sec.appendChild(f); f.x = 80; f.y = cursorY; cursorY += f.height + 120; created.push(f.id); };
 const panel = async (name) => { const f = box('VERTICAL', { name, itemSpacing: 0, paddingLeft: 32, paddingRight: 32, paddingTop: 32, paddingBottom: 32 }); f.fillStyleId = await st('white'); f.cornerRadius = 8; return f; };
