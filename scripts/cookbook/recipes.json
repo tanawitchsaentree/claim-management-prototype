@@ -733,7 +733,7 @@
         "claims-management",
         "finance-service",
         "prototype",
-        "team Figma: Litigation, Provider management"
+        "team Figma: Reserves, Recovery, Litigation, Provider management"
       ],
       "jobs": [
         {
@@ -743,9 +743,9 @@
           "list": "Entities grouped by Material damage, Financial loss, Bodily injury; a checkbox means affected"
         },
         {
-          "job": "Set the reserve for each section",
-          "where": "FNOL Reserves and Reserve details: finance-service, team Figma",
-          "often": "Every claim",
+          "job": "Set the reserve for each section, then update it as the estimate changes",
+          "where": "FNOL Reserves; claim file Update reserves, close section, reserve notes and narrative: finance-service, team Figma",
+          "often": "Every claim, again on every new estimate",
           "list": "Sections: party and damage type"
         },
         {
@@ -753,6 +753,12 @@
           "where": "Claim file Sections: claims-management, prototype, team Figma",
           "often": "Some claims, many visits",
           "list": "Sections and their damaged items"
+        },
+        {
+          "job": "Register and follow a recovery (salvage, subrogation)",
+          "where": "Recovery and Salvage details: team Figma",
+          "often": "Some claims",
+          "list": "Recoveries of this claim"
         },
         {
           "job": "Run a case that belongs to the claim",
@@ -901,7 +907,7 @@
         {
           "measure": "Screens using it",
           "real": "3 (Entities & Damages, Sections, Reserve details)",
-          "proto": "3, plus team Figma Litigation and Provider management",
+          "proto": "3; team Figma: Entities, Sections, Reserves (FNOL and claim file), Recovery, Approvals, Litigation, Provider management",
           "target": "1 shared shell"
         },
         {
@@ -919,7 +925,7 @@
         {
           "measure": "Save models",
           "real": "none, save on X, header Cancel/Save",
-          "proto": "inline per item, modals",
+          "proto": "inline per item, modals; team Figma: page footer Cancel/Save (Recovery)",
           "target": "header Cancel/Save"
         },
         {
@@ -972,6 +978,129 @@
           "date": "2026-11-26",
           "change": "First draft from 6 product screens (3 production, 3 prototype) and 6 areas of the team Figma file",
           "by": "Claims UX"
+        },
+        {
+          "date": "2026-11-26",
+          "change": "Added Recovery (salvage) and claim-file Update reserves from the team Figma file; recipe moved to the board layout (why, shape with tinted parts, behaviour storyboard, hand-off)",
+          "by": "Claims UX"
+        }
+      ],
+      "shape": {
+        "frame": "CC-17 / List and detail · Do",
+        "caption": "Built from the NDBX table, tabs and button and the Kit CO/Field. Tinted areas mark the parts; each part's rules sit beside it."
+      },
+      "zones": [
+        {
+          "key": "A",
+          "name": "List",
+          "target": "List · 4 columns",
+          "rules": [
+            "4 and 8 columns",
+            "One column in the list",
+            "One action above the list",
+            "The list stays"
+          ]
+        },
+        {
+          "key": "B",
+          "name": "Detail header",
+          "target": "Detail header",
+          "rules": [
+            "Title is the item",
+            "Close"
+          ]
+        },
+        {
+          "key": "C",
+          "name": "Summary box",
+          "target": "Summary",
+          "rules": [
+            "One summary box"
+          ]
+        },
+        {
+          "key": "D",
+          "name": "Areas of work",
+          "target": [
+            "Areas tabs",
+            "Area content"
+          ],
+          "rules": [
+            "Areas as tabs",
+            "Empty"
+          ]
+        }
+      ],
+      "story": [
+        {
+          "frame": "CC-17 / 1 Full table",
+          "title": "The list",
+          "caption": "The page opens with the full table. When every item needs work (reserves) the first item opens straight away instead.",
+          "rules": [
+            "What opens first"
+          ]
+        },
+        {
+          "frame": "CC-17 / List and detail · Do",
+          "action": "Click a row",
+          "title": "Item open",
+          "caption": "The table narrows to 4 columns and keeps the row highlighted; the item opens in the other 8. X brings the full table back.",
+          "highlight": [
+            {
+              "key": "A",
+              "target": "List · 4 columns"
+            },
+            {
+              "key": "B",
+              "target": "Detail header"
+            }
+          ],
+          "rules": [
+            "Open by the row"
+          ]
+        },
+        {
+          "frame": "CC-17 / 3 Editing",
+          "action": "Change a value",
+          "title": "Editing",
+          "caption": "Cancel and Save appear in the detail header as soon as something changes. In FNOL the step's Next saves instead.",
+          "highlight": [
+            {
+              "key": "B",
+              "target": "Detail actions"
+            }
+          ],
+          "rules": [
+            "One save model"
+          ]
+        },
+        {
+          "frame": "CC-17 / 4 Switching with changes",
+          "action": "Click another row",
+          "title": "Unsaved changes",
+          "caption": "Nothing is lost and nothing is carried over: CC-2 asks first. Keep editing returns to step 3, Discard opens the row that was clicked.",
+          "highlight": [
+            {
+              "key": "C",
+              "target": "CC-2 dialog"
+            }
+          ],
+          "rules": [
+            "Leaving with changes"
+          ]
+        },
+        {
+          "frame": "CC-17 / 5 Narrow screen",
+          "action": "Below 1280",
+          "title": "Narrow screen",
+          "caption": "The detail takes the full width and a link replaces the list. The link says where it goes and how many items there are.",
+          "highlight": [
+            {
+              "key": "D",
+              "target": "Detail · 8 columns"
+            }
+          ],
+          "rules": []
         }
       ]
     }

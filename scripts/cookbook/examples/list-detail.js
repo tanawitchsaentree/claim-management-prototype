@@ -84,14 +84,14 @@ for (const f of facts) {
 }
 // tabs: the areas of work on this item
 const TABS = await figma.importComponentSetByKeyAsync('c6cc348689863b90ccf78ffd9c0b0417cb514b25');
-const tabs = (TABS.children.find((v) => v.name.includes('Overflow=None')) || TABS.defaultVariant).createInstance(); det.appendChild(tabs); await loadAll(tabs); tabs.layoutSizingHorizontal = 'FILL';
+const tabs = (TABS.children.find((v) => v.name.includes('Overflow=None')) || TABS.defaultVariant).createInstance(); det.appendChild(tabs); await loadAll(tabs); tabs.layoutSizingHorizontal = 'FILL'; tabs.name = 'Areas tabs';
 const labels = ['Damage', 'Assessment', 'Financials', 'Documents'];
 const tabItems = tabs.findAll((n) => n.type === 'INSTANCE' && /Tab/.test(n.name) && n.findOne((x) => x.type === 'TEXT'));
 const top = tabItems.filter((t) => !tabItems.some((o) => o !== t && o.findOne((x) => x === t)));
 top.forEach((t, i) => { if (i < labels.length) t.findOne((x) => x.type === 'TEXT').characters = labels[i]; else t.visible = false; });
 // the area's content
 const body = await table('CC-17 body', [{ head: 'Item', w: 300 }, { head: 'Description', w: 319 }, { head: 'Documents', w: 160, right: true }], [['Roof', 'Storm damage, north side', '3'], ['Stock', 'Water in the ground floor store', '1']]);
-det.appendChild(body); body.layoutSizingHorizontal = 'FILL';
+det.appendChild(body); body.layoutSizingHorizontal = 'FILL'; body.name = 'Area content';
 
 sec.appendChild(frame); frame.x = 80; frame.y = 80; created.push(frame.id);
 sec.resizeWithoutConstraints(frame.width + 160, frame.height + 160);
