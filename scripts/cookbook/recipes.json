@@ -309,17 +309,17 @@
         {
           "frame": "CC-10 / Stacked fields · Do",
           "kind": "Do",
-          "caption": "Label above the value (NDBX Data Display, Vertical): every value is left-aligned, the amount too. Claim ID is an identifier, so it is plain text."
+          "caption": "Label above the value: everything left, the amount too. Claim ID is an identifier, so it is plain text. A missing deductible shows -."
         },
         {
           "frame": "CC-10 / Summary rows · Do",
           "kind": "Do",
-          "caption": "Label and value on one line (CO/Summary Row): text left, amounts right, rows at most 480 wide, total under a divider in bold. Missing deductible shows -."
+          "caption": "Label beside the value: amounts only, right-aligned so the decimals line up. What is taken off shows as minus, so the column adds up to the total under the line."
         },
         {
           "frame": "CC-10 / Summary rows · Don't",
           "kind": "Don't",
-          "caption": "What the apps do today: value glued to the label, symbol, code after the number, brackets for minus, N/A, no decimals."
+          "caption": "Today: text and money in one block, value glued to the label, symbol, code after the number, brackets for minus, N/A, and a total the rows do not add up to."
         }
       ],
       "rules": [
@@ -336,7 +336,7 @@
         {
           "type": "Do",
           "title": "Label beside: amounts right",
-          "body": "When label and value share a line and rows stack, amounts end at the right edge so the decimals line up. Text values start at the value column. Keep the block at most 480 wide; wider space gets two blocks."
+          "body": "When label and value share a line and rows stack, a block holds one kind of value. Amounts end at the right edge so the decimals line up. Words, IDs and dates go in label-above fields next to it. Keep the block at most 480 wide."
         },
         {
           "type": "Do",
@@ -356,7 +356,7 @@
         {
           "type": "Do",
           "title": "Totals",
-          "body": "A total sits last, under a 1px divider, in bold, aligned like the values above it. Its label names the result (Outstanding, Total)."
+          "body": "A total sits last, under a 1px divider, in bold. The rows above must add up to it: what is taken off shows as minus (Paid to date EUR -4,000.00). Its label names the result (Outstanding, Total)."
         },
         {
           "type": "Do",
@@ -508,6 +508,11 @@
         {
           "date": "2026-11-26",
           "change": "First draft: the four kinds of value, placement by layout, one format and one placeholder",
+          "by": "Claims UX"
+        },
+        {
+          "date": "2026-11-26",
+          "change": "Label-beside block holds one kind of value; amounts above a total add up to it (feedback: mixed block and non-adding total were confusing)",
           "by": "Claims UX"
         }
       ],

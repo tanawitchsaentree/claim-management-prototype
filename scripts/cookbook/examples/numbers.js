@@ -66,14 +66,15 @@ const panel = async (name) => { const f = box('VERTICAL', { name, itemSpacing: 0
 
 // summary rows: Do
 const sumDo = await panel('CC-10 / Summary rows · Do'); sumDo.itemSpacing = 16;
-const sumRows = [['Text', 'Reserve type:', 'Property damage'], ['Amount', 'Reserve:', 'EUR 12,500.00'], ['Amount', 'Paid to date:', 'EUR 4,000.00'], ['Amount', 'Correction:', 'EUR -250.00'], ['Amount', 'Deductible:', '-'], ['Total', 'Outstanding:', 'EUR 8,250.00']];
+// one block = one kind of value, and the amounts above a total must add up to it (12,500.00 - 4,000.00 - 250.00 = 8,250.00)
+const sumRows = [['Amount', 'Reserve:', 'EUR 12,500.00'], ['Amount', 'Paid to date:', 'EUR -4,000.00'], ['Amount', 'Correction:', 'EUR -250.00'], ['Total', 'Outstanding:', 'EUR 8,250.00']];
 for (const [k, l, v] of sumRows) { const r = ROW[k].createInstance(); sumDo.appendChild(r); const pk = (n) => Object.keys(r.componentProperties).find((x) => x.split('#')[0] === n); r.setProperties({ [pk('Label')]: l, [pk('Value')]: v }); }
 place(sumDo);
 
 // summary rows: Don't (values follow the label, mixed formats, as the apps do today)
 const sumNo = await panel("CC-10 / Summary rows · Don't"); sumNo.itemSpacing = 16;
 const ddInline = dd.children.find((c) => c.name === 'Condensed=False, Layout=Horizontal Inline, Content=Text');
-for (const [l, v] of [['Reserve type:', 'Property damage'], ['Reserve:', '€12,500'], ['Paid to date:', '4000.00 EUR'], ['Correction:', '(250.00)'], ['Deductible:', 'N/A'], ['Outstanding:', '8250']]) {
+for (const [l, v] of [['Reserve type:', 'Property damage'], ['Reserve:', '€12,500'], ['Paid to date:', '4000.00 EUR'], ['Correction:', '(250.00)'], ['Deductible:', 'N/A'], ['Outstanding:', '8250']]) { // mixed kinds, no line up, total does not add up
   const r = ddInline.createInstance(); sumNo.appendChild(r); await loadAll(r);
   r.findOne((n) => n.type === 'TEXT' && n.name === 'Label').characters = l; r.findOne((n) => n.type === 'TEXT' && n.name === 'Value').characters = v;
 }
