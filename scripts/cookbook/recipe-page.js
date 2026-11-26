@@ -15,7 +15,7 @@ const clean = (s) => String(s ?? '').replace(/👔/g, '(Expert)').replace(/[\u{1
 async function T(chars, style, paint = 'g500', width) { const t = figma.createText(); t.textStyleId = TS[style].id; t.characters = clean(chars) || ' '; t.fillStyleId = await st(paint); if (width) { t.resize(width, t.height); t.textAutoResize = 'HEIGHT'; } return t; }
 const box = (dir, p = {}) => { const f = figma.createAutoLayout(dir, p); f.fills = []; return f; };
 const pkey = (node, short) => Object.keys(node.componentProperties).find((k) => k.split('#')[0] === short);
-const setP = (inst, values) => inst.setProperties(Object.fromEntries(Object.entries(values).map(([k, v]) => [pkey(inst, k), clean(v) || '-'])));
+const setP = (inst, values) => inst.setProperties(Object.fromEntries(Object.entries(values).map(([k, v]) => [pkey(inst, k), v === '' ? ' ' : clean(v) || '-'])));
 const STATUS_TONE = { Draft: 'Warning', Presented: 'Accent', Final: 'Success', Superseded: 'Neutral' };
 const W = 1280;
 
@@ -79,7 +79,8 @@ async function renderRecipe(R) {
   }
 
   // 4. Rules, 5. Wording, 6. For developers
-  label('Rules'); notes(R.rules, 'Rules');
+  // rules read as a list, one line each (cards in a grid flooded the page)
+  label('Rules'); table(['Rule', 'Kind', 'What it says', ''], R.rules.map((u) => [u.title, u.type, u.body, '']), 'Rules');
   if (R.copy && R.copy.length) { label('Wording'); table(R.copyHead || ['Situation', 'Title', 'Message', 'Buttons'], R.copy.map((c) => [c.situation, c.title, c.message, c.buttons]), 'Wording'); }
   if (R.dev && R.dev.length) {
     label('For developers');

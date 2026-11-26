@@ -14,7 +14,7 @@ const clean = (s) => String(s ?? '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27
 async function T(chars, style, paint = 'g500', width) { const t = figma.createText(); t.textStyleId = TS[style].id; t.characters = clean(chars) || ' '; t.fillStyleId = await st(paint); if (width) { t.resize(width, t.height); t.textAutoResize = 'HEIGHT'; } return t; }
 const box = (dir, p = {}) => { const f = figma.createAutoLayout(dir, p); f.fills = []; return f; };
 const pkey = (node, short) => Object.keys(node.componentProperties).find((k) => k.split('#')[0] === short);
-const setP = (inst, values) => inst.setProperties(Object.fromEntries(Object.entries(values).map(([k, v]) => [pkey(inst, k), clean(v) || '-'])));
+const setP = (inst, values) => inst.setProperties(Object.fromEntries(Object.entries(values).map(([k, v]) => [pkey(inst, k), v === '' ? ' ' : clean(v) || '-'])));
 
 // 1. pages, in book order, inserted before the divider that precedes the Doc kit
 const wanted = [BOOK.start.page, ...BOOK.chapters.map((c) => c.page)];
