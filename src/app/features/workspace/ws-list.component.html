@@ -31,7 +31,7 @@
 
     @if (!closed) {
       @if (ds.length) {
-        <p class="wl-section">Design</p>
+        <p class="wl-section" title="UI/UX design ticket of this epic.">Design</p>
         @for (n of ds; track n.key) {
           @let t = ws.cleanTitle(n.title, epicTitle(g));
           @let pr = ws.progress(n.key);
@@ -62,7 +62,7 @@
         }
       }
       @if (bs.length) {
-        <p class="wl-section">Build <span>{{ b.done }} of {{ b.total }} done</span></p>
+        <p class="wl-section" title="Dev tickets in this epic. BE = backend, FE = frontend.">Dev tickets <span>{{ b.done }} of {{ b.total }} done</span></p>
         @for (n of bs; track n.key) {
           @let t = ws.cleanTitle(n.title, epicTitle(g));
           <div class="wl-row wl-row--build" [class.is-on]="selected() === n.key">
