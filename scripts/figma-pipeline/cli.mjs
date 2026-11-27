@@ -7,7 +7,9 @@
 //   node scripts/figma-pipeline/cli.mjs master "<CO/name>"             use_figma script: applies that master's specs.json edits[] (idempotent)
 //   node scripts/figma-pipeline/cli.mjs stale <id|name>               everything that uses it, through the manifest graph
 //   node scripts/figma-pipeline/cli.mjs stamp <id> [<id> ...]          use_figma script: writes the 'loom' stamp on those nodes
-//   node scripts/figma-pipeline/cli.mjs audit                         use_figma script: returns the drift list (same plan shape)
+//   node scripts/figma-pipeline/cli.mjs audit                         use_figma script: returns the drift list (same plan shape),
+//                                                                     including code-mismatch for artifacts with manifest codeOptions
+//   node scripts/figma-pipeline/cli.mjs code-options <id>             the code side read from codeOptions (for checking the pointer)
 //
 // Kinds: token atom molecule organism template screen recipe doc. Changes: create add-variant add-property
 // regenerate idea new-page new-file pack (default: create for a new name, regenerate for a known one).
@@ -69,6 +71,26 @@ function proposeEdit(action, value, bind) {
   if (action === 'add-variant') return { op: 'add-variant', set: { [k]: v }, base: null, instance: {}, text: v };
   if (action === 'add-property') { const type = (v || 'BOOLEAN').toUpperCase(); return { op: 'add-property', name: k, type, default: type === 'BOOLEAN' ? false : '', ...(bind ? { bind: { layer: bind, field: type === 'BOOLEAN' ? 'visible' : 'characters' } } : {}) }; }
   return null;
+}
+
+// Code side of a variant axis, read only from the declared source (manifest codeOptions), never guessed.
+// Returns { axis, source, options: [{ label, from }], excluded, why }. Labels: alias, else the key in sentence case.
+function codeOptions(a) {
+  const c = a.codeOptions; const [file, symbol] = c.source.split('#');
+  const src = read(file).replace(/\/\/.*$/gm, '');
+  const start = src.indexOf(`const ${symbol}`); if (start < 0) throw new Error(`${symbol} not found in ${file}`);
+  const body = src.slice(start);
+  const options = [];
+  for (const d of c.domains) {
+    const m = body.match(new RegExp(`(?:^|[\\s,{])'?${d.replace(/[-]/g, '\\-')}'?\\s*:\\s*\\{([^}]*)\\}`));
+    if (!m) throw new Error(`domain ${d} not found in ${symbol}`);
+    for (const k of m[1].matchAll(/(?:'([^']+)'|([a-zA-Z][\w-]*))\s*:/g)) {
+      const key = k[1] || k[2]; const alias = (c.alias || {})[`${d}.${key}`];
+      const label = alias || (key.charAt(0).toUpperCase() + key.slice(1)).replace(/-/g, ' ');
+      if (!options.some((o) => o.label.toLowerCase() === label.toLowerCase())) options.push({ label, from: `${d}.${key}` });
+    }
+  }
+  return { axis: c.axis, source: c.source, options, excluded: (c.excluded || {}).values || [], why: (c.excluded || {}).why || '' };
 }
 
 if (cmd === 'check') {
@@ -140,10 +162,13 @@ if (cmd === 'check') {
 } else if (cmd === 'stale') {
   const a = find(rest[0]); if (!a) { console.error('unknown ' + rest[0]); process.exit(1); }
   console.log(JSON.stringify(staleOf(a), null, 2));
+} else if (cmd === 'code-options') {
+  const a = find(rest[0]); if (!a || !a.codeOptions) { console.error('no codeOptions for ' + rest[0]); process.exit(1); }
+  console.log(JSON.stringify(codeOptions(a), null, 2));
 } else if (cmd === 'stamp' || cmd === 'audit') {
   const list = (cmd === 'stamp' ? rest.map(find) : M.artifacts).filter(Boolean);
   if (cmd === 'stamp' && list.length !== rest.length) { console.error('unknown id in ' + rest.join(' ')); process.exit(1); }
-  const targets = list.map((a) => ({ id: a.id, page: a.figma.page, name: a.figma.name, alt: a.figma.alt || '', prefix: a.figma.match === 'prefix', gen: genOf(a), inputsHash: hash(specOf(a) || '') }));
+  const targets = list.map((a) => ({ id: a.id, page: a.figma.page, name: a.figma.name, alt: a.figma.alt || '', prefix: a.figma.match === 'prefix', gen: genOf(a), inputsHash: hash(specOf(a) || ''), ...(cmd === 'audit' && a.codeOptions ? { code: codeOptions(a) } : {}) }));
   console.log(readFileSync(new URL('figma-side.js', import.meta.url), 'utf8').replace('__MODE__', JSON.stringify(cmd)).replace('__TARGETS__', JSON.stringify(targets)));
 } else {
   console.error('usage: cli.mjs check | master "<CO/name>" | plan --kind <k> --name "<n>" [--change <c>] [--value "<v>"] [--request "<words>"] | stale <id> | stamp <id..> | audit');

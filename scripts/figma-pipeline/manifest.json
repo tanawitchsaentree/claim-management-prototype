@@ -54,7 +54,32 @@
       "code": [
         "src/app/shared/components/status-chip/status-chip.component.ts"
       ],
-      "uses": []
+      "uses": [],
+      "codeOptions": {
+        "source": "src/app/shared/components/status-chip/status-chip.component.ts#TOKEN_MAP",
+        "domains": [
+          "claim",
+          "task",
+          "risk-severity"
+        ],
+        "axis": "Status",
+        "alias": {
+          "risk-severity.low": "Low risk",
+          "risk-severity.medium": "Medium risk",
+          "risk-severity.high": "High risk"
+        },
+        "excluded": {
+          "values": [
+            "Risk 1/5",
+            "Risk 2/5",
+            "Risk 3/5",
+            "Risk 4/5",
+            "Risk 5/5"
+          ],
+          "why": "Risk scores are drawn by the risk-score display (claim.riskScore / riskScoreMax), not by status-chip"
+        },
+        "_note": "The Kit badge covers the claim, task and risk-severity domains of status-chip. Other domains (jira, tracker, clearance, ...) are not in the Kit."
+      }
     },
     {
       "id": "co-nav-item",
@@ -346,5 +371,6 @@
       "uses": []
     }
   ],
-  "_uses_note": "uses = CO instances found inside the node, read from the Kit on 27-11-2026 (only direct ones; the graph adds the rest)."
+  "_uses_note": "uses = CO instances found inside the node, read from the Kit on 27-11-2026 (only direct ones; the graph adds the rest).",
+  "_codeOptions_note": "codeOptions: where the code side of a variant axis is read from (file#symbol, domains of a nested map), aliases for labels that differ, and values excluded with the reason. Artifacts without it are listed as unchecked by the audit."
 }

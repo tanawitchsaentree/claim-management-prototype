@@ -48,7 +48,7 @@ router, and a stamp on every built node so hand edits and stale nodes can be fou
 `{ v, request, kind, decision{rule, why}, owner{layer, team}, figma[{file, fileKey, page, section, name, action}],
 code[{path, action, note}], steps[{id, run, writes, page}], stale[{name, page, because, regenerate}],
 checks[], blocked[{what, why}], assumptions[] }`. Audit returns `{ v, kind: 'audit', checked, drift[{name, page,
-kind: missing | stale | hand-edit, proposal}] }`.
+kind: missing | stale | hand-edit | code-mismatch, side?, proposal}], unchecked[] }`.
 
 ## Stamps
 
@@ -58,6 +58,12 @@ component; names, types and text of the first 400 descendants for a frame or sec
 - `hand-edit` = defsHash changed after the stamp. The proposal is a person's call: move the change into
   the spec and regenerate, or regenerate to undo. Figma never writes code by itself.
 - `stale` = never stamped, or the spec changed since the stamp.
+- `code-mismatch` = a variant option exists on one side only; `side` is the side that has it. Read only from the
+  manifest `codeOptions` pointer (`file#symbol`, domains, alias, excluded with the reason); check it with
+  `cli.mjs code-options <id>`. Every artifact without a pointer is listed in `unchecked`, so no silent pass.
+  A Figma-side fix is a plan (add-variant); a code-side fix is a code step under the pre-build rules.
+  First live run 27-11-2026, CO/Status Badge vs status-chip TOKEN_MAP (claim, task, risk-severity):
+  13 in code only (Reopened, Priced, Quoted, ...), 2 in Figma only (Rejection requested, Not started).
 - Baseline: all 21 artifacts stamped 27-11-2026, audit `drift: []`; examples re-stamped after the data move, still `drift: []`.
 
 ## Rules

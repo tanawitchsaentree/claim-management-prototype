@@ -4,6 +4,8 @@
 //   missing     the node is not on its page
 //   stale       never stamped, or its spec changed since the stamp (inputsHash differs)
 //   hand-edit   the node changed in Figma since the stamp (defsHash differs)
+//   code-mismatch  a variant option exists on one side only (side = the side that has it); only for
+//               targets with code options from the manifest, every other target is listed in 'unchecked'
 // defsHash: for a component (set), componentPropertyDefinitions + variant names; for a frame or
 // section, the names, types and text of its first 400 descendants. Kept small to stay under the
 // use_figma return cap.
@@ -22,6 +24,8 @@ function defs(node) {
 }
 const pages = {};
 const out = [];
+const unchecked = [];
+const norm = (v) => v.toLowerCase().replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
 for (const t of TARGETS) {
   const page = pages[t.page] || (pages[t.page] = figma.root.children.find((p) => p.name === t.page));
   if (!page) { out.push({ name: t.name, page: t.page, kind: 'missing', proposal: 'page not found: run the generator for ' + t.name }); continue; }
@@ -35,9 +39,21 @@ for (const t of TARGETS) {
     node.setSharedPluginData(NS, 'defsHash', now); node.setSharedPluginData(NS, 'at', new Date().toISOString());
     out.push({ name: t.name, page: t.page, stamped: now }); continue;
   }
+  if (!t.code) unchecked.push(t.id);
+  else {
+    const def = node.type === 'COMPONENT_SET' ? node.componentPropertyDefinitions[t.code.axis] : null;
+    if (!def) out.push({ name: t.name, page: t.page, kind: 'code-mismatch', side: 'code', proposal: 'Figma has no ' + t.code.axis + ' variant axis; code reads it from ' + t.code.source });
+    else {
+      const skip = new Set(t.code.excluded.map(norm));
+      const fig = def.variantOptions.filter((v) => !skip.has(norm(v)));
+      const code = t.code.options.filter((o) => !skip.has(norm(o.label)));
+      for (const o of code) if (!fig.some((v) => norm(v) === norm(o.label))) out.push({ name: t.name, page: t.page, kind: 'code-mismatch', side: 'code', proposal: `code has ${o.label} (${o.from}), Figma does not: plan add-variant ${t.code.axis}=${o.label}` });
+      for (const v of fig) if (!code.some((o) => norm(o.label) === norm(v))) out.push({ name: t.name, page: t.page, kind: 'code-mismatch', side: 'figma', proposal: `Figma has ${t.code.axis}=${v}, code does not (${t.code.source}): a code step for the component, or remove the variant` });
+    }
+  }
   const stamped = node.getSharedPluginData(NS, 'defsHash'), inputs = node.getSharedPluginData(NS, 'inputsHash');
   if (!stamped) out.push({ name: t.name, page: t.page, kind: 'stale', proposal: 'never stamped: run the generator, then cli.mjs stamp ' + t.id });
   else if (stamped !== now) out.push({ name: t.name, page: t.page, kind: 'hand-edit', proposal: 'changed in Figma after ' + node.getSharedPluginData(NS, 'at') + ': review, then either move the change into its spec and regenerate, or regenerate to undo it' });
   else if (inputs !== t.inputsHash) out.push({ name: t.name, page: t.page, kind: 'stale', proposal: 'its spec changed since the last build: run ' + t.gen });
 }
-return MODE === 'stamp' ? { v: 1, kind: 'stamp', stamped: out } : { v: 1, kind: 'audit', checked: TARGETS.length, drift: out };
+return MODE === 'stamp' ? { v: 1, kind: 'stamp', stamped: out } : { v: 1, kind: 'audit', checked: TARGETS.length, drift: out, unchecked };
