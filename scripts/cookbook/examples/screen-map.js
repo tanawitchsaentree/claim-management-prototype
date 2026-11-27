@@ -11,24 +11,28 @@
 // foundation-helm application-shell-config preprod/dev/test. Team per repo = master deck
 // domains (17-09-2025). The CHAMP shell (claim tabs, no left menu) is Retail.
 const MENU = [ // preprod sidebar order and casing: label, team, ours
-  ['Claim overview', 'Rangers, Ninja', true],
-  ['Policy overview', 'Avenue', false],
-  ['Sections', 'Rangers', true],
-  ['Parties', 'Pearl', false],
-  ['Financial', 'Avatar, Titans', false],
-  ['Limits & Deductibles', 'Titans', false],
-  ['Recoveries', 'Opal', false],
-  ['Provider Management', 'Nova', false],
-  ['Risk Analysis and Investigation', 'Nova', false],
-  ['Litigation', 'Nova', false],
+  ['Claim overview', 'Rangers, Ninja', true, 'claims-management'],
+  ['Policy overview', 'Avenue', false, 'promise-manager'],
+  ['Sections', 'Rangers', true, 'claims-management'],
+  ['Parties', 'Pearl', false, 'involved-party-management'],
+  ['Financial', 'Avatar, Titans', false, 'finance-service (4 sub-pages)'],
+  ['Limits & Deductibles', 'Titans', false, 'finance-service policy-financial'],
+  ['Recoveries', 'Opal', false, 'recovery'],
+  ['Provider Management', 'Nova', false, 'instruction-management'],
+  ['Risk Analysis and Investigation', 'Nova', false, 'fraud-management'],
+  ['Litigation', 'Nova', false, 'litigation-manager'],
 ];
-const TOOLS = [['Tasks', 'Avengers'], ['Notes', 'Diamond'], ['Activity log', 'Diamond'], ['Documents', 'Diamond']];
-const SHELL = [
-  ['Banner and alerts', 'Diamond'],
-  ['Header: logo, Task Manager and Approvals links, search, notifications, user', 'Diamond'],
-  ['Toolbar row', 'Diamond'],
-  ['Left menu frame, 325 wide, collapses to 64', 'Diamond'],
-  ['Side panel frame and its 4 icons', 'Diamond'],
+const TOOLS = [['Tasks', 'Avengers', 'wc-tm-sidebar'], ['Notes', 'Diamond', 'wc-notes-management-mfe'], ['Activity log', 'Diamond', 'wc-activity-log-mfe'], ['Documents', 'Diamond', 'mfe-fnd-product']];
+const SHELL = [ // shell up close: layer in the skeleton, part, what production does, source
+  ['Banner', 'Banner and alerts', 'System messages across the top of every page', 'foundation-helm banner config'],
+  ['Header brand', 'Logo and app title', 'Commercial Claims on preprod; Claims VIA on dev, test and demo', 'header-config applicationTitle'],
+  ['Header links', 'Task Manager, Approvals', 'Links out to two other apps: Task Manager (Avengers) and Approvals (finance)', 'shell-config header: /tm, /finance-approval-mfe'],
+  ['Header search', 'Quick search', 'Search across claims. Owner not confirmed', 'wc-quick-search'],
+  ['Header actions', 'Header actions', 'Notifications, important links, app switcher, user', 'header library, appLauncher config'],
+  ['Toolbar', 'Toolbar row', 'The page may put its own actions here; collaborators and the side panel button sit on the right', 'nx-toolbar outlet'],
+  ['Menu frame', 'Left menu', '325 wide, collapses to 64, collapse button only. Each item comes from its MFE’s navigation.json', 'sidebar-navigation'],
+  ['Panel icons', 'Side panel icons', 'Four icons that open the side panel tools', 'shell-config sidePanel'],
+  ['Chat assistant', 'Chat assistant', 'Floating button inside the page. Owner not confirmed', 'ava-assistant'],
 ];
 const DIFFS = [ // what production does, and where the team Figma file or the prototype differ
   ['Header links', 'Task Manager, Approvals', 'Figma adds Administration (only a route in production, not a link)'],
@@ -105,6 +109,8 @@ async function thumb(name, withMenu) {
   const mw = withMenu ? Math.round(SB * k) : 0; if (withMenu) await blk('Menu', f, 0, top, mw, 300 - top, 'g025');
   const pw = Math.round(56 * k); await blk('Side panel icons', f, 480 - pw, top, pw, 300 - top, 'g025');
   const c = await blk('Content', f, mw + 12, top + 12, 480 - mw - pw - 24, 300 - top - 24, 'g050'); c.cornerRadius = 4;
+  const lab = async (txt, x, y) => { const t = await T(txt, 'Doc/Caption', 'g350'); f.appendChild(t); t.x = x; t.y = y; };
+  await lab('Header and toolbar', 12, 8); if (withMenu) await lab('Menu', 12, top + 12); await lab('Page', mw + 24, top + 24);
   return f;
 }
 
@@ -132,17 +138,18 @@ for (const [t, owner, n] of [['Page content', 'Claims', '1'], ['Panel content', 
   const bb = shot.findOne((x) => x.name === t).absoluteBoundingBox; const z = zone(owner, n, canvas); z.name = 'Zone ' + n + ' · ' + t;
   z.x = bb.x - o.x + 16 + 4; z.y = bb.y - o.y + 16 + 4; z.resize(bb.width - 8, bb.height - 8); }
 const col = box('VERTICAL', { name: 'Owners', itemSpacing: 56 }); row.appendChild(col);
-const CW = [272, 216, 120];
+const CW = [232, 150, 250, 72]; const CWT = CW.reduce((a, b) => a + b, 0) + 16 * (CW.length - 1);
 const trow2 = async (parent, cells, styles, paints) => { const r = box('HORIZONTAL', { name: 'Row ' + cells[0], itemSpacing: 16, paddingTop: 10, paddingBottom: 10 }); parent.appendChild(r); await line(r, 'Bottom');
   for (let i = 0; i < cells.length; i++) r.appendChild(await T(cells[i], styles[i], paints[i], CW[i])); };
 const group = async (name, swatch, title, sentence, headCells, rows) => {
   const g = box('VERTICAL', { name, itemSpacing: 0 }); col.appendChild(g);
   const hr = box('HORIZONTAL', { name: 'Title', itemSpacing: 16, counterAxisAlignItems: 'CENTER', paddingBottom: 8 }); g.appendChild(hr);
   hr.appendChild(swatch); hr.appendChild(await T(title, 'Doc/Heading', 'g500'));
-  const s = await T(sentence, 'Doc/Body', 'g500', CW[0] + CW[1] + CW[2] + 32); g.appendChild(s);
+  const s = await T(sentence, 'Doc/Body', 'g500', CWT); g.appendChild(s);
   const gap = figma.createFrame(); gap.fills = []; gap.resize(10, 16); g.appendChild(gap);
-  await trow2(g, headCells, ['Doc/Label', 'Doc/Label', 'Doc/Label'], ['g350', 'g350', 'g350']);
-  for (const r of rows) await trow2(g, r.cells, r.styles, ['g500', 'g500', 'g350']);
+  if (!headCells.length) { gap.remove(); return; }
+  await trow2(g, headCells, headCells.map(() => 'Doc/Label'), headCells.map(() => 'g350'));
+  for (const r of rows) await trow2(g, r.cells, r.styles, ['g500', 'g500', 'g350', 'g350']);
 };
 const sw = async (owner, n) => { const f = figma.createFrame(); f.name = 'Swatch'; f.fills = []; f.clipsContent = false; f.resize(48, 32);
   if (owner) { const z = zone(owner, n, f); z.x = 8; z.y = 8; z.resize(40, 24); }
@@ -150,12 +157,24 @@ const sw = async (owner, n) => { const f = figma.createFrame(); f.name = 'Swatch
     r.strokes = [{ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }]; r.strokeStyleId = await st('g200'); r.strokeWeight = 1; }
   return f; };
 await group('1 The page', await sw('Claims', '1'), 'The page', 'Changes with the left menu: the team of the open item owns the page. Here Claim overview is open, which is ours.',
-  ['MENU ITEM', 'TEAM', 'WE'], MENU.map(([l, t, ours]) => ({ cells: [l, ours ? t + ' (us)' : t, ours ? 'Design' : 'Review'], styles: ours ? ['Doc/Body strong', 'Doc/Body strong', 'Doc/Body strong'] : ['Doc/Body', 'Doc/Body', 'Doc/Body'] })));
+  ['MENU ITEM', 'TEAM', 'REPO', 'WE'], MENU.map(([l, t, ours, repo]) => ({ cells: [l, ours ? t + ' (us)' : t, repo, ours ? 'Design' : 'Review'], styles: ours ? ['Doc/Body strong', 'Doc/Body strong', 'Doc/Caption', 'Doc/Body strong'] : ['Doc/Body', 'Doc/Body', 'Doc/Caption', 'Doc/Body'] })));
 await group('2 Side panel tools', await sw('Other team', '2'), 'Side panel tools', 'Open beside every claim page. Other teams build them; we design around them.',
-  ['TOOL', 'TEAM', 'WE'], TOOLS.map(([l, t]) => ({ cells: [l, t, 'Context'], styles: ['Doc/Body', 'Doc/Body', 'Doc/Body'] })));
-await group('The shell', await sw(null), 'The shell', 'Everything left grey. Same on every page; we copy it from production and never redraw it.',
-  ['PART', 'TEAM', 'WE'], SHELL.map(([l, t]) => ({ cells: [l, t, 'Copy'], styles: ['Doc/Body', 'Doc/Body', 'Doc/Body'] })));
-col.appendChild(await T('Not confirmed yet: who owns quick search and the floating chat assistant. Teams are the master deck domains of 17-09-2025.', 'Doc/Caption', 'g350', CW[0] + CW[1] + CW[2] + 32));
+  ['TOOL', 'TEAM', 'REPO', 'WE'], TOOLS.map(([l, t, repo]) => ({ cells: [l, t, repo, 'Context'], styles: ['Doc/Body', 'Doc/Body', 'Doc/Caption', 'Doc/Body'] })));
+await group('The shell', await sw(null), 'The shell', 'Everything left grey: Diamond, the same on every page. We copy it from production and never redraw it. Part by part below.', [], []);
+col.appendChild(await T('Not confirmed yet: who owns quick search and the floating chat assistant. Teams are the master deck domains of 17-09-2025.', 'Doc/Caption', 'g350', CWT));
+// the shell up close: same skeleton, shell parts marked in one grey only, no colour
+const upT = box('VERTICAL', { name: 'Shell up close', itemSpacing: 24 }); board.appendChild(upT); upT.appendChild(await T('The shell, part by part', 'Doc/Heading', 'g500'));
+const up = box('HORIZONTAL', { name: 'Map and parts', itemSpacing: 80 }); upT.appendChild(up);
+const c2 = figma.createFrame(); c2.name = 'Screen'; c2.fills = []; c2.clipsContent = false; up.appendChild(c2);
+const shot2 = sk.clone(); c2.appendChild(shot2); shot2.x = 16; shot2.y = 16; c2.resize(W + 32, H + 32); const o2 = shot2.absoluteBoundingBox;
+for (let i = 0; i < SHELL.length; i++) { const bb = shot2.findOne((x) => x.name === SHELL[i][0]).absoluteBoundingBox; const z = zone('Not confirmed', String(i + 1), c2); z.name = 'Shell ' + (i + 1) + ' · ' + SHELL[i][1];
+  z.x = bb.x - o2.x + 16 + 4; z.y = bb.y - o2.y + 16 + 4; z.resize(Math.max(bb.width - 8, 16), Math.max(bb.height - 8, 16)); }
+const sl = box('VERTICAL', { name: 'Shell parts', itemSpacing: 0 }); up.appendChild(sl);
+const SW = [32, 168, 300, 204];
+const srow = async (cells, styles, paints) => { const r = box('HORIZONTAL', { name: 'Row ' + cells[1], itemSpacing: 16, paddingTop: 10, paddingBottom: 10 }); sl.appendChild(r); await line(r, 'Bottom');
+  for (let i = 0; i < cells.length; i++) r.appendChild(await T(cells[i], styles[i], paints[i], SW[i])); };
+await srow(['#', 'PART', 'WHAT PRODUCTION DOES', 'SOURCE'], ['Doc/Label', 'Doc/Label', 'Doc/Label', 'Doc/Label'], ['g350', 'g350', 'g350', 'g350']);
+for (let i = 0; i < SHELL.length; i++) await srow([String(i + 1), SHELL[i][1], SHELL[i][2], SHELL[i][3]], ['Doc/Body strong', 'Doc/Body strong', 'Doc/Body', 'Doc/Caption'], ['g500', 'g500', 'g500', 'g350']);
 // production versus Figma and the prototype
 const diff = box('VERTICAL', { name: 'Production versus Figma and prototype', itemSpacing: 0 }); board.appendChild(diff);
 diff.appendChild(await T('Production versus the team Figma file and the prototype', 'Doc/Heading', 'g500')); diff.itemSpacing = 0;
