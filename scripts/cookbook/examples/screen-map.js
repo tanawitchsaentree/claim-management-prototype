@@ -1,38 +1,34 @@
-// Screen map template: the Commercial Claims app shell, who owns each part, and what we do with it.
+// Screen map template: the Commercial Claims app shell and who owns what on a claim page.
 // Runs inside use_figma; idempotent. Builds on the Start here page:
 //   - two page-type thumbnails (claim page with the left menu; full-width page with hideSidebar)
-//   - a greyscale skeleton of the claim page and its zoned map (Doc/Zone) with owner lists (Doc/Owner row)
-//   - a table of what production does versus the team Figma file and the prototype (Doc/Prop Row)
+//   - a greyscale claim page with only TWO zones: 1 the page (team of the open menu item), 2 the
+//     side panel tools. Everything left grey is the app shell. Kept to two on purpose: 13 zones in
+//     four colours was unreadable (user review 27-11-2026).
+//   - beside it three short lists (page by menu item, side panel tools, shell parts), then the table of
+//     production versus the team Figma file and the prototype
 // Facts (read 27-11-2026 by the prototype session): CWB lc-underwriter-workbench branch
-// integration/commercial-claims (workbench-fe projects header, sidebar-navigation, sidepanel) and
-// foundation-helm application-shell-config values preprod/dev/test. Team per repo = master deck
-// domains (17-09-2025). Not confirmed = grey. The CHAMP shell (claim tabs, no left menu) is Retail.
-const MENU = [ // preprod sidebar order and casing: label, owner group, team, repo, what we do
-  ['Claim overview', 'Claims', 'Rangers, Ninja (us)', 'claims-management', 'We design'],
-  ['Policy overview', 'Other team', 'Avenue (policy data)', 'promise-manager', 'We review'],
-  ['Sections', 'Claims', 'Rangers (us)', 'claims-management', 'We design'],
-  ['Parties', 'Other team', 'Pearl', 'involved-party-management', 'We review'],
-  ['Financial', 'Other team', 'Avatar, Titans', 'finance-service: Financial Overview, Payments, Reserves, Recovery bookings', 'We review'],
-  ['Limits & Deductibles', 'Other team', 'Titans', 'finance-service policy-financial', 'We review'],
-  ['Recoveries', 'Other team', 'Opal', 'recovery', 'We review'],
-  ['Provider Management', 'Other team', 'Nova', 'instruction-management', 'We review'],
-  ['Risk Analysis and Investigation', 'Other team', 'Nova (fraud owner tbd)', 'fraud-management', 'We review'],
-  ['Litigation', 'Other team', 'Nova', 'litigation-manager', 'We review'],
+// integration/commercial-claims (workbench-fe header, sidebar-navigation, sidepanel) and
+// foundation-helm application-shell-config preprod/dev/test. Team per repo = master deck
+// domains (17-09-2025). The CHAMP shell (claim tabs, no left menu) is Retail.
+const MENU = [ // preprod sidebar order and casing: label, team, ours
+  ['Claim overview', 'Rangers, Ninja', true],
+  ['Policy overview', 'Avenue', false],
+  ['Sections', 'Rangers', true],
+  ['Parties', 'Pearl', false],
+  ['Financial', 'Avatar, Titans', false],
+  ['Limits & Deductibles', 'Titans', false],
+  ['Recoveries', 'Opal', false],
+  ['Provider Management', 'Nova', false],
+  ['Risk Analysis and Investigation', 'Nova', false],
+  ['Litigation', 'Nova', false],
 ];
-const PARTS = [
-  { n: 1, owner: 'Shell', target: 'Banner', part: 'Banner and alerts', who: 'Diamond (app shell)', src: 'foundation-helm banner and alert config', we: 'Context' },
-  { n: 2, owner: 'Shell', target: 'Header brand', part: 'Logo and app title', who: 'Diamond (app shell)', src: 'header-config applicationTitle; preprod Commercial Claims, dev/test/demo Claims VIA', we: 'Context' },
-  { n: 3, owner: 'Other team', target: 'Header links', part: 'Task Manager, Approvals', who: 'Avengers (tasks), Finance (approvals)', src: 'shell-config header[]: /tm, /finance-approval-mfe', we: 'Context' },
-  { n: 4, owner: 'Not confirmed', target: 'Header search', part: 'Quick search', who: 'Not confirmed', src: 'wc-quick-search', we: 'Context' },
-  { n: 5, owner: 'Shell', target: 'Header actions', part: 'Notifications, important links, app switcher, user', who: 'Diamond (app shell)', src: 'header library; important links from appLauncher config', we: 'Context' },
-  { n: 6, owner: 'Shell', target: 'Toolbar', part: 'Toolbar row', who: 'Diamond (app shell); the page fills the toolbar outlet', src: 'nx-toolbar: toolbar router outlet, collab awareness, side panel button', we: 'Context' },
-  { n: 7, owner: 'Shell', target: 'Menu frame', part: 'Left menu frame and collapse', who: 'Diamond (app shell)', src: 'sidebar-navigation, nx-sidebar 325 wide, collapses to 64', we: 'Context' },
-  { n: 8, owner: 'Claims', target: ['Menu 1', 'Menu 3'], part: 'Our menu items', who: 'Rangers, Ninja (us)', src: 'navigation.json of claims-management MFEs', we: 'We design' },
-  { n: 9, owner: 'Other team', target: ['Menu 2', 'Menu 4-10'], part: 'Other teams’ menu items', who: 'See the menu list', src: 'navigation.json of each team’s MFE', we: 'We review' },
-  { n: 10, owner: 'Claims', target: 'Page content', part: 'Claim overview page', who: 'Rangers, Ninja (us)', src: 'claims-management, Claim overview MFE', we: 'We design' },
-  { n: 11, owner: 'Shell', target: 'Panel icons', part: 'Side panel frame and icons', who: 'Diamond (app shell)', src: 'shell-config sidePanel[], vertical tab group', we: 'Context' },
-  { n: 12, owner: 'Other team', target: 'Panel content', part: 'Tasks, notes, activity log, documents', who: 'Avengers (tasks); Diamond (notes, activity log, documents)', src: 'wc-tm-sidebar, wc-notes-management-mfe, wc-activity-log-mfe, mfe-fnd-product', we: 'Context' },
-  { n: 13, owner: 'Not confirmed', target: 'Chat assistant', part: 'Chat assistant (floating)', who: 'Not confirmed', src: 'ava-assistant, mounted in main; roles claimhandlerRead and Write', we: 'Context' },
+const TOOLS = [['Tasks', 'Avengers'], ['Notes', 'Diamond'], ['Activity log', 'Diamond'], ['Documents', 'Diamond']];
+const SHELL = [
+  ['Banner and alerts', 'Diamond'],
+  ['Header: logo, Task Manager and Approvals links, search, notifications, user', 'Diamond'],
+  ['Toolbar row', 'Diamond'],
+  ['Left menu frame, 325 wide, collapses to 64', 'Diamond'],
+  ['Side panel frame and its 4 icons', 'Diamond'],
 ];
 const DIFFS = [ // what production does, and where the team Figma file or the prototype differ
   ['Header links', 'Task Manager, Approvals', 'Figma adds Administration (only a route in production, not a link)'],
@@ -48,17 +44,14 @@ const DIFFS = [ // what production does, and where the team Figma file or the pr
 ];
 const NOTES = [
   { type: 'Decision', title: 'The shell is CWB, owned by Diamond', body: 'Commercial Claims runs in the CWB workbench app shell. The CHAMP shell with claim tabs and no left menu is Retail: never use it as a reference.' },
-  { type: 'Do', title: 'A page joins the menu through its MFE', body: 'Each left menu item comes from its MFE’s navigation.json, listed in the shell config. The shell team owns the frame, the page team owns the item.' },
-  { type: 'Do', title: 'Copy the shell from production', body: 'The team Figma file and the prototype differ from production in ten places (table below). Draw the shell as production has it.' },
-  { type: 'Note', title: 'Not confirmed yet', body: 'Team per repo is the master deck domain list (17-09-2025). Quick search and chat assistant owners, the dashboard layout and the panel collapse arrow are unknown.' },
-  { type: 'Do', title: 'Map another screen', body: 'Duplicate the map, put the screen in place of the skeleton, drag Doc/Zone over each part, and fill one Doc/Owner row per number.' },
+  { type: 'Do', title: 'Copy the shell from production', body: 'The team Figma file and the prototype differ from production in ten places (table above). Draw the shell as production has it and spend design time on the page.' },
+  { type: 'Do', title: 'Map another screen', body: 'Duplicate the map, put the screen in place of the skeleton and move the two zones. Anything not in a zone is shell.' },
 ];
 
 for (const s of ['Regular', 'Bold', 'SemiBold']) await figma.loadFontAsync({ family: 'Allianz Neo', style: s });
 const kit = figma.root.children.find((p) => p.name === '🛠 Doc kit'); await kit.loadAsync();
 const set = (name) => kit.findOne((n) => n.type === 'COMPONENT_SET' && n.name === name);
-const ZONE = set('Doc/Zone'), ROWC = set('Doc/Owner row'), NOTE = set('Doc/Note');
-for (const s of [ZONE, ROWC]) for (const v of s.children) if (v.name === 'Owner=Platform') v.name = 'Owner=Not confirmed';
+const ZONE = set('Doc/Zone'), NOTE = set('Doc/Note');
 const K = { white: '721338e17e2099ccc4bc543a63e0636368dd606f', g025: '29ec02d5ef8b480988098b226899390a6ec62507', g050: '4c5813cb3fbd5f12f4b302fac3324c7457a48503', g200: '8acaf42937cea1756062cae691cd58eb32cca67c', g350: '625784790a9a97a576c7dcd5fc2875e1f912ba1d', g500: '49b96d2f6324e1ab1d780715046fa847b32a61c4' };
 const SC = {}; const st = async (k) => (SC[k] ||= await figma.importStyleByKeyAsync(K[k])).id;
 const TS = Object.fromEntries((await figma.getLocalTextStylesAsync()).map((s) => [s.name, s]));
@@ -83,7 +76,7 @@ const hb = await blk('Header brand', hd, 0, 0, 300, HD, null); await dot(hb, 24,
 const hl = await blk('Header links', hd, 300, 0, 240, HD, null); let lx = 16; for (const l of ['Task Manager', 'Approvals']) { const t = await T(l, 'Doc/Body', 'g500'); hl.appendChild(t); t.x = lx; t.y = (HD - t.height) / 2; lx += t.width + 32; }
 const hs = await blk('Header search', hd, W - 560, 12, 320, 36, 'g025'); hs.cornerRadius = 4; const sx = await T('Search', 'Doc/Caption', 'g350'); hs.appendChild(sx); sx.x = 12; sx.y = (36 - sx.height) / 2;
 const ha = await blk('Header actions', hd, W - 216, 0, 200, HD, null); for (let i = 0; i < 4; i++) await dot(ha, 8 + i * 48, 16, 28, i === 3 ? 'g200' : 'g050');
-const tb = await blk('Toolbar', sk, 0, BN + HD, W, TB, 'g025'); await line(tb, 'Bottom'); const tbt = await T('Toolbar: page outlet, collab awareness, side panel button', 'Doc/Caption', 'g350'); tb.appendChild(tbt); tbt.x = SB + 32; tbt.y = (TB - tbt.height) / 2;
+const tb = await blk('Toolbar', sk, 0, BN + HD, W, TB, 'g025'); await line(tb, 'Bottom'); const tbt = await T('Toolbar', 'Doc/Caption', 'g350'); tb.appendChild(tbt); tbt.x = SB + 32; tbt.y = (TB - tbt.height) / 2;
 const mf = await blk('Menu frame', sk, 0, TOP, SB, H - TOP, 'g025'); await line(mf, 'Right');
 for (let i = 0; i < MENU.length; i++) {
   const it = await blk(`Menu ${i + 1}`, mf, 8, 16 + i * 48, SB - 16, 44, i === 0 ? 'white' : null); it.cornerRadius = 4;
@@ -91,8 +84,6 @@ for (let i = 0; i < MENU.length; i++) {
   const t = await T(MENU[i][0], i === 0 ? 'Doc/Body strong' : 'Doc/Body', 'g500'); it.appendChild(t); t.x = 44; t.y = (44 - t.height) / 2;
   if (MENU[i][0] === 'Financial') { const ch = await T('›', 'Doc/Body', 'g350'); it.appendChild(ch); ch.x = SB - 48; ch.y = (44 - ch.height) / 2; }
 }
-const m4 = mf.findOne((n) => n.name === 'Menu 4'); const m10 = mf.findOne((n) => n.name === 'Menu 10');
-const grp = await blk('Menu 4-10', mf, 8, m4.y, SB - 16, m10.y + m10.height - m4.y, null); mf.insertChild(0, grp);
 await dot(mf, SB - 44, mf.height - 44, 24, 'g200', 'Collapse');
 const pc = await blk('Page content', sk, SB + 32, TOP + 32, W - SB - SP - 64, H - TOP - 64, null);
 const pt = await T('Claim overview', 'Doc/Title', 'g500'); pc.appendChild(pt);
@@ -122,7 +113,7 @@ const board = box('VERTICAL', { name: 'Screen map · Commercial Claims shell', i
 const head = box('VERTICAL', { name: 'Header', itemSpacing: 12 }); board.appendChild(head);
 head.appendChild(await T('SCREEN MAP', 'Doc/Label', 'g350'));
 head.appendChild(await T('Commercial Claims shell: who owns what', 'Doc/Title'));
-head.appendChild(await T('The app shell every Commercial Claims page sits in, the team behind each part, and what we do with it. Blue is the app shell (Diamond), green is us, yellow is another Commercial team, grey is not confirmed yet.', 'Doc/Lead', 'g500', 1120));
+head.appendChild(await T('Every claim page has three owners. The page in the middle belongs to the team of the open menu item. The side panel tools belong to other teams. Everything else is the app shell: the same on every page, owned by Diamond.', 'Doc/Lead', 'g500', 1120));
 head.appendChild(await T('Sources: CWB lc-underwriter-workbench, branch integration/commercial-claims (workbench-fe) and foundation-helm application-shell-config preprod, dev and test, read 27-11-2026; team per repo from the Commercial Claims master deck, 17-09-2025.', 'Doc/Caption', 'g350', 1120));
 // page types
 const types = box('VERTICAL', { name: 'Page types', itemSpacing: 24 }); board.appendChild(types); types.appendChild(await T('Two page types', 'Doc/Heading', 'g500'));
@@ -130,22 +121,41 @@ const trow = box('HORIZONTAL', { name: 'Types', itemSpacing: 64 }); types.append
 for (const [nm, menuOn, used] of [['Claim page', true, 'Claim overview, Sections, Parties, Financial and every other left menu item.'], ['Full-width page', false, 'FNOL, Task Manager, search results, claims portfolio, skeleton claim tracker (hideSidebar). The header, toolbar and side panel stay.']]) {
   const c = box('VERTICAL', { name: nm, itemSpacing: 12 }); trow.appendChild(c); c.appendChild(await thumb(nm, menuOn)); c.appendChild(await T(nm, 'Doc/Body strong', 'g500')); c.appendChild(await T(used, 'Doc/Body', 'g500', 480));
 }
-// the detailed map
-const mapT = box('VERTICAL', { name: 'Claim page map', itemSpacing: 24 }); board.appendChild(mapT); mapT.appendChild(await T('Claim page, part by part', 'Doc/Heading', 'g500'));
-const row = box('HORIZONTAL', { name: 'Map and owners', itemSpacing: 64 }); mapT.appendChild(row);
+// the map: two zones only, everything else stays grey (= shell)
+const mapT = box('VERTICAL', { name: 'Claim page map', itemSpacing: 24 }); board.appendChild(mapT); mapT.appendChild(await T('Who owns what on a claim page', 'Doc/Heading', 'g500'));
+const row = box('HORIZONTAL', { name: 'Map and owners', itemSpacing: 80 }); mapT.appendChild(row);
 const canvas = figma.createFrame(); canvas.name = 'Screen'; canvas.fills = []; canvas.clipsContent = false; row.appendChild(canvas);
 const shot = sk.clone(); canvas.appendChild(shot); shot.x = 16; shot.y = 16; canvas.resize(W + 32, H + 32);
 const o = shot.absoluteBoundingBox;
-for (const p of PARTS) for (const t of [].concat(p.target)) { const n = shot.findOne((x) => x.name === t); if (!n) continue; const bb = n.absoluteBoundingBox;
-  const z = ZONE.children.find((v) => v.name === 'Owner=' + p.owner).createInstance(); canvas.appendChild(z);
-  const pad = 4; z.x = bb.x - o.x + 16 + pad; z.y = bb.y - o.y + 16 + pad; z.resize(Math.max(bb.width - 2 * pad, 16), Math.max(bb.height - 2 * pad, 16));
-  z.setProperties({ [pk(z, 'Number')]: String(p.n) }); z.name = `Zone ${p.n} · ${p.part}`; }
-const col = box('VERTICAL', { name: 'Owners', itemSpacing: 40 }); row.appendChild(col);
-const owner = async (g, n, part, who, src, we) => { const r = ROWC.children.find((v) => v.name === 'Owner=' + g).createInstance(); r.setProperties({ [pk(r, 'Number')]: n, [pk(r, 'Part')]: part, [pk(r, 'Owner')]: who, [pk(r, 'Source')]: src, [pk(r, 'We')]: we }); return r; };
-const parts = box('VERTICAL', { name: 'Parts', itemSpacing: 0 }); col.appendChild(parts); parts.appendChild(await T('Parts of the page', 'Doc/Heading', 'g500'));
-for (const p of PARTS) parts.appendChild(await owner(p.owner, String(p.n), p.part, p.who, p.src, p.we));
-const menu = box('VERTICAL', { name: 'Left menu', itemSpacing: 0 }); col.appendChild(menu); menu.appendChild(await T('Left menu, item by item', 'Doc/Heading', 'g500'));
-const L = 'ABCDEFGHIJ'; for (let i = 0; i < MENU.length; i++) { const [label, g, who, repo, we] = MENU[i]; menu.appendChild(await owner(g, L[i], label, who, repo, we)); }
+const zone = (owner, n, parent) => { const z = ZONE.children.find((v) => v.name === 'Owner=' + owner).createInstance(); parent.appendChild(z); z.setProperties({ [pk(z, 'Number')]: n }); return z; };
+for (const [t, owner, n] of [['Page content', 'Claims', '1'], ['Panel content', 'Other team', '2']]) {
+  const bb = shot.findOne((x) => x.name === t).absoluteBoundingBox; const z = zone(owner, n, canvas); z.name = 'Zone ' + n + ' · ' + t;
+  z.x = bb.x - o.x + 16 + 4; z.y = bb.y - o.y + 16 + 4; z.resize(bb.width - 8, bb.height - 8); }
+const col = box('VERTICAL', { name: 'Owners', itemSpacing: 56 }); row.appendChild(col);
+const CW = [272, 216, 120];
+const trow2 = async (parent, cells, styles, paints) => { const r = box('HORIZONTAL', { name: 'Row ' + cells[0], itemSpacing: 16, paddingTop: 10, paddingBottom: 10 }); parent.appendChild(r); await line(r, 'Bottom');
+  for (let i = 0; i < cells.length; i++) r.appendChild(await T(cells[i], styles[i], paints[i], CW[i])); };
+const group = async (name, swatch, title, sentence, headCells, rows) => {
+  const g = box('VERTICAL', { name, itemSpacing: 0 }); col.appendChild(g);
+  const hr = box('HORIZONTAL', { name: 'Title', itemSpacing: 16, counterAxisAlignItems: 'CENTER', paddingBottom: 8 }); g.appendChild(hr);
+  hr.appendChild(swatch); hr.appendChild(await T(title, 'Doc/Heading', 'g500'));
+  const s = await T(sentence, 'Doc/Body', 'g500', CW[0] + CW[1] + CW[2] + 32); g.appendChild(s);
+  const gap = figma.createFrame(); gap.fills = []; gap.resize(10, 16); g.appendChild(gap);
+  await trow2(g, headCells, ['Doc/Label', 'Doc/Label', 'Doc/Label'], ['g350', 'g350', 'g350']);
+  for (const r of rows) await trow2(g, r.cells, r.styles, ['g500', 'g500', 'g350']);
+};
+const sw = async (owner, n) => { const f = figma.createFrame(); f.name = 'Swatch'; f.fills = []; f.clipsContent = false; f.resize(48, 32);
+  if (owner) { const z = zone(owner, n, f); z.x = 8; z.y = 8; z.resize(40, 24); }
+  else { const r = figma.createRectangle(); f.appendChild(r); r.x = 8; r.y = 8; r.resize(40, 24); r.cornerRadius = 4; r.fillStyleId = await st('g025');
+    r.strokes = [{ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }]; r.strokeStyleId = await st('g200'); r.strokeWeight = 1; }
+  return f; };
+await group('1 The page', await sw('Claims', '1'), 'The page', 'Changes with the left menu: the team of the open item owns the page. Here Claim overview is open, which is ours.',
+  ['MENU ITEM', 'TEAM', 'WE'], MENU.map(([l, t, ours]) => ({ cells: [l, ours ? t + ' (us)' : t, ours ? 'Design' : 'Review'], styles: ours ? ['Doc/Body strong', 'Doc/Body strong', 'Doc/Body strong'] : ['Doc/Body', 'Doc/Body', 'Doc/Body'] })));
+await group('2 Side panel tools', await sw('Other team', '2'), 'Side panel tools', 'Open beside every claim page. Other teams build them; we design around them.',
+  ['TOOL', 'TEAM', 'WE'], TOOLS.map(([l, t]) => ({ cells: [l, t, 'Context'], styles: ['Doc/Body', 'Doc/Body', 'Doc/Body'] })));
+await group('The shell', await sw(null), 'The shell', 'Everything left grey. Same on every page; we copy it from production and never redraw it.',
+  ['PART', 'TEAM', 'WE'], SHELL.map(([l, t]) => ({ cells: [l, t, 'Copy'], styles: ['Doc/Body', 'Doc/Body', 'Doc/Body'] })));
+col.appendChild(await T('Not confirmed yet: who owns quick search and the floating chat assistant. Teams are the master deck domains of 17-09-2025.', 'Doc/Caption', 'g350', CW[0] + CW[1] + CW[2] + 32));
 // production versus Figma and the prototype
 const diff = box('VERTICAL', { name: 'Production versus Figma and prototype', itemSpacing: 0 }); board.appendChild(diff);
 diff.appendChild(await T('Production versus the team Figma file and the prototype', 'Doc/Heading', 'g500')); diff.itemSpacing = 0;
