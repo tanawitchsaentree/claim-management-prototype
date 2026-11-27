@@ -1,0 +1,97 @@
+{
+  "v": 1,
+  "request": "Add Status=Reopened to CO/Status Badge",
+  "kind": "atom",
+  "decision": {
+    "rule": "R1-variant",
+    "why": "A new meaning of an existing part is a variant on its master, never a new component."
+  },
+  "owner": {
+    "layer": "?",
+    "team": "Rangers, Ninja (us)"
+  },
+  "figma": [
+    {
+      "file": "kit",
+      "fileKey": "EjNi6o8f17n4Xg9CbKpQ8N",
+      "page": "⚛️ Atoms",
+      "section": "",
+      "name": "CO/Status Badge",
+      "action": "add-variant"
+    }
+  ],
+  "code": [
+    {
+      "path": "src/app/shared/components/status-chip/status-chip.component.ts",
+      "action": "update",
+      "note": "separate step under the repo pre-build rules (CLAUDE.md RULE 0), not run by this plan"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "run": "edit figma-doc/specs.json docs[] usage, if the meaning needs a rule (Status=Reopened)",
+      "writes": "repo",
+      "page": ""
+    },
+    {
+      "id": "s2",
+      "run": "use_figma one-off script: add-variant Status=Reopened on CO/Status Badge, shown in this plan before it runs",
+      "writes": "figma",
+      "page": "⚛️ Atoms"
+    },
+    {
+      "id": "s3",
+      "run": "node scripts/figma-doc.mjs doc \"CO/Status Badge\"",
+      "writes": "figma",
+      "page": "⚛️ Atoms"
+    },
+    {
+      "id": "s4",
+      "run": "node scripts/figma-pipeline/cli.mjs stamp co-status-badge",
+      "writes": "figma",
+      "page": "⚛️ Atoms"
+    }
+  ],
+  "stale": [
+    {
+      "name": "CO/Body/General information",
+      "page": "🧩 Organisms",
+      "because": "uses CO/Status Badge",
+      "regenerate": "node scripts/figma-doc.mjs doc \"CO/Body/General information\""
+    },
+    {
+      "name": "Claim overview",
+      "page": "📄 Screens",
+      "because": "uses CO/Body/General information, which uses CO/Status Badge",
+      "regenerate": "node scripts/figma-doc.mjs screen \"Claim overview\""
+    },
+    {
+      "name": "Examples · CC-17",
+      "page": "📕 3 · Showing data",
+      "because": "uses CO/Status Badge",
+      "regenerate": "cat scripts/cookbook/examples/list-detail.js"
+    },
+    {
+      "name": "Recipe · CC-17",
+      "page": "📕 3 · Showing data",
+      "because": "uses Examples · CC-17, which uses CO/Status Badge",
+      "regenerate": "node scripts/cookbook/cli.mjs board CC-17"
+    },
+    {
+      "name": "CC-17 / 1 Full table",
+      "page": "📕 3 · Showing data",
+      "because": "uses Examples · CC-17, which uses CO/Status Badge",
+      "regenerate": "cat scripts/cookbook/examples/list-detail-states.js"
+    }
+  ],
+  "checks": [
+    "node scripts/figma-pipeline/cli.mjs check",
+    "node scripts/figma-pipeline/cli.mjs audit (in use_figma, must return no drift for the touched names)",
+    "node scripts/figma-doc.mjs audit (in use_figma, must return ok: true)"
+  ],
+  "blocked": [],
+  "assumptions": [
+    "ASSUMPTION [PIPE-1]: there is no generator for master edits yet; the add-variant step is a reviewed one-off script, stamped afterwards so the audit can see later hand edits."
+  ]
+}

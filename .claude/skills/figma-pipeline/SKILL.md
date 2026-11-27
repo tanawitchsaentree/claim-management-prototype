@@ -1,0 +1,71 @@
+---
+name: figma-pipeline
+description: >
+  Use when any change to the Claims UI Kit in Figma is requested from Loom or in chat: a new or changed
+  component, variant, property, token, screen, cookbook recipe or doc page, or "what is out of sync".
+  It plans (one JSON block Loom renders as a card), builds through the existing generators only, stamps
+  what it built, and audits for drift. Triggers: "add a variant", "new recipe", "new component in the kit",
+  "where does this go in Figma", "is Figma in sync", "drift", "stale", "เพิ่ม variant", "ลง kit".
+  Do NOT use for app code (that stays under CLAUDE.md RULE 0 pre-build) or for the team Figma file
+  (read-only, never a target).
+---
+
+# Figma pipeline: plan, build, stamp, audit
+
+One rule above all: **every write to Figma goes through a generator**, so re-running converges.
+The pipeline adds three things on top of the existing generators: a manifest of links, a placement
+router, and a stamp on every built node so hand edits and stale nodes can be found.
+
+## Files
+
+- `scripts/figma-pipeline/manifest.json`: links only. Each artifact: id, kind, Figma side (file, page,
+  name, optional prefix match), spec pointer (`figma-doc:<target>`, `figma-doc-screen:<name>`,
+  `recipe:<id>`, `example:<file>`, `recipe-index`), code paths, `uses` (direct CO instances inside it).
+  Owners come from the screen map board (`Screen map · Commercial Claims shell`). Never copy spec content here.
+- `scripts/figma-pipeline/router.json`: rules R1 to R11, first match wins. Kit only today.
+- `scripts/figma-pipeline/cli.mjs`: `check`, `plan`, `stale`, `stamp`, `audit`.
+- `scripts/figma-pipeline/figma-side.js`: the use_figma body that `stamp` and `audit` print.
+- `scripts/figma-pipeline/samples/`: real plan outputs, regenerated, for building the Loom card.
+
+## Workflow
+
+1. `node scripts/figma-pipeline/cli.mjs plan --kind <k> --name "<n>" [--change <c>] [--value "<v>"] --request "<words>"`.
+   Show the JSON as the plan card. Wait for approval of the whole plan, not each step.
+2. Run `steps` in order. A `writes: repo` step is an edit to a spec file. A `writes: figma` step is a
+   generator command whose output is pasted into one `use_figma` call (one call per page, so a run can
+   resume after a network drop). The last step is always `stamp`.
+3. Run `checks`: `cli.mjs check` locally; `cli.mjs audit` and `figma-doc.mjs audit` in use_figma.
+   Done = `drift: []` for the touched names and `ok: true` from the doc audit.
+4. `stale` lists what uses the changed artifact. Marking is automatic; regenerating a stale item is a
+   separate approval (one button per item in Loom).
+5. Commit `scripts/figma-pipeline`, the spec files and generators in the same session (CLAUDE.md RULE -2).
+
+## Plan schema (v1)
+
+`{ v, request, kind, decision{rule, why}, owner{layer, team}, figma[{file, fileKey, page, section, name, action}],
+code[{path, action, note}], steps[{id, run, writes, page}], stale[{name, page, because, regenerate}],
+checks[], blocked[{what, why}], assumptions[] }`. Audit returns `{ v, kind: 'audit', checked, drift[{name, page,
+kind: missing | stale | hand-edit, proposal}] }`.
+
+## Stamps
+
+sharedPluginData namespace `loom`: `gen` (the command that builds it), `inputsHash` (sha1 of its spec,
+computed locally), `defsHash` (computed in Figma: componentPropertyDefinitions + variant names for a
+component; names, types and text of the first 400 descendants for a frame or section), `at`.
+- `hand-edit` = defsHash changed after the stamp. The proposal is a person's call: move the change into
+  the spec and regenerate, or regenerate to undo. Figma never writes code by itself.
+- `stale` = never stamped, or the spec changed since the stamp.
+- Baseline: all 21 artifacts stamped 27-11-2026, audit `drift: []`.
+
+## Rules
+
+- Targets: the Kit (`EjNi6o8f17n4Xg9CbKpQ8N`) only. Explore and PI files are `blocked` until
+  `docs/ux/figma-files.md` is approved. The team file `SEaqxbB0mm9SixeyOP2G9D` is never written.
+- Node ids are never stored; nodes are found by page + name.
+- Code is listed in the plan but is a separate step under the repo pre-build rules, never run by the plan.
+- Master edits (add a variant or property) have no generator yet: the plan shows a one-off script that is
+  reviewed in the card and stamped afterwards (ASSUMPTION PIPE-1). Next: a master-edit generator.
+- The 4 hand-written cookbook examples are to be converted into specs; until then their spec pointer is
+  the script file itself, so any edit to it marks the example stale.
+- After adding a CO master or recipe, add its manifest entry; `cli.mjs check` fails if a specs.json or
+  recipes.json entry has none.

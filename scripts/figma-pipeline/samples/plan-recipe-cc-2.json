@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "request": "New cookbook recipe CC-2: leaving with unsaved changes",
+  "kind": "recipe",
+  "decision": {
+    "rule": "R5-recipe",
+    "why": "A cookbook recipe is one board section on its chapter page, generated from recipes.json; the index lists it."
+  },
+  "owner": {
+    "layer": "?",
+    "team": "Rangers, Ninja (us)"
+  },
+  "figma": [
+    {
+      "file": "kit",
+      "fileKey": "EjNi6o8f17n4Xg9CbKpQ8N",
+      "page": "📕 1 · Changing data",
+      "section": "",
+      "name": "Recipe · CC-2",
+      "action": "create-or-update"
+    }
+  ],
+  "code": [],
+  "steps": [
+    {
+      "id": "s1",
+      "run": "research CC-2 first (scan.mjs meter on the repos, user jobs from the team Figma file, read-only), then write it in scripts/cookbook/recipes.json recipes[] with jobs, shape, zones and story for the board",
+      "writes": "repo",
+      "page": ""
+    },
+    {
+      "id": "s2",
+      "run": "add { id: \"cc-2\", kind: \"recipe\", spec: \"recipe:CC-2\", figma: { file: \"kit\", page: \"📕 1 · Changing data\", name: \"Recipe · CC-2\" }, code: [], uses: [] } to scripts/figma-pipeline/manifest.json",
+      "writes": "repo",
+      "page": ""
+    },
+    {
+      "id": "s3",
+      "run": "node scripts/cookbook/cli.mjs board CC-2",
+      "writes": "figma",
+      "page": "📕 1 · Changing data"
+    },
+    {
+      "id": "s4",
+      "run": "node scripts/cookbook/cli.mjs index",
+      "writes": "figma",
+      "page": "📕 Cookbook · Start here"
+    },
+    {
+      "id": "s5",
+      "run": "node scripts/figma-pipeline/cli.mjs stamp cc-2",
+      "writes": "figma",
+      "page": "📕 1 · Changing data"
+    }
+  ],
+  "stale": [],
+  "checks": [
+    "node scripts/figma-pipeline/cli.mjs check",
+    "node scripts/figma-pipeline/cli.mjs audit (in use_figma, must return no drift for the touched names)"
+  ],
+  "blocked": [],
+  "assumptions": [
+    "ASSUMPTION [PIPE-2]: CC-2 is a board recipe (four rows) like CC-17; its examples are specs, not hand-written scripts."
+  ]
+}

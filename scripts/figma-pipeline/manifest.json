@@ -1,0 +1,350 @@
+{
+  "_note": "Links only. Content stays in its own spec (figma-doc/specs.json, cookbook/recipes.json, figma-library/catalog.json); this file says where each artifact lives on both sides and what uses what. Nodes are found by page + name and carry a sharedPluginData stamp in namespace 'loom' (gen, inputsHash, defsHash); node ids are never stored. Checked by: node scripts/figma-pipeline/cli.mjs check.",
+  "files": {
+    "kit": {
+      "fileKey": "EjNi6o8f17n4Xg9CbKpQ8N",
+      "role": "Claims UI Kit: masters, docs, cookbook. The only write target today."
+    },
+    "explore": {
+      "fileKey": "",
+      "role": "Ideas. Not created yet (docs/ux/figma-files.md is parked)."
+    },
+    "pi": {
+      "fileKey": "",
+      "role": "One file per PI. Off until docs/ux/figma-files.md is approved."
+    },
+    "team": {
+      "fileKey": "SEaqxbB0mm9SixeyOP2G9D",
+      "role": "Team file. Read-only, never a target."
+    }
+  },
+  "owners": {
+    "_note": "From the Start here board 'Screen map · Commercial Claims shell' (CWB shell, master deck domains 17-09-2025). Kit artifacts are ours. A screen takes the team of its menu item.",
+    "kit": "Rangers, Ninja (us)",
+    "shell": "Diamond",
+    "menu": {
+      "Claim overview": "Rangers, Ninja (us)",
+      "Sections": "Rangers (us)",
+      "Policy overview": "Avenue",
+      "Parties": "Pearl",
+      "Financial": "Avatar, Titans",
+      "Limits & Deductibles": "Titans",
+      "Recoveries": "Opal",
+      "Provider Management": "Nova",
+      "Risk Analysis and Investigation": "Nova",
+      "Litigation": "Nova"
+    },
+    "sidePanel": {
+      "Tasks": "Avengers",
+      "Notes": "Diamond",
+      "Activity log": "Diamond",
+      "Documents": "Diamond"
+    }
+  },
+  "artifacts": [
+    {
+      "id": "co-status-badge",
+      "kind": "atom",
+      "figma": {
+        "file": "kit",
+        "page": "⚛️ Atoms",
+        "name": "CO/Status Badge"
+      },
+      "spec": "figma-doc:CO/Status Badge",
+      "code": [
+        "src/app/shared/components/status-chip/status-chip.component.ts"
+      ],
+      "uses": []
+    },
+    {
+      "id": "co-nav-item",
+      "kind": "atom",
+      "figma": {
+        "file": "kit",
+        "page": "⚛️ Atoms",
+        "name": "CO/Nav Item"
+      },
+      "spec": "figma-doc:CO/Nav Item",
+      "code": [],
+      "uses": []
+    },
+    {
+      "id": "co-field",
+      "kind": "molecule",
+      "figma": {
+        "file": "kit",
+        "page": "🧬 Molecules",
+        "name": "CO/Field"
+      },
+      "spec": "figma-doc:CO/Field",
+      "code": [],
+      "uses": []
+    },
+    {
+      "id": "co-card-header",
+      "kind": "molecule",
+      "figma": {
+        "file": "kit",
+        "page": "🧬 Molecules",
+        "name": "CO/Card Header"
+      },
+      "spec": "figma-doc:CO/Card Header",
+      "code": [],
+      "uses": []
+    },
+    {
+      "id": "co-summary-row",
+      "kind": "molecule",
+      "figma": {
+        "file": "kit",
+        "page": "🧬 Molecules",
+        "name": "CO/Summary Row"
+      },
+      "spec": "figma-doc:CO/Summary Row",
+      "code": [],
+      "uses": []
+    },
+    {
+      "id": "co-card",
+      "kind": "organism",
+      "figma": {
+        "file": "kit",
+        "page": "🧩 Organisms",
+        "name": "CO/Card"
+      },
+      "spec": "figma-doc:CO/Card",
+      "code": [],
+      "uses": [
+        "co-card-header"
+      ]
+    },
+    {
+      "id": "co-body-general",
+      "kind": "organism",
+      "figma": {
+        "file": "kit",
+        "page": "🧩 Organisms",
+        "name": "CO/Body/General information"
+      },
+      "spec": "figma-doc:CO/Body/General information",
+      "code": [],
+      "uses": [
+        "co-field",
+        "co-status-badge"
+      ]
+    },
+    {
+      "id": "co-body-text-button",
+      "kind": "organism",
+      "figma": {
+        "file": "kit",
+        "page": "🧩 Organisms",
+        "name": "CO/Body/Text + Button"
+      },
+      "spec": "figma-doc:CO/Body/Text + Button",
+      "code": [],
+      "uses": []
+    },
+    {
+      "id": "co-body-task-table",
+      "kind": "organism",
+      "figma": {
+        "file": "kit",
+        "page": "🧩 Organisms",
+        "name": "CO/Body/Task table"
+      },
+      "spec": "figma-doc:CO/Body/Task table",
+      "code": [],
+      "uses": []
+    },
+    {
+      "id": "co-confirm-dialog",
+      "kind": "organism",
+      "figma": {
+        "file": "kit",
+        "page": "🧩 Organisms",
+        "name": "CO/Confirm Dialog"
+      },
+      "spec": "figma-doc:CO/Confirm Dialog",
+      "code": [
+        "src/app/shared/components/confirm-dialog/confirm-dialog.component.ts"
+      ],
+      "uses": []
+    },
+    {
+      "id": "co-app-shell",
+      "kind": "template",
+      "figma": {
+        "file": "kit",
+        "page": "🖼 Templates",
+        "name": "CO/App Shell"
+      },
+      "spec": "figma-doc:CO/App Shell",
+      "code": [],
+      "uses": [
+        "co-nav-item"
+      ]
+    },
+    {
+      "id": "screen-claim-overview",
+      "kind": "screen",
+      "figma": {
+        "file": "kit",
+        "page": "📄 Screens",
+        "name": "Claim overview",
+        "match": "prefix"
+      },
+      "spec": "figma-doc-screen:Claim overview",
+      "code": [
+        "src/app/features/claims"
+      ],
+      "menu": "Claim overview",
+      "uses": [
+        "co-app-shell",
+        "co-card",
+        "co-body-general",
+        "co-body-text-button",
+        "co-body-task-table"
+      ]
+    },
+    {
+      "id": "cc-1",
+      "kind": "recipe",
+      "figma": {
+        "file": "kit",
+        "page": "📕 1 · Changing data",
+        "name": "Recipe · CC-1",
+        "alt": "Recipe / CC-1",
+        "match": "prefix"
+      },
+      "spec": "recipe:CC-1",
+      "code": [],
+      "uses": [
+        "co-confirm-dialog"
+      ]
+    },
+    {
+      "id": "cc-10",
+      "kind": "recipe",
+      "figma": {
+        "file": "kit",
+        "page": "📕 3 · Showing data",
+        "name": "Recipe · CC-10",
+        "alt": "Recipe / CC-10",
+        "match": "prefix"
+      },
+      "spec": "recipe:CC-10",
+      "code": [],
+      "uses": [
+        "co-summary-row",
+        "ex-numbers"
+      ]
+    },
+    {
+      "id": "cc-11",
+      "kind": "recipe",
+      "figma": {
+        "file": "kit",
+        "page": "📕 3 · Showing data",
+        "name": "Recipe · CC-11",
+        "alt": "Recipe / CC-11",
+        "match": "prefix"
+      },
+      "spec": "recipe:CC-11",
+      "code": [],
+      "uses": [
+        "co-summary-row",
+        "ex-numbers"
+      ]
+    },
+    {
+      "id": "cc-17",
+      "kind": "recipe",
+      "figma": {
+        "file": "kit",
+        "page": "📕 3 · Showing data",
+        "name": "Recipe · CC-17",
+        "alt": "Recipe / CC-17",
+        "match": "prefix"
+      },
+      "spec": "recipe:CC-17",
+      "code": [],
+      "uses": [
+        "co-confirm-dialog",
+        "ex-list-detail",
+        "ex-list-detail-states"
+      ]
+    },
+    {
+      "id": "ex-numbers",
+      "kind": "doc",
+      "figma": {
+        "file": "kit",
+        "page": "📕 3 · Showing data",
+        "name": "Examples · CC-10 and CC-11"
+      },
+      "spec": "example:numbers.js",
+      "code": [],
+      "uses": [
+        "co-summary-row",
+        "co-field"
+      ]
+    },
+    {
+      "id": "ex-list-detail",
+      "kind": "doc",
+      "figma": {
+        "file": "kit",
+        "page": "📕 3 · Showing data",
+        "name": "Examples · CC-17"
+      },
+      "spec": "example:list-detail.js",
+      "code": [],
+      "uses": [
+        "co-field",
+        "co-status-badge",
+        "co-confirm-dialog"
+      ]
+    },
+    {
+      "id": "ex-list-detail-states",
+      "kind": "doc",
+      "figma": {
+        "file": "kit",
+        "page": "📕 3 · Showing data",
+        "name": "CC-17 / 1 Full table"
+      },
+      "spec": "example:list-detail-states.js",
+      "code": [],
+      "uses": [
+        "ex-list-detail",
+        "co-confirm-dialog"
+      ]
+    },
+    {
+      "id": "ex-screen-map",
+      "kind": "doc",
+      "figma": {
+        "file": "kit",
+        "page": "📕 Cookbook · Start here",
+        "name": "Screen map · Commercial Claims shell"
+      },
+      "spec": "example:screen-map.js",
+      "code": [],
+      "uses": []
+    },
+    {
+      "id": "cookbook-index",
+      "kind": "doc",
+      "figma": {
+        "file": "kit",
+        "page": "📕 Cookbook · Start here",
+        "name": "Start here"
+      },
+      "spec": "recipe-index",
+      "code": [],
+      "uses": []
+    }
+  ],
+  "_uses_note": "uses = CO instances found inside the node, read from the Kit on 27-11-2026 (only direct ones; the graph adds the rest)."
+}
