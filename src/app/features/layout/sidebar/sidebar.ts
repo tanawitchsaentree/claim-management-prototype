@@ -33,15 +33,17 @@ const GLOBAL_NAV: NavItem[] = [
   { label: 'New Claim', icon: 'plus-circle', path: '/fnol', exact: true }
 ];
 
+// Icons match production: each MFE's navigation.json as loaded by the Commercial
+// shell (foundation-helm preprod shell-config sidebar[], checked 2026-11-27).
 // audit-exempt: claim side menu items (navigation config), not lookup data.
 const CLAIM_NAV_TEMPLATE: NavEntry[] = [
-  { label: 'Claim overview', icon: 'file-text', path: 'overview' },
-  { label: 'Policy overview', icon: 'card-o', path: 'policy' },
-  { label: 'Sections', icon: 'users-o', path: 'sections' },
-  { label: 'Parties', icon: 'product-share-graph-arrow-up', path: 'parties' },
+  { label: 'Claim overview', icon: 'product-stock-data-graph', path: 'overview' },
+  { label: 'Policy overview', icon: 'file-text', path: 'policy' },
+  { label: 'Sections', icon: 'card-o', path: 'sections' },
+  { label: 'Parties', icon: 'users-o', path: 'parties' },
   {
     label: 'Financial',
-    icon: 'product-shield-money',
+    icon: 'product-share-graph-arrow-up',
     groupKey: 'financial',
     children: [
       {
@@ -60,11 +62,11 @@ const CLAIM_NAV_TEMPLATE: NavEntry[] = [
       }
     ]
   },
-  { label: 'Limits and Deductibles', icon: 'shield-o', path: 'limits' },
-  { label: 'Recoveries', icon: 'file-arrow', path: 'recoveries' },
-  { label: 'Provider management', icon: 'shield-warning', path: 'providers' },
-  { label: 'Risk analysis and investigation', icon: 'policy-processing-03', path: 'risk' },
-  { label: 'Litigation', icon: 'product-legal-protection', path: 'litigation' }
+  { label: 'Limits and Deductibles', icon: 'product-shield-money', path: 'limits' },
+  { label: 'Recoveries', icon: 'undo', path: 'recoveries' },
+  { label: 'Provider management', icon: 'file-arrow', path: 'providers' },
+  { label: 'Risk analysis and investigation', icon: 'exclamation-triangle-o', path: 'risk' },
+  { label: 'Litigation', icon: 'policy-processing-03', path: 'litigation' }
 ];
 
 @Component({
