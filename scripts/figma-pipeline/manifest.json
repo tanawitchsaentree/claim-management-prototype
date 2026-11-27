@@ -283,7 +283,7 @@
         "page": "📕 3 · Showing data",
         "name": "Examples · CC-10 and CC-11"
       },
-      "spec": "example:numbers.js",
+      "spec": "example:numbers",
       "code": [],
       "uses": [
         "co-summary-row",
@@ -298,7 +298,7 @@
         "page": "📕 3 · Showing data",
         "name": "Examples · CC-17"
       },
-      "spec": "example:list-detail.js",
+      "spec": "example:list-detail",
       "code": [],
       "uses": [
         "co-field",
@@ -314,7 +314,7 @@
         "page": "📕 3 · Showing data",
         "name": "CC-17 / 1 Full table"
       },
-      "spec": "example:list-detail-states.js",
+      "spec": "example:list-detail-states",
       "code": [],
       "uses": [
         "ex-list-detail",
@@ -329,7 +329,7 @@
         "page": "📕 Cookbook · Start here",
         "name": "Screen map · Commercial Claims shell"
       },
-      "spec": "example:screen-map.js",
+      "spec": "example:screen-map",
       "code": [],
       "uses": []
     },

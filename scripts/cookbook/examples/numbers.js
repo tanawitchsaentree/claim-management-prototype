@@ -5,6 +5,8 @@
 //      Horizontal Column; Amount and Total right-align the value, Total adds a divider and bold.
 //   2. examples on '📕 3 · Showing data', section 'Examples · CC-10 and CC-11', frames named
 //      'CC-10 / ...' and 'CC-11 / ...' that recipes.json refers to.
+// Content lives in numbers.data.json (reviewed text); this script is the generator. Print with: node scripts/cookbook/cli.mjs example numbers
+const DATA = __DATA__;
 const DD_KEY = '7bc7072b2d461faca9a6483d6a5e44086f047844';
 const SK = { g200: '8acaf42937cea1756062cae691cd58eb32cca67c', white: '721338e17e2099ccc4bc543a63e0636368dd606f' };
 const SC = {}; const st = async (k) => (SC[k] ||= await figma.importStyleByKeyAsync(SK[k])).id;
@@ -20,11 +22,7 @@ const molSec = mol.children.find((n) => n.type === 'SECTION' && n.name.startsWit
 const oldRow = molSec.children.find((n) => n.name === 'CO/Summary Row'); if (oldRow) oldRow.remove();
 const dd = await figma.importComponentSetByKeyAsync(DD_KEY);
 const ddCol = dd.children.find((c) => c.name === 'Condensed=False, Layout=Horizontal Column, Content=Text');
-const KINDS = [
-  { kind: 'Text', label: 'Reserve type:', value: 'Property damage', right: false, total: false },
-  { kind: 'Amount', label: 'Reserve:', value: 'EUR 12,500.00', right: true, total: false },
-  { kind: 'Total', label: 'Outstanding:', value: 'EUR 8,250.00', right: true, total: true },
-];
+const KINDS = DATA.kinds;
 // NDBX Data Display (Horizontal Column) locks its label at 78 px in Figma ("cannot be overridden in an
 // instance"), which cuts labels like "Paid to date:". The row is therefore built from the Kit text styles
 // (Claims/Body, Claims/Body strong) and NDBX paint styles, like the other Kit masters. Code: nx-data-display.
@@ -67,14 +65,14 @@ const panel = async (name) => { const f = box('VERTICAL', { name, itemSpacing: 0
 // summary rows: Do
 const sumDo = await panel('CC-10 / Summary rows · Do'); sumDo.itemSpacing = 16;
 // one block = one kind of value, and the amounts above a total must add up to it (12,500.00 - 4,000.00 - 250.00 = 8,250.00)
-const sumRows = [['Amount', 'Reserve:', 'EUR 12,500.00'], ['Amount', 'Paid to date:', 'EUR -4,000.00'], ['Amount', 'Correction:', 'EUR -250.00'], ['Total', 'Outstanding:', 'EUR 8,250.00']];
+const sumRows = DATA.summaryDo;
 for (const [k, l, v] of sumRows) { const r = ROW[k].createInstance(); sumDo.appendChild(r); const pk = (n) => Object.keys(r.componentProperties).find((x) => x.split('#')[0] === n); r.setProperties({ [pk('Label')]: l, [pk('Value')]: v }); }
 place(sumDo);
 
 // summary rows: Don't (values follow the label, mixed formats, as the apps do today)
 const sumNo = await panel("CC-10 / Summary rows · Don't"); sumNo.itemSpacing = 16;
 const ddInline = dd.children.find((c) => c.name === 'Condensed=False, Layout=Horizontal Inline, Content=Text');
-for (const [l, v] of [['Reserve type:', 'Property damage'], ['Reserve:', '€12,500'], ['Paid to date:', '4000.00 EUR'], ['Correction:', '(250.00)'], ['Deductible:', 'N/A'], ['Outstanding:', '8250']]) { // mixed kinds, no line up, total does not add up
+for (const [l, v] of DATA.summaryDont) { // mixed kinds, no line up, total does not add up
   const r = ddInline.createInstance(); sumNo.appendChild(r); await loadAll(r);
   r.findOne((n) => n.type === 'TEXT' && n.name === 'Label').characters = l; r.findOne((n) => n.type === 'TEXT' && n.name === 'Value').characters = v;
 }
@@ -84,7 +82,7 @@ place(sumNo);
 if (FIELD) {
   const grid = await panel('CC-10 / Stacked fields · Do'); grid.layoutMode = 'HORIZONTAL'; grid.layoutWrap = 'WRAP'; grid.itemSpacing = 48; grid.counterAxisSpacing = 24; grid.resize(720, 10); grid.primaryAxisSizingMode = 'FIXED'; grid.counterAxisSizingMode = 'AUTO';
   const textVar = FIELD.children.find((v) => /Kind=Text/.test(v.name) && !/Action=True/.test(v.name)) || FIELD.defaultVariant;
-  for (const [l, v] of [['Claim ID', '123456'], ['Client', 'Otto Kaufmann'], ['Reserve', 'EUR 12,500.00'], ['Deductible', '-']]) {
+  for (const [l, v] of DATA.fields) {
     const f = textVar.createInstance(); grid.appendChild(f); await loadAll(f); f.resize(300, f.height);
     const texts = f.findAll((n) => n.type === 'TEXT'); if (texts[0]) texts[0].characters = l; if (texts[1]) texts[1].characters = v;
   }
@@ -96,7 +94,7 @@ const org = figma.root.children.find((p) => p.name === '🧩 Organisms'); await 
 const taskTable = org.findOne((n) => n.type === 'COMPONENT' && n.name === 'CO/Body/Task table');
 for (const n of taskTable.children.filter((x) => x.name.startsWith('CC-11 /'))) n.remove(); // leftovers of a failed run
 async function table(name, cols, rows, opts = {}) {
-  const t = taskTable.children[0].clone(); t.name = name; await loadAll(t);
+  const t = taskTable.children[0].clone(); t.name = name; await loadAll(t); // placed: appended by the caller
   const columns = t.children.find((n) => n.name === 'Columns');
   while (columns.children.length > cols.length) columns.children[columns.children.length - 1].remove();
   cols.forEach((c, ci) => {
@@ -122,15 +120,7 @@ async function table(name, cols, rows, opts = {}) {
   const f = await panel(name); f.appendChild(t); t.layoutSizingHorizontal = 'HUG';
   return f;
 }
-place(await table('CC-11 / Amount table · Do', [
-  { head: 'Reserve type', w: 280 }, { head: 'Reserve, EUR', w: 200, right: true }, { head: 'Paid to date, EUR', w: 200, right: true }, { head: 'Outstanding, EUR', w: 200, right: true }],
-  [['Property damage', '12,500.00', '4,000.00', '8,500.00'], ['Business interruption', '3,250.50', '500.00', '2,750.50'], ['Expert fees', '800.00', '0.00', '800.00'], ['Total', '16,550.50', '4,500.00', '12,050.50']], { total: true }));
-place(await table("CC-11 / Amount table · Don't", [
-  { head: 'Reserve type', w: 280 }, { head: 'Reserve', w: 200, right: true }, { head: 'Paid to date', w: 200, right: true }, { head: 'Outstanding', w: 200, right: true }],
-  [['Property damage', 'EUR 12,500', '4000.00 EUR', '8.500,00'], ['Business interruption', 'EUR 3250.5', 'N/A', '2,750.50'], ['Expert fees', 'EUR 800', '–', '800']], { wrong: true }));
-place(await table('CC-11 / Several currencies · Do', [
-  { head: 'Payment ID', w: 200 }, { head: 'Payee', w: 280 }, { head: 'Currency', w: 140 }, { head: 'Amount', w: 200, right: true }],
-  [['PAY-2026-0042', 'Muller Bau GmbH', 'EUR', '12,500.00'], ['PAY-2026-0043', 'Smith Surveyors Ltd', 'GBP', '1,800.00'], ['PAY-2026-0044', 'Otto Kaufmann', 'CHF', '950.00']]));
+for (const T of DATA.tables) place(await table(T.name, T.cols, T.rows, T.opts || {}));
 
 sec.resizeWithoutConstraints(Math.max(...sec.children.map((n) => n.x + n.width)) + 80, cursorY);
 return { created, section: sec.id, rowSet: rowSet.id };

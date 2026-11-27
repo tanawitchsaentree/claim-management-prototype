@@ -1,0 +1,236 @@
+{
+  "_note": "CC-10 and CC-11 examples and the CO/Summary Row kinds. The summary rows above a total must add up to it (12,500.00 - 4,000.00 - 250.00 = 8,250.00). The Don't rows are wrong on purpose: they show what the apps do today.",
+  "kinds": [
+    {
+      "kind": "Text",
+      "label": "Reserve type:",
+      "value": "Property damage",
+      "right": false,
+      "total": false
+    },
+    {
+      "kind": "Amount",
+      "label": "Reserve:",
+      "value": "EUR 12,500.00",
+      "right": true,
+      "total": false
+    },
+    {
+      "kind": "Total",
+      "label": "Outstanding:",
+      "value": "EUR 8,250.00",
+      "right": true,
+      "total": true
+    }
+  ],
+  "summaryDo": [
+    [
+      "Amount",
+      "Reserve:",
+      "EUR 12,500.00"
+    ],
+    [
+      "Amount",
+      "Paid to date:",
+      "EUR -4,000.00"
+    ],
+    [
+      "Amount",
+      "Correction:",
+      "EUR -250.00"
+    ],
+    [
+      "Total",
+      "Outstanding:",
+      "EUR 8,250.00"
+    ]
+  ],
+  "summaryDont": [
+    [
+      "Reserve type:",
+      "Property damage"
+    ],
+    [
+      "Reserve:",
+      "€12,500"
+    ],
+    [
+      "Paid to date:",
+      "4000.00 EUR"
+    ],
+    [
+      "Correction:",
+      "(250.00)"
+    ],
+    [
+      "Deductible:",
+      "N/A"
+    ],
+    [
+      "Outstanding:",
+      "8250"
+    ]
+  ],
+  "fields": [
+    [
+      "Claim ID",
+      "123456"
+    ],
+    [
+      "Client",
+      "Otto Kaufmann"
+    ],
+    [
+      "Reserve",
+      "EUR 12,500.00"
+    ],
+    [
+      "Deductible",
+      "-"
+    ]
+  ],
+  "tables": [
+    {
+      "name": "CC-11 / Amount table · Do",
+      "cols": [
+        {
+          "head": "Reserve type",
+          "w": 280
+        },
+        {
+          "head": "Reserve, EUR",
+          "w": 200,
+          "right": true
+        },
+        {
+          "head": "Paid to date, EUR",
+          "w": 200,
+          "right": true
+        },
+        {
+          "head": "Outstanding, EUR",
+          "w": 200,
+          "right": true
+        }
+      ],
+      "rows": [
+        [
+          "Property damage",
+          "12,500.00",
+          "4,000.00",
+          "8,500.00"
+        ],
+        [
+          "Business interruption",
+          "3,250.50",
+          "500.00",
+          "2,750.50"
+        ],
+        [
+          "Expert fees",
+          "800.00",
+          "0.00",
+          "800.00"
+        ],
+        [
+          "Total",
+          "16,550.50",
+          "4,500.00",
+          "12,050.50"
+        ]
+      ],
+      "opts": {
+        "total": true
+      }
+    },
+    {
+      "name": "CC-11 / Amount table · Don't",
+      "cols": [
+        {
+          "head": "Reserve type",
+          "w": 280
+        },
+        {
+          "head": "Reserve",
+          "w": 200,
+          "right": true
+        },
+        {
+          "head": "Paid to date",
+          "w": 200,
+          "right": true
+        },
+        {
+          "head": "Outstanding",
+          "w": 200,
+          "right": true
+        }
+      ],
+      "rows": [
+        [
+          "Property damage",
+          "EUR 12,500",
+          "4000.00 EUR",
+          "8.500,00"
+        ],
+        [
+          "Business interruption",
+          "EUR 3250.5",
+          "N/A",
+          "2,750.50"
+        ],
+        [
+          "Expert fees",
+          "EUR 800",
+          "–",
+          "800"
+        ]
+      ],
+      "opts": {
+        "wrong": true
+      }
+    },
+    {
+      "name": "CC-11 / Several currencies · Do",
+      "cols": [
+        {
+          "head": "Payment ID",
+          "w": 200
+        },
+        {
+          "head": "Payee",
+          "w": 280
+        },
+        {
+          "head": "Currency",
+          "w": 140
+        },
+        {
+          "head": "Amount",
+          "w": 200,
+          "right": true
+        }
+      ],
+      "rows": [
+        [
+          "PAY-2026-0042",
+          "Muller Bau GmbH",
+          "EUR",
+          "12,500.00"
+        ],
+        [
+          "PAY-2026-0043",
+          "Smith Surveyors Ltd",
+          "GBP",
+          "1,800.00"
+        ],
+        [
+          "PAY-2026-0044",
+          "Otto Kaufmann",
+          "CHF",
+          "950.00"
+        ]
+      ]
+    }
+  ]
+}

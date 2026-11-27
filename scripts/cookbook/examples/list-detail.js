@@ -2,6 +2,8 @@
 // is. Idempotent. Content width 1184 on the NDBX 12-column grid (gutter 32): list = 4 columns (373),
 // detail = 8 columns (779). Everything is a Kit or NDBX instance; overrides are text, selection,
 // visibility and width only.
+// Content lives in list-detail.data.json (reviewed text); this script is the generator. Print with: node scripts/cookbook/cli.mjs example list-detail
+const DATA = __DATA__;
 for (const s of ['Regular', 'Bold', 'SemiBold']) await figma.loadFontAsync({ family: 'Allianz Neo', style: s });
 const loadAll = async (n) => { for (const t of n.findAll((x) => x.type === 'TEXT')) for (const g of t.getStyledTextSegments(['fontName'])) await figma.loadFontAsync(g.fontName); };
 const box = (dir, p = {}) => { const f = figma.createAutoLayout(dir, p); f.fills = []; return f; };
@@ -20,7 +22,7 @@ for (const n of taskTable.children.filter((x) => x.name.startsWith('CC-17'))) n.
 
 // a one-or-more-column NDBX table cloned from the Kit's detached table
 async function table(name, cols, rows, opts = {}) {
-  const t = taskTable.children[0].clone(); t.name = name; await loadAll(t);
+  const t = taskTable.children[0].clone(); t.name = name; await loadAll(t); // placed: appended by the caller
   const columns = t.children.find((n) => n.name === 'Columns');
   while (columns.children.length > cols.length) columns.children[columns.children.length - 1].remove();
   cols.forEach((c, ci) => {
@@ -55,17 +57,17 @@ frame.fillStyleId = WHITE; frame.cornerRadius = 8;
 // list: 4 columns. Title, one primary action, a one-column table, the open row selected
 const list = box('VERTICAL', { name: 'List · 4 columns', itemSpacing: 24 }); frame.appendChild(list); list.resize(373, 10); list.primaryAxisSizingMode = 'AUTO'; list.counterAxisSizingMode = 'FIXED';
 const lhead = box('HORIZONTAL', { name: 'List header', counterAxisAlignItems: 'CENTER', primaryAxisAlignItems: 'SPACE_BETWEEN' }); list.appendChild(lhead); lhead.layoutSizingHorizontal = 'FILL';
-lhead.appendChild(txt('Damaged items', 'Claims/Card title'));
+lhead.appendChild(txt(DATA.listTitle, 'Claims/Card title'));
 const BTN = await figma.importComponentSetByKeyAsync('163b75417dea9630e4bd7e591863b5889c519824');
 const btnVar = (props) => BTN.children.find((v) => Object.entries(props).every(([k, val]) => v.name.includes(`${k}=${val}`)));
-const add = btnVar({ Size: 'Small Medium 👔', Type: 'Secondary', State: 'Default', Icon: 'None' }).createInstance(); lhead.appendChild(add); await loadAll(add); add.findOne((n) => n.type === 'TEXT').characters = 'Add item';
-const lt = await table('CC-17 list', [{ head: 'Damaged item', w: 373 }], [["Kaufmann's Warehouse"], ["Kaufmann's Vehicles"], ["Kaufmann's Container Ship"], ["Kaufmann's Barge"]], { selected: 0 });
+const add = btnVar({ Size: 'Small Medium 👔', Type: 'Secondary', State: 'Default', Icon: 'None' }).createInstance(); lhead.appendChild(add); await loadAll(add); add.findOne((n) => n.type === 'TEXT').characters = DATA.addLabel;
+const lt = await table('CC-17 list', DATA.list.cols, DATA.list.rows, { selected: DATA.list.selected });
 list.appendChild(lt); lt.layoutSizingHorizontal = 'FILL';
 
 // detail: 8 columns. Title = the selected row's name, close, summary box, tabs, the area's content
 const det = box('VERTICAL', { name: 'Detail · 8 columns', itemSpacing: 24 }); frame.appendChild(det); det.resize(779, 10); det.primaryAxisSizingMode = 'AUTO'; det.counterAxisSizingMode = 'FIXED';
 const dhead = box('HORIZONTAL', { name: 'Detail header', counterAxisAlignItems: 'CENTER', primaryAxisAlignItems: 'SPACE_BETWEEN' }); det.appendChild(dhead); dhead.layoutSizingHorizontal = 'FILL';
-dhead.appendChild(txt("Kaufmann's Warehouse", 'Claims/Card title'));
+dhead.appendChild(txt(DATA.detailTitle, 'Claims/Card title'));
 const MODAL = await figma.importComponentSetByKeyAsync('baccd70d53057b72e624923b811287ae5da8009e');
 const tmp = MODAL.defaultVariant.createInstance(); const closeBtn = tmp.findOne((n) => n.type === 'INSTANCE' && n.name === 'Button' && n.parent.name === 'Close');
 const close = closeBtn.mainComponent.createInstance(); close.setProperties(Object.fromEntries(Object.entries(closeBtn.componentProperties).filter(([, v]) => v.type === 'VARIANT').map(([k, v]) => [k, v.value])));
@@ -76,7 +78,7 @@ tmp.remove(); dhead.appendChild(close); close.name = 'Close (back to the full ta
 const sum = box('HORIZONTAL', { name: 'Summary', itemSpacing: 32, paddingLeft: 16, paddingRight: 16, paddingTop: 16, paddingBottom: 16 }); det.appendChild(sum); sum.layoutSizingHorizontal = 'FILL';
 sum.strokes = [{ type: 'SOLID', color: { r: 0.8, g: 0.8, b: 0.8 } }]; sum.strokeStyleId = G200; sum.strokeWeight = 1; sum.cornerRadius = 4;
 const fv = (kind) => FIELD.children.find((v) => v.name.includes('Kind=' + kind) && !/Action=True/.test(v.name)) || FIELD.defaultVariant;
-const facts = [['Status', 'Status'], ['Text', 'Section', 'Section 001'], ['Text', 'Limit', 'EUR 50,000.00'], ['Text', 'Reserve', 'EUR 12,500.00']];
+const facts = DATA.facts;
 for (const f of facts) {
   const i = fv(f[0]).createInstance(); sum.appendChild(i); await loadAll(i);
   const ts = i.findAll((n) => n.type === 'TEXT' && !(n.parent && n.parent.type === 'INSTANCE' && n.parent.name.includes('Badge')));
@@ -85,12 +87,12 @@ for (const f of facts) {
 // tabs: the areas of work on this item
 const TABS = await figma.importComponentSetByKeyAsync('c6cc348689863b90ccf78ffd9c0b0417cb514b25');
 const tabs = (TABS.children.find((v) => v.name.includes('Overflow=None')) || TABS.defaultVariant).createInstance(); det.appendChild(tabs); await loadAll(tabs); tabs.layoutSizingHorizontal = 'FILL'; tabs.name = 'Areas tabs';
-const labels = ['Damage', 'Assessment', 'Financials', 'Documents'];
+const labels = DATA.tabs;
 const tabItems = tabs.findAll((n) => n.type === 'INSTANCE' && /Tab/.test(n.name) && n.findOne((x) => x.type === 'TEXT'));
 const top = tabItems.filter((t) => !tabItems.some((o) => o !== t && o.findOne((x) => x === t)));
 top.forEach((t, i) => { if (i < labels.length) t.findOne((x) => x.type === 'TEXT').characters = labels[i]; else t.visible = false; });
 // the area's content
-const body = await table('CC-17 body', [{ head: 'Item', w: 300 }, { head: 'Description', w: 319 }, { head: 'Documents', w: 160, right: true }], [['Roof', 'Storm damage, north side', '3'], ['Stock', 'Water in the ground floor store', '1']]);
+const body = await table('CC-17 body', DATA.body.cols, DATA.body.rows);
 det.appendChild(body); body.layoutSizingHorizontal = 'FILL'; body.name = 'Area content';
 
 sec.appendChild(frame); frame.x = 80; frame.y = 80; created.push(frame.id);

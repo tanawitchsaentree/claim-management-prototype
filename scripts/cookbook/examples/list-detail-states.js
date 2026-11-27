@@ -1,6 +1,8 @@
 // Builds the five behaviour states of cookbook CC-17 from the Do frame made by list-detail.js
 // (run that first). Runs inside use_figma; idempotent. Frames: 'CC-17 / 1 Full table',
 // '... / 2 Item open' (the Do frame itself), '3 Editing', '4 Switching with changes', '5 Narrow screen'.
+// Content lives in list-detail-states.data.json (reviewed text); this script is the generator. Print with: node scripts/cookbook/cli.mjs example list-detail-states
+const DATA = __DATA__;
 for (const s of ['Regular', 'Bold', 'SemiBold']) await figma.loadFontAsync({ family: 'Allianz Neo', style: s });
 const loadAll = async (n) => { for (const t of n.findAll((x) => x.type === 'TEXT')) for (const g of t.getStyledTextSegments(['fontName'])) await figma.loadFontAsync(g.fontName); };
 const box = (dir, p = {}) => { const f = figma.createAutoLayout(dir, p); f.fills = []; return f; };
@@ -25,10 +27,10 @@ const taskTable = org.findOne((n) => n.type === 'COMPONENT' && n.name === 'CO/Bo
 for (const n of taskTable.children.filter((x) => x.name.startsWith('CC-17'))) n.remove();
 const full = box('VERTICAL', { name: 'CC-17 / 1 Full table', itemSpacing: 24, paddingLeft: 32, paddingRight: 32, paddingTop: 32, paddingBottom: 48 }); full.fillStyleId = WHITE; full.cornerRadius = 8;
 const fh = box('HORIZONTAL', { name: 'List header', primaryAxisAlignItems: 'SPACE_BETWEEN', counterAxisAlignItems: 'CENTER' }); full.appendChild(fh); fh.resize(1184, 10); fh.counterAxisSizingMode = 'AUTO';
-fh.appendChild(txt('Damaged items', 'Claims/Card title')); fh.appendChild(await btn('Secondary', 'Add item'));
-const t = taskTable.children[0].clone(); t.name = 'CC-17 full table'; await loadAll(t);
-const cols = [{ h: 'Damaged item', w: 344 }, { h: 'Section', w: 200 }, { h: 'Status', w: 240 }, { h: 'Reserve, EUR', w: 200, r: true }, { h: 'Paid, EUR', w: 200, r: true }];
-const rows = [["Kaufmann's Warehouse", 'Section 001', 'Open', '12,500.00', '4,000.00'], ["Kaufmann's Vehicles", 'Section 001', 'Open', '8,000.00', '0.00'], ["Kaufmann's Container Ship", 'Section 002', 'Open', '30,000.00', '-'], ["Kaufmann's Barge", 'Section 002', 'Closed', '0.00', '2,500.00']];
+fh.appendChild(txt(DATA.listTitle, 'Claims/Card title')); fh.appendChild(await btn('Secondary', DATA.addLabel));
+const t = taskTable.children[0].clone(); t.name = 'CC-17 full table'; await loadAll(t); // placed: appended by the caller
+const cols = DATA.fullTable.cols;
+const rows = DATA.fullTable.rows;
 const columns = t.children.find((n) => n.name === 'Columns');
 while (columns.children.length > cols.length) columns.children[columns.children.length - 1].remove();
 cols.forEach((c, ci) => {
@@ -44,14 +46,14 @@ cols.forEach((c, ci) => {
 full.appendChild(t); place(full, 0);
 
 // 3 Editing: Cancel and Save appear in the detail header once something changed
-const edit = open.clone(); edit.name = 'CC-17 / 3 Editing';
+const edit = open.clone(); edit.name = 'CC-17 / 3 Editing'; // placed: appended by the caller
 const eh = edit.findOne((n) => n.name === 'Detail header'); const close = eh.findOne((n) => n.name.startsWith('Close'));
 const acts = box('HORIZONTAL', { name: 'Detail actions', itemSpacing: 16, counterAxisAlignItems: 'CENTER' }); eh.insertChild(eh.children.indexOf(close), acts);
-acts.appendChild(await btn('Secondary', 'Cancel')); acts.appendChild(await btn('Primary', 'Save')); acts.appendChild(close);
+acts.appendChild(await btn('Secondary', DATA.editing.secondary)); acts.appendChild(await btn('Primary', DATA.editing.primary)); acts.appendChild(close);
 place(edit, 1);
 
 // 4 Switching with changes: the CC-2 dialog over the page
-const sw = edit.clone(); sw.name = 'CC-17 / 4 Switching with changes';
+const sw = edit.clone(); sw.name = 'CC-17 / 4 Switching with changes'; // placed: appended by the caller
 const BG = await figma.importComponentByKeyAsync('5c81fc9683deae83818d2972fc73c0a343e5ab6e');
 const scrim = BG.createInstance(); sw.appendChild(scrim); scrim.layoutPositioning = 'ABSOLUTE'; scrim.x = 0; scrim.y = 0; scrim.resize(sw.width, sw.height); scrim.name = 'Scrim';
 for (const c of scrim.children) if (c.type === 'INSTANCE') c.visible = false; // NDBX Modal Background ships with a placeholder modal inside
@@ -59,15 +61,15 @@ const confirmSet = org.findOne((n) => n.type === 'COMPONENT_SET' && n.name === '
 const dlg = confirmSet.children.find((v) => v.name === 'Tone=Routine').createInstance(); sw.appendChild(dlg); dlg.layoutPositioning = 'ABSOLUTE'; dlg.name = 'CC-2 dialog'; await loadAll(dlg);
 const dt = dlg.findAll((n) => n.type === 'TEXT');
 const set = (old, val) => { const n = dt.find((x) => x.characters === old); if (n) n.characters = val; };
-set('Save changes', 'Discard changes'); set('The loss information of claim CL-2026-0142 will be updated.', "Your changes to Kaufmann's Warehouse will be lost.");
+for (const [from, to] of DATA.dialog.replace) set(from, to);
 const bts = dlg.findAll((n) => n.type === 'INSTANCE' && n.name === 'Button' && n.parent && n.parent.name === 'Content' && n.parent.parent && n.parent.parent.name === '🧬 Footer');
-if (bts[0]) bts[0].findOne((n) => n.type === 'TEXT').characters = 'Keep editing'; if (bts[1]) bts[1].findOne((n) => n.type === 'TEXT').characters = 'Discard';
+if (bts[0]) bts[0].findOne((n) => n.type === 'TEXT').characters = DATA.dialog.buttons[0]; if (bts[1]) bts[1].findOne((n) => n.type === 'TEXT').characters = DATA.dialog.buttons[1];
 dlg.x = Math.round((sw.width - dlg.width) / 2); dlg.y = Math.round((sw.height - dlg.height) / 2);
 place(sw, 2);
 
 // 5 Narrow screen: below Large the detail takes the width, a link replaces the list
 const narrow = box('VERTICAL', { name: 'CC-17 / 5 Narrow screen', itemSpacing: 24, paddingLeft: 32, paddingRight: 32, paddingTop: 32, paddingBottom: 48 }); narrow.fillStyleId = WHITE; narrow.cornerRadius = 8;
-narrow.appendChild(txt('Back to all damaged items (4)', 'Claims/Body strong', A600));
+narrow.appendChild(txt(DATA.narrow.back, 'Claims/Body strong', A600));
 const det = open.findOne((n) => n.name === 'Detail · 8 columns').clone(); narrow.appendChild(det);
 place(narrow, 3);
 

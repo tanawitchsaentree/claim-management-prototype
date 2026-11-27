@@ -1,0 +1,85 @@
+{
+  "_note": "CC-17 list and detail (Do). Widths follow the NDBX 12-column grid: list 4 columns (373), detail 8 (779).",
+  "listTitle": "Damaged items",
+  "addLabel": "Add item",
+  "list": {
+    "cols": [
+      {
+        "head": "Damaged item",
+        "w": 373
+      }
+    ],
+    "rows": [
+      [
+        "Kaufmann's Warehouse"
+      ],
+      [
+        "Kaufmann's Vehicles"
+      ],
+      [
+        "Kaufmann's Container Ship"
+      ],
+      [
+        "Kaufmann's Barge"
+      ]
+    ],
+    "selected": 0
+  },
+  "detailTitle": "Kaufmann's Warehouse",
+  "facts": [
+    [
+      "Status",
+      "Status"
+    ],
+    [
+      "Text",
+      "Section",
+      "Section 001"
+    ],
+    [
+      "Text",
+      "Limit",
+      "EUR 50,000.00"
+    ],
+    [
+      "Text",
+      "Reserve",
+      "EUR 12,500.00"
+    ]
+  ],
+  "tabs": [
+    "Damage",
+    "Assessment",
+    "Financials",
+    "Documents"
+  ],
+  "body": {
+    "cols": [
+      {
+        "head": "Item",
+        "w": 300
+      },
+      {
+        "head": "Description",
+        "w": 319
+      },
+      {
+        "head": "Documents",
+        "w": 160,
+        "right": true
+      }
+    ],
+    "rows": [
+      [
+        "Roof",
+        "Storm damage, north side",
+        "3"
+      ],
+      [
+        "Stock",
+        "Water in the ground floor store",
+        "1"
+      ]
+    ]
+  }
+}

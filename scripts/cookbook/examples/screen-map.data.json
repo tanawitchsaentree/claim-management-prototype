@@ -1,0 +1,212 @@
+{
+  "_note": "Commercial Claims shell facts (prototype session read of CWB lc-underwriter-workbench integration/commercial-claims and foundation-helm application-shell-config, 27-11-2026; teams = master deck domains 17-09-2025). menu: label, team, ours, repo. shell: skeleton layer, part, what production does, source. diffs: part, production, team Figma or prototype.",
+  "menu": [
+    [
+      "Claim overview",
+      "Rangers, Ninja",
+      true,
+      "claims-management"
+    ],
+    [
+      "Policy overview",
+      "Avenue",
+      false,
+      "promise-manager"
+    ],
+    [
+      "Sections",
+      "Rangers",
+      true,
+      "claims-management"
+    ],
+    [
+      "Parties",
+      "Pearl",
+      false,
+      "involved-party-management"
+    ],
+    [
+      "Financial",
+      "Avatar, Titans",
+      false,
+      "finance-service (4 sub-pages)"
+    ],
+    [
+      "Limits & Deductibles",
+      "Titans",
+      false,
+      "finance-service policy-financial"
+    ],
+    [
+      "Recoveries",
+      "Opal",
+      false,
+      "recovery"
+    ],
+    [
+      "Provider Management",
+      "Nova",
+      false,
+      "instruction-management"
+    ],
+    [
+      "Risk Analysis and Investigation",
+      "Nova",
+      false,
+      "fraud-management"
+    ],
+    [
+      "Litigation",
+      "Nova",
+      false,
+      "litigation-manager"
+    ]
+  ],
+  "tools": [
+    [
+      "Tasks",
+      "Avengers",
+      "wc-tm-sidebar"
+    ],
+    [
+      "Notes",
+      "Diamond",
+      "wc-notes-management-mfe"
+    ],
+    [
+      "Activity log",
+      "Diamond",
+      "wc-activity-log-mfe"
+    ],
+    [
+      "Documents",
+      "Diamond",
+      "mfe-fnd-product"
+    ]
+  ],
+  "shell": [
+    [
+      "Banner",
+      "Banner and alerts",
+      "System messages across the top of every page",
+      "foundation-helm banner config"
+    ],
+    [
+      "Header brand",
+      "Logo and app title",
+      "Commercial Claims on preprod; Claims VIA on dev, test and demo",
+      "header-config applicationTitle"
+    ],
+    [
+      "Header links",
+      "Task Manager, Approvals",
+      "Links out to two other apps: Task Manager (Avengers) and Approvals (finance)",
+      "shell-config header: /tm, /finance-approval-mfe"
+    ],
+    [
+      "Header search",
+      "Quick search",
+      "Search across claims. Owner not confirmed",
+      "wc-quick-search"
+    ],
+    [
+      "Header actions",
+      "Header actions",
+      "Notifications, important links, app switcher, user",
+      "header library, appLauncher config"
+    ],
+    [
+      "Toolbar",
+      "Toolbar row",
+      "The page may put its own actions here; collaborators and the side panel button sit on the right",
+      "nx-toolbar outlet"
+    ],
+    [
+      "Menu frame",
+      "Left menu",
+      "325 wide, collapses to 64, collapse button only. Each item comes from its MFE’s navigation.json",
+      "sidebar-navigation"
+    ],
+    [
+      "Panel icons",
+      "Side panel icons",
+      "Four icons that open the side panel tools",
+      "shell-config sidePanel"
+    ],
+    [
+      "Chat assistant",
+      "Chat assistant",
+      "Floating button inside the page. Owner not confirmed",
+      "ava-assistant"
+    ]
+  ],
+  "diffs": [
+    [
+      "Header links",
+      "Task Manager, Approvals",
+      "Figma adds Administration (only a route in production, not a link)"
+    ],
+    [
+      "App title",
+      "Commercial Claims (preprod); Claims VIA on dev, test, demo",
+      "Figma and prototype: Commercial Claims"
+    ],
+    [
+      "Right side panel",
+      "Tasks, Notes, Activity log, Documents",
+      "Figma and prototype add Claim info and Quick actions (5 icons)"
+    ],
+    [
+      "Menu footer",
+      "Collapse button only",
+      "Figma adds a settings gear"
+    ],
+    [
+      "Menu width",
+      "325, collapsed 64",
+      "Prototype 288, collapsed 56"
+    ],
+    [
+      "Menu labels",
+      "Limits & Deductibles, Provider Management, Risk Analysis and Investigation",
+      "Prototype: Limits and Deductibles, Provider management, Risk analysis and investigation"
+    ],
+    [
+      "Menu icons",
+      "Claim overview product-stock-data-graph, then one icon per item",
+      "Prototype shows each item with the next item’s icon (bug)"
+    ],
+    [
+      "Extra menu items",
+      "None",
+      "Prototype adds Dashboard and New Claim on top"
+    ],
+    [
+      "Chat assistant",
+      "Floating button inside the page (ava-assistant)",
+      "Figma shows an AI icon in the header"
+    ],
+    [
+      "Pages without the left menu",
+      "FNOL, Task Manager, search results, portfolio, skeleton claim tracker (hideSidebar)",
+      "Not drawn in Figma"
+    ]
+  ],
+  "notes": [
+    {
+      "type": "Decision",
+      "title": "The shell is CWB, owned by Diamond",
+      "body": "Commercial Claims runs in the CWB workbench app shell. The CHAMP shell with claim tabs and no left menu is Retail: never use it as a reference."
+    },
+    {
+      "type": "Do",
+      "title": "Copy the shell from production",
+      "body": "The team Figma file and the prototype differ from production in ten places (table above). Draw the shell as production has it and spend design time on the page."
+    },
+    {
+      "type": "Do",
+      "title": "Map another screen",
+      "body": "Duplicate the map, put the screen in place of the skeleton and move the two zones. Anything not in a zone is shell."
+    }
+  ]
+}

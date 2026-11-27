@@ -1,0 +1,84 @@
+{
+  "_note": "CC-17 behaviour states. Frame names are fixed in the script because recipes.json refers to them.",
+  "listTitle": "Damaged items",
+  "addLabel": "Add item",
+  "fullTable": {
+    "cols": [
+      {
+        "h": "Damaged item",
+        "w": 344
+      },
+      {
+        "h": "Section",
+        "w": 200
+      },
+      {
+        "h": "Status",
+        "w": 240
+      },
+      {
+        "h": "Reserve, EUR",
+        "w": 200,
+        "r": true
+      },
+      {
+        "h": "Paid, EUR",
+        "w": 200,
+        "r": true
+      }
+    ],
+    "rows": [
+      [
+        "Kaufmann's Warehouse",
+        "Section 001",
+        "Open",
+        "12,500.00",
+        "4,000.00"
+      ],
+      [
+        "Kaufmann's Vehicles",
+        "Section 001",
+        "Open",
+        "8,000.00",
+        "0.00"
+      ],
+      [
+        "Kaufmann's Container Ship",
+        "Section 002",
+        "Open",
+        "30,000.00",
+        "-"
+      ],
+      [
+        "Kaufmann's Barge",
+        "Section 002",
+        "Closed",
+        "0.00",
+        "2,500.00"
+      ]
+    ]
+  },
+  "editing": {
+    "secondary": "Cancel",
+    "primary": "Save"
+  },
+  "dialog": {
+    "replace": [
+      [
+        "Save changes",
+        "Discard changes"
+      ],
+      [
+        "The loss information of claim CL-2026-0142 will be updated.",
+        "Your changes to Kaufmann's Warehouse will be lost."
+      ]
+    ],
+    "buttons": [
+      "Keep editing",
+      "Discard"
+    ]
+  },
+  "narrow": {
+    "back": "Back to all damaged items (4)"
+  }
+}

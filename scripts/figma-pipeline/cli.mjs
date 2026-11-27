@@ -32,7 +32,7 @@ function specOf(a) {
   if (type === 'figma-doc') return SPECS.docs.find((d) => d.target === key);
   if (type === 'figma-doc-screen') return (SPECS.screens || []).find((s) => s.name === key);
   if (type === 'recipe') return BOOK.recipes.find((r) => r.id === key);
-  if (type === 'example') return existsSync(new URL('scripts/cookbook/examples/' + key, ROOT)) ? read('scripts/cookbook/examples/' + key) : undefined;
+  if (type === 'example') { const base = 'scripts/cookbook/examples/' + key; return existsSync(new URL(base + '.js', ROOT)) && existsSync(new URL(base + '.data.json', ROOT)) ? { script: read(base + '.js'), data: JSON.parse(read(base + '.data.json')) } : undefined; }
   if (type === 'recipe-index') return BOOK.recipes.map(({ id, title, status, updated }) => ({ id, title, status, updated }));
   return undefined;
 }
@@ -42,7 +42,7 @@ const genOf = (a) => {
   const doc = type === 'figma-doc' && SPECS.docs.find((d) => d.target === key);
   if (doc && (doc.edits || []).length) return `node scripts/figma-pipeline/cli.mjs master "${key}", then node scripts/figma-doc.mjs doc "${key}"`;
   return { 'figma-doc': `node scripts/figma-doc.mjs doc "${key}"`, 'figma-doc-screen': `node scripts/figma-doc.mjs screen "${key}"`,
-    recipe: `node scripts/cookbook/cli.mjs board ${key}`, example: `cat scripts/cookbook/examples/${key}`, 'recipe-index': 'node scripts/cookbook/cli.mjs index' }[type];
+    recipe: `node scripts/cookbook/cli.mjs board ${key}`, example: `node scripts/cookbook/cli.mjs example ${key}`, 'recipe-index': 'node scripts/cookbook/cli.mjs index' }[type];
 };
 // Everything that uses id, directly or through others; 'via' is the artifact it uses on the way.
 function dependents(id, seen = new Map()) {
@@ -81,6 +81,13 @@ if (cmd === 'check') {
   }
   for (const d of SPECS.docs) if (!M.artifacts.some((a) => a.spec === 'figma-doc:' + d.target)) errs.push(`specs.json ${d.target} has no manifest entry`);
   for (const r of BOOK.recipes) if (!M.artifacts.some((a) => a.spec === 'recipe:' + r.id)) errs.push(`recipes.json ${r.id} has no manifest entry`);
+  // Lessons turned into checks (27-11-2026): a clone() lands on the current page, and findOne does not reach
+  // text inside nested instances. Every generator that clones must append the clone on the same line, or say where with a '// placed:' comment.
+  const GEN = ['scripts/figma-pipeline/master-edit.js', 'scripts/figma-pipeline/figma-side.js', 'scripts/cookbook/board-page.js', 'scripts/cookbook/recipe-page.js', 'scripts/cookbook/index-page.js',
+    ...['numbers', 'list-detail', 'list-detail-states', 'screen-map'].map((n) => `scripts/cookbook/examples/${n}.js`), 'scripts/figma-doc/doc-page.js', 'scripts/figma-doc/annotate-screen.js'];
+  for (const g of GEN) read(g).split('\n').forEach((l, i) => {
+    if (/\.clone\(\)/.test(l) && !/appendChild|insertChild|\/\/ placed:/.test(l)) errs.push(`${g}:${i + 1}: clone() without appendChild or a '// placed:' note on the same line (a clone lands on the current page)`);
+  });
   console.log(errs.length ? errs.join('\n') : `ok: ${M.artifacts.length} artifacts`);
   process.exit(errs.length ? 1 : 0);
 } else if (cmd === 'plan') {

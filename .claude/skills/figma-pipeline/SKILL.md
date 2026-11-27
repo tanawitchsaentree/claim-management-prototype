@@ -58,7 +58,7 @@ component; names, types and text of the first 400 descendants for a frame or sec
 - `hand-edit` = defsHash changed after the stamp. The proposal is a person's call: move the change into
   the spec and regenerate, or regenerate to undo. Figma never writes code by itself.
 - `stale` = never stamped, or the spec changed since the stamp.
-- Baseline: all 21 artifacts stamped 27-11-2026, audit `drift: []`.
+- Baseline: all 21 artifacts stamped 27-11-2026, audit `drift: []`; examples re-stamped after the data move, still `drift: []`.
 
 ## Rules
 
@@ -74,7 +74,11 @@ component; names, types and text of the first 400 descendants for a frame or sec
   L4 another team's MFE or side-panel tool, L5 our MFE screens, L6 prototype-only tools, "?" when unknown.
 - Inside a variant, find layers with a tree walk: `findOne` does not reach text in nested instances.
   A clone lands on the current page: append it to the target page before using it.
-- The 4 hand-written cookbook examples are to be converted into specs; until then their spec pointer is
-  the script file itself, so any edit to it marks the example stale.
+- Cookbook examples are specs: `scripts/cookbook/examples/<name>.data.json` holds the content, `<name>.js` is
+  the generator, printed with `node scripts/cookbook/cli.mjs example <name>`. inputsHash covers both, so an
+  edit to either marks the example stale. Converted 27-11-2026; the rebuilt CC-17 examples hash the same as
+  before the move, and the screen map data was extracted by evaluating the old literals.
+- `cli.mjs check` also fails on a `.clone()` with no `appendChild` or `// placed:` note on the same line
+  (a clone lands on the current page).
 - After adding a CO master or recipe, add its manifest entry; `cli.mjs check` fails if a specs.json or
   recipes.json entry has none.
