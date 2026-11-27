@@ -27,6 +27,7 @@ const pages = {};
 const out = [];
 const unchecked = [];
 const uncheckedWhy = {};
+const codeNotes = {};
 const norm = (v) => v.toLowerCase().replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
 for (const t of TARGETS) {
   const page = pages[t.page] || (pages[t.page] = figma.root.children.find((p) => p.name === t.page));
@@ -49,8 +50,14 @@ for (const t of TARGETS) {
       const skip = new Set(t.code.excluded.map(norm));
       const fig = def.variantOptions.filter((v) => !skip.has(norm(v)));
       const code = t.code.options.filter((o) => !skip.has(norm(o.label)));
-      for (const o of code) if (!fig.some((v) => norm(v) === norm(o.label))) out.push({ name: t.name, page: t.page, kind: 'code-mismatch', side: 'code', proposal: `code has ${o.label} (${o.from}), Figma does not: plan add-variant ${t.code.axis}=${o.label}` });
-      for (const v of fig) if (!code.some((o) => norm(o.label) === norm(v))) out.push({ name: t.name, page: t.page, kind: 'code-mismatch', side: 'figma', proposal: `Figma has ${t.code.axis}=${v}, code does not (${t.code.source}): a code step for the component, or remove the variant` });
+      const flags = t.code.kind === 'flags';
+      if (flags && t.code.unresolved) codeNotes[t.id] = `${t.code.unresolved} call sites build their data elsewhere or with a computed flag: not compared`;
+      for (const o of code) if (!fig.some((v) => norm(v) === norm(o.label))) out.push({ name: t.name, page: t.page, kind: 'code-mismatch', side: 'code', proposal: flags
+        ? `code opens it as ${o.label} (${o.from}) and no ${t.code.axis} matches: change those call sites to a ${t.code.axis}, or plan add-variant ${t.code.axis}=<name> and add it to the manifest map`
+        : `code has ${o.label} (${o.from}), Figma does not: plan add-variant ${t.code.axis}=${o.label}` });
+      for (const v of fig) if (!code.some((o) => norm(o.label) === norm(v))) out.push({ name: t.name, page: t.page, kind: 'code-mismatch', side: 'figma', proposal: flags
+        ? `Figma has ${t.code.axis}=${v}, no call site in ${t.code.source} uses it: check whether screens that need it use another ${t.code.axis}, or remove the variant`
+        : `Figma has ${t.code.axis}=${v}, code does not (${t.code.source}): a code step for the component, or remove the variant` });
     }
   }
   const stamped = node.getSharedPluginData(NS, 'defsHash'), inputs = node.getSharedPluginData(NS, 'inputsHash');
@@ -58,4 +65,4 @@ for (const t of TARGETS) {
   else if (stamped !== now) out.push({ name: t.name, page: t.page, kind: 'hand-edit', proposal: 'changed in Figma after ' + node.getSharedPluginData(NS, 'at') + ': review, then either move the change into its spec and regenerate, or regenerate to undo it' });
   else if (inputs !== t.inputsHash) out.push({ name: t.name, page: t.page, kind: 'stale', proposal: 'its spec changed since the last build: run ' + t.gen });
 }
-return MODE === 'stamp' ? { v: 1, kind: 'stamp', stamped: out } : { v: 1, kind: 'audit', checked: TARGETS.length, drift: out, unchecked, uncheckedWhy };
+return MODE === 'stamp' ? { v: 1, kind: 'stamp', stamped: out } : { v: 1, kind: 'audit', checked: TARGETS.length, drift: out, unchecked, uncheckedWhy, codeNotes };

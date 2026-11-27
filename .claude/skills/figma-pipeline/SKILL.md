@@ -48,7 +48,7 @@ router, and a stamp on every built node so hand edits and stale nodes can be fou
 `{ v, request, kind, decision{rule, why}, owner{layer, team}, figma[{file, fileKey, page, section, name, action}],
 code[{path, action, note}], steps[{id, run, writes, page}], stale[{name, page, because, regenerate}],
 checks[], blocked[{what, why}], assumptions[] }`. Audit returns `{ v, kind: 'audit', checked, drift[{name, page,
-kind: missing | stale | hand-edit | code-mismatch, side?, proposal}], unchecked[] }`.
+kind: missing | stale | hand-edit | code-mismatch, side?, proposal}], unchecked[], uncheckedWhy{}, codeNotes{} }`.
 
 ## Stamps
 
@@ -66,6 +66,12 @@ component; names, types and text of the first 400 descendants for a frame or sec
   A Figma-side fix is a plan (add-variant); a code-side fix is a code step under the pre-build rules.
   First live run 27-11-2026, CO/Status Badge vs status-chip TOKEN_MAP (claim, task, risk-severity):
   13 in code only (Reopened, Priced, Quoted, ...), 2 in Figma only (Rejection requested, Not started).
+- `codeOptions.kind: "flags"` compares a variant axis with how screens open a component: every data object
+  passed to `open(<Component>, ...)` or typed as its data interface is reduced to its flag combination and named
+  through the manifest `map`; an unmapped combination is a code-side option. Data built elsewhere or with a
+  computed flag is counted in `codeNotes`, never guessed. First run 27-11-2026, CO/Confirm Dialog Tone:
+  35 call sites read (Delete 15, Cannot undo 11, Routine 6), 2 with acknowledgeOnly and 1 with
+  hideIcon + confirmDanger (vendor-variant mock) match no Tone; 18 not compared.
 - Baseline: all 21 artifacts stamped 27-11-2026, audit `drift: []`; examples re-stamped after the data move, still `drift: []`.
 
 ## Rules

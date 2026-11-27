@@ -14,7 +14,7 @@
 // Kinds: token atom molecule organism template screen recipe doc. Changes: create add-variant add-property
 // regenerate idea new-page new-file pack (default: create for a new name, regenerate for a known one).
 // Nothing here writes to Figma: plan is data, stamp and audit print scripts for use_figma.
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 const ROOT = new URL('../../', import.meta.url);
@@ -76,7 +76,8 @@ function proposeEdit(action, value, bind) {
 // Code side of a variant axis, read only from the declared source (manifest codeOptions), never guessed.
 // Returns { axis, source, options: [{ label, from }], excluded, why }. Labels: alias, else the key in sentence case.
 function codeOptions(a) {
-  const c = a.codeOptions; const [file, symbol] = c.source.split('#');
+  const c = a.codeOptions; if (c.kind === 'flags') return flagOptions(c);
+  const [file, symbol] = c.source.split('#');
   const src = read(file).replace(/\/\/.*$/gm, '');
   const start = src.indexOf(`const ${symbol}`); if (start < 0) throw new Error(`${symbol} not found in ${file}`);
   const body = src.slice(start);
@@ -91,6 +92,37 @@ function codeOptions(a) {
     }
   }
   return { axis: c.axis, source: c.source, options, excluded: (c.excluded || {}).values || [], why: (c.excluded || {}).why || '' };
+}
+
+// Flags kind: read every data object a component is opened with, reduce it to its flag combination, and name
+// the combination with the manifest map. Unmapped combinations become their own option (code side only).
+function flagOptions(c) {
+  const [dir, symbol] = c.source.split('#');
+  const files = []; const walk = (d) => { for (const e of readdirSync(new URL(d + '/', ROOT), { withFileTypes: true })) { const p = d + '/' + e.name; if (e.isDirectory()) walk(p); else if (p.endsWith('.ts') && !p.endsWith('.spec.ts')) files.push(p); } };
+  walk(dir);
+  const objAt = (src, i) => { let depth = 0; for (let j = i; j < src.length; j++) { if (src[j] === '{') depth++; else if (src[j] === '}' && --depth === 0) return src.slice(i, j + 1); } return ''; };
+  const combos = new Map(); let unresolved = 0;
+  for (const f of files) {
+    const src = read(f); if (!src.includes(symbol) && !src.includes('ConfirmDialogData')) continue;
+    const starts = [];
+    for (const m of src.matchAll(new RegExp(`open(?:<[^>]*>)?\\(\\s*${symbol}\\s*,`, 'g'))) starts.push(m.index + m[0].length);
+    for (const m of src.matchAll(/:\s*ConfirmDialogData\s*=\s*/g)) starts.push(m.index + m[0].length);
+    for (const st of starts) {
+      const brace = src.indexOf('{', st); if (brace < 0 || brace - st > 40) { unresolved++; continue; }
+      let obj = objAt(src, brace); const inner = obj.match(/data\s*:\s*(\{)/); if (inner) obj = objAt(obj, inner.index + inner[0].length - 1);
+      else if (/data\s*:/.test(obj)) { unresolved++; continue; }
+      if (!/title\s*:/.test(obj)) { unresolved++; continue; }
+      const when = {}; let dynamic = false;
+      for (const fl of c.flags) { const m = obj.match(new RegExp(`${fl}\\s*:\\s*([^,}\\n]+)`)); const v = m ? m[1].trim() : 'false'; if (v !== 'true' && v !== 'false') dynamic = true; when[fl] = v === 'true'; }
+      if (dynamic) { unresolved++; continue; }
+      const line = src.slice(0, st).split('\n').length;
+      const hit = c.map.find((x) => Object.entries(x.when).every(([k, v]) => when[k] === v));
+      const label = hit ? hit.label : Object.entries(when).filter(([, v]) => v).map(([k]) => k).join(' + ') || 'no flags';
+      const e = combos.get(label) || { label, count: 0, at: `${f}:${line}` }; e.count++; combos.set(label, e);
+    }
+  }
+  const options = [...combos.values()].map((e) => ({ label: e.label, from: `${e.count} call site${e.count > 1 ? 's' : ''}, e.g. ${e.at}` }));
+  return { kind: 'flags', axis: c.axis, source: c.source, options, excluded: [], why: '', unresolved };
 }
 
 if (cmd === 'check') {
