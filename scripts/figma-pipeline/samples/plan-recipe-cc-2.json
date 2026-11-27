@@ -7,7 +7,7 @@
     "why": "A cookbook recipe is one board section on its chapter page, generated from recipes.json; the index lists it."
   },
   "owner": {
-    "layer": "?",
+    "layer": "L2",
     "team": "Rangers, Ninja (us)"
   },
   "figma": [

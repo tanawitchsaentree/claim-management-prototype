@@ -7,7 +7,7 @@
     "why": "A new meaning of an existing part is a variant on its master, never a new component."
   },
   "owner": {
-    "layer": "?",
+    "layer": "L2",
     "team": "Rangers, Ninja (us)"
   },
   "figma": [
@@ -30,13 +30,13 @@
   "steps": [
     {
       "id": "s1",
-      "run": "edit figma-doc/specs.json docs[] usage, if the meaning needs a rule (Status=Reopened)",
+      "run": "add to scripts/figma-doc/specs.json docs[\"CO/Status Badge\"].edits: {\"op\":\"add-variant\",\"set\":{\"Status\":\"Reopened\"},\"base\":null,\"instance\":{},\"text\":\"Reopened\"}",
       "writes": "repo",
       "page": ""
     },
     {
       "id": "s2",
-      "run": "use_figma one-off script: add-variant Status=Reopened on CO/Status Badge, shown in this plan before it runs",
+      "run": "node scripts/figma-pipeline/cli.mjs master \"CO/Status Badge\"",
       "writes": "figma",
       "page": "⚛️ Atoms"
     },
@@ -92,6 +92,6 @@
   ],
   "blocked": [],
   "assumptions": [
-    "ASSUMPTION [PIPE-1]: there is no generator for master edits yet; the add-variant step is a reviewed one-off script, stamped afterwards so the audit can see later hand edits."
+    "ASSUMPTION [PIPE-3]: the new variant copies the default variant, so it keeps that variant's NDBX props (e.g. Intent); put the props it needs in the edit's \"instance\" before Go."
   ]
 }

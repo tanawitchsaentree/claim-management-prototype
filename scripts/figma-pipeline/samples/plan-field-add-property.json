@@ -1,0 +1,109 @@
+{
+  "v": 1,
+  "request": "Add an optional hint text to CO/Field",
+  "kind": "molecule",
+  "decision": {
+    "rule": "R2-property",
+    "why": "A new optional part of an existing component is a property on its master."
+  },
+  "owner": {
+    "layer": "L2",
+    "team": "Rangers, Ninja (us)"
+  },
+  "figma": [
+    {
+      "file": "kit",
+      "fileKey": "EjNi6o8f17n4Xg9CbKpQ8N",
+      "page": "🧬 Molecules",
+      "section": "",
+      "name": "CO/Field",
+      "action": "add-property"
+    }
+  ],
+  "code": [],
+  "steps": [
+    {
+      "id": "s1",
+      "run": "add to scripts/figma-doc/specs.json docs[\"CO/Field\"].edits: {\"op\":\"add-property\",\"name\":\"Hint\",\"type\":\"TEXT\",\"default\":\"\"}",
+      "writes": "repo",
+      "page": ""
+    },
+    {
+      "id": "s2",
+      "run": "node scripts/figma-pipeline/cli.mjs master \"CO/Field\"",
+      "writes": "figma",
+      "page": "🧬 Molecules"
+    },
+    {
+      "id": "s3",
+      "run": "node scripts/figma-doc.mjs doc \"CO/Field\"",
+      "writes": "figma",
+      "page": "🧬 Molecules"
+    },
+    {
+      "id": "s4",
+      "run": "node scripts/figma-pipeline/cli.mjs stamp co-field",
+      "writes": "figma",
+      "page": "🧬 Molecules"
+    }
+  ],
+  "stale": [
+    {
+      "name": "CO/Body/General information",
+      "page": "🧩 Organisms",
+      "because": "uses CO/Field",
+      "regenerate": "node scripts/figma-doc.mjs doc \"CO/Body/General information\""
+    },
+    {
+      "name": "Claim overview",
+      "page": "📄 Screens",
+      "because": "uses CO/Body/General information, which uses CO/Field",
+      "regenerate": "node scripts/figma-doc.mjs screen \"Claim overview\""
+    },
+    {
+      "name": "Examples · CC-10 and CC-11",
+      "page": "📕 3 · Showing data",
+      "because": "uses CO/Field",
+      "regenerate": "cat scripts/cookbook/examples/numbers.js"
+    },
+    {
+      "name": "Recipe · CC-10",
+      "page": "📕 3 · Showing data",
+      "because": "uses Examples · CC-10 and CC-11, which uses CO/Field",
+      "regenerate": "node scripts/cookbook/cli.mjs board CC-10"
+    },
+    {
+      "name": "Recipe · CC-11",
+      "page": "📕 3 · Showing data",
+      "because": "uses Examples · CC-10 and CC-11, which uses CO/Field",
+      "regenerate": "node scripts/cookbook/cli.mjs board CC-11"
+    },
+    {
+      "name": "Examples · CC-17",
+      "page": "📕 3 · Showing data",
+      "because": "uses CO/Field",
+      "regenerate": "cat scripts/cookbook/examples/list-detail.js"
+    },
+    {
+      "name": "Recipe · CC-17",
+      "page": "📕 3 · Showing data",
+      "because": "uses Examples · CC-17, which uses CO/Field",
+      "regenerate": "node scripts/cookbook/cli.mjs board CC-17"
+    },
+    {
+      "name": "CC-17 / 1 Full table",
+      "page": "📕 3 · Showing data",
+      "because": "uses Examples · CC-17, which uses CO/Field",
+      "regenerate": "cat scripts/cookbook/examples/list-detail-states.js"
+    }
+  ],
+  "checks": [
+    "node scripts/figma-pipeline/cli.mjs check",
+    "node scripts/figma-pipeline/cli.mjs audit (in use_figma, must return no drift for the touched names)",
+    "node scripts/figma-doc.mjs audit (in use_figma, must return ok: true)"
+  ],
+  "blocked": [],
+  "assumptions": [
+    "ASSUMPTION [PIPE-4]: no --bind layer given, so the property is added but drives no layer yet."
+  ]
+}

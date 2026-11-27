@@ -23,8 +23,11 @@ router, and a stamp on every built node so hand edits and stale nodes can be fou
   `recipe:<id>`, `example:<file>`, `recipe-index`), code paths, `uses` (direct CO instances inside it).
   Owners come from the screen map board (`Screen map · Commercial Claims shell`). Never copy spec content here.
 - `scripts/figma-pipeline/router.json`: rules R1 to R11, first match wins. Kit only today.
-- `scripts/figma-pipeline/cli.mjs`: `check`, `plan`, `stale`, `stamp`, `audit`.
+- `scripts/figma-pipeline/cli.mjs`: `check`, `plan`, `master`, `stale`, `stamp`, `audit`.
 - `scripts/figma-pipeline/figma-side.js`: the use_figma body that `stamp` and `audit` print.
+- `scripts/figma-pipeline/master-edit.js`: the use_figma body that `master` prints. It applies a master's
+  `edits[]` from specs.json (add-variant, add-property), idempotently. Tested twice on a throwaway clone
+  of CO/Status Badge 27-11-2026: second run changed nothing.
 - `scripts/figma-pipeline/samples/`: real plan outputs, regenerated, for building the Loom card.
 
 ## Workflow
@@ -63,8 +66,14 @@ component; names, types and text of the first 400 descendants for a frame or sec
   `docs/ux/figma-files.md` is approved. The team file `SEaqxbB0mm9SixeyOP2G9D` is never written.
 - Node ids are never stored; nodes are found by page + name.
 - Code is listed in the plan but is a separate step under the repo pre-build rules, never run by the plan.
-- Master edits (add a variant or property) have no generator yet: the plan shows a one-off script that is
-  reviewed in the card and stamped afterwards (ASSUMPTION PIPE-1). Next: a master-edit generator.
+- Master edits are specs: `docs[].edits[]` in specs.json, applied by `cli.mjs master`. `plan --change add-variant
+  --value "Axis=Value"` or `--change add-property --value "Name=BOOLEAN|TEXT" --bind "<layer>"` proposes the
+  edit JSON in step s1. A new variant copies the default variant (ASSUMPTION PIPE-3: put its NDBX props in
+  "instance" before Go). Only a brand-new master is still a reviewed one-off script (PIPE-1).
+- owner.layer follows Loom: L1 NDBX/A1 library (never a target), L2 our Kit (every Kit artifact), L3 shell,
+  L4 another team's MFE or side-panel tool, L5 our MFE screens, L6 prototype-only tools, "?" when unknown.
+- Inside a variant, find layers with a tree walk: `findOne` does not reach text in nested instances.
+  A clone lands on the current page: append it to the target page before using it.
 - The 4 hand-written cookbook examples are to be converted into specs; until then their spec pointer is
   the script file itself, so any edit to it marks the example stale.
 - After adding a CO master or recipe, add its manifest entry; `cli.mjs check` fails if a specs.json or

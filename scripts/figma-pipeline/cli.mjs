@@ -4,6 +4,7 @@
 //   node scripts/figma-pipeline/cli.mjs check                         manifest pointers resolve (specs, code paths, uses)
 //   node scripts/figma-pipeline/cli.mjs plan --kind <k> --name "<n>" [--change <c>] [--value "<v>"] [--request "<words>"]
 //                                                                     prints ONE JSON plan (schema v1, see SKILL.md)
+//   node scripts/figma-pipeline/cli.mjs master "<CO/name>"             use_figma script: applies that master's specs.json edits[] (idempotent)
 //   node scripts/figma-pipeline/cli.mjs stale <id|name>               everything that uses it, through the manifest graph
 //   node scripts/figma-pipeline/cli.mjs stamp <id> [<id> ...]          use_figma script: writes the 'loom' stamp on those nodes
 //   node scripts/figma-pipeline/cli.mjs audit                         use_figma script: returns the drift list (same plan shape)
@@ -38,6 +39,8 @@ function specOf(a) {
 const hash = (v) => createHash('sha1').update(typeof v === 'string' ? v : JSON.stringify(v)).digest('hex').slice(0, 12);
 const genOf = (a) => {
   const [type, key] = a.spec.split(/:(.*)/s);
+  const doc = type === 'figma-doc' && SPECS.docs.find((d) => d.target === key);
+  if (doc && (doc.edits || []).length) return `node scripts/figma-pipeline/cli.mjs master "${key}", then node scripts/figma-doc.mjs doc "${key}"`;
   return { 'figma-doc': `node scripts/figma-doc.mjs doc "${key}"`, 'figma-doc-screen': `node scripts/figma-doc.mjs screen "${key}"`,
     recipe: `node scripts/cookbook/cli.mjs board ${key}`, example: `cat scripts/cookbook/examples/${key}`, 'recipe-index': 'node scripts/cookbook/cli.mjs index' }[type];
 };
@@ -48,10 +51,25 @@ function dependents(id, seen = new Map()) {
 }
 const staleOf = (a) => dependents(a.id).map((d) => ({ name: d.figma.name, page: d.figma.page,
   because: d.via.id === a.id ? `uses ${a.figma.name}` : `uses ${d.via.figma.name}, which uses ${a.figma.name}`, regenerate: genOf(d) }));
+const KIT_KINDS = ['token', 'atom', 'molecule', 'organism', 'template', 'recipe', 'doc'];
+// Loom owner layers: L1 NDBX/A1 library, L2 our Kit, L3 shell, L4 another team's MFE, L5 our MFE, L6 prototype-only.
+const layerOf = (a, kind) => {
+  if (a && a.menu) { const t = M.owners.menu[a.menu]; return !t ? '?' : t.includes('(us)') ? 'L5' : 'L4'; }
+  return KIT_KINDS.includes(kind) || (a && a.figma.file === 'kit' && KIT_KINDS.includes(a.kind)) ? 'L2' : '?';
+};
 const ownerOf = (a, kind) => {
   if (a && a.menu) return M.owners.menu[a.menu] || '?';
   return ['token', 'atom', 'molecule', 'organism', 'template', 'recipe', 'doc'].includes(kind) ? M.owners.kit : '?';
 };
+
+// --value "Axis=Value" for a variant; --value "Name=BOOLEAN|TEXT" plus --bind "<layer>" for a property.
+function proposeEdit(action, value, bind) {
+  if (!value) return null;
+  const [k, v] = value.split('=').map((x) => x.trim());
+  if (action === 'add-variant') return { op: 'add-variant', set: { [k]: v }, base: null, instance: {}, text: v };
+  if (action === 'add-property') { const type = (v || 'BOOLEAN').toUpperCase(); return { op: 'add-property', name: k, type, default: type === 'BOOLEAN' ? false : '', ...(bind ? { bind: { layer: bind, field: type === 'BOOLEAN' ? 'visible' : 'characters' } } : {}) }; }
+  return null;
+}
 
 if (cmd === 'check') {
   const errs = [];
@@ -75,10 +93,16 @@ if (cmd === 'check') {
   const steps = [], assumptions = [], blocked = rule.blocked ? [rule.blocked] : [];
   const figmaName = a ? a.figma.name : kind === 'recipe' ? `Recipe · ${name}` : name;
   let n = 0; const step = (run, writes, pg = page) => steps.push({ id: 's' + ++n, run, writes, page: pg || '' });
-  if (rule.specEdit) step(`edit ${rule.specEdit}${value ? ` (${value})` : ''}`, 'repo', '');
-  if (['add-variant', 'add-property', 'create'].includes(rule.figmaAction) && kind !== 'recipe') {
+  const edit = proposeEdit(rule.figmaAction, value, opt('bind'));
+  if (edit && a) {
+    step(`add to scripts/figma-doc/specs.json docs["${figmaName}"].edits: ${JSON.stringify(edit)}`, 'repo', '');
+    step(`node scripts/figma-pipeline/cli.mjs master "${figmaName}"`, 'figma');
+    if (edit.op === 'add-variant') assumptions.push(`ASSUMPTION [PIPE-3]: the new variant copies the default variant, so it keeps that variant's NDBX props (e.g. Intent); put the props it needs in the edit's "instance" before Go.`);
+    if (edit.op === 'add-property' && !edit.bind) assumptions.push('ASSUMPTION [PIPE-4]: no --bind layer given, so the property is added but drives no layer yet.');
+  } else if (rule.specEdit) step(`edit ${rule.specEdit}${value ? ` (${value})` : ''}`, 'repo', '');
+  if (!(edit && a) && ['add-variant', 'add-property', 'create'].includes(rule.figmaAction) && kind !== 'recipe') {
     step(`use_figma one-off script: ${rule.figmaAction} ${value || ''} on ${figmaName}, shown in this plan before it runs`.replace(/ +/g, ' '), 'figma');
-    assumptions.push(`ASSUMPTION [PIPE-1]: there is no generator for master edits yet; the ${rule.figmaAction} step is a reviewed one-off script, stamped afterwards so the audit can see later hand edits.`);
+    assumptions.push(`ASSUMPTION [PIPE-1]: a brand-new master has no generator yet; the create step is a reviewed one-off script, stamped afterwards so the audit can see later hand edits.`);
   }
   const newRecipe = kind === 'recipe' && !BOOK.recipes.some((r) => r.id === name);
   if (newRecipe) {
@@ -98,9 +122,14 @@ if (cmd === 'check') {
   checks.push(...(rule.checks || []));
   const code = (a ? a.code : []).map((p) => ({ path: p, action: 'update', note: 'separate step under the repo pre-build rules (CLAUDE.md RULE 0), not run by this plan' }));
   console.log(JSON.stringify({ v: 1, request: opt('request') || `${change} ${value} ${name}`.replace(/ +/g, ' ').trim(), kind,
-    decision: { rule: rule.id, why: rule.why }, owner: { layer: '?', team: ownerOf(a, kind) },
+    decision: { rule: rule.id, why: rule.why }, owner: { layer: layerOf(a, kind), team: ownerOf(a, kind) },
     figma: [{ file: 'kit', fileKey: M.files.kit.fileKey, page: page || '', section: '', name: figmaName, action: rule.figmaAction }],
     code, steps, stale, checks, blocked, assumptions }, null, 2));
+} else if (cmd === 'master') {
+  const d = SPECS.docs.find((x) => x.target === rest[0]);
+  if (!d) { console.error('no specs.json docs[] entry for ' + rest[0]); process.exit(1); }
+  if (!(d.edits || []).length) { console.error(rest[0] + ' has no edits[] in specs.json'); process.exit(1); }
+  console.log(readFileSync(new URL('master-edit.js', import.meta.url), 'utf8').replace('__SPEC__', JSON.stringify({ target: d.target, page: d.page, edits: d.edits })));
 } else if (cmd === 'stale') {
   const a = find(rest[0]); if (!a) { console.error('unknown ' + rest[0]); process.exit(1); }
   console.log(JSON.stringify(staleOf(a), null, 2));
@@ -110,6 +139,6 @@ if (cmd === 'check') {
   const targets = list.map((a) => ({ id: a.id, page: a.figma.page, name: a.figma.name, alt: a.figma.alt || '', prefix: a.figma.match === 'prefix', gen: genOf(a), inputsHash: hash(specOf(a) || '') }));
   console.log(readFileSync(new URL('figma-side.js', import.meta.url), 'utf8').replace('__MODE__', JSON.stringify(cmd)).replace('__TARGETS__', JSON.stringify(targets)));
 } else {
-  console.error('usage: cli.mjs check | plan --kind <k> --name "<n>" [--change <c>] [--value "<v>"] [--request "<words>"] | stale <id> | stamp <id..> | audit');
+  console.error('usage: cli.mjs check | master "<CO/name>" | plan --kind <k> --name "<n>" [--change <c>] [--value "<v>"] [--request "<words>"] | stale <id> | stamp <id..> | audit');
   process.exit(1);
 }
