@@ -168,7 +168,7 @@ if (cmd === 'check') {
 } else if (cmd === 'stamp' || cmd === 'audit') {
   const list = (cmd === 'stamp' ? rest.map(find) : M.artifacts).filter(Boolean);
   if (cmd === 'stamp' && list.length !== rest.length) { console.error('unknown id in ' + rest.join(' ')); process.exit(1); }
-  const targets = list.map((a) => ({ id: a.id, page: a.figma.page, name: a.figma.name, alt: a.figma.alt || '', prefix: a.figma.match === 'prefix', gen: genOf(a), inputsHash: hash(specOf(a) || ''), ...(cmd === 'audit' && a.codeOptions ? { code: codeOptions(a) } : {}) }));
+  const targets = list.map((a) => ({ id: a.id, page: a.figma.page, name: a.figma.name, alt: a.figma.alt || '', prefix: a.figma.match === 'prefix', gen: genOf(a), inputsHash: hash(specOf(a) || ''), ...(cmd === 'audit' && a.codeOptions ? { code: codeOptions(a) } : {}), ...(cmd === 'audit' && !a.codeOptions ? { why: a.codeOptionsWhy || 'No pointer yet.' } : {}) }));
   console.log(readFileSync(new URL('figma-side.js', import.meta.url), 'utf8').replace('__MODE__', JSON.stringify(cmd)).replace('__TARGETS__', JSON.stringify(targets)));
 } else {
   console.error('usage: cli.mjs check | master "<CO/name>" | plan --kind <k> --name "<n>" [--change <c>] [--value "<v>"] [--request "<words>"] | stale <id> | stamp <id..> | audit');

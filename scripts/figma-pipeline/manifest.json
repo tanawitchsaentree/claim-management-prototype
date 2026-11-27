@@ -91,7 +91,8 @@
       },
       "spec": "figma-doc:CO/Nav Item",
       "code": [],
-      "uses": []
+      "uses": [],
+      "codeOptionsWhy": "State and Group are Figma-only presentation; the menu items come from the shell (navigation.json), not a component option list."
     },
     {
       "id": "co-field",
@@ -103,7 +104,8 @@
       },
       "spec": "figma-doc:CO/Field",
       "code": [],
-      "uses": []
+      "uses": [],
+      "codeOptionsWhy": "No shared component in code to read: each card writes its label/value pairs with nx-data-display directly. A pointer needs a shared Field component first (a code step)."
     },
     {
       "id": "co-card-header",
@@ -115,7 +117,8 @@
       },
       "spec": "figma-doc:CO/Card Header",
       "code": [],
-      "uses": []
+      "uses": [],
+      "codeOptionsWhy": "No shared card header in code: the 6 claim overview cards (heads-up, mass-event, recovery-potential, trade-sanctions, file-restriction, recent-activities) each write their own. A pointer needs a shared header first."
     },
     {
       "id": "co-summary-row",
@@ -127,7 +130,8 @@
       },
       "spec": "figma-doc:CO/Summary Row",
       "code": [],
-      "uses": []
+      "uses": [],
+      "codeOptionsWhy": "Kind (Text, Amount, Total) is a cookbook rule (CC-10), not a code option; code uses nx-data-display."
     },
     {
       "id": "co-card",
@@ -141,7 +145,8 @@
       "code": [],
       "uses": [
         "co-card-header"
-      ]
+      ],
+      "codeOptionsWhy": "State (Expanded, Collapsed) is per-card component state in code, not one option list."
     },
     {
       "id": "co-body-general",
@@ -156,7 +161,8 @@
       "uses": [
         "co-field",
         "co-status-badge"
-      ]
+      ],
+      "codeOptionsWhy": "No variant axis to compare."
     },
     {
       "id": "co-body-text-button",
@@ -168,7 +174,8 @@
       },
       "spec": "figma-doc:CO/Body/Text + Button",
       "code": [],
-      "uses": []
+      "uses": [],
+      "codeOptionsWhy": "No variant axis to compare."
     },
     {
       "id": "co-body-task-table",
@@ -180,7 +187,8 @@
       },
       "spec": "figma-doc:CO/Body/Task table",
       "code": [],
-      "uses": []
+      "uses": [],
+      "codeOptionsWhy": "No variant axis to compare."
     },
     {
       "id": "co-confirm-dialog",
@@ -194,7 +202,8 @@
       "code": [
         "src/app/shared/components/confirm-dialog/confirm-dialog.component.ts"
       ],
-      "uses": []
+      "uses": [],
+      "codeOptionsWhy": "Tone is not one list in code: ConfirmDialogData has boolean flags (hideIcon, confirmDanger). Comparing needs a declared flag mapping, not built yet."
     },
     {
       "id": "co-app-shell",
@@ -208,7 +217,8 @@
       "code": [],
       "uses": [
         "co-nav-item"
-      ]
+      ],
+      "codeOptionsWhy": "No variant axis to compare."
     },
     {
       "id": "screen-claim-overview",
@@ -230,7 +240,8 @@
         "co-body-general",
         "co-body-text-button",
         "co-body-task-table"
-      ]
+      ],
+      "codeOptionsWhy": "A screen is checked through its components, not as a whole."
     },
     {
       "id": "cc-1",
@@ -246,7 +257,8 @@
       "code": [],
       "uses": [
         "co-confirm-dialog"
-      ]
+      ],
+      "codeOptionsWhy": "Not a component: a cookbook board has no code options."
     },
     {
       "id": "cc-10",
@@ -263,7 +275,8 @@
       "uses": [
         "co-summary-row",
         "ex-numbers"
-      ]
+      ],
+      "codeOptionsWhy": "Not a component: a cookbook board has no code options."
     },
     {
       "id": "cc-11",
@@ -280,7 +293,8 @@
       "uses": [
         "co-summary-row",
         "ex-numbers"
-      ]
+      ],
+      "codeOptionsWhy": "Not a component: a cookbook board has no code options."
     },
     {
       "id": "cc-17",
@@ -298,7 +312,8 @@
         "co-confirm-dialog",
         "ex-list-detail",
         "ex-list-detail-states"
-      ]
+      ],
+      "codeOptionsWhy": "Not a component: a cookbook board has no code options."
     },
     {
       "id": "ex-numbers",
@@ -313,7 +328,8 @@
       "uses": [
         "co-summary-row",
         "co-field"
-      ]
+      ],
+      "codeOptionsWhy": "Not a component: an example or doc page has no code options."
     },
     {
       "id": "ex-list-detail",
@@ -329,7 +345,8 @@
         "co-field",
         "co-status-badge",
         "co-confirm-dialog"
-      ]
+      ],
+      "codeOptionsWhy": "Not a component: an example or doc page has no code options."
     },
     {
       "id": "ex-list-detail-states",
@@ -344,7 +361,8 @@
       "uses": [
         "ex-list-detail",
         "co-confirm-dialog"
-      ]
+      ],
+      "codeOptionsWhy": "Not a component: an example or doc page has no code options."
     },
     {
       "id": "ex-screen-map",
@@ -356,7 +374,8 @@
       },
       "spec": "example:screen-map",
       "code": [],
-      "uses": []
+      "uses": [],
+      "codeOptionsWhy": "Not a component: an example or doc page has no code options."
     },
     {
       "id": "cookbook-index",
@@ -368,7 +387,8 @@
       },
       "spec": "recipe-index",
       "code": [],
-      "uses": []
+      "uses": [],
+      "codeOptionsWhy": "Not a component: an example or doc page has no code options."
     }
   ],
   "_uses_note": "uses = CO instances found inside the node, read from the Kit on 27-11-2026 (only direct ones; the graph adds the rest).",

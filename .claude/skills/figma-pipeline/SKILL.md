@@ -60,7 +60,9 @@ component; names, types and text of the first 400 descendants for a frame or sec
 - `stale` = never stamped, or the spec changed since the stamp.
 - `code-mismatch` = a variant option exists on one side only; `side` is the side that has it. Read only from the
   manifest `codeOptions` pointer (`file#symbol`, domains, alias, excluded with the reason); check it with
-  `cli.mjs code-options <id>`. Every artifact without a pointer is listed in `unchecked`, so no silent pass.
+  `cli.mjs code-options <id>`. Every artifact without a pointer is listed in `unchecked`, so no silent pass,
+  with its reason in `uncheckedWhy` (manifest `codeOptionsWhy`). CO/Field and CO/Card Header have no pointer
+  because code has no shared component to read (each card writes its own): that is a code finding, not a gap here.
   A Figma-side fix is a plan (add-variant); a code-side fix is a code step under the pre-build rules.
   First live run 27-11-2026, CO/Status Badge vs status-chip TOKEN_MAP (claim, task, risk-severity):
   13 in code only (Reopened, Priced, Quoted, ...), 2 in Figma only (Rejection requested, Not started).

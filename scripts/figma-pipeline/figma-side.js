@@ -5,7 +5,8 @@
 //   stale       never stamped, or its spec changed since the stamp (inputsHash differs)
 //   hand-edit   the node changed in Figma since the stamp (defsHash differs)
 //   code-mismatch  a variant option exists on one side only (side = the side that has it); only for
-//               targets with code options from the manifest, every other target is listed in 'unchecked'
+//               targets with code options from the manifest, every other target is listed in 'unchecked',
+//               with the reason in 'uncheckedWhy' (from the manifest codeOptionsWhy)
 // defsHash: for a component (set), componentPropertyDefinitions + variant names; for a frame or
 // section, the names, types and text of its first 400 descendants. Kept small to stay under the
 // use_figma return cap.
@@ -25,6 +26,7 @@ function defs(node) {
 const pages = {};
 const out = [];
 const unchecked = [];
+const uncheckedWhy = {};
 const norm = (v) => v.toLowerCase().replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
 for (const t of TARGETS) {
   const page = pages[t.page] || (pages[t.page] = figma.root.children.find((p) => p.name === t.page));
@@ -39,7 +41,7 @@ for (const t of TARGETS) {
     node.setSharedPluginData(NS, 'defsHash', now); node.setSharedPluginData(NS, 'at', new Date().toISOString());
     out.push({ name: t.name, page: t.page, stamped: now }); continue;
   }
-  if (!t.code) unchecked.push(t.id);
+  if (!t.code) { unchecked.push(t.id); uncheckedWhy[t.id] = t.why || ''; }
   else {
     const def = node.type === 'COMPONENT_SET' ? node.componentPropertyDefinitions[t.code.axis] : null;
     if (!def) out.push({ name: t.name, page: t.page, kind: 'code-mismatch', side: 'code', proposal: 'Figma has no ' + t.code.axis + ' variant axis; code reads it from ' + t.code.source });
@@ -56,4 +58,4 @@ for (const t of TARGETS) {
   else if (stamped !== now) out.push({ name: t.name, page: t.page, kind: 'hand-edit', proposal: 'changed in Figma after ' + node.getSharedPluginData(NS, 'at') + ': review, then either move the change into its spec and regenerate, or regenerate to undo it' });
   else if (inputs !== t.inputsHash) out.push({ name: t.name, page: t.page, kind: 'stale', proposal: 'its spec changed since the last build: run ' + t.gen });
 }
-return MODE === 'stamp' ? { v: 1, kind: 'stamp', stamped: out } : { v: 1, kind: 'audit', checked: TARGETS.length, drift: out, unchecked };
+return MODE === 'stamp' ? { v: 1, kind: 'stamp', stamped: out } : { v: 1, kind: 'audit', checked: TARGETS.length, drift: out, unchecked, uncheckedWhy };
