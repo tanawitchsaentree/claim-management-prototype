@@ -6,7 +6,9 @@
 //   hand-edit   the node changed in Figma since the stamp (defsHash differs)
 //   code-mismatch  a variant option exists on one side only (side = the side that has it); only for
 //               targets with code options from the manifest, every other target is listed in 'unchecked',
-//               with the reason in 'uncheckedWhy' (from the manifest codeOptionsWhy)
+//               with the reason in 'uncheckedWhy' (from the manifest codeOptionsWhy). Each item also has
+//               value (the bare option) and tag (code domain, 'N call sites', 'figma' or 'axis'): read
+//               those, not the proposal sentence, which may change wording.
 // defsHash: for a component (set), componentPropertyDefinitions + variant names; for a frame or
 // section, the names, types and text of its first 400 descendants. Kept small to stay under the
 // use_figma return cap.
@@ -45,17 +47,17 @@ for (const t of TARGETS) {
   if (!t.code) { unchecked.push(t.id); uncheckedWhy[t.id] = t.why || ''; }
   else {
     const def = node.type === 'COMPONENT_SET' ? node.componentPropertyDefinitions[t.code.axis] : null;
-    if (!def) out.push({ name: t.name, page: t.page, kind: 'code-mismatch', side: 'code', proposal: 'Figma has no ' + t.code.axis + ' variant axis; code reads it from ' + t.code.source });
+    if (!def) out.push({ name: t.name, page: t.page, kind: 'code-mismatch', side: 'code', value: t.code.axis, tag: 'axis', proposal: 'Figma has no ' + t.code.axis + ' variant axis; code reads it from ' + t.code.source });
     else {
       const skip = new Set(t.code.excluded.map(norm));
       const fig = def.variantOptions.filter((v) => !skip.has(norm(v)));
       const code = t.code.options.filter((o) => !skip.has(norm(o.label)));
       const flags = t.code.kind === 'flags';
       if (flags && t.code.unresolved) codeNotes[t.id] = `${t.code.unresolved} call sites build their data elsewhere or with a computed flag: not compared`;
-      for (const o of code) if (!fig.some((v) => norm(v) === norm(o.label))) out.push({ name: t.name, page: t.page, kind: 'code-mismatch', side: 'code', proposal: flags
+      for (const o of code) if (!fig.some((v) => norm(v) === norm(o.label))) out.push({ name: t.name, page: t.page, kind: 'code-mismatch', side: 'code', value: o.label, tag: o.tag || '', proposal: flags
         ? `code opens it as ${o.label} (${o.from}) and no ${t.code.axis} matches: change those call sites to a ${t.code.axis}, or plan add-variant ${t.code.axis}=<name> and add it to the manifest map`
         : `code has ${o.label} (${o.from}), Figma does not: plan add-variant ${t.code.axis}=${o.label}` });
-      for (const v of fig) if (!code.some((o) => norm(o.label) === norm(v))) out.push({ name: t.name, page: t.page, kind: 'code-mismatch', side: 'figma', proposal: flags
+      for (const v of fig) if (!code.some((o) => norm(o.label) === norm(v))) out.push({ name: t.name, page: t.page, kind: 'code-mismatch', side: 'figma', value: v, tag: 'figma', proposal: flags
         ? `Figma has ${t.code.axis}=${v}, no call site in ${t.code.source} uses it: check whether screens that need it use another ${t.code.axis}, or remove the variant`
         : `Figma has ${t.code.axis}=${v}, code does not (${t.code.source}): a code step for the component, or remove the variant` });
     }

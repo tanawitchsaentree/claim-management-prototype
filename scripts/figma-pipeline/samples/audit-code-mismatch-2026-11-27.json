@@ -1,1 +1,77 @@
-{"v":1,"kind":"audit","checked":21,"_note":"Live run 27-11-2026, shortened to 2 of 13 code-side items. Full list: Priced, Quoted, Bound, Declined, Reopened, Failed, Monitoring, Awaiting policy, Matched, Abandoned (claim), Pending, Not assigned, Completed (task). Figma-side: Rejection requested, Not started.","drift":[{"name":"CO/Status Badge","page":"⚛️ Atoms","kind":"code-mismatch","side":"code","proposal":"code has Reopened (claim.reopened), Figma does not: plan add-variant Status=Reopened"},{"name":"CO/Status Badge","page":"⚛️ Atoms","kind":"code-mismatch","side":"code","proposal":"code has Pending (task.pending), Figma does not: plan add-variant Status=Pending"},{"name":"CO/Status Badge","page":"⚛️ Atoms","kind":"code-mismatch","side":"figma","proposal":"Figma has Status=Rejection requested, code does not (src/app/shared/components/status-chip/status-chip.component.ts#TOKEN_MAP): a code step for the component, or remove the variant"},{"name":"CO/Status Badge","page":"⚛️ Atoms","kind":"code-mismatch","side":"figma","proposal":"Figma has Status=Not started, code does not (src/app/shared/components/status-chip/status-chip.component.ts#TOKEN_MAP): a code step for the component, or remove the variant"}],"unchecked":["co-nav-item","co-field","co-card-header","co-summary-row","co-card","co-body-general","co-body-text-button","co-body-task-table","co-confirm-dialog","co-app-shell","screen-claim-overview","cc-1","cc-10","cc-11","cc-17","ex-numbers","ex-list-detail","ex-list-detail-states","ex-screen-map","cookbook-index"]}
+{
+ "v": 1,
+ "kind": "audit",
+ "checked": 21,
+ "_note": "Live run 27-11-2026, shortened to 2 of 13 code-side items. Full list: Priced, Quoted, Bound, Declined, Reopened, Failed, Monitoring, Awaiting policy, Matched, Abandoned (claim), Pending, Not assigned, Completed (task). Figma-side: Rejection requested, Not started. Items carry value and tag (since 27-11-2026); read those, not the proposal sentence.",
+ "drift": [
+  {
+   "name": "CO/Status Badge",
+   "page": "⚛️ Atoms",
+   "kind": "code-mismatch",
+   "side": "code",
+   "proposal": "code has Reopened (claim.reopened), Figma does not: plan add-variant Status=Reopened",
+   "value": "Reopened",
+   "tag": "claim"
+  },
+  {
+   "name": "CO/Status Badge",
+   "page": "⚛️ Atoms",
+   "kind": "code-mismatch",
+   "side": "code",
+   "proposal": "code has Pending (task.pending), Figma does not: plan add-variant Status=Pending",
+   "value": "Pending",
+   "tag": "task"
+  },
+  {
+   "name": "CO/Status Badge",
+   "page": "⚛️ Atoms",
+   "kind": "code-mismatch",
+   "side": "figma",
+   "proposal": "Figma has Status=Rejection requested, code does not (src/app/shared/components/status-chip/status-chip.component.ts#TOKEN_MAP): a code step for the component, or remove the variant",
+   "value": "Rejection requested",
+   "tag": "figma"
+  },
+  {
+   "name": "CO/Status Badge",
+   "page": "⚛️ Atoms",
+   "kind": "code-mismatch",
+   "side": "figma",
+   "proposal": "Figma has Status=Not started, code does not (src/app/shared/components/status-chip/status-chip.component.ts#TOKEN_MAP): a code step for the component, or remove the variant",
+   "value": "Not started",
+   "tag": "figma"
+  },
+  {
+   "name": "CO/Confirm Dialog",
+   "page": "🧩 Organisms",
+   "kind": "code-mismatch",
+   "side": "code",
+   "value": "acknowledgeOnly",
+   "tag": "2 call sites",
+   "proposal": "code opens it as acknowledgeOnly (2 call sites, e.g. src/app/features/fnol/steps/step-entities-damages/entity-dialogs.ts:65) and no Tone matches: change those call sites to a Tone, or plan add-variant Tone=<name> and add it to the manifest map"
+  }
+ ],
+ "unchecked": [
+  "co-nav-item",
+  "co-field",
+  "co-card-header",
+  "co-summary-row",
+  "co-card",
+  "co-body-general",
+  "co-body-text-button",
+  "co-body-task-table",
+  "co-app-shell",
+  "screen-claim-overview",
+  "cc-1",
+  "cc-10",
+  "cc-11",
+  "cc-17",
+  "ex-numbers",
+  "ex-list-detail",
+  "ex-list-detail-states",
+  "ex-screen-map",
+  "cookbook-index"
+ ],
+ "codeNotes": {
+  "co-confirm-dialog": "18 call sites build their data elsewhere or with a computed flag: not compared"
+ }
+}

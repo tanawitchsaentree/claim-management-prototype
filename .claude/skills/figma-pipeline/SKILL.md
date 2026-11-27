@@ -48,7 +48,7 @@ router, and a stamp on every built node so hand edits and stale nodes can be fou
 `{ v, request, kind, decision{rule, why}, owner{layer, team}, figma[{file, fileKey, page, section, name, action}],
 code[{path, action, note}], steps[{id, run, writes, page}], stale[{name, page, because, regenerate}],
 checks[], blocked[{what, why}], assumptions[] }`. Audit returns `{ v, kind: 'audit', checked, drift[{name, page,
-kind: missing | stale | hand-edit | code-mismatch, side?, proposal}], unchecked[], uncheckedWhy{}, codeNotes{} }`.
+kind: missing | stale | hand-edit | code-mismatch, side?, value?, tag?, proposal}], unchecked[], uncheckedWhy{}, codeNotes{} }`.
 
 ## Stamps
 
@@ -64,6 +64,8 @@ component; names, types and text of the first 400 descendants for a frame or sec
   with its reason in `uncheckedWhy` (manifest `codeOptionsWhy`). CO/Field and CO/Card Header have no pointer
   because code has no shared component to read (each card writes its own): that is a code finding, not a gap here.
   A Figma-side fix is a plan (add-variant); a code-side fix is a code step under the pre-build rules.
+  Each item carries `value` (bare option) and `tag` (code domain, `N call sites`, `figma` or `axis`); readers
+  use those, never the proposal sentence, whose wording may change.
   First live run 27-11-2026, CO/Status Badge vs status-chip TOKEN_MAP (claim, task, risk-severity):
   13 in code only (Reopened, Priced, Quoted, ...), 2 in Figma only (Rejection requested, Not started).
 - `codeOptions.kind: "flags"` compares a variant axis with how screens open a component: every data object

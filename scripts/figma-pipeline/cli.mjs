@@ -88,7 +88,7 @@ function codeOptions(a) {
     for (const k of m[1].matchAll(/(?:'([^']+)'|([a-zA-Z][\w-]*))\s*:/g)) {
       const key = k[1] || k[2]; const alias = (c.alias || {})[`${d}.${key}`];
       const label = alias || (key.charAt(0).toUpperCase() + key.slice(1)).replace(/-/g, ' ');
-      if (!options.some((o) => o.label.toLowerCase() === label.toLowerCase())) options.push({ label, from: `${d}.${key}` });
+      if (!options.some((o) => o.label.toLowerCase() === label.toLowerCase())) options.push({ label, from: `${d}.${key}`, tag: d });
     }
   }
   return { axis: c.axis, source: c.source, options, excluded: (c.excluded || {}).values || [], why: (c.excluded || {}).why || '' };
@@ -121,7 +121,7 @@ function flagOptions(c) {
       const e = combos.get(label) || { label, count: 0, at: `${f}:${line}` }; e.count++; combos.set(label, e);
     }
   }
-  const options = [...combos.values()].map((e) => ({ label: e.label, from: `${e.count} call site${e.count > 1 ? 's' : ''}, e.g. ${e.at}` }));
+  const options = [...combos.values()].map((e) => ({ label: e.label, from: `${e.count} call site${e.count > 1 ? 's' : ''}, e.g. ${e.at}`, tag: `${e.count} call site${e.count > 1 ? 's' : ''}` }));
   return { kind: 'flags', axis: c.axis, source: c.source, options, excluded: [], why: '', unresolved };
 }
 
