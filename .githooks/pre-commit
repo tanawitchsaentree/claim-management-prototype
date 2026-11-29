@@ -1,0 +1,12 @@
+#!/bin/sh
+# Every commit runs the same gate the rules ask for (npm run pre-commit). Before 2026-11-29 the gate
+# was text only, and audits sat red for days unnoticed (e2b29c91, 480c9d23, 885d152e).
+# Never skip it with --no-verify; fix what it reports, or say in the commit why a check is wrong.
+npm run --silent pre-commit > /tmp/claim-management-pre-commit.log 2>&1
+status=$?
+if [ $status -ne 0 ]; then
+  grep -E "FAIL|NEW|GREW|CHANGED|WHITE|READS|ERROR" /tmp/claim-management-pre-commit.log | head -30
+  echo ""
+  echo "Commit stopped by the pre-commit gate. Full log: /tmp/claim-management-pre-commit.log"
+  exit 1
+fi

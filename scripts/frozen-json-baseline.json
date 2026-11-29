@@ -1,0 +1,6 @@
+[
+  "src/app/core/models/impacted-policy.model.ts -> impacted-policies.json",
+  "src/app/features/claims/risk-analysis/start-investigation-modal/start-investigation-modal.component.ts -> users.json",
+  "src/app/features/fnol/services/policy-selection.service.ts -> policies.json",
+  "src/app/features/fnol/steps/step-loss-information/step-loss-information.component.ts -> cwb-locations.json"
+]

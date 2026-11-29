@@ -1,0 +1,7 @@
+{
+  "src/app/features/claims/claim-notes-panel/claim-notes-panel.component.scss": 1,
+  "src/app/features/dashboard/_widget-shell.scss": 1,
+  "src/app/features/layout/claim-right-strip/claim-right-strip.component.scss": 1,
+  "src/app/features/sections/sections.scss": 7,
+  "src/app/features/tasks/task-manager.component.scss": 3
+}

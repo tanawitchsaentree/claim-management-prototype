@@ -1345,3 +1345,11 @@ Open: scripts/audit-ac-logic.mjs still reads `buttonEnabled` / `tooltipContains`
 - **Pictures:** review-shots freezes the browser clock (SHOTS_TIME, default 25-11-2026 09:00), so sets taken minutes or days apart compare pixel by pixel; before, "Data from 15:30 / 15:32" made every dashboard AC look changed.
 - **Demo ideas (labelled "Demo for the team, 25-11"):** P-BMPCC-22666-1 Take claim as a button, -2 shorter reason, -3 both as buttons built on -1. Branches idea/bmpcc-22666-1..3 are local; pictures show exactly the ACs each changes (A: AC-03, B: AC-04, C: AC-02, 03, 07 to 10). Remove with `proto:version -- reject P-BMPCC-22666-n --reason demo` and `git branch -D idea/bmpcc-22666-n`.
 
+
+## 2026-11-29: the gate is connected to git; four checks from the history
+
+- **Why:** a read of all 667 commits (docs/recurring-failures.md) found the pre-commit gate was text only, so audits sat red unnoticed, and several bugs came back again and again with no check.
+- **Git hook:** `.githooks/pre-commit` runs `npm run pre-commit` on every commit; `npm install` turns it on (`prepare`: core.hooksPath). Proved by planting `color: var(--text-02)` in a new file: the commit was stopped.
+- **New checks (in pre-commit):** `audit:state-version` (mock data changed without a STATE_VERSION bump; proved on a staged lookups.json change), `audit:token-traps` (white tokens as a visible colour, ratchet, 13 frozen), `audit:frozen-json` (screens importing mock JSON directly, ratchet, 4 frozen, lookups.json allowed).
+- **Deploy:** `deploy-guard` stops `npm run deploy` on a dirty tree.
+- **Debris:** the `${local_app_data}` Chrome cache ignore pattern never matched (trailing backslash); now `${local_app_data}*`, and the 20 cache files in git are removed from the index. `*.tmp.mjs` scratch scripts are ignored.

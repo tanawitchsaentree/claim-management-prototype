@@ -45,7 +45,7 @@ Thumbs.db
 
 # Internal dev tooling — never commit
 .npmrc
-${local_app_data}\
+${local_app_data}*
 
 # Supabase CLI local cache (per-machine, not project state)
 supabase/.temp/
@@ -69,3 +69,6 @@ public/workspace/jira.json
 public/workspace/data.json
 # per-AC pictures for the workspace Compare tab (version-build.mjs, workspace-shots.mjs)
 public/workspace/shots/
+
+# scratch scripts sessions write while checking something
+*.tmp.mjs
