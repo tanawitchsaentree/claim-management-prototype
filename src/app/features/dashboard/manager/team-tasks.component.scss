@@ -1,0 +1,23 @@
+// Everything else comes from dashboard.scss (shared with the handler Task list).
+:host {
+  display: block;
+}
+
+.tt-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.tt-count {
+  color: var(--text-01);
+}
+
+.tt-count.text-overdue {
+  color: var(--danger);
+}
+
+.tt-showing {
+  margin: 0 0 var(--space-xs);
+}

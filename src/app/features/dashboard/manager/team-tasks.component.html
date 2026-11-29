@@ -1,0 +1,73 @@
+<!-- Copy of the handler dashboard's Task list card (dashboard.html "Task list"),
+     scoped to the team. Assignee is always shown, since tasks belong to several people. -->
+<section class="widget-card widget-card--tasklist" aria-labelledby="mgr-tasks-title">
+  <div class="widget-header">
+    <div class="widget-header-left">
+      <div class="widget-icon-wrap">
+        <nx-icon name="product-to-do-list" class="widget-icon"></nx-icon>
+      </div>
+      <h2 class="widget-title" id="mgr-tasks-title">Team task requests</h2>
+    </div>
+    <a routerLink="/tasks" class="widget-link">View all tasks</a>
+  </div>
+  <div class="widget-toggle-row tt-toggle-row">
+    <span class="text-muted" aria-live="polite">
+      <strong class="tt-count">{{ openCount() }}</strong> open ·
+      <strong class="tt-count" [class.text-overdue]="overdueCount() > 0">{{ overdueCount() }}</strong> overdue
+    </span>
+    <nx-switcher [checked]="overdueOnly()" (checkedChange)="overdueOnly.set($event)">Show overdue only</nx-switcher>
+  </div>
+  @if (shown().length === 0) {
+    <app-empty-state [message]="emptyMessage()"></app-empty-state>
+  } @else {
+    <p class="tt-showing text-muted">{{ heading() }}: showing {{ shown().length }} of {{ total() }}</p>
+    <div class="data-table-wrap" tabindex="0">
+      <table nxTable class="dash-table" [attr.aria-label]="heading()">
+        <thead>
+          <tr nxTableRow>
+            <th nxHeaderCell>Task type</th>
+            <th nxHeaderCell class="dash-col--desc">Description</th>
+            <th nxHeaderCell>Status</th>
+            <th nxHeaderCell class="dash-col--nowrap">Due date</th>
+            <th nxHeaderCell class="dash-col--nowrap dash-col--divider">Task key</th>
+            <th nxHeaderCell class="dash-col--nowrap">Assignee</th>
+            <th nxHeaderCell>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (task of shown(); track task.taskId) {
+            <tr nxTableRow>
+              <td nxCell>{{ task.taskType }}</td>
+              <td nxCell class="dash-col--desc">{{ task.description }}</td>
+              <td nxCell>
+                <app-status-chip [status]="task.status" domain="task"></app-status-chip>
+              </td>
+              <td nxCell class="dash-col--nowrap" [class.text-overdue]="isOverdue(task)">
+                @if (isOverdue(task)) {
+                  <span class="overdue-cell">
+                    <nx-icon name="exclamation-triangle-o" class="overdue-icon"></nx-icon>
+                    {{ task.dueDate | date: 'dd-MM-yyyy' }}
+                    <span class="overdue-days">({{ daysOverdue(task) }}d overdue)</span>
+                  </span>
+                } @else {
+                  {{ task.dueDate | date: 'dd-MM-yyyy' }}
+                }
+              </td>
+              <td nxCell class="text-link dash-col--nowrap dash-col--divider">{{ task.taskKey }}</td>
+              <td nxCell class="dash-col--nowrap">{{ task.assignee }}</td>
+              <td nxCell>
+                <a class="table-action-link" [routerLink]="['/claims', task.claimId, 'overview']">See details</a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  <div class="widget-footer">
+    <a routerLink="/tasks" class="widget-link-secondary">
+      <nx-icon name="launch"></nx-icon>
+      <span class="widget-link-secondary-label">Visit task manager for more functionalities</span>
+    </a>
+  </div>
+</section>

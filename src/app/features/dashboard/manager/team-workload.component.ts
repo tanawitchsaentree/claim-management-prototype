@@ -104,7 +104,16 @@ export class TeamWorkloadComponent {
         ? 'The team queue is empty.'
         : `${f.member} has no open claims.`;
     }
+    // D-12: with no filter set, "no claims match these filters" blamed the
+    // manager for an empty team. Say what is true instead.
+    if (!f.member && f.status === 'Open' && f.flag === 'all') return 'Your team has no open claims.';
     return 'No claims match these filters.';
+  });
+  readonly emptyHint = computed(() => {
+    const f = this.filters();
+    return !f.member && f.status === 'Open' && f.flag === 'all'
+      ? 'New claims assigned to your team will show here.'
+      : 'Try another filter, or show the whole team.';
   });
 
   drillDown(name: string): void {

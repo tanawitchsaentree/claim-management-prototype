@@ -40,7 +40,7 @@
     "name": "Sabine Rand",
     "role": "Claims Handler",
     "email": "sabine.rand@allianz.com",
-    "outOfOfficeUntil": "2026-11-28"
+    "outOfOfficeUntil": "today+5d"
   },
   {
     "userId": "U008",

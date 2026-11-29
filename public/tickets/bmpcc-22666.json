@@ -63,14 +63,14 @@
     {
       "id": "AC-02",
       "statement": "AC02 · Reassign your own claim to an eligible handler or team, with confirm",
-      "plainStatement": "**Opens:** Claim Overview of CLM-2024-025 as Mara Mustermann (her claim).\n\n**You see:** **Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until 28-11-2026\".\n\n**Try:** Pick Lena Zorn, add a reason, press Reassign: a confirm pops up over the dialog, Yes, reassign: toast, the handler field and activity log update.\n\nDecision: handler or team is one radio choice above one list; people who can't take the claim stay visible with the reason (DESIGN DECISION RA-PICK-1). Eligible = any handler in a team, or any team queue. Over 500,000, handlers without the authority are greyed out \"Above their handling authority\".\n\n**NOTE [accepted-deviation]:** Jira says \"which handlers and teams are eligible, need to be confirmed with the Product Owner\". The prototype decides: any handler in a team, or any team queue. Not in Jira, pending product sign-off.\n\n**NOTE [accepted-deviation]:** Jira says nothing about out-of-office or a reason. Greying out out-of-office handlers, and the reason field that is written to the activity log, are made up by the prototype. Not in Jira, pending product sign-off.",
+      "plainStatement": "**Opens:** Claim Overview of CLM-2024-025 as Mara Mustermann (her claim).\n\n**You see:** **Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until a date 5 days from today\".\n\n**Try:** Pick Lena Zorn, add a reason, press Reassign: a confirm pops up over the dialog, Yes, reassign: toast, the handler field and activity log update.\n\nDecision: handler or team is one radio choice above one list; people who can't take the claim stay visible with the reason (DESIGN DECISION RA-PICK-1). Eligible = any handler in a team, or any team queue. Over 500,000, handlers without the authority are greyed out \"Above their handling authority\".\n\n**NOTE [accepted-deviation]:** Jira says \"which handlers and teams are eligible, need to be confirmed with the Product Owner\". The prototype decides: any handler in a team, or any team queue. Not in Jira, pending product sign-off.\n\n**NOTE [accepted-deviation]:** Jira says nothing about out-of-office or a reason. Greying out out-of-office handlers, and the reason field that is written to the activity log, are made up by the prototype. Not in Jira, pending product sign-off.",
       "page": "overview",
       "buildStatus": "done",
       "setup": {
         "description": "Reassign your own claim to an eligible handler or team, with confirm",
         "preconditions": [
           {
-            "text": "**Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until 28-11-2026\".",
+            "text": "**Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until a date 5 days from today\".",
             "page": "overview",
             "role": "tested-visible",
             "hint": "Pick Lena Zorn, add a reason, press Reassign: a confirm pops up over the dialog, Yes, reassign: toast, the handler field and activity log update."
@@ -86,15 +86,15 @@
         ]
       },
       "expectedUI": {
-        "description": "**Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until 28-11-2026\".",
+        "description": "**Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until a date 5 days from today\".",
         "visualCues": [
-          "**Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until 28-11-2026\"."
+          "**Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until a date 5 days from today\"."
         ]
       },
       "howToTest": {
         "route": "/claims/CLM-2024-025/overview",
         "trigger": "Claim Overview of CLM-2024-025 as Mara Mustermann (her claim).",
-        "expectedResult": "**Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until 28-11-2026\"."
+        "expectedResult": "**Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until a date 5 days from today\"."
       }
     },
     {

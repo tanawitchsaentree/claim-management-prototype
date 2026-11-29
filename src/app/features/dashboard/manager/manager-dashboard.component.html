@@ -11,10 +11,13 @@
 
       @if (noPermission()) {
         <div class="widget-card">
+          <!-- D-17: the hint names a way forward, so give the button for it. -->
           <app-empty-state
             message="You don't have access to the team dashboard"
             hint="It needs the Claims Manager role. Your own claims are still on the claims list."
-          ></app-empty-state>
+          >
+            <button action nxButton="secondary small" type="button" (click)="goToClaims()">Go to my claims</button>
+          </app-empty-state>
         </div>
       } @else {
         @if (loading()) {
@@ -25,7 +28,7 @@
         } @else if (loadError()) {
           <div class="widget-error" role="alert">
             <nx-icon name="exclamation-triangle-o" class="widget-error-icon"></nx-icon>
-            <span>We couldn't load your team's claims. Nothing was changed.</span>
+            <span>We couldn't load your team's claims. Please try again in a moment.</span>
             <button nxButton="tertiary small" type="button" (click)="load()">Try again</button>
           </div>
         } @else {
@@ -99,7 +102,8 @@
                  the "·" separator follows step-policies ("1 selected · 1 claim will be created"). -->
             <div class="mgr-summary" role="group" aria-label="Team summary">
               @for (t of kpiTiles(); track t.key; let last = $last) {
-                <a class="widget-link" tabindex="0" (click)="showFlag(t.key)" (keydown.enter)="showFlag(t.key)"
+                @let on = activeFlag() === t.key;
+                <a class="widget-link" [class.mgr-summary-on]="on" [attr.aria-current]="on ? 'true' : null" tabindex="0" (click)="showFlag(t.key)" (keydown.enter)="showFlag(t.key)"
                   ><strong>{{ t.value }}</strong>&nbsp;{{ t.label }}</a
                 >
                 @if (!last) {
@@ -116,6 +120,10 @@
               (reassign)="reassign($event)"
             ></app-team-workload>
           </section>
+
+          <!-- Team task requests (AC-16, dev stories BMPCC-23537 / 23538). Follows the
+               member picked in Team workload. -->
+          <app-team-tasks [members]="team()?.memberNames ?? []" [member]="filters().member"></app-team-tasks>
         }
       }
     </main>

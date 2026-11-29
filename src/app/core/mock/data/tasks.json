@@ -61,7 +61,7 @@
     "taskType": "Legal",
     "description": "Review subrogation opportunities with legal team",
     "status": "in-progress",
-    "dueDate": "2026-05-25",
+    "dueDate": "today-12d",
     "priority": "low",
     "assignee": "Elke Dorn"
   },
@@ -94,7 +94,7 @@
     "taskType": "Investigation",
     "description": "Appoint independent marine surveyor for cargo damage assessment",
     "status": "in-progress",
-    "dueDate": "2026-05-30",
+    "dueDate": "today-5d",
     "priority": "high",
     "assignee": "Elke Dorn"
   },
@@ -116,7 +116,7 @@
     "taskType": "Finance",
     "description": "Calculate salvage value of damaged containers",
     "status": "open",
-    "dueDate": "2026-06-08",
+    "dueDate": "today-2d",
     "priority": "medium",
     "assignee": "Lena Zorn"
   },
@@ -138,7 +138,7 @@
     "taskType": "Contact",
     "description": "Contact claimant's solicitor to agree liability position",
     "status": "in-progress",
-    "dueDate": "2026-06-01",
+    "dueDate": "today+3d",
     "priority": "high",
     "assignee": "Nina Feld"
   },
@@ -160,7 +160,7 @@
     "taskType": "Approval",
     "description": "This is an exceptionally long task description to test UI truncation behaviour in table cells and detail views across all screen sizes and breakpoints, ensure ellipsis or wrap is applied correctly without layout breaking.",
     "status": "open",
-    "dueDate": "2026-06-23",
+    "dueDate": "today+10d",
     "priority": "high",
     "assignee": "Lena Zorn",
     "_scenario": "long-title"
@@ -172,7 +172,7 @@
     "taskType": "Investigation",
     "description": "Investigate theft report: review CCTV footage",
     "status": "open",
-    "dueDate": "2026-06-03",
+    "dueDate": "today-8d",
     "priority": "low",
     "assignee": "Dirk Haas"
   },
@@ -194,7 +194,7 @@
     "taskType": "Notification",
     "description": "File regulatory notification with Singapore PDPC within 3 days",
     "status": "open",
-    "dueDate": "2026-06-10",
+    "dueDate": "today+1d",
     "priority": "high",
     "assignee": "Elke Dorn"
   },
@@ -205,7 +205,7 @@
     "taskType": "Legal",
     "description": "Engage cybersecurity forensics firm to identify breach vector",
     "status": "in-progress",
-    "dueDate": "2026-06-11",
+    "dueDate": "today",
     "priority": "high",
     "assignee": "Elke Dorn"
   },
@@ -227,7 +227,7 @@
     "taskType": "Contact",
     "description": "Contact injured workers' representatives",
     "status": "in-progress",
-    "dueDate": "2026-06-12",
+    "dueDate": "today-1d",
     "priority": "high",
     "assignee": "Nina Feld"
   },
@@ -238,7 +238,7 @@
     "taskType": "Finance",
     "description": "Assess cost of adjacent structural damage",
     "status": "open",
-    "dueDate": "2026-06-26",
+    "dueDate": "today+6d",
     "priority": "medium",
     "assignee": "Dirk Haas"
   },
@@ -293,7 +293,7 @@
     "taskType": "Site visit",
     "description": "Arrange loss adjuster site visit to assess landslide damage extent",
     "status": "open",
-    "dueDate": "2026-07-15",
+    "dueDate": "today+14d",
     "priority": "high",
     "assignee": "Lena Zorn"
   },
@@ -304,7 +304,7 @@
     "taskType": "Approval",
     "description": "Approve emergency remediation spend up to CHF 50,000",
     "status": "in-progress",
-    "dueDate": "2026-06-11",
+    "dueDate": "today-20d",
     "priority": "high",
     "assignee": "Lena Zorn"
   },
@@ -315,7 +315,7 @@
     "taskType": "Review",
     "description": "Review engine room fire investigation report",
     "status": "open",
-    "dueDate": "2026-07-05",
+    "dueDate": "today+4d",
     "priority": "high",
     "assignee": "Nina Feld"
   },
@@ -326,7 +326,7 @@
     "taskType": "Contact",
     "description": "Initial contact with Oskar Veld to gather loss details",
     "status": "open",
-    "dueDate": "2026-06-20",
+    "dueDate": "today-3d",
     "priority": "medium",
     "assignee": "Elke Dorn"
   },
@@ -337,7 +337,7 @@
     "taskType": "Review",
     "description": "Review scaffolding incident report and engineering drawings",
     "status": "open",
-    "dueDate": "2026-07-20",
+    "dueDate": "today+21d",
     "priority": "low",
     "assignee": "Elke Dorn"
   }

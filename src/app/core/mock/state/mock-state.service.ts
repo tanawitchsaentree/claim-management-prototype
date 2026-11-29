@@ -131,7 +131,7 @@ const STORAGE_VERSION_KEY = 'champ-mock-version';
 // Bumped again: `addedParties` (parties a Link policy adds to the converted claim).
 // Bumped again: section entities are now the loss location's address (as in production's
 // Entity column), not names of buildings and things; cached sections keep the old names.
-const STATE_VERSION = 'pi5-all-v2'; // v2: CLM-2024-028 seeded overview (gg-9-dashboard)
+const STATE_VERSION = 'pi5-all-v3'; // v3: team tasks due relative to today (BMPCC-22395 AC-16); v2: CLM-2024-028 seeded overview (gg-9-dashboard)
 
 // Seed dates written as literal ISO strings silently rot: the dashboard's
 // "Last 30 days" filter compares against real wall-clock Date.now(), so a
@@ -140,13 +140,14 @@ const STATE_VERSION = 'pi5-all-v2'; // v2: CLM-2024-028 seeded overview (gg-9-da
 // claims-portfolio-widget's own code comment already calls out. A seed
 // date written as "today-Nd" instead is resolved HERE, at load time, so it
 // stays "N days old" forever regardless of when the app is actually opened.
-const RELATIVE_DATE = /^today(-(\d+)d)?$/;
+// "today+Nd" (added 2026-11-29) is for due dates that must stay in the future.
+const RELATIVE_DATE = /^today(?:([-+])(\d+)d)?$/;
 function resolveRelativeDate(value: string): string {
   const m = RELATIVE_DATE.exec(value);
   if (!m) return value;
-  const days = m[2] ? Number(m[2]) : 0;
+  const days = m[2] ? Number(m[2]) * (m[1] === '+' ? 1 : -1) : 0;
   const d = new Date();
-  d.setDate(d.getDate() - days);
+  d.setDate(d.getDate() + days);
   return d.toISOString().split('T')[0];
 }
 function resolveClaimDates(claims: Claim[]): Claim[] {
@@ -162,7 +163,7 @@ function defaultState(): MockState {
     overviews: overviewData as unknown as Record<string, ClaimOverview>,
     activities: activitiesData as unknown as ClaimActivity[],
     sections: sectionsData as unknown as ClaimSection[],
-    tasks: tasksData as unknown as Task[],
+    tasks: (tasksData as unknown as Task[]).map(t => ({ ...t, dueDate: resolveRelativeDate(t.dueDate) })),
     claims: resolveClaimDates(claimsData as unknown as Claim[]),
     lossInformation: lossInfoData as unknown as LossInformation[],
     lossEvents: lossEventsData as unknown as LossEventSummary[],

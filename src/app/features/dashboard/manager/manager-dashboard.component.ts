@@ -34,6 +34,7 @@ import {
 import { buildCases, summarize } from './manager-cases.builder';
 import { ManagerCaseTableComponent } from './manager-case-table.component';
 import { TeamWorkloadComponent, TeamFilters } from './team-workload.component';
+import { TeamTasksComponent } from './team-tasks.component';
 
 // DESIGN DECISION CM-REFRESH-1 (open question 6): data loads when the page
 // opens and on "Refresh". No live polling, so rows don't move while the
@@ -58,7 +59,8 @@ const LOAD_MS = 500;
     EmptyStateComponent,
     AppDatePipe,
     ManagerCaseTableComponent,
-    TeamWorkloadComponent
+    TeamWorkloadComponent,
+    TeamTasksComponent
   ],
   templateUrl: './manager-dashboard.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -224,6 +226,12 @@ export class ManagerDashboardComponent {
       replaceUrl: true
     });
   }
+
+  // D-02: the summary number that matches the list's filter reads as picked.
+  readonly activeFlag = computed(() => {
+    const f = this.filters();
+    return !f.member && f.status === 'Open' ? f.flag : null;
+  });
 
   // A summary number filters the team list and brings that list (not the
   // card above it) into view, so the result of the click is on screen.

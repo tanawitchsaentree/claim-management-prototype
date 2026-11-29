@@ -12,7 +12,20 @@ export interface UserDirectoryEntry {
   outOfOfficeUntil?: string;
 }
 
-const USERS = rawData as UserDirectoryEntry[];
+// "today+Nd" keeps an out-of-office date in the future whenever the app is
+// opened (the fixed 2026-11-28 had gone stale by 29-11). Same idea as the
+// "today-Nd" seeds in mock-state.service.ts resolveRelativeDate().
+function resolveFutureDate(value: string | undefined): string | undefined {
+  const m = value ? /^today\+(\d+)d$/.exec(value) : null;
+  if (!m) return value;
+  const d = new Date();
+  d.setDate(d.getDate() + Number(m[1]));
+  return d.toISOString().split('T')[0];
+}
+
+const USERS = (rawData as UserDirectoryEntry[]).map(u =>
+  u.outOfOfficeUntil ? { ...u, outOfOfficeUntil: resolveFutureDate(u.outOfOfficeUntil) } : u
+);
 
 @Injectable({ providedIn: 'root' })
 export class MockUserDirectoryService {

@@ -4,6 +4,13 @@ Append-only log of ticket → JSON conversions. Newest at top. Each entry should
 
 ---
 
+## 2026-11-29 · BMPCC-22395 (Claims Manager dashboard) re-read against Jira
+
+- Source: Jira story (unchanged since 13-11), epic BMPCC-22394 (moved to Phoenix 24-11, dev stories BMPCC-23225 / 23535 / 23536 / 23537 / 23538 added 22 to 23-11), Confluence PI 2026.5 open points row 1 (High, 1st Sprint).
+- New AC-16 Team task requests card (`team-tasks.component`, copy of the handler Task list). 12 design notes (AN-1..7, AD-1..2, OQ-1..3), `aheadOfTicket: true`. AC-15 notes the Phoenix reviewer question.
+- Mock data: tasks.json open team tasks due `today-Nd` / `today+Nd` (resolver in mock-state now takes `+`), user-directory `today+5d` for Sabine (new resolver in mock-user-directory.service). STATE_VERSION pi5-all-v3. Ticket texts in 22395 and 22666 updated to the new counts and dates. audit:ac-logic 0 failed.
+- Fixed in passing: overdue day count off by one east of UTC in the new card (string compare like manager-cases.builder.ts).
+
 ## 2026-11-26 · Workspace ticket details redesigned for the BA
 
 - Designer: "ไม่เป็นระเบียบ กูเองยังดูไม่รู้เรื่อง". Old stack: meta, plan line, red "no agreed version" box aimed at the designer, working-copy line with a tiny Open link, tabs opening on an empty Notes; two AC numbers that disagreed (tab 10/11 = built, Notes 3 of 11 = built as written).

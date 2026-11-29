@@ -10,7 +10,7 @@
       <nx-message context="warning">
         We couldn't load the claims of {{ missing().length }} team member{{
           missing().length > 1 ? 's' : ''
-        }}: {{ missing()[0].name }}. Their numbers are left out of the totals below.
+        }}: {{ missing()[0].name }}. Their numbers are left out of the numbers on this page.
       </nx-message>
     </div>
   }
@@ -128,7 +128,7 @@
       [showOwner]="!filters().member"
       [caption]="heading()"
       [emptyMessage]="emptyMessage()"
-      emptyHint="Try another filter, or show the whole team."
+      [emptyHint]="emptyHint()"
       (reassign)="reassign.emit($event)"
     ></app-manager-case-table>
   </div>
