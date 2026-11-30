@@ -1,5 +1,21 @@
 {
- "versions": [],
+ "versions": [
+  {
+   "ticket": "BMPCC-22395",
+   "version": 1,
+   "status": "Presented",
+   "summary": "Shared with the team 30-11-2026: team task requests card, 12 design notes waiting for a decision",
+   "commit": "7408e3b28087d888ecba96a41ebeb12dd31b5728",
+   "tag": "proto/BMPCC-22395/v1",
+   "date": "2026-11-29T21:21:52+07:00",
+   "frozenAt": "2026-11-30T14:33:21.135Z",
+   "decidedBy": null,
+   "path": "v/bmpcc-22395-v1/",
+   "published": true,
+   "includes": [],
+   "supersededBy": null
+  }
+ ],
  "proposals": [
   {
    "branch": "idea/bmpcc-22666-1",
