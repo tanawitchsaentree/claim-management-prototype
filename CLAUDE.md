@@ -38,7 +38,7 @@ If you modify any file in `core/mock/data/`, run `npm run audit:ac-logic` before
 
 Run `npm run pre-commit` before declaring work done — see `.claude/POST_BUILD.md`.
 
-Since 2026-11-29 a git hook (`.githooks/pre-commit`, switched on by `npm install` through the `prepare` script) runs the same gate on every commit. Never commit with `--no-verify`: fix what it reports, or say in the commit message why a check is wrong and fix the check. Recurring failures and the check each one got: `docs/recurring-failures.md`. Lessons shared from work in Loom, one line each: `docs/lessons.md` (read it before building; add to it when a mistake could happen again).
+Since 2026-11-29 a git hook (`.githooks/pre-commit`, switched on by `npm install` through the `prepare` script) runs the same gate on every commit. Never commit with `--no-verify`: fix what it reports, or say in the commit message why a check is wrong and fix the check. Recurring failures and the check each one got: `docs/recurring-failures.md`. Lessons shared from work in Loom, one line each: `docs/lessons.md` (read it before building; add to it when a mistake could happen again). What the designers like and hate: `docs/design-taste.md` (check every UI change against it).
 
 `PROJECT.md` and `CLAUDE.md` are both tracked and committed — PROJECT.md is still the canonical version of this rule (single source of truth for the ticket schema itself), since it's the file other tools/sessions reading only the committed tree should find first.
 
