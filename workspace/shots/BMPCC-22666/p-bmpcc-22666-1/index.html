@@ -1,0 +1,154 @@
+<!doctype html><html><head><meta charset="utf-8"><title>BMPCC-22666 review</title>
+<style>
+body{font:15px/1.5 -apple-system,system-ui,sans-serif;margin:0;background:#f5f5f5;color:#222}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #ddd;padding:16px 32px;z-index:2}
+h1{font-size:20px;margin:0}.sub{color:#666;margin-top:4px}
+nav a{margin-right:10px;font-size:13px;color:#006192;text-decoration:none}nav a.bad{color:#b00020;font-weight:600}
+section{scroll-margin-top:110px;background:#fff;margin:24px 32px;border:1px solid #ddd;border-radius:6px;padding:20px}
+section.bad{border-color:#b00020}
+h2{font-size:17px;margin:0 0 8px}.route{font:13px monospace;color:#666}
+.expect{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}
+.box{background:#fafafa;border-radius:4px;padding:10px 12px}.box b.t{display:block;font-size:13px;color:#666;margin-bottom:4px}
+ul{margin:0;padding-left:18px}.flag{color:#b00020;font-weight:600}
+.shots{display:grid;grid-template-columns:repeat(1,1fr);gap:16px}
+.shots figure{margin:0}.shots figcaption{font-size:13px;color:#666;margin-bottom:4px}
+.note{background:#fff4e5;border-left:3px solid #c77700;padding:8px 12px;margin:10px 0;border-radius:2px}
+.shots img{width:100%;border:1px solid #ccc;border-radius:4px;cursor:zoom-in}
+</style></head><body>
+<header><h1>BMPCC-22666: Manual reassignment of claims</h1>
+<div class="sub">11 scenario(s) checked, nothing flagged, 4 need a click to see (marked). 11/25/2026, 3:36:26 PM</div>
+<nav><a href="#AC-01" class="">AC-01</a><a href="#AC-02" class="">AC-02</a><a href="#AC-03" class="">AC-03</a><a href="#AC-04" class="">AC-04</a><a href="#AC-05" class="">AC-05</a><a href="#AC-06" class="">AC-06</a><a href="#AC-07" class="">AC-07</a><a href="#AC-08" class="">AC-08</a><a href="#AC-09" class="">AC-09</a><a href="#AC-10" class="">AC-10</a><a href="#AC-11" class="">AC-11</a></nav></header>
+<section id="AC-01" class="">
+<h2>AC-01 </h2>
+<div><b>Opens:</b> FNOL Summary step as Mara Mustermann.<br><br><b>You see:</b> In General configurations: <b>Claim handler: Mara Mustermann (you)</b> with <b>Change handler</b>.<br><br><b>Try:</b> Press Change handler, pick Lena Zorn (or A team queue), Choose: the line shows Lena with &quot;They will be notified when you submit&quot; and <b>Keep it myself</b> to undo. Going Back a step and returning keeps the pick; a new notification starts from you again. Submit: every claim the notification creates is Lena's, the reason is in its activity log, the toast says &quot;Assigned to Lena Zorn. They have been notified.&quot; and the line reads <b>Lena Zorn</b> &quot;They have been notified.&quot; without Change handler.<br><br>Decision: by default a new claim goes to the handler registering it (rule-based routing comes with a later epic). No confirm here: nothing is saved before Submit, and Submit is the commit (DESIGN DECISION RA-FNOL-1).<br><br><b>NOTE [accepted-deviation]:</b> Jira AC01 only asks how the handler selects a different handler or team before completing registration. The &quot;Keep it myself&quot; undo link is made up by the prototype. Not in Jira, pending product sign-off.</div>
+<div class="route">/fnol/summary</div>
+
+<div class="route"><a href="https://frozen.local/claim-management-prototype/ideas/p-bmpcc-22666-1/fnol/summary?pt=BMPCC-22666&amp;ac=AC-01" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>In General configurations: **Claim handler: Mara Mustermann (you)** with **Change handler**.<ul><li>In General configurations: **Claim handler: Mara Mustermann (you)** with **Change handler**.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>FNOL Summary step as Mara Mustermann.<br><b class="t" style="margin-top:6px">Expected</b>In General configurations: **Claim handler: Mara Mustermann (you)** with **Change handler**.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-01-dev.png" target="_blank"><img src="AC-01-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-02" class="">
+<h2>AC-02 </h2>
+<div><b>Opens:</b> Claim Overview of CLM-2024-025 as Mara Mustermann (her claim).<br><br><b>You see:</b> <b>Reassign</b> beside Assigned Claim handler. The dialog has <b>A handler / A team queue</b>, a search, and the list. Sabine Rand is greyed out: &quot;Out of office until 28-11-2026&quot;.<br><br><b>Try:</b> Pick Lena Zorn, add a reason, press Reassign: a confirm pops up over the dialog, Yes, reassign: toast, the handler field and activity log update.<br><br>Decision: handler or team is one radio choice above one list; people who can't take the claim stay visible with the reason (DESIGN DECISION RA-PICK-1). Eligible = any handler in a team, or any team queue. Over 500,000, handlers without the authority are greyed out &quot;Above their handling authority&quot;.<br><br><b>NOTE [accepted-deviation]:</b> Jira says &quot;which handlers and teams are eligible, need to be confirmed with the Product Owner&quot;. The prototype decides: any handler in a team, or any team queue. Not in Jira, pending product sign-off.<br><br><b>NOTE [accepted-deviation]:</b> Jira says nothing about out-of-office or a reason. Greying out out-of-office handlers, and the reason field that is written to the activity log, are made up by the prototype. Not in Jira, pending product sign-off.</div>
+<div class="route">/claims/CLM-2024-025/overview</div>
+
+<div class="route"><a href="https://frozen.local/claim-management-prototype/ideas/p-bmpcc-22666-1/claims/CLM-2024-025/overview?pt=BMPCC-22666&amp;ac=AC-02" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>**Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: &quot;Out of office until 28-11-2026&quot;.<ul><li>**Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: &quot;Out of office until 28-11-2026&quot;.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Claim Overview of CLM-2024-025 as Mara Mustermann (her claim).<br><b class="t" style="margin-top:6px">Expected</b>**Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: &quot;Out of office until 28-11-2026&quot;.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-02-dev.png" target="_blank"><img src="AC-02-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-03" class="">
+<h2>AC-03 </h2>
+<div><b>Opens:</b> Claim Overview of CLM-2024-022 (Nina Feld's) as Mara Mustermann, same team.<br><br><b>You see:</b> <b>Take claim</b> instead of Reassign.<br><br><b>Try:</b> Press Take claim, confirm &quot;will move from Nina Feld to you&quot;: toast &quot;Claim taken&quot;, handler is now Mara, and the claim is in Mara's claims. Nina gets &quot;was moved to Mara Mustermann&quot;.<br><br><b>NOTE [accepted-deviation]:</b> Jira AC03 asks for &quot;the case where it is not allowed for their authority or role&quot; but does not say who may take what. The prototype decides a handler can only take a claim held by their own team. Not in Jira, pending product sign-off.</div>
+<div class="route">/claims/CLM-2024-022/overview</div>
+
+<div class="route"><a href="https://frozen.local/claim-management-prototype/ideas/p-bmpcc-22666-1/claims/CLM-2024-022/overview?pt=BMPCC-22666&amp;ac=AC-03" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>**Take claim** instead of Reassign.<ul><li>**Take claim** instead of Reassign.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Claim Overview of CLM-2024-022 (Nina Feld's) as Mara Mustermann, same team.<br><b class="t" style="margin-top:6px">Expected</b>**Take claim** instead of Reassign.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-03-dev.png" target="_blank"><img src="AC-03-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-04" class="">
+<h2>AC-04 </h2>
+<div><b>Opens:</b> Claim Overview of CLM-2024-009 (Georg Stein, Marine team) as Mara Mustermann.<br><br><b>You see:</b> No Take claim. Instead, under the handler: &quot;Held by the Marine and liability team. Ask Marcus Fehr (team manager) to move it to you.&quot;<br><br><b>Try:</b> Compare with AC-05 (authority).<br><br>Decision: you can reassign your own claims; a Claims Manager also anything their team holds; KCM anything open. A handler can take a claim held by their own team, within their authority (DESIGN DECISION RA-AUTH-2 / RA-AUTH-3).<br><br><b>NOTE [accepted-deviation]:</b> Jira does not say who may reassign what. The prototype decides own claims for a handler, anything the team holds for a Claims Manager, and anything open for KCM. Not in Jira, pending product sign-off.</div>
+<div class="route">/claims/CLM-2024-009/overview</div>
+
+<div class="route"><a href="https://frozen.local/claim-management-prototype/ideas/p-bmpcc-22666-1/claims/CLM-2024-009/overview?pt=BMPCC-22666&amp;ac=AC-04" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>No Take claim. Instead, under the handler: &quot;Held by the Marine and liability team. Ask Marcus Fehr (team manager) to move it to you.&quot;<ul><li>No Take claim. Instead, under the handler: &quot;Held by the Marine and liability team. Ask Marcus Fehr (team manager) to move it to you.&quot;</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Claim Overview of CLM-2024-009 (Georg Stein, Marine team) as Mara Mustermann.<br><b class="t" style="margin-top:6px">Expected</b>No Take claim. Instead, under the handler: &quot;Held by the Marine and liability team. Ask Marcus Fehr (team manager) to move it to you.&quot;</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-04-dev.png" target="_blank"><img src="AC-04-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-05" class="">
+<h2>AC-05 </h2>
+<div><b>Opens:</b> Claim Overview of CLM-2024-005 (Property team queue, EUR 999,999,999) as Mara Mustermann.<br><br><b>You see:</b> &quot;Above your handling authority (up to EUR 500,000). Ask Tobias Grau (team manager) to assign it.&quot;<br><br><b>Try:</b> Switch to Tobias Grau (Manager): he gets Reassign on the same claim.<br><br><b>NOTE [accepted-deviation]:</b> the authority model is not defined in the ticket. Implemented as a loss amount ceiling: handlers up to 500,000, managers and KCM no ceiling, no currency conversion (DESIGN DECISION RA-AUTH-1). Treated as <code>done</code> pending product sign-off.</div>
+<div class="route">/claims/CLM-2024-005/overview</div>
+
+<div class="route"><a href="https://frozen.local/claim-management-prototype/ideas/p-bmpcc-22666-1/claims/CLM-2024-005/overview?pt=BMPCC-22666&amp;ac=AC-05" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>&quot;Above your handling authority (up to EUR 500,000). Ask Tobias Grau (team manager) to assign it.&quot;<ul><li>&quot;Above your handling authority (up to EUR 500,000). Ask Tobias Grau (team manager) to assign it.&quot;</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Claim Overview of CLM-2024-005 (Property team queue, EUR 999,999,999) as Mara Mustermann.<br><b class="t" style="margin-top:6px">Expected</b>&quot;Above your handling authority (up to EUR 500,000). Ask Tobias Grau (team manager) to assign it.&quot;</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-05-dev.png" target="_blank"><img src="AC-05-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-06" class="">
+<h2>AC-06 </h2>
+<div><b>Opens:</b> Dashboard as Tobias Grau (Manager).<br><br><b>You see:</b> Team workload with Nina Feld's claims.<br><br><b>Try:</b> View claims of Nina Feld, row menu on CLM-2024-022 &gt; Reassign &gt; Mara Mustermann &gt; confirm (&quot;will move from Nina Feld to Mara Mustermann. Mara Mustermann and Nina Feld will be notified&quot;). Switch to Mara: the bell has &quot;CLM-2024-022 was assigned to you by Tobias Grau&quot; under Needs you, and Claims portfolio (My claims) lists it at the top. Switch back to Tobias: Nina's count is one lower, Mara's one higher. The handler who loses a claim gets &quot;CLM-... was moved to ... by ...&quot; under Someone else is on it.<br><br>Bulk moves send one notification per person (&quot;3 claims were assigned to you&quot;), not one per claim. A team queue target notifies the team manager. Notifications live for the browser session only (prototype).<br><br><b>NOTE [accepted-deviation]:</b> Jira AC04 asks to notify the previous and the new handler. Notifying the team manager when a claim moves to a team queue is made up by the prototype. Not in Jira, pending product sign-off.</div>
+<div class="route">/dashboard</div>
+
+<div class="route"><a href="https://frozen.local/claim-management-prototype/ideas/p-bmpcc-22666-1/dashboard?pt=BMPCC-22666&amp;ac=AC-06" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Team workload with Nina Feld's claims.<ul><li>Team workload with Nina Feld's claims.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Dashboard as Tobias Grau (Manager).<br><b class="t" style="margin-top:6px">Expected</b>Team workload with Nina Feld's claims.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-06-dev.png" target="_blank"><img src="AC-06-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-07" class="">
+<h2>AC-07 </h2>
+<div><b>Opens:</b> Claim Overview of CLM-2024-025 as Mara, handler list slow.<br><br><b>You see:</b> Press Reassign: &quot;Loading who can take the claim…&quot; with a spinner, Reassign stays disabled.<br><br><b>Try:</b> Cancel closes it.</div>
+<div class="route">/claims/CLM-2024-025/overview</div>
+<div class="note">Same starting screen as AC-02. This scenario shows up only after: <b>Claim Overview of CLM-2024-025 as Mara, handler list slow.</b>. Open the link and do that step.</div>
+<div class="route"><a href="https://frozen.local/claim-management-prototype/ideas/p-bmpcc-22666-1/claims/CLM-2024-025/overview?pt=BMPCC-22666&amp;ac=AC-07" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Press Reassign: &quot;Loading who can take the claim…&quot; with a spinner, Reassign stays disabled.<ul><li>Press Reassign: &quot;Loading who can take the claim…&quot; with a spinner, Reassign stays disabled.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Claim Overview of CLM-2024-025 as Mara, handler list slow.<br><b class="t" style="margin-top:6px">Expected</b>Press Reassign: &quot;Loading who can take the claim…&quot; with a spinner, Reassign stays disabled.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-07-dev.png" target="_blank"><img src="AC-07-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-08" class="">
+<h2>AC-08 </h2>
+<div><b>Opens:</b> Claim Overview of CLM-2024-025 as Mara.<br><br><b>You see:</b> Press Reassign: &quot;We couldn't load the list of handlers.&quot; with <b>Try again</b>.<br><br><b>Try:</b> Then apply AC-09 to see a save that fails.</div>
+<div class="route">/claims/CLM-2024-025/overview</div>
+<div class="note">Same starting screen as AC-02. This scenario shows up only after: <b>Claim Overview of CLM-2024-025 as Mara.</b>. Open the link and do that step.</div>
+<div class="route"><a href="https://frozen.local/claim-management-prototype/ideas/p-bmpcc-22666-1/claims/CLM-2024-025/overview?pt=BMPCC-22666&amp;ac=AC-08" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Press Reassign: &quot;We couldn't load the list of handlers.&quot; with **Try again**.<ul><li>Press Reassign: &quot;We couldn't load the list of handlers.&quot; with **Try again**.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Claim Overview of CLM-2024-025 as Mara.<br><b class="t" style="margin-top:6px">Expected</b>Press Reassign: &quot;We couldn't load the list of handlers.&quot; with **Try again**.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-08-dev.png" target="_blank"><img src="AC-08-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-09" class="">
+<h2>AC-09 </h2>
+<div><b>Opens:</b> Claim Overview of CLM-2024-025 as Mara, saving fails.<br><br><b>You see:</b> Pick a handler, Reassign, confirm: the dialog stays open with &quot;The reassignment didn't go through, so the claim is still with Mara Mustermann. Try again.&quot;<br><br><b>Try:</b> Your pick and reason are kept; press Reassign again.<br><br>Decision: the confirm pops up over the dialog; a failed save keeps the dialog and the choice (DESIGN DECISION RA-PICK-2).</div>
+<div class="route">/claims/CLM-2024-025/overview</div>
+<div class="note">Same starting screen as AC-02. This scenario shows up only after: <b>Claim Overview of CLM-2024-025 as Mara, saving fails.</b>. Open the link and do that step.</div>
+<div class="route"><a href="https://frozen.local/claim-management-prototype/ideas/p-bmpcc-22666-1/claims/CLM-2024-025/overview?pt=BMPCC-22666&amp;ac=AC-09" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Pick a handler, Reassign, confirm: the dialog stays open with &quot;The reassignment didn't go through, so the claim is still with Mara Mustermann. Try again.&quot;<ul><li>Pick a handler, Reassign, confirm: the dialog stays open with &quot;The reassignment didn't go through, so the claim is still with Mara Mustermann. Try again.&quot;</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Claim Overview of CLM-2024-025 as Mara, saving fails.<br><b class="t" style="margin-top:6px">Expected</b>Pick a handler, Reassign, confirm: the dialog stays open with &quot;The reassignment didn't go through, so the claim is still with Mara Mustermann. Try again.&quot;</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-09-dev.png" target="_blank"><img src="AC-09-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-10" class="">
+<h2>AC-10 </h2>
+<div><b>Opens:</b> Claim Overview of CLM-2024-025 as Mara, no eligible handlers.<br><br><b>You see:</b> Press Reassign: &quot;No one else can take this claim right now. Ask your team manager.&quot;<br><br><b>Try:</b> Switch to A team queue: same message.</div>
+<div class="route">/claims/CLM-2024-025/overview</div>
+<div class="note">Same starting screen as AC-02. This scenario shows up only after: <b>Claim Overview of CLM-2024-025 as Mara, no eligible handlers.</b>. Open the link and do that step.</div>
+<div class="route"><a href="https://frozen.local/claim-management-prototype/ideas/p-bmpcc-22666-1/claims/CLM-2024-025/overview?pt=BMPCC-22666&amp;ac=AC-10" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Press Reassign: &quot;No one else can take this claim right now. Ask your team manager.&quot;<ul><li>Press Reassign: &quot;No one else can take this claim right now. Ask your team manager.&quot;</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Claim Overview of CLM-2024-025 as Mara, no eligible handlers.<br><b class="t" style="margin-top:6px">Expected</b>Press Reassign: &quot;No one else can take this claim right now. Ask your team manager.&quot;</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-10-dev.png" target="_blank"><img src="AC-10-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-11" class="">
+<h2>AC-11 </h2>
+<div><b>Opens:</b> Claims list filtered to your claims, as Mara.<br><br><b>You see:</b> Tick claims (or Select all), press Reassign: the dialog lists them in a table. Selected claims that aren't yours are left out with a note.<br><br><b>Try:</b> Reassign to Lena: toast &quot;5 claims reassigned&quot;, the list refreshes, Lena gets one notification.<br><br>Decision: bulk reassignment is in scope on the claims list, using the same dialog and rules; a foreign claim in the selection is skipped, not a blocker (DESIGN DECISION RA-BULK-1).<br><br><b>NOTE [accepted-deviation]:</b> Jira says: &quot;Whether bulk reassignment is in scope ... need to be confirmed with the Product Owner&quot;. The prototype decides bulk reassignment is in scope on the claims list. Not in Jira, pending product sign-off.</div>
+<div class="route">/claims?assignee=me</div>
+
+<div class="route"><a href="https://frozen.local/claim-management-prototype/ideas/p-bmpcc-22666-1/claims?assignee=me?pt=BMPCC-22666&amp;ac=AC-11" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Tick claims (or Select all), press Reassign: the dialog lists them in a table. Selected claims that aren't yours are left out with a note.<ul><li>Tick claims (or Select all), press Reassign: the dialog lists them in a table. Selected claims that aren't yours are left out with a note.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Claims list filtered to your claims, as Mara.<br><b class="t" style="margin-top:6px">Expected</b>Tick claims (or Select all), press Reassign: the dialog lists them in a table. Selected claims that aren't yours are left out with a note.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-11-dev.png" target="_blank"><img src="AC-11-dev.png" loading="lazy"></a></figure></div>
+</section>
+</body></html>

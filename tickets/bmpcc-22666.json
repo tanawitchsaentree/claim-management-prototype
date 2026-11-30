@@ -4,7 +4,11 @@
   "module": "Claims",
   "title": "Manual reassignment of claims",
   "targetClaim": "CLM-2024-025",
-  "pages": ["overview", "fnol-summary", "any"],
+  "pages": [
+    "overview",
+    "fnol-summary",
+    "any"
+  ],
   "walkthroughSteps": [
     "Your own claim: Reassign beside Assigned Claim handler. Pick a handler or a team queue, confirm, toast.",
     "A colleague's claim in your team: Take claim. Another team's claim, or one above your authority: the line says why and who can move it.",
@@ -59,14 +63,14 @@
     {
       "id": "AC-02",
       "statement": "AC02 · Reassign your own claim to an eligible handler or team, with confirm",
-      "plainStatement": "**Opens:** Claim Overview of CLM-2024-025 as Mara Mustermann (her claim).\n\n**You see:** **Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until 28-11-2026\".\n\n**Try:** Pick Lena Zorn, add a reason, press Reassign: a confirm pops up over the dialog, Yes, reassign: toast, the handler field and activity log update.\n\nDecision: handler or team is one radio choice above one list; people who can't take the claim stay visible with the reason (DESIGN DECISION RA-PICK-1). Eligible = any handler in a team, or any team queue. Over 500,000, handlers without the authority are greyed out \"Above their handling authority\".\n\n**NOTE [accepted-deviation]:** Jira says \"which handlers and teams are eligible, need to be confirmed with the Product Owner\". The prototype decides: any handler in a team, or any team queue. Not in Jira, pending product sign-off.\n\n**NOTE [accepted-deviation]:** Jira says nothing about out-of-office or a reason. Greying out out-of-office handlers, and the reason field that is written to the activity log, are made up by the prototype. Not in Jira, pending product sign-off.",
+      "plainStatement": "**Opens:** Claim Overview of CLM-2024-025 as Mara Mustermann (her claim).\n\n**You see:** **Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until a date 5 days from today\".\n\n**Try:** Pick Lena Zorn, add a reason, press Reassign: a confirm pops up over the dialog, Yes, reassign: toast, the handler field and activity log update.\n\nDecision: handler or team is one radio choice above one list; people who can't take the claim stay visible with the reason (DESIGN DECISION RA-PICK-1). Eligible = any handler in a team, or any team queue. Over 500,000, handlers without the authority are greyed out \"Above their handling authority\".\n\n**NOTE [accepted-deviation]:** Jira says \"which handlers and teams are eligible, need to be confirmed with the Product Owner\". The prototype decides: any handler in a team, or any team queue. Not in Jira, pending product sign-off.\n\n**NOTE [accepted-deviation]:** Jira says nothing about out-of-office or a reason. Greying out out-of-office handlers, and the reason field that is written to the activity log, are made up by the prototype. Not in Jira, pending product sign-off.",
       "page": "overview",
       "buildStatus": "done",
       "setup": {
         "description": "Reassign your own claim to an eligible handler or team, with confirm",
         "preconditions": [
           {
-            "text": "**Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until 28-11-2026\".",
+            "text": "**Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until a date 5 days from today\".",
             "page": "overview",
             "role": "tested-visible",
             "hint": "Pick Lena Zorn, add a reason, press Reassign: a confirm pops up over the dialog, Yes, reassign: toast, the handler field and activity log update."
@@ -82,15 +86,15 @@
         ]
       },
       "expectedUI": {
-        "description": "**Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until 28-11-2026\".",
+        "description": "**Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until a date 5 days from today\".",
         "visualCues": [
-          "**Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until 28-11-2026\"."
+          "**Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until a date 5 days from today\"."
         ]
       },
       "howToTest": {
         "route": "/claims/CLM-2024-025/overview",
         "trigger": "Claim Overview of CLM-2024-025 as Mara Mustermann (her claim).",
-        "expectedResult": "**Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until 28-11-2026\"."
+        "expectedResult": "**Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until a date 5 days from today\"."
       }
     },
     {
@@ -120,7 +124,9 @@
       },
       "expectedUI": {
         "description": "**Take claim** instead of Reassign.",
-        "visualCues": ["**Take claim** instead of Reassign."]
+        "visualCues": [
+          "**Take claim** instead of Reassign."
+        ]
       },
       "howToTest": {
         "route": "/claims/CLM-2024-022/overview",
@@ -229,7 +235,9 @@
       },
       "expectedUI": {
         "description": "Team workload with Nina Feld's claims.",
-        "visualCues": ["Team workload with Nina Feld's claims."]
+        "visualCues": [
+          "Team workload with Nina Feld's claims."
+        ]
       },
       "howToTest": {
         "route": "/dashboard",
@@ -471,5 +479,118 @@
         "expectedResult": "Figma file, German copy review and PO / developer review happen outside the prototype."
       }
     }
-  ]
+  ],
+  "designNotes": [
+    {
+      "id": "AN-1",
+      "kind": "assumed",
+      "acs": [
+        "AC-02"
+      ],
+      "text": "Who can receive a claim: any handler in a team, or any team queue.",
+      "why": "Jira: eligible handlers and teams to be confirmed with the PO.",
+      "status": "waiting"
+    },
+    {
+      "id": "AN-2",
+      "kind": "assumed",
+      "acs": [
+        "AC-03"
+      ],
+      "text": "A handler can only take a claim that their own team holds.",
+      "why": "Jira asks for the not-allowed case but not who may take what.",
+      "status": "waiting"
+    },
+    {
+      "id": "AN-3",
+      "kind": "assumed",
+      "acs": [
+        "AC-04"
+      ],
+      "text": "Who may reassign: a handler their own claims, a Claims Manager anything the team holds, KCM anything open.",
+      "why": "Not defined in Jira.",
+      "status": "waiting"
+    },
+    {
+      "id": "AN-4",
+      "kind": "assumed",
+      "acs": [
+        "AC-05"
+      ],
+      "text": "Handling authority is a loss amount ceiling: handlers up to EUR 500,000, managers and KCM no ceiling, no currency conversion.",
+      "why": "The authority model is not in the ticket (DESIGN DECISION RA-AUTH-1).",
+      "status": "waiting"
+    },
+    {
+      "id": "AN-5",
+      "kind": "assumed",
+      "acs": [
+        "AC-11"
+      ],
+      "text": "Bulk reassignment from the claims list is in scope.",
+      "why": "Jira: whether bulk is in scope to be confirmed with the PO. Confluence 3264392659 OP-1395 confirms the need for absent colleagues.",
+      "status": "waiting"
+    },
+    {
+      "id": "AD-1",
+      "kind": "added",
+      "acs": [
+        "AC-01"
+      ],
+      "text": "\"Keep it myself\" link on the FNOL summary to undo a handler change.",
+      "why": "Undo for a change made on the last step, before submit.",
+      "status": "waiting"
+    },
+    {
+      "id": "AD-2",
+      "kind": "added",
+      "acs": [
+        "AC-02"
+      ],
+      "text": "Out-of-office handlers are greyed out with the reason, and a reason field is written to the activity log.",
+      "why": "\"Where is Sabine?\": someone missing from the list with no reason (RA-PICK-1).",
+      "status": "waiting"
+    },
+    {
+      "id": "AD-3",
+      "kind": "added",
+      "acs": [
+        "AC-06"
+      ],
+      "text": "The team manager is notified when a claim moves to a team queue.",
+      "why": "Jira notifies the previous and new handler only; a queue has no person to notify.",
+      "status": "waiting"
+    },
+    {
+      "id": "AD-4",
+      "kind": "added",
+      "acs": [
+        "AC-07",
+        "AC-08",
+        "AC-09",
+        "AC-10"
+      ],
+      "text": "Loading, error, save failed and nobody eligible states in the Reassign dialog.",
+      "why": "Every async step needs a visible state; none is in the ticket.",
+      "status": "waiting"
+    },
+    {
+      "id": "OQ-1",
+      "kind": "open",
+      "askWho": "PO",
+      "text": "Can routing overwrite a manual reassignment later? In the German CTR stream it does (Confluence 3366776946, K-148 / K-149).",
+      "status": "waiting"
+    },
+    {
+      "id": "OQ-2",
+      "kind": "open",
+      "askWho": "PO",
+      "acs": [
+        "AC-11"
+      ],
+      "text": "Open tasks do not move with the claim (Confluence 3302433795). Should the bulk confirm say so?",
+      "status": "waiting"
+    }
+  ],
+  "aheadOfTicket": true
 }

@@ -1,0 +1,53 @@
+{
+ "versions": [],
+ "proposals": [
+  {
+   "branch": "idea/bmpcc-22666-1",
+   "ideasPath": "ideas/p-bmpcc-22666-1/",
+   "published": false,
+   "id": "P-BMPCC-22666-1",
+   "ticket": "BMPCC-22666",
+   "title": "Take claim as a small button instead of a link",
+   "source": "Demo for the team, 25-11",
+   "status": "open",
+   "createdAt": "2026-11-25T09:58:58.656Z",
+   "decidedAt": null,
+   "decidedBy": null,
+   "reason": null,
+   "mergedInto": null,
+   "basedOn": null
+  },
+  {
+   "branch": "idea/bmpcc-22666-2",
+   "ideasPath": "ideas/p-bmpcc-22666-2/",
+   "published": false,
+   "id": "P-BMPCC-22666-2",
+   "ticket": "BMPCC-22666",
+   "title": "Shorter reason when you cannot take a claim",
+   "source": "Demo for the team, 25-11",
+   "status": "open",
+   "createdAt": "2026-11-25T09:58:59.300Z",
+   "decidedAt": null,
+   "decidedBy": null,
+   "reason": null,
+   "mergedInto": null,
+   "basedOn": null
+  },
+  {
+   "branch": "idea/bmpcc-22666-3",
+   "ideasPath": "ideas/p-bmpcc-22666-3/",
+   "published": false,
+   "id": "P-BMPCC-22666-3",
+   "ticket": "BMPCC-22666",
+   "title": "Take claim and Reassign both as buttons",
+   "source": "Demo for the team, 25-11",
+   "status": "open",
+   "createdAt": "2026-11-25T09:59:26.948Z",
+   "decidedAt": null,
+   "decidedBy": null,
+   "reason": null,
+   "mergedInto": null,
+   "basedOn": "P-BMPCC-22666-1"
+  }
+ ]
+}
