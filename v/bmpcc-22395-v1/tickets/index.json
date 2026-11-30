@@ -1,0 +1,274 @@
+{
+  "tickets": [
+    {
+      "id": "CHAMP-CLOSURE-001",
+      "file": "closure.json",
+      "module": "Claims",
+      "title": "Manual Claim Closure & Section Closure"
+    },
+    {
+      "id": "CHAMP-READY-CLOSE",
+      "file": "ready-to-close.json",
+      "module": "Claims",
+      "title": "Claim ready to close: all tasks done, all sections resolved (prototype demo preset, no Jira source)"
+    },
+    {
+      "id": "CHAMP-CLOSE-SECTION",
+      "file": "close-section.json",
+      "module": "Claims",
+      "title": "Close Section: Pre-condition Validation & Lifecycle"
+    },
+    {
+      "id": "CHAMP-PRECLOSURE-CHECKLIST",
+      "file": "champ-preclosure-checklist.json",
+      "module": "Claims",
+      "title": "Pre-closure Checklist: Always-clickable Close Claim with status checklist"
+    },
+    {
+      "id": "BMPCC-11360",
+      "file": "bmpcc-11360.json",
+      "module": "Claims",
+      "title": "Claim status management & Retention date"
+    },
+    {
+      "id": "BMPCC-14434",
+      "file": "bmpcc-14434.json",
+      "module": "Claims",
+      "title": "Section & Claims Hierarchy Validations"
+    },
+    {
+      "id": "BMPCC-14435",
+      "file": "bmpcc-14435.json",
+      "module": "Claims",
+      "title": "Cross-domain closure validations: Litigation, Reserves & Provider deep check"
+    },
+    {
+      "id": "BMPCC-14437",
+      "file": "bmpcc-14437.json",
+      "module": "Claims",
+      "title": "Closure via Last Payment"
+    },
+    {
+      "id": "BMPCC-216",
+      "file": "bmpcc-216.json",
+      "module": "FNOL",
+      "title": "Duplicate Claim Check"
+    },
+    {
+      "id": "BMPCC-219",
+      "file": "bmpcc-219.json",
+      "module": "FNOL",
+      "title": "Date attribute: Date of Loss, Date of Notification (plus CWB location, not from this ticket)"
+    },
+    {
+      "id": "BMPCC-241",
+      "file": "bmpcc-241.json",
+      "module": "FNOL",
+      "title": "Orphan Claim: Notifier + Left-nav"
+    },
+    {
+      "id": "BMPCC-11006",
+      "file": "bmpcc-11006.json",
+      "module": "FNOL",
+      "title": "Orphan Claim: Link policy to make it a regular claim"
+    },
+    {
+      "id": "CHAMP-NO-LOSS-LOC",
+      "file": "bmpcc-no-loss-location.json",
+      "module": "FNOL",
+      "title": "Entities & Damages: Handling No Loss Location Selected"
+    },
+    {
+      "id": "BMPCC-16104",
+      "file": "bmpcc-16104.json",
+      "module": "Claims",
+      "title": "Figma Design - Claims Commercial - Claim Re-Open"
+    },
+    {
+      "id": "BMPCC-16986",
+      "file": "bmpcc-16986.json",
+      "module": "Claims",
+      "title": "Figma Design - Claims Commercial - Baseline - Mass Event Linkage Navigation & Manual Edit"
+    },
+    {
+      "id": "BMPCC-17779",
+      "file": "bmpcc-17779.json",
+      "module": "Claims",
+      "title": "[UI/UX] Recovery Potential Flag (Descoped in Jira, prototype proposal)"
+    },
+    {
+      "id": "BMPCC-14452",
+      "file": "bmpcc-14452.json",
+      "module": "Claims",
+      "title": "[UI/UX] Loss Adjuster Rating survey experience"
+    },
+    {
+      "id": "BMPCC-14453",
+      "file": "bmpcc-14453.json",
+      "module": "Claims",
+      "title": "[UX/UI] Provider Communication: Document Attachment Design for Instruction Template"
+    },
+    {
+      "id": "BMPCC-14831",
+      "file": "bmpcc-14831.json",
+      "module": "Claims",
+      "title": "UI/UX - Design for Restructured Financial Overview Layout and Pagination"
+    },
+    {
+      "id": "BMPCC-7133",
+      "file": "bmpcc-7133.json",
+      "module": "Claims",
+      "title": "UI/UX - Design for Displaying Policy Limits and Deductibles"
+    },
+    {
+      "id": "BMPCC-17678",
+      "file": "bmpcc-17678.json",
+      "module": "Claims",
+      "title": "[FE] UI/UX QA Fixes: Approvals Widget & Approvals Journey (items A to G)"
+    },
+    {
+      "id": "BMPCC-12160",
+      "file": "bmpcc-12160.json",
+      "module": "FNOL",
+      "title": "FIGMA - Party role (Assign a new party role)"
+    },
+    {
+      "id": "CHAMP-IMPACTED-POLICIES",
+      "file": "champ-impacted-policies.json",
+      "module": "FNOL",
+      "title": "Entities & Damages: Other impacted policies, and pulling their entities onto the claim"
+    },
+    {
+      "id": "CHAMP-FINANCIAL-LOSS-ITEM",
+      "file": "champ-financial-loss-item.json",
+      "module": "Claims",
+      "title": "Damaged items: capture the peril and the working behind a financial loss"
+    },
+    {
+      "id": "BMPCC-19113",
+      "file": "bmpcc-19113.json",
+      "module": "Claims",
+      "title": "Orphan claim conversion: Link policy completes the claim"
+    },
+    {
+      "id": "GG-1-CLAIM-OVERVIEW",
+      "file": "gg-1-claim-overview.json",
+      "module": "GG booking",
+      "title": "GG 1 · Claim Overview: claim not in Global Genius"
+    },
+    {
+      "id": "GG-2-MAKE-PAYMENT",
+      "file": "gg-2-make-payment.json",
+      "module": "GG booking",
+      "title": "GG 2 · Make payment: checks before you submit"
+    },
+    {
+      "id": "GG-3-ADD-RESERVE",
+      "file": "gg-3-add-reserve.json",
+      "module": "GG booking",
+      "title": "GG 3 · Add reserve: same checks as Make payment"
+    },
+    {
+      "id": "GG-4-PAYMENTS",
+      "file": "gg-4-payments.json",
+      "module": "GG booking",
+      "title": "GG 4 · Payments list: booking status and Send again"
+    },
+    {
+      "id": "GG-5-RESERVES",
+      "file": "gg-5-reserves.json",
+      "module": "GG booking",
+      "title": "GG 5 · Reserves list: same booking statuses"
+    },
+    {
+      "id": "GG-6-RECOVERIES",
+      "file": "gg-6-recoveries.json",
+      "module": "GG booking",
+      "title": "GG 6 · Recoveries: same status in both places"
+    },
+    {
+      "id": "GG-7-FINANCIAL-OVERVIEW",
+      "file": "gg-7-financial-overview.json",
+      "module": "GG booking",
+      "title": "GG 7 · Financial Overview: what couldn't be booked"
+    },
+    {
+      "id": "GG-8-TASKS-BELL",
+      "file": "gg-8-tasks-and-bell.json",
+      "module": "GG booking",
+      "title": "GG 8 · Task manager and the bell: finding out"
+    },
+    {
+      "id": "GG-9-DASHBOARD",
+      "file": "gg-9-dashboard.json",
+      "module": "GG booking",
+      "title": "GG 9 · Dashboard: Global Genius problems on the Claims portfolio, and downtime"
+    },
+    {
+      "id": "BMPCC-22395",
+      "file": "bmpcc-22395.json",
+      "module": "Dashboard",
+      "title": "Claims Manager dashboard"
+    },
+    {
+      "id": "BMPCC-22666",
+      "file": "bmpcc-22666.json",
+      "module": "Claims",
+      "title": "Manual reassignment of claims"
+    },
+    {
+      "id": "BMPCC-22660",
+      "file": "bmpcc-22660.json",
+      "module": "Claims",
+      "title": "Claim closure: open tasks block closure, bulk closure"
+    },
+    {
+      "id": "BMPCC-22328",
+      "file": "bmpcc-22328.json",
+      "module": "Claims",
+      "title": "Select all sections (close/reopen), section date of loss, Type of coverage"
+    },
+    {
+      "id": "BMPCC-18492",
+      "file": "bmpcc-18492.json",
+      "module": "Claims",
+      "title": "CBI Extension for Edit claim"
+    },
+    {
+      "id": "FNOL-CBI-FIELDS",
+      "file": "fnol-cbi-fields.json",
+      "module": "FNOL",
+      "title": "CBI questions per case type on Loss information"
+    },
+    {
+      "id": "BMPCC-22665",
+      "file": "bmpcc-22665.json",
+      "module": "FNOL",
+      "title": "Manual selection of policy from impacted policies"
+    },
+    {
+      "id": "BMPCC-22661",
+      "file": "bmpcc-22661.json",
+      "module": "GG booking",
+      "title": "GG booking failed on Claim Overview: message and retry"
+    },
+    {
+      "id": "BMPCC-22350",
+      "file": "bmpcc-22350.json",
+      "module": "Claims",
+      "title": "Large Loss Heads-Up: notification, manual start, form"
+    },
+    {
+      "id": "BMPCC-22635",
+      "file": "bmpcc-22635.json",
+      "module": "FNOL",
+      "title": "Generate the FNOL Acknowledgement: trigger and its states"
+    },
+    {
+      "id": "FNOL-RESERVES-MULTI",
+      "file": "fnol-reserves-multi.json",
+      "module": "FNOL",
+      "title": "Reserves for every claim of one notification, with the Add reserve steps"
+    }
+  ]
+}
