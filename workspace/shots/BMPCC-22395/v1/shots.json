@@ -1,0 +1,91 @@
+{
+ "ticket": "BMPCC-22395",
+ "takenAt": "2026-11-30T14:34:18.711Z",
+ "source": "frozen build /claim-management-prototype/v/bmpcc-22395-v1/",
+ "acs": [
+  {
+   "ac": "AC-01",
+   "file": "AC-01-dev.png",
+   "md5": "7acc1d1a8b4eb51a12e601cdbb7c22da",
+   "flags": []
+  },
+  {
+   "ac": "AC-02",
+   "file": "AC-02-dev.png",
+   "md5": "7acc1d1a8b4eb51a12e601cdbb7c22da",
+   "flags": []
+  },
+  {
+   "ac": "AC-03",
+   "file": "AC-03-dev.png",
+   "md5": "7acc1d1a8b4eb51a12e601cdbb7c22da",
+   "flags": []
+  },
+  {
+   "ac": "AC-04",
+   "file": "AC-04-dev.png",
+   "md5": "b4d841e837db2dc3e7fb80fce2cf5c02",
+   "flags": []
+  },
+  {
+   "ac": "AC-05",
+   "file": "AC-05-dev.png",
+   "md5": "a49d03cad17fe0212b3ea15d7d620f95",
+   "flags": []
+  },
+  {
+   "ac": "AC-06",
+   "file": "AC-06-dev.png",
+   "md5": "5e3671d873412a4bb89f5d3d1337f3bc",
+   "flags": []
+  },
+  {
+   "ac": "AC-07",
+   "file": "AC-07-dev.png",
+   "md5": "23b6978e1059d791d1b0fc3cbb372762",
+   "flags": []
+  },
+  {
+   "ac": "AC-08",
+   "file": "AC-08-dev.png",
+   "md5": "90f74cc2a16c1f51cde4f64c12a49d7b",
+   "flags": []
+  },
+  {
+   "ac": "AC-09",
+   "file": "AC-09-dev.png",
+   "md5": "6f70fe6acb24a6a43e4c711c650e5cee",
+   "flags": []
+  },
+  {
+   "ac": "AC-10",
+   "file": "AC-10-dev.png",
+   "md5": "a475af38a3695651b8e5e6c3d150cb25",
+   "flags": []
+  },
+  {
+   "ac": "AC-11",
+   "file": "AC-11-dev.png",
+   "md5": "7acc1d1a8b4eb51a12e601cdbb7c22da",
+   "flags": []
+  },
+  {
+   "ac": "AC-12",
+   "file": "AC-12-dev.png",
+   "md5": "fda080607d1d3d859418146e2fd84d1e",
+   "flags": []
+  },
+  {
+   "ac": "AC-13",
+   "file": "AC-13-dev.png",
+   "md5": "7acc1d1a8b4eb51a12e601cdbb7c22da",
+   "flags": []
+  },
+  {
+   "ac": "AC-16",
+   "file": "AC-16-dev.png",
+   "md5": "7acc1d1a8b4eb51a12e601cdbb7c22da",
+   "flags": []
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+<!doctype html><html><head><meta charset="utf-8"><title>BMPCC-22395 review</title>
+<style>
+body{font:15px/1.5 -apple-system,system-ui,sans-serif;margin:0;background:#f5f5f5;color:#222}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #ddd;padding:16px 32px;z-index:2}
+h1{font-size:20px;margin:0}.sub{color:#666;margin-top:4px}
+nav a{margin-right:10px;font-size:13px;color:#006192;text-decoration:none}nav a.bad{color:#b00020;font-weight:600}
+section{scroll-margin-top:110px;background:#fff;margin:24px 32px;border:1px solid #ddd;border-radius:6px;padding:20px}
+section.bad{border-color:#b00020}
+h2{font-size:17px;margin:0 0 8px}.route{font:13px monospace;color:#666}
+.expect{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}
+.box{background:#fafafa;border-radius:4px;padding:10px 12px}.box b.t{display:block;font-size:13px;color:#666;margin-bottom:4px}
+ul{margin:0;padding-left:18px}.flag{color:#b00020;font-weight:600}
+.shots{display:grid;grid-template-columns:repeat(1,1fr);gap:16px}
+.shots figure{margin:0}.shots figcaption{font-size:13px;color:#666;margin-bottom:4px}
+.note{background:#fff4e5;border-left:3px solid #c77700;padding:8px 12px;margin:10px 0;border-radius:2px}
+.shots img{width:100%;border:1px solid #ccc;border-radius:4px;cursor:zoom-in}
+</style></head><body>
+<header><h1>BMPCC-22395: Claims Manager dashboard</h1>
+<div class="sub">14 scenario(s) checked, nothing flagged, 5 need a click to see (marked). 11/30/2026, 9:34:18 PM</div>
+<nav><a href="#AC-01" class="">AC-01</a><a href="#AC-02" class="">AC-02</a><a href="#AC-03" class="">AC-03</a><a href="#AC-04" class="">AC-04</a><a href="#AC-05" class="">AC-05</a><a href="#AC-06" class="">AC-06</a><a href="#AC-07" class="">AC-07</a><a href="#AC-08" class="">AC-08</a><a href="#AC-09" class="">AC-09</a><a href="#AC-10" class="">AC-10</a><a href="#AC-11" class="">AC-11</a><a href="#AC-12" class="">AC-12</a><a href="#AC-13" class="">AC-13</a><a href="#AC-16" class="">AC-16</a></nav></header>
+<section id="AC-01" class="">
+<h2>AC-01 </h2>
+<div><b>Opens:</b> Dashboard as Tobias Grau (Claims Manager).<br><br><b>You see:</b> Role badge Claims Manager, <b>My claims</b> (CLM-2024-021, CLM-2024-102), and <b>Team workload</b> for the Property claims team: one row per member (Mara, Lena, Nina, Elke, Dirk, Sabine) plus the team queue, with one line of team counts under the Team workload heading (18 open team claims · 8 need attention · 5 overdue · 4 high value · 3 for review); each count filters the team list. Sabine shows &quot;(Out of office until a date 5 days from today)&quot; after her name, from the same user directory as the reassign dialog.<br><br><b>Try:</b> Press <b>View claims</b> on Lena Zorn: the list below shows only Lena's claims with a <b>View whole team</b> link to go back.<br><br>Decision (open question 3): a team is the manager's direct reports only, one manager per handler (DESIGN DECISION CM-TEAM-1). Claims with no handler in the team's group show as the <b>Team queue</b> row. Team size in the mock: 6 people; the member table has no paging, rows stay one line each so 20 to 30 people stay scannable.<br><br><b>NOTE [accepted-deviation]:</b> Jira open question 3 asks: &quot;How is a team defined (direct team members only, or also indirect reports)?&quot; The prototype decides direct reports only. Not in Jira, pending product sign-off.<br><br><b>NOTE [accepted-deviation]:</b> Jira says nothing about a team queue. The Team queue row for claims with no handler is made up by the prototype. Not in Jira, pending product sign-off.<br><br><b>NOTE [accepted-deviation]:</b> Jira says nothing about out-of-office. The &quot;(Out of office until ...)&quot; text after a member name is made up by the prototype. Not in Jira, pending product sign-off.<br><br><b>NOTE [accepted-deviation]:</b> Jira open question 5 asks: &quot;Should the dashboard show a summary (counts, charts) in addition to case lists?&quot; The prototype decides one line of counts (open, need attention, overdue, high value, for review). Not in Jira, pending product sign-off.</div>
+<div class="route">/dashboard</div>
+
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/bmpcc-22395-v1/dashboard?pt=BMPCC-22395&amp;ac=AC-01" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Role badge Claims Manager, **My claims** (CLM-2024-021, CLM-2024-102), and **Team workload** for the Property claims team: one row per member (Mara, Lena, Nina, Elke, Dirk, Sabine) plus the team queue, with one line of team counts under the Team workload heading (18 open team claims · 8 need attention · 5 overdue · 4 high value · 3 for review); each count filters the team list. Sabine shows &quot;(Out of office until a date 5 days from today)&quot; after her name, from the same user directory as the reassign dialog.<ul><li>Role badge Claims Manager, **My claims** (CLM-2024-021, CLM-2024-102), and **Team workload** for the Property claims team: one row per member (Mara, Lena, Nina, Elke, Dirk, Sabine) plus the team queue, with one line of team counts under the Team workload heading (18 open team claims · 8 need attention · 5 overdue · 4 high value · 3 for review); each count filters the team list. Sabine shows &quot;(Out of office until a date 5 days from today)&quot; after her name, from the same user directory as the reassign dialog.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Dashboard as Tobias Grau (Claims Manager).<br><b class="t" style="margin-top:6px">Expected</b>Role badge Claims Manager, **My claims** (CLM-2024-021, CLM-2024-102), and **Team workload** for the Property claims team: one row per member (Mara, Lena, Nina, Elke, Dirk, Sabine) plus the team queue, with one line of team counts under the Team workload heading (18 open team claims · 8 need attention · 5 overdue · 4 high value · 3 for review); each count filters the team list. Sabine shows &quot;(Out of office until a date 5 days from today)&quot; after her name, from the same user directory as the reassign dialog.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-01-dev.png" target="_blank"><img src="AC-01-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-02" class="">
+<h2>AC-02 </h2>
+<div><b>Opens:</b> Dashboard as Tobias Grau.<br><br><b>You see:</b> Each flag is a badge in the <b>Needs attention</b> column (same badge + tooltip as &quot;Review needed&quot; on Sections). Hover a badge for the reason, e.g. on CLM-2024-016 <b>Overdue</b> &quot;1 task late, oldest due 20 days before today&quot;, <b>High value</b> &quot;CHF 250,000 or more&quot;, <b>For review</b> &quot;Lena Zorn: Coverage question...&quot;.<br><br><b>Try:</b> Click the <b>Need attention</b> number (the list comes into view, headed &quot;Open team claims: Needs attention&quot; with &quot;8 claims&quot;), or set <b>Show</b> to Overdue / High value / For review: only those claims remain.<br><br><b>NOTE [accepted-deviation]:</b> thresholds were open (open question 1). Implemented: Overdue = an open task past its due date; High value = loss amount 250,000 or more in the claim currency (no FX); For review = a handler marked the claim (review-flags.json). See DESIGN DECISION CM-FLAG-1. Treated as <code>done</code> pending product sign-off.</div>
+<div class="route">/dashboard</div>
+<div class="note">Same starting screen as AC-01. This scenario shows up only after: <b>Dashboard as Tobias Grau.</b>. Open the link and do that step.</div>
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/bmpcc-22395-v1/dashboard?pt=BMPCC-22395&amp;ac=AC-02" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Each flag is a badge in the **Needs attention** column (same badge + tooltip as &quot;Review needed&quot; on Sections). Hover a badge for the reason, e.g. on CLM-2024-016 **Overdue** &quot;1 task late, oldest due 20 days before today&quot;, **High value** &quot;CHF 250,000 or more&quot;, **For review** &quot;Lena Zorn: Coverage question...&quot;.<ul><li>Each flag is a badge in the **Needs attention** column (same badge + tooltip as &quot;Review needed&quot; on Sections). Hover a badge for the reason, e.g. on CLM-2024-016 **Overdue** &quot;1 task late, oldest due 20 days before today&quot;, **High value** &quot;CHF 250,000 or more&quot;, **For review** &quot;Lena Zorn: Coverage question...&quot;.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Dashboard as Tobias Grau.<br><b class="t" style="margin-top:6px">Expected</b>Each flag is a badge in the **Needs attention** column (same badge + tooltip as &quot;Review needed&quot; on Sections). Hover a badge for the reason, e.g. on CLM-2024-016 **Overdue** &quot;1 task late, oldest due 20 days before today&quot;, **High value** &quot;CHF 250,000 or more&quot;, **For review** &quot;Lena Zorn: Coverage question...&quot;.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-02-dev.png" target="_blank"><img src="AC-02-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-03" class="">
+<h2>AC-03 </h2>
+<div><b>Opens:</b> Dashboard as Tobias Grau, Team workload.<br><br><b>You see:</b> Columns: Claim (with a Closed chip if closed), Client, Handler, Needs attention, Last updated, Loss amount. Filters: Team member, Status, Show (flag). Each list shows its top 8 rows with the count above it (&quot;Showing 8 of 18 claims&quot;), and the heading says which claims they are (e.g. &quot;Open team claims: Overdue&quot;, &quot;Lena Zorn's open claims&quot;). <b>View all claims</b> in the card header opens the claims list with the same handler and status; the claims list has no team or flag filter, so those are not carried.<br><br><b>Try:</b> Click the <b>Loss amount</b> header to sort, again to reverse. Amounts are not converted (no exchange rates in the prototype), so claims are grouped by currency and sorted within it; the header tooltip says so. Set Status to All statuses: closed claims show with a Closed chip.<br><br>Decision (open question 2): the fields above (DESIGN DECISION CM-FIELDS-1). Default sort: most flags first, so what needs the manager is on top. The Handler column hides once you drill into one person.<br><br><b>NOTE [accepted-deviation]:</b> Jira open question 2 asks: &quot;Which fields, groupings and filters does a Claims Manager need?&quot; The prototype decides the row fields above. Not in Jira, pending product sign-off.<br><br><b>NOTE [accepted-deviation]:</b> Jira says nothing about default order or list length. Sorting most flags first and showing only the top 8 rows per list are made up by the prototype. Not in Jira, pending product sign-off.</div>
+<div class="route">/dashboard</div>
+<div class="note">Same starting screen as AC-01. This scenario shows up only after: <b>Dashboard as Tobias Grau, Team workload.</b>. Open the link and do that step.</div>
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/bmpcc-22395-v1/dashboard?pt=BMPCC-22395&amp;ac=AC-03" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Columns: Claim (with a Closed chip if closed), Client, Handler, Needs attention, Last updated, Loss amount. Filters: Team member, Status, Show (flag). Each list shows its top 8 rows with the count above it (&quot;Showing 8 of 18 claims&quot;), and the heading says which claims they are (e.g. &quot;Open team claims: Overdue&quot;, &quot;Lena Zorn's open claims&quot;). **View all claims** in the card header opens the claims list with the same handler and status; the claims list has no team or flag filter, so those are not carried.<ul><li>Columns: Claim (with a Closed chip if closed), Client, Handler, Needs attention, Last updated, Loss amount. Filters: Team member, Status, Show (flag). Each list shows its top 8 rows with the count above it (&quot;Showing 8 of 18 claims&quot;), and the heading says which claims they are (e.g. &quot;Open team claims: Overdue&quot;, &quot;Lena Zorn's open claims&quot;). **View all claims** in the card header opens the claims list with the same handler and status; the claims list has no team or flag filter, so those are not carried.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Dashboard as Tobias Grau, Team workload.<br><b class="t" style="margin-top:6px">Expected</b>Columns: Claim (with a Closed chip if closed), Client, Handler, Needs attention, Last updated, Loss amount. Filters: Team member, Status, Show (flag). Each list shows its top 8 rows with the count above it (&quot;Showing 8 of 18 claims&quot;), and the heading says which claims they are (e.g. &quot;Open team claims: Overdue&quot;, &quot;Lena Zorn's open claims&quot;). **View all claims** in the card header opens the claims list with the same handler and status; the claims list has no team or flag filter, so those are not carried.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-03-dev.png" target="_blank"><img src="AC-03-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-04" class="">
+<h2>AC-04 </h2>
+<div><b>Opens:</b> Dashboard as Tobias Grau, data still loading.<br><br><b>You see:</b> Spinner with &quot;Loading your team's claims…&quot;.<br><br><b>Try:</b> Nothing to do; Reset or pick another AC to leave it.</div>
+<div class="route">/dashboard</div>
+
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/bmpcc-22395-v1/dashboard?pt=BMPCC-22395&amp;ac=AC-04" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Spinner with &quot;Loading your team's claims…&quot;.<ul><li>Spinner with &quot;Loading your team's claims…&quot;.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Dashboard as Tobias Grau, data still loading.<br><b class="t" style="margin-top:6px">Expected</b>Spinner with &quot;Loading your team's claims…&quot;.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-04-dev.png" target="_blank"><img src="AC-04-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-05" class="">
+<h2>AC-05 </h2>
+<div><b>Opens:</b> Dashboard as Tobias Grau with no claims anywhere.<br><br><b>You see:</b> <b>My claims</b>: &quot;No claims are assigned to you.&quot; Team list per member shows 0, and the case list &quot;No claims match&quot; / &quot;has no open claims&quot; when drilled into.<br><br><b>Try:</b> Then apply AC-06 for the team with nobody in it.</div>
+<div class="route">/dashboard</div>
+
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/bmpcc-22395-v1/dashboard?pt=BMPCC-22395&amp;ac=AC-05" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>**My claims**: &quot;No claims are assigned to you.&quot; Team list per member shows 0, and the case list &quot;No claims match&quot; / &quot;has no open claims&quot; when drilled into.<ul><li>**My claims**: &quot;No claims are assigned to you.&quot; Team list per member shows 0, and the case list &quot;No claims match&quot; / &quot;has no open claims&quot; when drilled into.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Dashboard as Tobias Grau with no claims anywhere.<br><b class="t" style="margin-top:6px">Expected</b>**My claims**: &quot;No claims are assigned to you.&quot; Team list per member shows 0, and the case list &quot;No claims match&quot; / &quot;has no open claims&quot; when drilled into.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-05-dev.png" target="_blank"><img src="AC-05-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-06" class="">
+<h2>AC-06 </h2>
+<div><b>Opens:</b> Dashboard as Tobias Grau, nobody reports to him.<br><br><b>You see:</b> Team workload: &quot;No one reports to you yet.&quot; with a hint to ask the admin. My claims still shows his own claims.<br><br><b>Try:</b> Compare with AC-01.</div>
+<div class="route">/dashboard</div>
+
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/bmpcc-22395-v1/dashboard?pt=BMPCC-22395&amp;ac=AC-06" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Team workload: &quot;No one reports to you yet.&quot; with a hint to ask the admin. My claims still shows his own claims.<ul><li>Team workload: &quot;No one reports to you yet.&quot; with a hint to ask the admin. My claims still shows his own claims.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Dashboard as Tobias Grau, nobody reports to him.<br><b class="t" style="margin-top:6px">Expected</b>Team workload: &quot;No one reports to you yet.&quot; with a hint to ask the admin. My claims still shows his own claims.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-06-dev.png" target="_blank"><img src="AC-06-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-07" class="">
+<h2>AC-07 </h2>
+<div><b>Opens:</b> Dashboard as Tobias Grau, data two hours old.<br><br><b>You see:</b> Warning: &quot;This data is from &lt;time&gt; and may be out of date.&quot; with <b>Refresh now</b>; the Team workload header shows the same time next to <b>Refresh</b>.<br><br><b>Try:</b> Press <b>Refresh now</b>: the button shows a small spinner for a moment while the page stays where it is, then the warning goes away and the time is now. <b>Refresh</b> in the Team workload header works the same way.<br><br>Decision (open question 6): data loads when the page opens and on Refresh, no live polling, so rows don't jump while the manager reads. Older than 15 minutes = marked out of date (DESIGN DECISION CM-REFRESH-1).<br><br><b>NOTE [accepted-deviation]:</b> Jira says: &quot;the refresh behaviour is agreed during solutioning&quot;. The prototype decides load on open plus manual Refresh, and marks data older than 15 minutes as out of date. Not in Jira, pending product sign-off.</div>
+<div class="route">/dashboard</div>
+
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/bmpcc-22395-v1/dashboard?pt=BMPCC-22395&amp;ac=AC-07" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Warning: &quot;This data is from &lt;time&gt; and may be out of date.&quot; with **Refresh now**; the Team workload header shows the same time next to **Refresh**.<ul><li>Warning: &quot;This data is from &lt;time&gt; and may be out of date.&quot; with **Refresh now**; the Team workload header shows the same time next to **Refresh**.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Dashboard as Tobias Grau, data two hours old.<br><b class="t" style="margin-top:6px">Expected</b>Warning: &quot;This data is from &lt;time&gt; and may be out of date.&quot; with **Refresh now**; the Team workload header shows the same time next to **Refresh**.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-07-dev.png" target="_blank"><img src="AC-07-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-08" class="">
+<h2>AC-08 </h2>
+<div><b>Opens:</b> Dashboard as Tobias Grau, one member's claims didn't load.<br><br><b>You see:</b> Warning above the team table: &quot;We couldn't load the claims of 1 team member: Dirk Haas. Their numbers are left out of the numbers on this page.&quot; Dirk's row says Couldn't load.<br><br><b>Try:</b> Refresh is the way out (in the demo the state stays until you pick another AC).</div>
+<div class="route">/dashboard</div>
+
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/bmpcc-22395-v1/dashboard?pt=BMPCC-22395&amp;ac=AC-08" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Warning above the team table: &quot;We couldn't load the claims of 1 team member: Dirk Haas. Their numbers are left out of the numbers on this page.&quot; Dirk's row says Couldn't load.<ul><li>Warning above the team table: &quot;We couldn't load the claims of 1 team member: Dirk Haas. Their numbers are left out of the numbers on this page.&quot; Dirk's row says Couldn't load.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Dashboard as Tobias Grau, one member's claims didn't load.<br><b class="t" style="margin-top:6px">Expected</b>Warning above the team table: &quot;We couldn't load the claims of 1 team member: Dirk Haas. Their numbers are left out of the numbers on this page.&quot; Dirk's row says Couldn't load.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-08-dev.png" target="_blank"><img src="AC-08-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-09" class="">
+<h2>AC-09 </h2>
+<div><b>Opens:</b> Dashboard as Tobias Grau, loading failed.<br><br><b>You see:</b> Red line: &quot;We couldn't load your team's claims. Please try again in a moment.&quot; with <b>Try again</b>.<br><br><b>Try:</b> Press Try again: it loads again (and fails again in this demo state).</div>
+<div class="route">/dashboard</div>
+
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/bmpcc-22395-v1/dashboard?pt=BMPCC-22395&amp;ac=AC-09" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Red line: &quot;We couldn't load your team's claims. Please try again in a moment.&quot; with **Try again**.<ul><li>Red line: &quot;We couldn't load your team's claims. Please try again in a moment.&quot; with **Try again**.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Dashboard as Tobias Grau, loading failed.<br><b class="t" style="margin-top:6px">Expected</b>Red line: &quot;We couldn't load your team's claims. Please try again in a moment.&quot; with **Try again**.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-09-dev.png" target="_blank"><img src="AC-09-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-10" class="">
+<h2>AC-10 </h2>
+<div><b>Opens:</b> Dashboard as a user whose Claims Manager role was removed.<br><br><b>You see:</b> &quot;You don't have access to the team dashboard&quot; and why, in the same empty state the rest of the app uses.<br><br><b>Try:</b> Nothing to do; Reset or pick another AC to leave it.<br><br>Scope rule (epic Scenario 5): the manager sees own claims, direct members' claims and the team queue only. Georg Stein's claims (Marine team) never appear.</div>
+<div class="route">/dashboard</div>
+
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/bmpcc-22395-v1/dashboard?pt=BMPCC-22395&amp;ac=AC-10" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>&quot;You don't have access to the team dashboard&quot; and why, in the same empty state the rest of the app uses.<ul><li>&quot;You don't have access to the team dashboard&quot; and why, in the same empty state the rest of the app uses.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Dashboard as a user whose Claims Manager role was removed.<br><b class="t" style="margin-top:6px">Expected</b>&quot;You don't have access to the team dashboard&quot; and why, in the same empty state the rest of the app uses.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-10-dev.png" target="_blank"><img src="AC-10-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-11" class="">
+<h2>AC-11 </h2>
+<div><b>Opens:</b> Dashboard as Tobias Grau.<br><br><b>You see:</b> Drill into a member, set a filter, open a claim from the Claim column or the row menu.<br><br><b>Try:</b> Press the browser Back button: the dashboard comes back with the same member and filter (they are kept in the address, e.g. ?member=Lena%20Zorn&amp;flag=any).</div>
+<div class="route">/dashboard</div>
+<div class="note">Same starting screen as AC-01. This scenario shows up only after: <b>Dashboard as Tobias Grau.</b>. Open the link and do that step.</div>
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/bmpcc-22395-v1/dashboard?pt=BMPCC-22395&amp;ac=AC-11" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Drill into a member, set a filter, open a claim from the Claim column or the row menu.<ul><li>Drill into a member, set a filter, open a claim from the Claim column or the row menu.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Dashboard as Tobias Grau.<br><b class="t" style="margin-top:6px">Expected</b>Drill into a member, set a filter, open a claim from the Claim column or the row menu.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-11-dev.png" target="_blank"><img src="AC-11-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-12" class="">
+<h2>AC-12 </h2>
+<div><b>Opens:</b> Dashboard as Mara Mustermann (Handler).<br><br><b>You see:</b> The handler dashboard exactly as before. The manager page reuses its page shell, cards, tables, badges and action card (dashboard.scss is shared, the handler files are not edited).<br><br><b>Try:</b> Switch between Handler and Manager in the persona bar and compare.</div>
+<div class="route">/dashboard</div>
+
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/bmpcc-22395-v1/dashboard?pt=BMPCC-22395&amp;ac=AC-12" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>The handler dashboard exactly as before. The manager page reuses its page shell, cards, tables, badges and action card (dashboard.scss is shared, the handler files are not edited).<ul><li>The handler dashboard exactly as before. The manager page reuses its page shell, cards, tables, badges and action card (dashboard.scss is shared, the handler files are not edited).</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Dashboard as Mara Mustermann (Handler).<br><b class="t" style="margin-top:6px">Expected</b>The handler dashboard exactly as before. The manager page reuses its page shell, cards, tables, badges and action card (dashboard.scss is shared, the handler files are not edited).</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-12-dev.png" target="_blank"><img src="AC-12-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-13" class="">
+<h2>AC-13 </h2>
+<div><b>Opens:</b> Dashboard as Tobias Grau.<br><br><b>You see:</b> Row menu (⋮) on a team claim: <b>Open claim</b> and <b>Reassign</b>.<br><br><b>Try:</b> View claims of Nina Feld, row menu on CLM-2024-022 &gt; Reassign &gt; Mara Mustermann &gt; Reassign &gt; Yes, reassign: toast, the row moves to Mara. Switch to Mara: the bell says it was assigned to her.<br><br>Decision: view and open first; the only action is Reassign, because it reuses the BMPCC-22666 dialog with the same rules, confirm and notifications (DESIGN DECISION CM-ACT-1). Escalate and add note stay on the claim. Decision (open question 5): one line of summary counts, no tiles, no charts (DESIGN DECISION CM-SUM-1).<br><br><b>NOTE [accepted-deviation]:</b> the Jira story lists reassigning from the dashboard as out of scope unless the business confirms it (open question 4). Kept so the business can see it in review; pending product sign-off.</div>
+<div class="route">/dashboard</div>
+<div class="note">Same starting screen as AC-01. This scenario shows up only after: <b>Dashboard as Tobias Grau.</b>. Open the link and do that step.</div>
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/bmpcc-22395-v1/dashboard?pt=BMPCC-22395&amp;ac=AC-13" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Row menu (⋮) on a team claim: **Open claim** and **Reassign**.<ul><li>Row menu (⋮) on a team claim: **Open claim** and **Reassign**.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Dashboard as Tobias Grau.<br><b class="t" style="margin-top:6px">Expected</b>Row menu (⋮) on a team claim: **Open claim** and **Reassign**.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-13-dev.png" target="_blank"><img src="AC-13-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-16" class="">
+<h2>AC-16 </h2>
+<div><b>Opens:</b> Dashboard as Tobias Grau.<br><br><b>You see:</b> Under Team workload, a <b>Team task requests</b> card (same table as the handler dashboard Task list): one line &quot;N open · M overdue&quot;, <b>Show overdue only</b>, then the team's open and in-progress tasks, overdue first with &quot;(Nd overdue)&quot; in red, each with its Assignee and <b>See details</b> to the claim.<br><br><b>Try:</b> Press <b>View claims</b> on Lena Zorn in Team workload: the task card follows and says &quot;Lena Zorn's open tasks&quot;. Turn on <b>Show overdue only</b>: only late tasks stay.<br><br>Decision (new in Jira 23-11-2026, dev stories &quot;Retrieve task requests of my team&quot; and &quot;Task requests widget&quot;): task requests are the open and in-progress tasks assigned to the manager's direct team members (DESIGN DECISION CM-TASK-1). The card follows the member picked in Team workload (CM-TASK-2).<br><br><b>NOTE [accepted-deviation]:</b> Jira does not say what a &quot;task request&quot; is. The prototype reads it as the team's open tasks. Not in Jira, pending product sign-off.</div>
+<div class="route">/dashboard</div>
+<div class="note">Same starting screen as AC-01. This scenario shows up only after: <b>Dashboard as Tobias Grau.</b>. Open the link and do that step.</div>
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/bmpcc-22395-v1/dashboard?pt=BMPCC-22395&amp;ac=AC-16" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Team task requests card under Team workload<ul><li>Under Team workload, a Team task requests card (same table as the handler dashboard Task list): one line &quot;N open · M overdue&quot;, Show overdue only, then the team's open and in-progress tasks, overdue first with &quot;(Nd overdue)&quot; in red, each with its Assignee and See details to the claim.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Dashboard as Tobias Grau.<br><b class="t" style="margin-top:6px">Expected</b>Under Team workload, a Team task requests card (same table as the handler dashboard Task list): one line &quot;N open · M overdue&quot;, Show overdue only, then the team's open and in-progress tasks, overdue first with &quot;(Nd overdue)&quot; in red, each with its Assignee and See details to the claim.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-16-dev.png" target="_blank"><img src="AC-16-dev.png" loading="lazy"></a></figure></div>
+</section>
+</body></html>

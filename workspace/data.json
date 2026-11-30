@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-11-30T02:26:20.814Z",
- "head": "7408e3b2",
+ "generatedAt": "2026-11-30T14:36:26.963Z",
+ "head": "af30b731",
  "repo": {
   "BMPCC-11006": {
    "prototype": {
@@ -2350,7 +2350,98 @@
      "bulk": 0,
      "subject": "feat: Claims Managers get their own dashboard (BMPCC-22395). Tobias Grau (Manager persona) lands on his own claims and his team's: five numbers that filter the list, one row per team member plus the team queue with View claims, flags with the reason (Overdue, High value, For review), sort and filters by member, status and flag, Reassign from the row menu. States for loading, empty, no team, out of date with Refresh, partial, error and no access. Filters stay in the address so Back from a claim returns to the same view. The handler dashboard is unchanged. DEV banner ticket BMPCC-22395."
     }
-   ]
+   ],
+   "shots": {
+    "v1": {
+     "takenAt": "2026-11-30T14:34:18.711Z",
+     "acs": [
+      {
+       "ac": "AC-01",
+       "file": "AC-01-dev.png",
+       "md5": "7acc1d1a8b4eb51a12e601cdbb7c22da",
+       "flagged": false
+      },
+      {
+       "ac": "AC-02",
+       "file": "AC-02-dev.png",
+       "md5": "7acc1d1a8b4eb51a12e601cdbb7c22da",
+       "flagged": false
+      },
+      {
+       "ac": "AC-03",
+       "file": "AC-03-dev.png",
+       "md5": "7acc1d1a8b4eb51a12e601cdbb7c22da",
+       "flagged": false
+      },
+      {
+       "ac": "AC-04",
+       "file": "AC-04-dev.png",
+       "md5": "b4d841e837db2dc3e7fb80fce2cf5c02",
+       "flagged": false
+      },
+      {
+       "ac": "AC-05",
+       "file": "AC-05-dev.png",
+       "md5": "a49d03cad17fe0212b3ea15d7d620f95",
+       "flagged": false
+      },
+      {
+       "ac": "AC-06",
+       "file": "AC-06-dev.png",
+       "md5": "5e3671d873412a4bb89f5d3d1337f3bc",
+       "flagged": false
+      },
+      {
+       "ac": "AC-07",
+       "file": "AC-07-dev.png",
+       "md5": "23b6978e1059d791d1b0fc3cbb372762",
+       "flagged": false
+      },
+      {
+       "ac": "AC-08",
+       "file": "AC-08-dev.png",
+       "md5": "90f74cc2a16c1f51cde4f64c12a49d7b",
+       "flagged": false
+      },
+      {
+       "ac": "AC-09",
+       "file": "AC-09-dev.png",
+       "md5": "6f70fe6acb24a6a43e4c711c650e5cee",
+       "flagged": false
+      },
+      {
+       "ac": "AC-10",
+       "file": "AC-10-dev.png",
+       "md5": "a475af38a3695651b8e5e6c3d150cb25",
+       "flagged": false
+      },
+      {
+       "ac": "AC-11",
+       "file": "AC-11-dev.png",
+       "md5": "7acc1d1a8b4eb51a12e601cdbb7c22da",
+       "flagged": false
+      },
+      {
+       "ac": "AC-12",
+       "file": "AC-12-dev.png",
+       "md5": "fda080607d1d3d859418146e2fd84d1e",
+       "flagged": false
+      },
+      {
+       "ac": "AC-13",
+       "file": "AC-13-dev.png",
+       "md5": "7acc1d1a8b4eb51a12e601cdbb7c22da",
+       "flagged": false
+      },
+      {
+       "ac": "AC-16",
+       "file": "AC-16-dev.png",
+       "md5": "7acc1d1a8b4eb51a12e601cdbb7c22da",
+       "flagged": false
+      }
+     ]
+    }
+   }
   },
   "BMPCC-22635": {
    "prototype": {
@@ -5831,7 +5922,45 @@
    ]
   }
  },
- "versions": [],
+ "versions": [
+  {
+   "ticket": "BMPCC-22395",
+   "version": 1,
+   "status": "Presented",
+   "summary": "Shared with the team 30-11-2026: team task requests card, 12 design notes waiting for a decision",
+   "commit": "7408e3b28087d888ecba96a41ebeb12dd31b5728",
+   "tag": "proto/BMPCC-22395/v1",
+   "date": "2026-11-29T21:21:52+07:00",
+   "frozenAt": "2026-11-30T14:33:21.135Z",
+   "decidedBy": null,
+   "path": "v/bmpcc-22395-v1/",
+   "published": true,
+   "includes": [],
+   "supersededBy": null,
+   "check": "ok",
+   "notes": {
+    "assumed": 7,
+    "added": 2,
+    "open": 3,
+    "waiting": 10,
+    "ids": [
+     "AN-1",
+     "AN-2",
+     "AN-3",
+     "AN-4",
+     "AN-5",
+     "AN-6",
+     "AN-7",
+     "AD-1",
+     "AD-2",
+     "OQ-1",
+     "OQ-2",
+     "OQ-3"
+    ]
+   },
+   "changesSince": []
+  }
+ ],
  "proposals": [
   {
    "branch": "idea/bmpcc-22666-1",
