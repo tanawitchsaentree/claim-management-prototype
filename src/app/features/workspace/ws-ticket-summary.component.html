@@ -6,7 +6,11 @@
     @if (v?.published) {
       <a class="ts-btn ws-btn--primary" [href]="versionUrl(v!.path)" target="_blank" rel="noopener">Open v{{ v!.version }} · {{ v!.status }} ↗</a>
       <p class="ts-try-text">
-        <strong>Agreed version.</strong> Never changes. Dev builds from this.
+        @if (v!.status === 'Final') {
+          <strong>Agreed version.</strong> Never changes. Dev builds from this.
+        } @else {
+          <strong>Shown to the team, not agreed yet.</strong> Never changes. Don't build from it until a Final version exists.
+        }
         <a class="ts-link" [routerLink]="'/dashboard'" [queryParams]="{ pt: key() }" target="_blank">Latest design ↗</a>
       </p>
     } @else {
