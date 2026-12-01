@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-01T04:24:21.347Z",
- "head": "b68afc0a",
+ "generatedAt": "2026-12-01T04:34:32.093Z",
+ "head": "b324c2ad",
  "repo": {
   "BMPCC-11006": {
    "prototype": {
@@ -2723,9 +2723,18 @@
     "designNotes": [],
     "aheadOfTicket": false
    },
-   "commitCount": 4,
-   "lastChange": "2026-11-19",
+   "commitCount": 5,
+   "lastChange": "2026-12-01",
    "commits": [
+    {
+     "sha": "b324c2ad",
+     "date": "2026-12-01",
+     "kind": "Fix",
+     "headline": "The 'Why you're here' panel reads for the team, not for the designer",
+     "detail": "",
+     "bulk": 0,
+     "subject": "fix: the 'Why you're here' panel reads for the team, not for the designer"
+    },
     {
      "sha": "884b2348",
      "date": "2026-11-19",

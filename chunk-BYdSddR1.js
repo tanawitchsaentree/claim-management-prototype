@@ -1,0 +1,1 @@
+import{At as Sw,Ci as y}from"./chunk-DTyPcwI8.js";import{y as u}from"./main-KFHP63P2.js";var a=class r{numbers=y(u);transform(e){return this.numbers.displayFor(e)}static ɵfac=function(m){return new(m||r)};static ɵpipe=Sw({name:`claimNumber`,type:r,pure:!1})};export{a as t};
