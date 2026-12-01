@@ -280,6 +280,69 @@
       "codeOptionsWhy": "A screen is checked through its components, not as a whole."
     },
     {
+      "id": "screen-22395-a",
+      "kind": "screen",
+      "figma": {
+        "file": "kit",
+        "page": "📄 Screens",
+        "name": "BMPCC-22395 concept A",
+        "match": "prefix"
+      },
+      "spec": "figma-doc-screen:BMPCC-22395 concept A",
+      "code": [
+        "src/app/features/dashboard/manager"
+      ],
+      "menu": "Dashboard",
+      "uses": [
+        "co-app-shell",
+        "co-card-header",
+        "co-body-task-table"
+      ],
+      "codeOptionsWhy": "A screen is checked through its components, not as a whole."
+    },
+    {
+      "id": "screen-22395-b",
+      "kind": "screen",
+      "figma": {
+        "file": "kit",
+        "page": "📄 Screens",
+        "name": "BMPCC-22395 concept B",
+        "match": "prefix"
+      },
+      "spec": "figma-doc-screen:BMPCC-22395 concept B",
+      "code": [
+        "src/app/features/dashboard/manager"
+      ],
+      "menu": "Dashboard",
+      "uses": [
+        "co-app-shell",
+        "co-card-header",
+        "co-body-task-table"
+      ],
+      "codeOptionsWhy": "A screen is checked through its components, not as a whole."
+    },
+    {
+      "id": "screen-22395-c",
+      "kind": "screen",
+      "figma": {
+        "file": "kit",
+        "page": "📄 Screens",
+        "name": "BMPCC-22395 concept C",
+        "match": "prefix"
+      },
+      "spec": "figma-doc-screen:BMPCC-22395 concept C",
+      "code": [
+        "src/app/features/dashboard/manager"
+      ],
+      "menu": "Dashboard",
+      "uses": [
+        "co-app-shell",
+        "co-card-header",
+        "co-body-task-table"
+      ],
+      "codeOptionsWhy": "A screen is checked through its components, not as a whole."
+    },
+    {
       "id": "cc-1",
       "kind": "recipe",
       "figma": {

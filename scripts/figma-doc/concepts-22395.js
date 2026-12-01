@@ -4,6 +4,7 @@
 // Content is example data in the shape of the ticket (counts 18 / 8 / 5 / 4 / 3 from AC-01). Everything is a Kit
 // instance (CO/App Shell, CO/Card Header, the Kit table) or a drawn frame that uses Kit text and paint styles.
 // ASSUMPTION [C22395-1]: the Kit has no number tile and no flag chip, so tiles are drawn frames and flags are table text.
+// ASSUMPTION [C22395-4]: cards are drawn frames with a CO/Card Header instance, not CO/Card instances. Tried 1 Dec 2026: a Task table inside a CO/Card instance does not keep column widths (headers clip, amounts overlap), so the drawn card was kept. figma-doc audit therefore lists the Content children as 'not a kit instance'.
 // ASSUMPTION [C22395-2]: row counts are capped by the Kit table's row slots (read at run time, returned as `capacity`).
 for (const s of ['Regular', 'Bold', 'SemiBold']) await figma.loadFontAsync({ family: 'Allianz Neo', style: s });
 const loadAll = async (n) => { for (const t of n.findAll((x) => x.type === 'TEXT')) for (const g of t.getStyledTextSegments(['fontName'])) await figma.loadFontAsync(g.fontName); };

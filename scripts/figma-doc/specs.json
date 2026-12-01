@@ -317,6 +317,132 @@
           "body": "State=Collapsed · Show summary=false (empty list)."
         }
       ]
+    },
+    {
+      "name": "BMPCC-22395 concept A",
+      "page": "📄 Screens",
+      "section": "BMPCC-22395 concept A · Numbers first · annotated",
+      "frame": "Concept A / Numbers first",
+      "blockers": [
+        "Header (NDBX)",
+        "Search field",
+        "Avatar (NDBX)",
+        "Side menu"
+      ],
+      "expand": [
+        "Right rail",
+        "Content"
+      ],
+      "notes": [
+        {
+          "target": "Counts row",
+          "type": "Note",
+          "title": "Five counts (AC-01)",
+          "body": "Open 18, Need attention 8, Overdue 5, High value 4, For review 3. Each is a filter for the team list. Drawn frames, because the Kit has no number tile yet [C22395-1]."
+        },
+        {
+          "target": "Team workload",
+          "type": "Note",
+          "title": "Card · Team workload",
+          "body": "One row per direct report plus the Team queue, with View claims. Example team is 4 people plus the queue because the Kit table has 5 row slots; the real team has 6 [C22395-3]. Cards are drawn frames with a CO/Card Header, because a table inside CO/Card does not keep its column widths [C22395-4]."
+        },
+        {
+          "target": "Flagged claims",
+          "type": "Note",
+          "title": "Card · Flagged claims",
+          "body": "Each claim says why: Overdue, High value or For review. The reason is table text because the Kit has no flag chip [C22395-1]."
+        },
+        {
+          "target": "My claims",
+          "type": "Note",
+          "title": "Card · My claims",
+          "body": "The manager still handles a few claims personally (AC-01)."
+        }
+      ]
+    },
+    {
+      "name": "BMPCC-22395 concept B",
+      "page": "📄 Screens",
+      "section": "BMPCC-22395 concept B · Team first · annotated",
+      "frame": "Concept B / Team first",
+      "blockers": [
+        "Header (NDBX)",
+        "Search field",
+        "Avatar (NDBX)",
+        "Side menu"
+      ],
+      "expand": [
+        "Right rail",
+        "Content"
+      ],
+      "notes": [
+        {
+          "target": "Count line",
+          "type": "Note",
+          "title": "Counts as one line",
+          "body": "The five counts shrink to one line of text under the heading. Less weight, no filtering from here."
+        },
+        {
+          "target": "Team workload",
+          "type": "Note",
+          "title": "Card · Team workload",
+          "body": "Narrow list of people with Need attention only. Pick a person to fill the card on the right."
+        },
+        {
+          "target": "Member claims",
+          "type": "Note",
+          "title": "Card · Member claims",
+          "body": "Shows one member claims (Lena in this example). View whole team goes back to everyone. Button is Tertiary."
+        },
+        {
+          "target": "My claims",
+          "type": "Note",
+          "title": "Card · My claims",
+          "body": "Same card as in concept A."
+        }
+      ]
+    },
+    {
+      "name": "BMPCC-22395 concept C",
+      "page": "📄 Screens",
+      "section": "BMPCC-22395 concept C · Worklist first · annotated",
+      "frame": "Concept C / Worklist first",
+      "blockers": [
+        "Header (NDBX)",
+        "Search field",
+        "Avatar (NDBX)",
+        "Side menu"
+      ],
+      "expand": [
+        "Right rail",
+        "Content"
+      ],
+      "notes": [
+        {
+          "target": "Filter row",
+          "type": "Note",
+          "title": "Filters",
+          "body": "Member, Status and Flag as Secondary buttons, with one line saying how many claims need attention."
+        },
+        {
+          "target": "Needs attention",
+          "type": "Note",
+          "title": "Card · Needs attention",
+          "body": "The flagged list comes first, because the manager opens the page to find what needs them."
+        },
+        {
+          "target": "Team workload",
+          "type": "Note",
+          "title": "Card · Team workload",
+          "body": "Smaller card under the worklist, with Open and Need attention per person."
+        },
+        {
+          "target": "My claims",
+          "type": "Note",
+          "title": "Card · My claims",
+          "body": "Sits next to Team workload, so the page is two cards wide at the bottom."
+        }
+      ]
     }
   ]
 }

@@ -573,17 +573,17 @@
     {
       "id": "AC-14",
       "statement": "AC6 · Figma, German text length, small screens",
-      "plainStatement": "**Opens:** Not built in the prototype.\n\n**You see:** Figma file, German copy review and a dedicated small-screen layout are design-file work. The page reflows (the summary line wraps, tables scroll sideways) but was not reviewed for German lengths.\n\n**Try:** Review in Figma once the file exists.",
+      "plainStatement": "**Opens:** Not built in the prototype.\n\n**You see:** Figma: three concepts (A, B, C) are drawn and annotated on the Kit Screens page (1 Dec 2026). German copy review and a dedicated small-screen layout are still open. The page reflows (the summary line wraps, tables scroll sideways) but was not reviewed for German lengths.\n\n**Try:** Open the Kit Screens page in Figma and look for BMPCC-22395 concept A, B and C.",
       "page": "any",
       "buildStatus": "todo",
       "setup": {
         "description": "Figma, German text length, small screens",
         "preconditions": [
           {
-            "text": "Figma file, German copy review and a dedicated small-screen layout are design-file work. The page reflows (the summary line wraps, tables scroll sideways) but was not reviewed for German lengths.",
+            "text": "Figma: three concepts (A, B, C) are drawn and annotated on the Kit Screens page (1 Dec 2026). German copy review and a dedicated small-screen layout are still open. The page reflows (the summary line wraps, tables scroll sideways) but was not reviewed for German lengths.",
             "page": "any",
             "role": "tested-visible",
-            "hint": "Review in Figma once the file exists."
+            "hint": "Open the Kit Screens page in Figma and look for BMPCC-22395 concept A, B and C."
           }
         ],
         "stateOverrides": {
@@ -596,15 +596,15 @@
         ]
       },
       "expectedUI": {
-        "description": "Figma file, German copy review and a dedicated small-screen layout are design-file work. The page reflows (the summary line wraps, tables scroll sideways) but was not reviewed for German lengths.",
+        "description": "Figma: three concepts (A, B, C) are drawn and annotated on the Kit Screens page (1 Dec 2026). German copy review and a dedicated small-screen layout are still open. The page reflows (the summary line wraps, tables scroll sideways) but was not reviewed for German lengths.",
         "visualCues": [
-          "Figma file, German copy review and a dedicated small-screen layout are design-file work. The page reflows (the summary line wraps, tables scroll sideways) but was not reviewed for German lengths."
+          "Figma: three concepts (A, B, C) are drawn and annotated on the Kit Screens page (1 Dec 2026). German copy review and a dedicated small-screen layout are still open. The page reflows (the summary line wraps, tables scroll sideways) but was not reviewed for German lengths."
         ]
       },
       "howToTest": {
         "route": "/dashboard",
         "trigger": "Not built in the prototype.",
-        "expectedResult": "Figma file, German copy review and a dedicated small-screen layout are design-file work. The page reflows (the summary line wraps, tables scroll sideways) but was not reviewed for German lengths."
+        "expectedResult": "Figma: three concepts (A, B, C) are drawn and annotated on the Kit Screens page (1 Dec 2026). German copy review and a dedicated small-screen layout are still open. The page reflows (the summary line wraps, tables scroll sideways) but was not reviewed for German lengths."
       }
     },
     {

@@ -4,6 +4,13 @@ Append-only log of ticket → JSON conversions. Newest at top. Each entry should
 
 ---
 
+## 2026-12-01 · BMPCC-22395 Figma screens drawn (AC-14 partly)
+
+- Drew the three concepts (A numbers first, B team first, C worklist first) on the Kit Screens page with `scripts/figma-doc/concepts-22395.js`, annotated them (`figma-doc/specs.json` screens[], 4 notes each) and stamped them (manifest `screen-22395-a/b/c`). Kit file only; the team file was not touched.
+- AC-14 text now says the Figma part exists; German text length and the small-screen layout stay open (buildStatus stays todo).
+- Open finding: `figma-doc.mjs audit` returns ok:false with 13 items, "Content child is not a kit instance" (cards, heading and count rows are drawn frames). A CO/Card with a Task table inside was tried and rejected: column widths do not hold in the instance. Fix belongs in the Kit (a card that takes a table with set widths, a number tile), not in the audit. Assumption C22395-4 in the script header.
+- Concept B: the leader for "Count line" crosses the right rail (generator found no clear lane).
+
 ## 2026-12-01 · "Why you're here" shows the AC on screen
 
 - Designer: opening an AC should focus the UI it is about; build it carefully or as a separate shell so it does not overlap other work.
