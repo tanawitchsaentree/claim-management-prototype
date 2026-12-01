@@ -1,4 +1,5 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router, Routes } from '@angular/router';
 import { claimAliasGuard } from './core/guards/claim-alias.guard';
 import { editLossInformationCanDeactivate } from './features/claims/edit-loss-information/edit-loss-information.guard';
 import { trackerGuard } from './core/guards/tracker.guard';
@@ -182,6 +183,17 @@ export const routes: Routes = [
           )
       }
     ]
+  },
+  // Short links for the team: /w opens the workspace, /w/22395 (or
+  // /w/BMPCC-22395) opens that ticket in it (2026-12-01).
+  { path: 'w', redirectTo: 'workspace', pathMatch: 'full' },
+  {
+    path: 'w/:key',
+    redirectTo: ({ params }) => {
+      const raw = String(params['key'] ?? '').toUpperCase();
+      const key = /^\d+$/.test(raw) ? `BMPCC-${raw}` : raw;
+      return inject(Router).createUrlTree(['/workspace'], { queryParams: { t: key } });
+    }
   },
   {
     // Team workspace for BA + design: PI > sprint/epic > ticket > sub-task,
