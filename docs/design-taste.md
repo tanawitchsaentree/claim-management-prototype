@@ -10,3 +10,4 @@ What the designers said they like and hate, in their words, newest last. Written
 - 2026-11-30 A project switcher in the header like "logo / account pill ⌄ / project pill" is good.
 - 2026-11-30 What the team must focus on (the PI UI/UX Alignment Open Points) must be the easiest thing to find, never something to hunt for.
 - 2026-11-30 Micro-interactions should be felt: light while waiting, words glowing in, smooth size changes. Real data only, no mock content.
+- 2026-12-01 One standard font everywhere, pretty and not ugly. No mixing a sans with a mono, no monospaced caps labels; labels in sentence case.
