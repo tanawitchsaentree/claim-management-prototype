@@ -51,7 +51,8 @@
       "howToTest": {
         "route": "/dashboard",
         "trigger": "Dashboard as Tobias Grau (Claims Manager).",
-        "expectedResult": "Role badge Claims Manager, **My claims** (CLM-2024-021, CLM-2024-102), and **Team workload** for the Property claims team: one row per member (Mara, Lena, Nina, Elke, Dirk, Sabine) plus the team queue, with one line of team counts under the Team workload heading (18 open team claims · 8 need attention · 5 overdue · 4 high value · 3 for review); each count filters the team list. Sabine shows \"(Out of office until a date 5 days from today)\" after her name, from the same user directory as the reassign dialog."
+        "expectedResult": "Role badge Claims Manager, **My claims** (CLM-2024-021, CLM-2024-102), and **Team workload** for the Property claims team: one row per member (Mara, Lena, Nina, Elke, Dirk, Sabine) plus the team queue, with one line of team counts under the Team workload heading (18 open team claims · 8 need attention · 5 overdue · 4 high value · 3 for review); each count filters the team list. Sabine shows \"(Out of office until a date 5 days from today)\" after her name, from the same user directory as the reassign dialog.",
+        "focus": "#mgr-team"
       }
     },
     {
@@ -88,7 +89,8 @@
       "howToTest": {
         "route": "/dashboard",
         "trigger": "Dashboard as Tobias Grau.",
-        "expectedResult": "Each flag is a badge in the **Needs attention** column (same badge + tooltip as \"Review needed\" on Sections). Hover a badge for the reason, e.g. on CLM-2024-016 **Overdue** \"1 task late, oldest due 20 days before today\", **High value** \"CHF 250,000 or more\", **For review** \"Lena Zorn: Coverage question...\"."
+        "expectedResult": "Each flag is a badge in the **Needs attention** column (same badge + tooltip as \"Review needed\" on Sections). Hover a badge for the reason, e.g. on CLM-2024-016 **Overdue** \"1 task late, oldest due 20 days before today\", **High value** \"CHF 250,000 or more\", **For review** \"Lena Zorn: Coverage question...\".",
+        "focus": ".mgr-summary"
       }
     },
     {
@@ -125,7 +127,8 @@
       "howToTest": {
         "route": "/dashboard",
         "trigger": "Dashboard as Tobias Grau, Team workload.",
-        "expectedResult": "Columns: Claim (with a Closed chip if closed), Client, Handler, Needs attention, Last updated, Loss amount. Filters: Team member, Status, Show (flag). Each list shows its top 8 rows with the count above it (\"Showing 8 of 18 claims\"), and the heading says which claims they are (e.g. \"Open team claims: Overdue\", \"Lena Zorn's open claims\"). **View all claims** in the card header opens the claims list with the same handler and status; the claims list has no team or flag filter, so those are not carried."
+        "expectedResult": "Columns: Claim (with a Closed chip if closed), Client, Handler, Needs attention, Last updated, Loss amount. Filters: Team member, Status, Show (flag). Each list shows its top 8 rows with the count above it (\"Showing 8 of 18 claims\"), and the heading says which claims they are (e.g. \"Open team claims: Overdue\", \"Lena Zorn's open claims\"). **View all claims** in the card header opens the claims list with the same handler and status; the claims list has no team or flag filter, so those are not carried.",
+        "focus": "app-team-workload"
       }
     },
     {
@@ -165,7 +168,8 @@
       "howToTest": {
         "route": "/dashboard",
         "trigger": "Dashboard as Tobias Grau, data still loading.",
-        "expectedResult": "Spinner with \"Loading your team's claims…\"."
+        "expectedResult": "Spinner with \"Loading your team's claims…\".",
+        "focus": ".widget-loading"
       }
     },
     {
@@ -205,7 +209,8 @@
       "howToTest": {
         "route": "/dashboard",
         "trigger": "Dashboard as Tobias Grau with no claims anywhere.",
-        "expectedResult": "**My claims**: \"No claims are assigned to you.\" Team list per member shows 0, and the case list \"No claims match\" / \"has no open claims\" when drilled into."
+        "expectedResult": "**My claims**: \"No claims are assigned to you.\" Team list per member shows 0, and the case list \"No claims match\" / \"has no open claims\" when drilled into.",
+        "focus": "#mgr-team"
       }
     },
     {
@@ -245,7 +250,8 @@
       "howToTest": {
         "route": "/dashboard",
         "trigger": "Dashboard as Tobias Grau, nobody reports to him.",
-        "expectedResult": "Team workload: \"No one reports to you yet.\" with a hint to ask the admin. My claims still shows his own claims."
+        "expectedResult": "Team workload: \"No one reports to you yet.\" with a hint to ask the admin. My claims still shows his own claims.",
+        "focus": "app-team-workload"
       }
     },
     {
@@ -285,7 +291,8 @@
       "howToTest": {
         "route": "/dashboard",
         "trigger": "Dashboard as Tobias Grau, data two hours old.",
-        "expectedResult": "Warning: \"This data is from <time> and may be out of date.\" with **Refresh now**; the Team workload header shows the same time next to **Refresh**."
+        "expectedResult": "Warning: \"This data is from <time> and may be out of date.\" with **Refresh now**; the Team workload header shows the same time next to **Refresh**.",
+        "focus": ".mgr-stale"
       }
     },
     {
@@ -325,7 +332,8 @@
       "howToTest": {
         "route": "/dashboard",
         "trigger": "Dashboard as Tobias Grau, one member's claims didn't load.",
-        "expectedResult": "Warning above the team table: \"We couldn't load the claims of 1 team member: Dirk Haas. Their numbers are left out of the numbers on this page.\" Dirk's row says Couldn't load."
+        "expectedResult": "Warning above the team table: \"We couldn't load the claims of 1 team member: Dirk Haas. Their numbers are left out of the numbers on this page.\" Dirk's row says Couldn't load.",
+        "focus": "app-team-workload nx-message"
       }
     },
     {
@@ -365,7 +373,8 @@
       "howToTest": {
         "route": "/dashboard",
         "trigger": "Dashboard as Tobias Grau, loading failed.",
-        "expectedResult": "Red line: \"We couldn't load your team's claims. Please try again in a moment.\" with **Try again**."
+        "expectedResult": "Red line: \"We couldn't load your team's claims. Please try again in a moment.\" with **Try again**.",
+        "focus": ".widget-error"
       }
     },
     {
@@ -405,7 +414,8 @@
       "howToTest": {
         "route": "/dashboard",
         "trigger": "Dashboard as a user whose Claims Manager role was removed.",
-        "expectedResult": "\"You don't have access to the team dashboard\" and why, in the same empty state the rest of the app uses."
+        "expectedResult": "\"You don't have access to the team dashboard\" and why, in the same empty state the rest of the app uses.",
+        "focus": "main .widget-card"
       }
     },
     {
@@ -442,7 +452,8 @@
       "howToTest": {
         "route": "/dashboard",
         "trigger": "Dashboard as Tobias Grau.",
-        "expectedResult": "Drill into a member, set a filter, open a claim from the Claim column or the row menu."
+        "expectedResult": "Drill into a member, set a filter, open a claim from the Claim column or the row menu.",
+        "focus": "app-team-workload"
       }
     },
     {
@@ -479,7 +490,8 @@
       "howToTest": {
         "route": "/dashboard",
         "trigger": "Dashboard as Mara Mustermann (Handler).",
-        "expectedResult": "The handler dashboard exactly as before. The manager page reuses its page shell, cards, tables, badges and action card (dashboard.scss is shared, the handler files are not edited)."
+        "expectedResult": "The handler dashboard exactly as before. The manager page reuses its page shell, cards, tables, badges and action card (dashboard.scss is shared, the handler files are not edited).",
+        "focus": "main"
       }
     },
     {
@@ -516,7 +528,8 @@
       "howToTest": {
         "route": "/dashboard",
         "trigger": "Dashboard as Tobias Grau.",
-        "expectedResult": "Row menu (⋮) on a team claim: **Open claim** and **Reassign**."
+        "expectedResult": "Row menu (⋮) on a team claim: **Open claim** and **Reassign**.",
+        "focus": "app-team-workload"
       }
     },
     {
@@ -553,7 +566,8 @@
       "howToTest": {
         "route": "/dashboard",
         "trigger": "Dashboard as Tobias Grau.",
-        "expectedResult": "Under Team workload, a Team task requests card (same table as the handler dashboard Task list): one line \"N open · M overdue\", Show overdue only, then the team's open and in-progress tasks, overdue first with \"(Nd overdue)\" in red, each with its Assignee and See details to the claim."
+        "expectedResult": "Under Team workload, a Team task requests card (same table as the handler dashboard Task list): one line \"N open · M overdue\", Show overdue only, then the team's open and in-progress tasks, overdue first with \"(Nd overdue)\" in red, each with its Assignee and See details to the claim.",
+        "focus": "app-team-tasks"
       }
     },
     {

@@ -4,6 +4,14 @@ Append-only log of ticket → JSON conversions. Newest at top. Each entry should
 
 ---
 
+## 2026-12-01 · "Why you're here" shows the AC on screen
+
+- Designer: opening an AC should focus the UI it is about; build it carefully or as a separate shell so it does not overlap other work.
+- Separate layer: `AcFocusService` (core/services) + `AcFocusOverlayComponent` (shared/components/ac-focus), mounted next to the arrival panel in app.ts. No page component changed.
+- Opening an AC calls `PrototypeEntryService.showAc`: applyTicket + navigate with ?pt=&ac= + the AC's declared postLand (same chain as an entry link), then the ring. Target: `howToTest.focus` selector, else a **bold** "You see" label on screen, else no ring.
+- The panel shrinks to 45vh and moves to the side that covers less of the target; the target scrolls under the header. Esc or any click clears the ring; it fades after 6 s.
+- Focus selectors set for BMPCC-22395 (14 ACs). Other tickets use the bold-label fallback (BMPCC-22661 AC01 finds the GG banner).
+
 ## 2026-11-29 · BMPCC-22395 (Claims Manager dashboard) re-read against Jira
 
 - Source: Jira story (unchanged since 13-11), epic BMPCC-22394 (moved to Phoenix 24-11, dev stories BMPCC-23225 / 23535 / 23536 / 23537 / 23538 added 22 to 23-11), Confluence PI 2026.5 open points row 1 (High, 1st Sprint).

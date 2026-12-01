@@ -13,6 +13,7 @@ import { TourStepRendererComponent } from './shared/components/tour/tour-step-re
 import { PrototypeEntryService } from './core/services/prototype-entry.service';
 import { TourService } from './core/services/tour.service';
 import { ArrivalPanelComponent } from './shared/components/arrival-panel/arrival-panel.component';
+import { AcFocusOverlayComponent } from './shared/components/ac-focus/ac-focus-overlay.component';
 import { NxMessageModule } from '@allianz/ng-aquila/message';
 import { environment } from '../environments/environment';
 
@@ -30,6 +31,7 @@ import { WorkingCopyStampComponent } from './shared/components/working-copy-stam
     ToastStackComponent,
     TourStepRendererComponent,
     ArrivalPanelComponent,
+    AcFocusOverlayComponent,
     NxMessageModule,
     WorkingCopyStampComponent
   ],
@@ -70,7 +72,9 @@ import { WorkingCopyStampComponent } from './shared/components/working-copy-stam
           (startTour)="onStartArrivalTour()"
           (endTour)="tour.end()"
           (dismissed)="prototypeEntry.dismiss()"
+          (showAc)="prototypeEntry.showAc($event)"
         />
+        <app-ac-focus-overlay />
       }
     } @else {
       <app-access-gate (unlocked)="onUnlocked()" />

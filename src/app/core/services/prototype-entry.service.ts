@@ -8,6 +8,7 @@ import {
 } from './prototype-scenario.service';
 import { TrackerService } from './tracker.service';
 import { TourService } from './tour.service';
+import { AcFocusService } from './ac-focus.service';
 import { buildArrivalContext, resolveTourSteps } from './arrival-context.builder';
 import { ArrivalContext } from '../models/arrival-context.model';
 import { TicketWithDetails } from '../models/tracker.model';
@@ -51,6 +52,7 @@ export class PrototypeEntryService {
   private readonly prototypeSvc = inject(PrototypeScenarioService);
   private readonly trackerSvc = inject(TrackerService);
   private readonly tourSvc = inject(TourService);
+  private readonly focusSvc = inject(AcFocusService);
   private readonly router = inject(Router);
 
   /** Non-null once an entry link has been resolved and not yet dismissed. */
@@ -121,6 +123,30 @@ export class PrototypeEntryService {
     await this.runDeclaredPostLand(route);
   }
 
+  /**
+   * Called when an AC is opened in "Why you're here" (2026-12-01): puts the
+   * screen in that AC's state the same way a ?pt=&ac= link does (applyTicket,
+   * navigate, the AC's own postLand), keeps the link in the address bar so it
+   * can be shared, then points at the UI the AC is about (AcFocusService).
+   */
+  async showAc(acId: string): Promise<void> {
+    const ticketId = this.entryTicketId;
+    if (!ticketId) return;
+    this.tourSvc.end();
+    const route = await this.prototypeSvc.applyTicket(ticketId, acId);
+    if (!route) return;
+    this.entryAcId = acId;
+    this.appliedRoute = route;
+    await this.router.navigateByUrl(
+      this.router.createUrlTree([route], { queryParams: { pt: ticketId, ac: acId } })
+    );
+    await this.runDeclaredPostLand(route);
+    const ac = this.prototypeSvc.pickAc(this.prototypeSvc.getTicketById(ticketId), acId);
+    const see = /\*\*You see:\*\*([\s\S]*?)(?=\n\n|$)/.exec(ac?.plainStatement ?? '')?.[1] ?? '';
+    const labels = [...see.matchAll(/\*\*([^*]+)\*\*/g)].map(m => m[1]);
+    await this.focusSvc.show(ac?.howToTest.focus ?? null, labels);
+  }
+
   /** Called by the arrival panel's "Start tour". */
   async startTour(): Promise<void> {
     const ticketId = this.entryTicketId;
@@ -130,6 +156,9 @@ export class PrototypeEntryService {
   }
 
   dismiss(): void {
+    this.focusSvc.clear();
+    this.focusSvc.panelSide.set('left');
+    this.focusSvc.focusing.set(false);
     this._arrival.set(null);
     this.tourSvc.end();
   }

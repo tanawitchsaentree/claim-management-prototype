@@ -85,6 +85,13 @@ export interface TicketAC {
      * screen and marks it "needs a click" when it matches another AC's.
      */
     steps?: ReviewStep[];
+    /**
+     * 2026-12-01: CSS selector of the part of the UI this AC is about. Opening
+     * the AC in "Why you're here" applies its state and rings this element
+     * (AcFocusService). Optional: without it a **bold** label from the AC's
+     * "You see" text is looked for, and if that is not on screen, no ring.
+     */
+    focus?: string;
   };
   expectedOutcome?: {
     pendingTasks?: number;

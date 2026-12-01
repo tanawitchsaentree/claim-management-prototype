@@ -1,7 +1,10 @@
+import { AcFocusService } from '../../../core/services/ac-focus.service';
 import {
   Component,
   EventEmitter,
+  HostBinding,
   Input,
+  inject,
   Output,
   computed,
   signal,
@@ -52,10 +55,20 @@ export class ArrivalPanelComponent {
   @Output() startTour = new EventEmitter<void>();
   @Output() endTour = new EventEmitter<void>();
   @Output() dismissed = new EventEmitter<void>();
+  /** An AC was opened: the app shows it on screen (PrototypeEntryService.showAc). */
+  @Output() showAc = new EventEmitter<string>();
 
   readonly collapsed = signal(false);
   /** Which criterion is expanded, by id. Only one at a time — the panel is small. */
   readonly openCriterion = signal<string | null>(null);
+  /** Moves to the right while an AC on the left is being shown (AcFocusService.panelSide). */
+  private readonly focusSvc = inject(AcFocusService);
+  @HostBinding('class.ap--right') get onRight(): boolean {
+    return this.focusSvc.panelSide() === 'right';
+  }
+  @HostBinding('class.ap--focusing') get focusing(): boolean {
+    return this.focusSvc.focusing();
+  }
 
   readonly builtCriteria = computed(() =>
     this.context.criteria.filter(c => c.buildStatus !== 'todo')
@@ -66,7 +79,9 @@ export class ArrivalPanelComponent {
   }
 
   toggleCriterion(id: string): void {
+    const opening = this.openCriterion() !== id;
     this.openCriterion.update(current => (current === id ? null : id));
+    if (opening) this.showAc.emit(id);
   }
 
   onStartTour(): void {

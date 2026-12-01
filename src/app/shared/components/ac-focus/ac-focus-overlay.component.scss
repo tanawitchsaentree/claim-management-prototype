@@ -1,0 +1,33 @@
+// Same click-through wrapper as the tour ring (tour-step-renderer.component.scss).
+:host {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--tour-overlay-z);
+}
+
+// The ring's huge shadow dims everything outside it; the outline is the
+// tour's highlight colour, so both pointers look like one system.
+.acf-ring {
+  position: fixed;
+  pointer-events: none;
+  border-radius: var(--radius-s);
+  outline: 3px solid var(--interactive-primary);
+  box-shadow: 0 0 0 100vmax var(--claim-overlay-backdrop);
+  animation: acf-in 250ms ease-out;
+}
+
+@keyframes acf-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acf-ring {
+    animation: none;
+  }
+}

@@ -139,7 +139,10 @@ interface AC {
   };
   expectedUI: { description: string; visualCues: string[] };
   expectedOutcome?: ExpectedOutcome; // machine-checkable; see audit-ac-logic.mjs
-  howToTest: { route: string; trigger: string; expectedResult: string; steps?: ReviewStep[] };
+  howToTest: { route: string; trigger: string; expectedResult: string; steps?: ReviewStep[]; focus?: string };
+  // focus (2026-12-01): CSS selector of the UI the AC is about. Opening the AC in "Why you're here"
+  // applies it like ?pt=&ac= and rings this element (AcFocusService). Unset: a **bold** label from
+  // "You see" that is on screen is used; nothing found means no ring, never a guess.
 }
 
 // v2.7: the trigger as replayable clicks for `npm run shots` (scripts/review-shots.mjs).

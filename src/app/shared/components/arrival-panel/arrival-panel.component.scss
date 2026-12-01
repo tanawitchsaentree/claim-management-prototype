@@ -12,6 +12,19 @@
   max-width: 380px;
 }
 
+// While an AC is shown and the focused UI sits on the left, the panel moves to
+// the right so it does not cover it (AcFocusService.panelSide).
+:host(.ap--right) {
+  left: auto;
+  right: var(--space-xl);
+}
+
+// While an AC is shown the panel is half the screen high, so the focused UI
+// (scrolled to the top, under the header) and the panel do not overlap.
+:host(.ap--focusing) .ap-card {
+  max-height: 45vh;
+}
+
 // Collapsed state — one bar, the ticket key, and a way back in. Small enough to
 // leave the screen readable, present enough that the orientation isn't lost the
 // moment the tour starts.
