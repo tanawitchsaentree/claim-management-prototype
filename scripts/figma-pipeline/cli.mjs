@@ -16,6 +16,7 @@
 // Nothing here writes to Figma: plan is data, stamp and audit print scripts for use_figma.
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { recipePage } from '../cookbook/pages.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, ROOT), 'utf8');
@@ -150,7 +151,8 @@ if (cmd === 'check') {
   const change = opt('change') || (a ? 'regenerate' : 'create');
   const rule = R.rules.find((r) => (r.change === change || r.change === '*') && (r.kinds.includes(kind) || r.kinds.includes('*')));
   if (!rule) { console.error(`no router rule for change ${change} on kind ${kind}`); process.exit(1); }
-  const page = a ? a.figma.page : kind === 'recipe' ? (BOOK.chapters.find((c) => c.recipes.includes(name)) || {}).page : R.levelPage[kind];
+  const planned = kind === 'recipe' && BOOK.chapters.find((c) => c.recipes.includes(name));
+  const page = a ? a.figma.page : planned ? recipePage({ id: name, title: (BOOK.recipes.find((r) => r.id === name) || {}).title || planned.planned?.[name] || name }) : R.levelPage[kind];
   const steps = [], assumptions = [], blocked = rule.blocked ? [rule.blocked] : [];
   const figmaName = a ? a.figma.name : kind === 'recipe' ? `Recipe · ${name}` : name;
   let n = 0; const step = (run, writes, pg = page) => steps.push({ id: 's' + ++n, run, writes, page: pg || '' });
@@ -172,6 +174,7 @@ if (cmd === 'check') {
     if (!a && !value) assumptions.push(`ASSUMPTION [PIPE-2]: ${name} is a board recipe (four rows) like CC-17; its examples are specs, not hand-written scripts.`);
   }
   if (rule.regen.includes('doc') && (a || kind !== 'recipe')) step(`node scripts/figma-doc.mjs doc "${figmaName}"`, 'figma');
+  if (newRecipe) step('node scripts/cookbook/cli.mjs pages (makes the recipe page under its chapter)', 'figma', page);
   if (rule.regen.includes('board')) step(`node scripts/cookbook/cli.mjs board ${name}`, 'figma');
   if (rule.regen.includes('index')) step('node scripts/cookbook/cli.mjs index', 'figma', '📕 Cookbook · Start here');
   if (rule.regen.includes('screen')) step(`node scripts/figma-doc.mjs screen "${figmaName}"`, 'figma');

@@ -284,7 +284,7 @@
       "kind": "recipe",
       "figma": {
         "file": "kit",
-        "page": "📕 1 · Changing data",
+        "page": "↳ CC-1 · Confirm before a change that matters",
         "name": "Recipe · CC-1",
         "alt": "Recipe / CC-1",
         "match": "prefix"
@@ -301,7 +301,7 @@
       "kind": "recipe",
       "figma": {
         "file": "kit",
-        "page": "📕 3 · Showing data",
+        "page": "↳ CC-10 · Money, numbers and empty values",
         "name": "Recipe · CC-10",
         "alt": "Recipe / CC-10",
         "match": "prefix"
@@ -319,7 +319,7 @@
       "kind": "recipe",
       "figma": {
         "file": "kit",
-        "page": "📕 3 · Showing data",
+        "page": "↳ CC-11 · Tables",
         "name": "Recipe · CC-11",
         "alt": "Recipe / CC-11",
         "match": "prefix"
@@ -337,7 +337,7 @@
       "kind": "recipe",
       "figma": {
         "file": "kit",
-        "page": "📕 3 · Showing data",
+        "page": "↳ CC-17 · List and detail side by side",
         "name": "Recipe · CC-17",
         "alt": "Recipe / CC-17",
         "match": "prefix"
@@ -356,7 +356,7 @@
       "kind": "doc",
       "figma": {
         "file": "kit",
-        "page": "📕 3 · Showing data",
+        "page": "↳ CC-10 · Money, numbers and empty values",
         "name": "Examples · CC-10 and CC-11"
       },
       "spec": "example:numbers",
@@ -372,7 +372,7 @@
       "kind": "doc",
       "figma": {
         "file": "kit",
-        "page": "📕 3 · Showing data",
+        "page": "↳ CC-17 · List and detail side by side",
         "name": "Examples · CC-17"
       },
       "spec": "example:list-detail",
@@ -389,7 +389,7 @@
       "kind": "doc",
       "figma": {
         "file": "kit",
-        "page": "📕 3 · Showing data",
+        "page": "↳ CC-17 · List and detail side by side",
         "name": "CC-17 / 1 Full table"
       },
       "spec": "example:list-detail-states",
@@ -405,7 +405,7 @@
       "kind": "doc",
       "figma": {
         "file": "kit",
-        "page": "📕 Cookbook · Start here",
+        "page": "↳ Screen map · who owns what",
         "name": "Screen map · Commercial Claims shell"
       },
       "spec": "example:screen-map",

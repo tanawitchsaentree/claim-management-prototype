@@ -14,7 +14,7 @@ const pk = (n, s) => (n.type === 'INSTANCE' ? Object.keys(n.componentProperties)
 const BTN = await figma.importComponentSetByKeyAsync('163b75417dea9630e4bd7e591863b5889c519824');
 const btn = async (type, label) => { const v = BTN.children.find((c) => ['Size=Small Medium 👔', 'Type=' + type, 'State=Default', 'Icon=None'].every((p) => c.name.includes(p)) && c.name.includes('Danger=False')); const b = v.createInstance(); await loadAll(b); b.findOne((n) => n.type === 'TEXT').characters = label; return b; };
 
-const page = figma.root.children.find((p) => p.name === '📕 3 · Showing data'); await figma.setCurrentPageAsync(page);
+const page = figma.root.children.find((p) => p.name === DATA.page); await figma.setCurrentPageAsync(page);
 const sec = page.children.find((n) => n.name === 'Examples · CC-17');
 const open = sec.children.find((n) => n.name === 'CC-17 / List and detail · Do');
 for (const n of sec.children.filter((x) => /^CC-17 \/ [13-5] /.test(x.name))) n.remove();

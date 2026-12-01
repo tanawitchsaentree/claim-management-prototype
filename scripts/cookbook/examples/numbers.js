@@ -3,7 +3,7 @@
 // instance; the only overrides are text, alignment, width and visibility (what the NDBX docs allow).
 //   1. master CO/Summary Row (Molecules): Kind = Text | Amount | Total, built on NDBX Data Display
 //      Horizontal Column; Amount and Total right-align the value, Total adds a divider and bold.
-//   2. examples on '📕 3 · Showing data', section 'Examples · CC-10 and CC-11', frames named
+//   2. examples on DATA.page (the CC-10 page), section 'Examples · CC-10 and CC-11', frames named
 //      'CC-10 / ...' and 'CC-11 / ...' that recipes.json refers to.
 // Content lives in numbers.data.json (reviewed text); this script is the generator. Print with: node scripts/cookbook/cli.mjs example numbers
 const DATA = __DATA__;
@@ -55,9 +55,9 @@ const ROW = Object.fromEntries(rowSet.children.map((v) => [v.name.split('=')[1],
 const FIELD = (() => { const s = mol.findOne((n) => n.type === 'COMPONENT_SET' && n.name === 'CO/Field'); return s; })();
 
 // 2. examples page and section
-const page = figma.root.children.find((p) => p.name === '📕 3 · Showing data'); await figma.setCurrentPageAsync(page);
+const page = figma.root.children.find((p) => p.name === DATA.page); await figma.setCurrentPageAsync(page);
 const oldSec = page.children.find((n) => n.name === 'Examples · CC-10 and CC-11'); if (oldSec) oldSec.remove();
-const sec = figma.createSection(); sec.name = 'Examples · CC-10 and CC-11'; page.appendChild(sec); sec.x = 8160; sec.y = 640;
+const sec = figma.createSection(); sec.name = 'Examples · CC-10 and CC-11'; page.appendChild(sec); const rec = page.children.find((n) => n.name.startsWith('Recipe')); sec.x = rec ? rec.x + rec.width + 160 : 1600; sec.y = 640;
 let cursorY = 80;
 const place = (f) => { sec.appendChild(f); f.x = 80; f.y = cursorY; cursorY += f.height + 120; created.push(f.id); };
 const panel = async (name) => { const f = box('VERTICAL', { name, itemSpacing: 0, paddingLeft: 32, paddingRight: 32, paddingTop: 32, paddingBottom: 32 }); f.fillStyleId = await st('white'); f.cornerRadius = 8; return f; };

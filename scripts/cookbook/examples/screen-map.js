@@ -28,7 +28,7 @@ const line = async (node, side) => { node.strokes = [{ type: 'SOLID', color: { r
 const blk = async (name, parent, x, y, w, h, fill) => { const b = figma.createFrame(); b.name = name; parent.appendChild(b); b.x = x; b.y = y; b.resize(w, h); if (fill) b.fillStyleId = await st(fill); else b.fills = []; return b; };
 const dot = async (parent, x, y, d, fill, name) => { const c = figma.createEllipse(); parent.appendChild(c); c.resize(d, d); c.x = x; c.y = y; c.fillStyleId = await st(fill); if (name) c.name = name; return c; };
 
-const page = figma.root.children.find((p) => p.name === '📕 Cookbook · Start here'); await figma.setCurrentPageAsync(page);
+const page = figma.root.children.find((p) => p.name === DATA.page); await figma.setCurrentPageAsync(page);
 const prev = page.children.find((n) => n.name === 'Screen map · Claim page' || n.name === 'Screen map · Commercial Claims shell'); const keep = prev ? { x: prev.x, y: prev.y } : null;
 for (const o of page.children.filter((n) => /^Screen map/.test(n.name))) o.remove();
 
@@ -149,6 +149,6 @@ for (const [a, b, c] of DIFFS) await mk(false, a, b, c);
 const nr = box('HORIZONTAL', { name: 'Read this first', itemSpacing: 24, layoutWrap: 'WRAP', counterAxisSpacing: 24 }); board.appendChild(nr);
 for (const n of NOTES) { const i = NOTE.children.find((v) => v.name === 'Type=' + n.type).createInstance(); i.setProperties({ [pk(i, 'Title')]: n.title, [pk(i, 'Body')]: n.body }); nr.appendChild(i); }
 nr.resize(row.width, nr.height);
-page.appendChild(board); if (keep) { board.x = keep.x; board.y = keep.y; } else { board.x = 0; board.y = 3105; }
+page.appendChild(board); if (keep) { board.x = keep.x; board.y = keep.y; } else { board.x = 0; board.y = 640; }
 page.appendChild(sk); sk.x = board.x - W - 400; sk.y = board.y;
 return { board: board.id, skeleton: sk.id };

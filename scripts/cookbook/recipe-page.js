@@ -21,7 +21,7 @@ const W = 1280;
 
 async function renderRecipe(R) {
   const chapter = CHAPTERS.find((c) => c.id === R.chapter);
-  const page = figma.root.children.find((p) => p.name === chapter.page);
+  const page = figma.root.children.find((p) => p.name === R.page) || figma.root.children.find((p) => p.name === chapter.page);
   if (!page) throw new Error('missing page ' + chapter.page + ' (run cli.mjs pages first)');
   await figma.setCurrentPageAsync(page);
   const name = `Recipe / ${R.id} ${R.title}`;

@@ -54,7 +54,8 @@ async function zoned(frameName, zones, scale) {
 const legendKey = async (z) => { const k = figma.createFrame(); k.name = 'Key ' + z.key; k.resize(28, 28); k.cornerRadius = 14; k.fillStyleId = await st(z.tone + '500'); const t = await T(z.key, 'Doc/Label', 'white'); k.appendChild(t); t.textAlignHorizontal = 'CENTER'; t.resize(28, t.height); t.y = (28 - t.height) / 2; return k; };
 const ruleLine = async (title, width) => { const r = ruleByTitle[title]; if (!r) return await T('Missing rule: ' + title, 'Doc/Caption', 'critical500'); const f = box('VERTICAL', { name: 'Rule ' + title, itemSpacing: 4 }); f.appendChild(await T(r.title + (r.type === "Don't" ? " (Don't)" : r.type === 'Decision' ? ' (Decision)' : ''), 'Doc/Body strong', r.type === "Don't" ? 'critical500' : 'g500', width)); f.appendChild(await T(r.body, 'Doc/Body', 'g500', width)); return f; };
 
-const page = figma.root.children.find((p) => p.name === CH.page); await figma.setCurrentPageAsync(page);
+const page = figma.root.children.find((p) => p.name === __PAGE__) || figma.root.children.find((p) => p.name === CH.page); // its own page (cli.mjs pages makes it); the chapter page only before the move
+await figma.setCurrentPageAsync(page);
 const secName = `Recipe · ${R.id} ${R.title}`;
 const old = page.children.find((n) => n.type === 'SECTION' && n.name.startsWith(`Recipe · ${R.id} `)); const oldPos = old ? { x: old.x, y: old.y } : null; if (old) old.remove();
 const oldFrame = page.children.find((n) => n.type === 'FRAME' && n.name.startsWith(`Recipe / ${R.id} `)); if (oldFrame) oldFrame.remove(); // the long-column version

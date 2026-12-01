@@ -25,8 +25,33 @@ for (const name of wanted) {
   let p = figma.root.children.find((x) => x.name === name);
   if (!p) { p = figma.createPage(); p.name = name; figma.root.insertChild(figma.root.children.indexOf(docKit) - 1, p); created.push(name); }
 }
+// one page per written recipe, right under its chapter page; the screen map under Start here.
+// Anything of a recipe still on its chapter page (board, long column, its Examples section) moves to it,
+// so the move keeps node ids and the figma-pipeline stamps.
+const after = (ref, name) => { let p = figma.root.children.find((x) => x.name === name); if (!p) { p = figma.createPage(); p.name = name; created.push(name); } figma.root.insertChild(figma.root.children.indexOf(ref) + 1, p); return p; };
+const moved = [];
+const moveTo = async (from, to, test) => { await from.loadAsync(); await to.loadAsync(); for (const n of from.children.filter(test)) { const x = n.x, y = n.y; to.appendChild(n); n.x = x; n.y = y; moved.push(`${n.name} -> ${to.name}`); } };
+const startPage = figma.root.children.find((x) => x.name === BOOK.start.page);
+const mapPage = after(startPage, BOOK.screenMapPage);
+await moveTo(startPage, mapPage, (n) => n.name.startsWith('Screen map'));
+for (const c of BOOK.chapters) {
+  let ref = figma.root.children.find((x) => x.name === c.page);
+  for (const id of c.recipes) {
+    const r = BOOK.recipes.find((x) => x.id === id); if (!r) continue;
+    const rp = after(ref, r.page); ref = rp;
+    const chap = figma.root.children.find((x) => x.name === c.page);
+    const mine = (n) => n.name.startsWith(`Recipe · ${id} `) || n.name.startsWith(`Recipe / ${id} `) || (n.name.startsWith('Examples · ') && (n.name.match(/CC-\d+/) || [])[0] === id);
+    const before = moved.length; await moveTo(chap, rp, mine);
+    if (moved.length > before) { // lay out a freshly moved page: recipe at the left under the header, its examples to the right
+      const rec = rp.children.find((n) => n.name.startsWith('Recipe'));
+      if (rec) { rec.x = 0; rec.y = 640; let x = rec.width + 160; for (const e of rp.children.filter((n) => n.name.startsWith('Examples · '))) { e.x = x; e.y = 640; x += e.width + 160; } }
+    }
+  }
+}
+const recipeHeaders = BOOK.recipes.map((r) => ({ page: r.page, title: `${r.id} · ${r.title}`, lead: r.rule }));
+
 // page headers (same as the Kit level pages: Display, Lead, Caption)
-const headers = [{ page: BOOK.start.page, title: BOOK.start.title, lead: BOOK.start.lead }, ...BOOK.chapters.map((c) => ({ page: c.page, title: c.title, lead: c.lead }))];
+const headers = [{ page: BOOK.start.page, title: BOOK.start.title, lead: BOOK.start.lead }, { page: BOOK.screenMapPage, title: 'Screen map', lead: 'Who owns each part of a Commercial Claims page, and what we do with it.' }, ...BOOK.chapters.map((c) => ({ page: c.page, title: c.title, lead: c.lead })), ...recipeHeaders];
 for (const h of headers) {
   const p = figma.root.children.find((x) => x.name === h.page); await p.loadAsync();
   if (p.children.some((n) => n.name === 'Page header')) continue;
@@ -59,4 +84,16 @@ if (BOOK.mode === 'index') {
   }
   indexId = doc.id;
 }
-return { created, index: indexId, pages: wanted };
+// each chapter page lists its recipes (written ones have a page right below it)
+if (BOOK.mode === 'index') {
+  const byId = Object.fromEntries(BOOK.recipes.map((r) => [r.id, r]));
+  for (const c of BOOK.chapters) {
+    const p = figma.root.children.find((x) => x.name === c.page); await p.loadAsync();
+    const old = p.children.find((n) => n.name === 'Chapter recipes'); if (old) old.remove();
+    const t = box('VERTICAL', { name: 'Chapter recipes', itemSpacing: 0 }); p.appendChild(t); t.x = 0; t.y = 320; t.resize(1280, 10); t.primaryAxisSizingMode = 'AUTO'; t.counterAxisSizingMode = 'FIXED';
+    const row = (h, v) => { const r = ROW.children.find((x) => x.name === 'Header=' + (h ? 'True' : 'False')).createInstance(); t.appendChild(r); r.layoutSizingHorizontal = 'FILL'; setP(r, { Name: v[0], Type: v[1], Values: v[2], Default: v[3] }); };
+    row(true, ['Recipe', 'Status', 'The rule', 'Page']);
+    for (const id of c.recipes) { const r = byId[id]; row(false, r ? [`${id} ${r.title}`, r.status, r.rule, 'Below this page'] : [`${id} ${(c.planned || {})[id] || ''}`, 'Planned', 'Not written yet', '-']); }
+  }
+}
+return { created, moved, index: indexId, pages: figma.root.children.map((p) => p.name) };

@@ -46,10 +46,10 @@ async function table(name, cols, rows, opts = {}) {
   return t;
 }
 
-const page = figma.root.children.find((p) => p.name === '📕 3 · Showing data'); await figma.setCurrentPageAsync(page);
+const page = figma.root.children.find((p) => p.name === DATA.page); await figma.setCurrentPageAsync(page);
 for (const o of page.children.filter((n) => n.name === 'Examples · CC-17')) o.remove();
-const prev = page.children.find((n) => n.name === 'Examples · CC-10 and CC-11');
-const sec = figma.createSection(); sec.name = 'Examples · CC-17'; page.appendChild(sec); sec.x = 8160; sec.y = prev ? prev.y + prev.height + 160 : 640;
+const rec = page.children.find((n) => n.name.startsWith('Recipe'));
+const sec = figma.createSection(); sec.name = 'Examples · CC-17'; page.appendChild(sec); sec.x = rec ? rec.x + rec.width + 160 : 1600; sec.y = 640;
 
 const frame = box('HORIZONTAL', { name: 'CC-17 / List and detail · Do', itemSpacing: 32, paddingLeft: 32, paddingRight: 32, paddingTop: 32, paddingBottom: 48 });
 frame.fillStyleId = WHITE; frame.cornerRadius = 8;

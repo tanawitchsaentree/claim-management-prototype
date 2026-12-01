@@ -1,4 +1,5 @@
 {
+  "page": "↳ CC-17 · List and detail side by side",
   "_note": "CC-17 behaviour states. Frame names are fixed in the script because recipes.json refers to them.",
   "listTitle": "Damaged items",
   "addLabel": "Add item",
