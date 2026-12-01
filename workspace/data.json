@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-11-30T14:41:36.265Z",
- "head": "911a6ab5",
+ "generatedAt": "2026-12-01T04:24:21.347Z",
+ "head": "b68afc0a",
  "repo": {
   "BMPCC-11006": {
    "prototype": {
@@ -2293,9 +2293,18 @@
     ],
     "aheadOfTicket": true
    },
-   "commitCount": 6,
-   "lastChange": "2026-11-29",
+   "commitCount": 7,
+   "lastChange": "2026-12-01",
    "commits": [
+    {
+     "sha": "b68afc0a",
+     "date": "2026-12-01",
+     "kind": "New",
+     "headline": "Short workspace links",
+     "detail": "/w opens the workspace, /w/22395 (or /w/BMPCC-22395) opens that ticket in it",
+     "bulk": 0,
+     "subject": "feat: short workspace links. /w opens the workspace, /w/22395 (or /w/BMPCC-22395) opens that ticket in it"
+    },
     {
      "sha": "9985d57c",
      "date": "2026-11-29",
@@ -5958,7 +5967,13 @@
      "OQ-3"
     ]
    },
-   "changesSince": []
+   "changesSince": [
+    {
+     "sha": "b68afc0a",
+     "date": "2026-12-01",
+     "subject": "feat: short workspace links. /w opens the workspace, /w/22395 (or /w/BMPCC-22395) opens that ticket in it"
+    }
+   ]
   }
  ],
  "proposals": [
