@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-01T04:34:32.093Z",
- "head": "b324c2ad",
+ "generatedAt": "2026-12-01T04:46:15.482Z",
+ "head": "5a072968",
  "repo": {
   "BMPCC-11006": {
    "prototype": {
@@ -2293,9 +2293,18 @@
     ],
     "aheadOfTicket": true
    },
-   "commitCount": 7,
+   "commitCount": 8,
    "lastChange": "2026-12-01",
    "commits": [
+    {
+     "sha": "5a072968",
+     "date": "2026-12-01",
+     "kind": "New",
+     "headline": "Opening an AC in \"Why you're here\" shows it on screen",
+     "detail": "",
+     "bulk": 0,
+     "subject": "feat: opening an AC in \"Why you're here\" shows it on screen"
+    },
     {
      "sha": "b68afc0a",
      "date": "2026-12-01",
@@ -5977,6 +5986,11 @@
     ]
    },
    "changesSince": [
+    {
+     "sha": "5a072968",
+     "date": "2026-12-01",
+     "subject": "feat: opening an AC in \"Why you're here\" shows it on screen"
+    },
     {
      "sha": "b68afc0a",
      "date": "2026-12-01",
