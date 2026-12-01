@@ -72,3 +72,14 @@ public/workspace/shots/
 
 # scratch scripts sessions write while checking something
 *.tmp.mjs
+
+# Supabase tracker: migrations, edge function, data dump and the TRACKER.md rendered from it (2026-12-01).
+# Local only. The app code that talks to Supabase (src/app/core/services/*) stays tracked.
+/supabase/
+/tracker-data/
+/TRACKER.md
+
+# Binary / one-off files that should not be in the repo
+ndbx-starter-kit.zip
+Screenshot *.png
+*.zip
