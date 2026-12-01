@@ -85,20 +85,38 @@
             </button>
             @if (openCriterion() === c.id) {
               <div class="ap-criterion__body">
-                <p class="ap-criterion__expected">{{ c.expected }}</p>
-                @if (c.visualCues.length) {
-                  <ul class="ap-cues">
-                    @for (cue of c.visualCues; track cue) {
-                      <li>{{ cue }}</li>
+                @if (c.see) {
+                  <dl class="ap-how">
+                    @if (c.opens) {
+                      <dt>Opens</dt>
+                      <dd>{{ c.opens }}</dd>
                     }
-                  </ul>
+                    <dt>You see</dt>
+                    <dd>{{ c.see }}</dd>
+                    @if (c.tryIt) {
+                      <dt>Try</dt>
+                      <dd>{{ c.tryIt }}</dd>
+                    }
+                  </dl>
+                } @else {
+                  <p class="ap-criterion__expected">{{ c.expected }}</p>
+                  @if (c.visualCues.length) {
+                    <ul class="ap-cues">
+                      @for (cue of c.visualCues; track cue) {
+                        <li>{{ cue }}</li>
+                      }
+                    </ul>
+                  }
+                  <dl class="ap-how">
+                    <dt>Do this</dt>
+                    <dd>{{ c.trigger }}</dd>
+                    <dt>Expect</dt>
+                    <dd>{{ c.expectedResult }}</dd>
+                  </dl>
                 }
-                <dl class="ap-how">
-                  <dt>Do this</dt>
-                  <dd>{{ c.trigger }}</dd>
-                  <dt>Expect</dt>
-                  <dd>{{ c.expectedResult }}</dd>
-                </dl>
+                @if (c.differs) {
+                  <p class="ap-differs">Built differently from the ticket, waiting for sign-off. The reason is in the workspace, ACs tab.</p>
+                }
               </div>
             }
           </li>

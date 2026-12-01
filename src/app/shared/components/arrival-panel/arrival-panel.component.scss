@@ -218,3 +218,11 @@
   color: var(--text-muted);
   font-size: var(--paragraph-03-font-size);
 }
+
+// One plain line when the AC was built differently from the ticket (the
+// reasons live in the workspace Notes tab, not here).
+.ap-differs {
+  margin: var(--space-sm) 0 0;
+  color: var(--text-muted);
+  font-size: var(--paragraph-03-font-size);
+}

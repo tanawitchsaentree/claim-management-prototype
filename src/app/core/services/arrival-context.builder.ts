@@ -18,10 +18,28 @@ import { TourStep, toTourStep } from './tour.service';
 // that no criteria were recorded", which is still infinitely better than landing
 // on an unexplained page. What this must never do is invent orientation text.
 
+// plainStatement reads "**Opens:** ... **You see:** ... **Try:** ..." and then
+// decisions and "NOTE [accepted-deviation]" paragraphs written for the design
+// team. The panel is read by whoever opens the prototype (BA, PO, dev), so it
+// shows the three parts as labelled lines with the markdown removed, and only
+// says "built differently" for the notes (the full text is in the workspace ACs tab).
+// Before 2026-12-01 the whole plainStatement was the collapsed title, raw
+// asterisks and code references included.
+const plain = (s: string): string => s.replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+function part(text: string, label: string): string | null {
+  const m = new RegExp(`\\*\\*${label}:\\*\\*\\s*([\\s\\S]*?)(?=\\n\\n|$)`).exec(text);
+  return m ? plain(m[1]) : null;
+}
+
 function toCriterion(ac: TicketAC): ArrivalCriterion {
+  const ps = ac.plainStatement ?? '';
   return {
     id: ac.id,
-    statement: ac.plainStatement ?? ac.statement,
+    statement: plain(ac.statement),
+    opens: part(ps, 'Opens'),
+    see: part(ps, 'You see'),
+    tryIt: part(ps, 'Try'),
+    differs: /NOTE \[accepted-deviation\]/.test(ps),
     buildStatus: ac.buildStatus,
     expected: ac.expectedUI.description,
     visualCues: ac.expectedUI.visualCues,

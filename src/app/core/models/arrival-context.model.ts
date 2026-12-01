@@ -20,6 +20,12 @@ export interface ArrivalCriterion {
   /** howToTest.trigger — the thing to actually do. */
   trigger: string;
   expectedResult: string;
+  /** From plainStatement "**Opens:** / **You see:** / **Try:**", markdown removed (2026-12-01). */
+  opens: string | null;
+  see: string | null;
+  tryIt: string | null;
+  /** The AC carries a "NOTE [accepted-deviation]": built differently from the ticket. */
+  differs: boolean;
 }
 
 export interface ArrivalContext {
