@@ -37,6 +37,23 @@ from the masters; generated ones are rebuilt in one call. Full reference: `docs/
 5. Screenshot the pages you changed and look at the leaders before saying it's done.
 6. Commit `scripts/figma-doc*` and `docs/figma-library` in the same session.
 
+## Measure first, verify after (a screen that mirrors a prototype page)
+
+A screen drawn from memory or from NDBX defaults comes out wrong (Claim overview: 316 mismatches against the
+real page on 2026-12-08). The prototype is the truth (ASSUMPTION FV-3), so:
+
+1. `npm run figma:measure -- "Claim overview"` reads the running prototype (dev server on 4321) into
+   `docs/ux/measure/<slug>.json`: every text with box, size, weight, colour, plus boxes and icons.
+2. Draw from those numbers, never from memory. Masters: `scripts/figma-doc/fit-text.js` (sizes, weights,
+   colours), then `fit-layout.js` (widths, gaps, paddings, shell parts). Both are idempotent, run in `use_figma`.
+3. `node scripts/figma-verify.mjs figma-body "<screen>"` gives a read script; paste it in `use_figma`, save the
+   result as `docs/ux/measure/<slug>.figma.json`, then `npm run figma:verify -- "<screen>"` lists the
+   mismatches (position and size 4 px, font 0.5 px, colour 14 per channel).
+4. `npm run audit:figma-fit` (in pre-commit) fails when a measured screen gets worse than
+   `scripts/figma-doc/verify-baseline.json`. Lower the baseline after a fix, never raise it.
+5. Setting size or weight by hand detaches the text style and the audit then flags it: `fit-text.js`
+   re-applies `Claims/Prototype card title` and `Claims/Prototype body` last.
+
 ## Rules
 
 - Never hand-edit `Doc /`, `Annotations /` or `Leader lines /` layers. Change the master or specs.json,

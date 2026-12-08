@@ -4,6 +4,15 @@ Append-only log of ticket → JSON conversions. Newest at top. Each entry should
 
 ---
 
+## 2026-12-08 · Why the Figma Claim overview was not accurate, and the measure-first path
+
+- Cause, ranked: (1) nothing compared the Kit with the prototype: the audit only compared the Kit with itself, so drift was invisible; (2) the Kit was drawn from NDBX library defaults, not measured numbers (16 px body instead of 14, 20 px card titles instead of 16, cards 1040 instead of 1056, 40 px buttons instead of 32, nav items 40 instead of 48); (3) parts missing from the Kit (bell and grid, search button, side menu and right rail footers, chip plus link on one line); (4) collapsed cards were counted as present text in the DOM; (5) screen height 1938 vs real 1930.
+- Built: `scripts/figma-verify.mjs` (measure, figma-body, diff, check), `scripts/figma-doc/measure-frame.js`, `fit-text.js`, `fit-layout.js`, `verify-baseline.json`, `npm run figma:measure|figma:verify|audit:figma-fit` (last one in pre-commit). Skills figma-doc and figma-pipeline describe the workflow.
+- Numbers, same tool: 316 mismatches before, 67 after; screen height 1931 vs real 1930. Still open: table text y off by 4 to 6 px, "Edit claim details" x, search button, chevron/edit/info/refresh/sort/launch/ellipsis icons, chip background colours (#e3ebaf and #cfe9ee vs #d4edda and #dce9f8), collapsed summary text colour, th/td boxes. 22395 concepts are drawn in the claim shell (wrong frame) and are not measured.
+- ASSUMPTION FV-1: tolerances 4 px position and size, 0.5 px font, 14 per colour channel. ASSUMPTION FV-2: the default collapsed card state is the real default. ASSUMPTION FV-3: the prototype is right, the Kit follows.
+- Fixed in passing: specs.json `frame` is the Figma layer name again, `shell` holds menu and active for `screen-frames.mjs` (an earlier change had made `frame` an object and broke figma-doc lookups).
+- Audit of the Kit: ok after two local text styles (`Claims/Prototype card title`, `Claims/Prototype body`) replaced detached text.
+
 ## 2026-12-01 · BMPCC-22395 Figma screens drawn (AC-14 partly)
 
 - Drew the three concepts (A numbers first, B team first, C worklist first) on the Kit Screens page with `scripts/figma-doc/concepts-22395.js`, annotated them (`figma-doc/specs.json` screens[], 4 notes each) and stamped them (manifest `screen-22395-a/b/c`). Kit file only; the team file was not touched.

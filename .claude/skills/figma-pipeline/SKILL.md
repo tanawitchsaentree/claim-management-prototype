@@ -98,3 +98,9 @@ component; names, types and text of the first 400 descendants for a frame or sec
   (a clone lands on the current page).
 - After adding a CO master or recipe, add its manifest entry; `cli.mjs check` fails if a specs.json or
   recipes.json entry has none.
+
+## Screens that mirror a prototype page
+
+Measure the running page first (`npm run figma:measure`), draw from the numbers, then verify
+(`npm run figma:verify`) and keep `npm run audit:figma-fit` green. Steps and tolerances: the section
+"Measure first, verify after" in `.claude/skills/figma-doc/SKILL.md`. Generators: `scripts/figma-doc/fit-text.js`, `fit-layout.js`.
