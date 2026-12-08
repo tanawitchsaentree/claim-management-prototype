@@ -245,6 +245,10 @@
       "page": "📄 Screens",
       "section": "Claim overview · annotated",
       "frame": "Claim overview / CLM-2024-001",
+      "shell": {
+        "menu": "claim",
+        "active": "Claim overview"
+      },
       "blockers": [
         "Header (NDBX)",
         "Search field",
@@ -316,13 +320,18 @@
           "title": "CO/Card · Recent activities",
           "body": "State=Collapsed · Show summary=false (empty list)."
         }
-      ]
+      ],
+      "route": "/claims/CLM-2024-001/overview"
     },
     {
       "name": "BMPCC-22395 concept A",
       "page": "📄 Screens",
       "section": "BMPCC-22395 concept A · Numbers first · annotated",
       "frame": "Concept A / Numbers first",
+      "shell": {
+        "menu": "claim",
+        "active": "Claim overview"
+      },
       "blockers": [
         "Header (NDBX)",
         "Search field",
@@ -358,13 +367,18 @@
           "title": "Card · My claims",
           "body": "The manager still handles a few claims personally (AC-01)."
         }
-      ]
+      ],
+      "case": "BMPCC-22395:AC-01"
     },
     {
       "name": "BMPCC-22395 concept B",
       "page": "📄 Screens",
       "section": "BMPCC-22395 concept B · Team first · annotated",
       "frame": "Concept B / Team first",
+      "shell": {
+        "menu": "claim",
+        "active": "Claim overview"
+      },
       "blockers": [
         "Header (NDBX)",
         "Search field",
@@ -400,13 +414,18 @@
           "title": "Card · My claims",
           "body": "Same card as in concept A."
         }
-      ]
+      ],
+      "case": "BMPCC-22395:AC-01"
     },
     {
       "name": "BMPCC-22395 concept C",
       "page": "📄 Screens",
       "section": "BMPCC-22395 concept C · Worklist first · annotated",
       "frame": "Concept C / Worklist first",
+      "shell": {
+        "menu": "claim",
+        "active": "Claim overview"
+      },
       "blockers": [
         "Header (NDBX)",
         "Search field",
@@ -442,7 +461,8 @@
           "title": "Card · My claims",
           "body": "Sits next to Team workload, so the page is two cards wide at the bottom."
         }
-      ]
+      ],
+      "case": "BMPCC-22395:AC-01"
     }
   ]
 }
