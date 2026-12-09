@@ -157,6 +157,20 @@ export interface DesignNote {
   status: 'waiting' | 'confirmed' | 'rejected';
   decidedBy?: string;
   decidedAt?: string;
+  /**
+   * v2.9. Claude's call while the note waits for a person: the prototype is built on this choice so
+   * work does not stop. status stays 'waiting', so Final stays blocked until a person confirms.
+   */
+  provisional?: ProvisionalChoice;
+}
+
+/** v2.9. A choice Claude made for a waiting note, and the commits that built it. */
+export interface ProvisionalChoice {
+  choice: string;
+  why: string;
+  by: 'Claude';
+  at: string; // ISO
+  builtIn?: string[]; // commit hashes
 }
 
 export interface TicketIndexEntry {

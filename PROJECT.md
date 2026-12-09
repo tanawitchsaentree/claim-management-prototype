@@ -2,7 +2,7 @@
 project: claim-management-prototype
 domain: insurance-claims
 modules: [Claims, FNOL]
-schema-version: v2.8
+schema-version: v2.9
 deployed: https://tanawitchsaentree.github.io/claim-management-prototype/
 
 ticket-schema:
@@ -118,8 +118,12 @@ interface DesignNote {
   status: 'waiting' | 'confirmed' | 'rejected';
   decidedBy?: string;
   decidedAt?: string; // ISO date
+  // v2.9 (2026-12-09), optional: Claude's call while the note waits for a person (Loom's "Let Claude decide and build")
+  provisional?: { choice: string; why: string; by: 'Claude'; at: string /* ISO */; builtIn?: string[] /* commits */ };
 }
 ```
+
+`provisional` lets the prototype be built on a choice before the BA answers, so work does not stop. It never decides the note: `status` stays `waiting`, so Final stays blocked and dev must not build on it until a person confirms or rejects. When a person decides, `decidedBy`/`decidedAt` are set from their answer (a role if no name is given, never an invented name) and `provisional` is removed. workspace-sync passes it to data.json unchanged.
 
 `[accepted-deviation]` notes inside an AC stay as they are; `designNotes` is the ticket-level list a BA confirms item by item. A version can only be saved as **Final** when no `assumed` or `open` note is still `waiting` (`scripts/proto-version.mjs` refuses otherwise).
 

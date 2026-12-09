@@ -100,6 +100,8 @@ export interface WsDesignNote {
   status: 'waiting' | 'confirmed' | 'rejected';
   decidedBy?: string;
   decidedAt?: string;
+  /** v2.9: Claude's call while it waits (see ProvisionalChoice in dev-ticket.model.ts). */
+  provisional?: { choice: string; why: string; by: 'Claude'; at: string; builtIn?: string[] };
 }
 
 /** Counts of a ticket's design notes as they were at a version or on an idea branch. */
