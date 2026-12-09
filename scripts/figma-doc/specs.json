@@ -472,6 +472,20 @@
       "owner": "L2 Kit",
       "until": "2027-01-31",
       "reason": "Glyphs the prototype shows that no Kit master can hold yet: the NDBX Link is plain text with no icon slot, a Field label sits inside an NDBX Data Display instance so an inline glyph cannot follow its width, and Nav Item Group=Yes puts its chevron on the left. Drawn by scripts/figma-doc/fit screen part, anchored to the real text nodes. Proper fix: Kit variants (Field with info and refresh, Nav Item expandable on the right, Task table launch link)."
+    },
+    {
+      "framePrefix": "Claim overview / Concept ",
+      "namePrefix": "Proto icon / ",
+      "owner": "L2 Kit",
+      "until": "2027-01-31",
+      "reason": "Concept copies of the Claim overview: same glyph overlay as the original screen, see the first exception."
+    },
+    {
+      "framePrefix": "Claim overview / Concept ",
+      "namePrefix": "Check cards row",
+      "owner": "L2 Kit",
+      "until": "2027-01-31",
+      "reason": "Concept only: the redesigned three check cards are a drawn row of Kit badges, buttons and the claim manager Toggle. If a concept is chosen it becomes a Kit master and this ends."
     }
   ]
 }

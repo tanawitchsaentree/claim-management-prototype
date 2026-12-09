@@ -4,6 +4,12 @@ Append-only log of ticket → JSON conversions. Newest at top. Each entry should
 
 ---
 
+## 2026-12-09 (later still) · Figma: the check card concepts inside the full Claim overview
+
+- Designer wanted to see the redesign on the whole Claim overview page, not only the cards alone. Six copies of the Claim overview frame (A, B, C, each Not answered and Answered) in the section "Claim overview · check cards redesign · 3 concepts · 2 states" on `📄 Screens`: the three collapsed cards (Trade Sanctions, Recovery potential, File restriction) are replaced by the concept's row; screen height follows (1650, 1598, 1607, 1573, 1569, 1565 against 1928). Glyph overlays redrawn on each copy. The original frame is untouched.
+- `figma-doc/audit.js` exceptions now accept `framePrefix`, and also cover a drawn child of Content: two entries for "Claim overview / Concept " (Proto icon overlays, the Check cards row), owner L2 Kit, until 2027-01-31, with the first exception.
+- One-off use_figma code again, no stamp, not in the manifest. The section is taller than its screens (empty space at the bottom), left as is.
+
 ## 2026-12-09 (later) · Figma: three concepts, two states, for the three check cards
 
 - Designer asked (with a screenshot of Trade sanctions, Recovery potential, File restriction): lay the three boxes out shorter, in one row, 3 concepts, and a smaller state after an answer is recorded. Drawn on the Kit `📄 Screens` page, section "Check cards · 3 concepts · 2 states" (A compact tiles, B one strip, C slim pills; each with State 1 not answered and State 2 answered, smaller).
