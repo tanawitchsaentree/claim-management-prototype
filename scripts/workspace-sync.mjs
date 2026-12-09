@@ -18,6 +18,11 @@
  *
  * The browser never talks to Jira: the token stays on this machine and the
  * page shows when the snapshot was taken.
+ *
+ * --key BMPCC-nnnnn refreshes one ticket in seconds (Loom's "Refresh this
+ * ticket"): only that issue is read from Jira and put into the last snapshot;
+ * the rest of the snapshot, its time and the PI plan stay as they were, and
+ * jira.json notes when that one ticket was refreshed (refreshed[key]).
  */
 import { execFileSync } from 'child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'fs';
@@ -276,10 +281,23 @@ const registry = existsSync(registryFile)
   : { versions: [], proposals: [] };
 
 let jira = { jql: null, issues: [], error: null };
+const ONE = (() => { const i = process.argv.indexOf('--key'); return i > 0 ? String(process.argv[i + 1] ?? '').trim().toUpperCase() : ''; })();
+if (ONE && !/^[A-Z]+-\d+$/.test(ONE)) { console.error(`[workspace] --key needs a ticket key like BMPCC-22395, not "${ONE}"`); process.exit(2); }
 // --offline (used by proto-version.mjs): reuse the last Jira snapshot.
 try {
   if (process.argv.includes('--offline')) throw new Error('offline run');
-  jira = { ...(await loadJira(Object.keys(proto))), error: null };
+  if (ONE) {
+    // One ticket into the last snapshot; everything else stays.
+    const prev = existsSync(join(OUT_DIR, 'jira.json')) ? JSON.parse(readFileSync(join(OUT_DIR, 'jira.json'), 'utf8')) : null;
+    if (!prev) throw new Error('no snapshot yet; run a full sync first');
+    const tokenFile = join(homedir(), '.jira_pat');
+    if (!existsSync(tokenFile)) throw new Error('~/.jira_pat missing');
+    const fresh = (await jiraSearch(readFileSync(tokenFile, 'utf8').trim(), `key = ${ONE}`)).map(toIssue);
+    if (!fresh.length) throw new Error(`${ONE} not found in Jira`);
+    jira = { jql: prev.jql, issues: [...prev.issues.filter(i => i.key !== ONE), ...fresh], error: null };
+  } else {
+    jira = { ...(await loadJira(Object.keys(proto))), error: null };
+  }
 } catch (e) {
   jira.error = String(e.message ?? e);
   const prev = existsSync(join(OUT_DIR, 'jira.json')) ? JSON.parse(readFileSync(join(OUT_DIR, 'jira.json'), 'utf8')) : null;
@@ -292,7 +310,7 @@ try {
 const prevJira = existsSync(join(OUT_DIR, 'jira.json')) ? JSON.parse(readFileSync(join(OUT_DIR, 'jira.json'), 'utf8')) : null;
 let openPoints = prevJira?.openPoints ?? [];
 let openPointsFresh = false;
-if (!process.argv.includes('--offline')) {
+if (!process.argv.includes('--offline') && !ONE) {
   try {
     openPoints = await loadOpenPoints();
     openPointsFresh = true;
@@ -356,7 +374,13 @@ const data = {
   problems
 };
 writeFileSync(join(OUT_DIR, 'data.json'), JSON.stringify(data, null, 1) + '\n');
-if (!jira.error) {
+if (!jira.error && ONE) {
+  // Same snapshot time (the rest was not re-read); this ticket's own time noted.
+  writeFileSync(
+    join(OUT_DIR, 'jira.json'),
+    JSON.stringify({ ...prevJira, issues: jira.issues, refreshed: { ...(prevJira?.refreshed ?? {}), [ONE]: new Date().toISOString() } }, null, 1) + '\n'
+  );
+} else if (!jira.error) {
   writeFileSync(
     join(OUT_DIR, 'jira.json'),
     JSON.stringify({ takenAt: new Date().toISOString(), jql: jira.jql, issues: jira.issues, openPoints }, null, 1) + '\n'
