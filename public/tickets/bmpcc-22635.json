@@ -56,15 +56,15 @@
     {
       "id": "AC-02",
       "statement": "AC1 · Same trigger on the step after Submit claim",
-      "plainStatement": "**Opens:** the step right after **Submit claim**: claim CLM-2024-001 was just opened.\n\n**You see:** A page of its own, **FNOL acknowledgement** (in production this is the document service). It holds the panel with **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim, each titled with its claim number. **Go to claim** opens Claim Overview.\n\n**Try:** Generate it here, then **Go to claim**: Claim Overview shows the same letter (or still \"Generating…\").",
+      "plainStatement": "**Opens:** the last page of FNOL, the Summary, to review. Nothing is created yet.\n\n**You see:** The claim as it will be created, and **Submit claim** at the bottom. You stay here as long as you like.\n\n**Try:** Press **Submit claim**. The next page opens by itself: **FNOL acknowledgement** (in production this is the document service). It holds the panel with **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim, each titled with its claim number. Generate it here, then **Go to claim**: Claim Overview shows the same letter (or still \"Generating…\").",
       "page": "fnol-search",
       "buildStatus": "done",
       "setup": {
-        "description": "Same trigger on the step after Submit claim",
+        "description": "Review on the FNOL Summary, then Submit claim opens the acknowledgement step",
         "preconditions": [
           {
-            "text": "A page of its own after **Submit claim**, titled **FNOL acknowledgement**, with the panel and **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim, each titled with its claim number. **Go to claim** opens Claim Overview.",
-            "page": "fnol-acknowledgement",
+            "text": "The last FNOL page to review (nothing created yet). After **Submit claim**, a page of its own opens: **FNOL acknowledgement**, with the panel and **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim. **Go to claim** opens Claim Overview.",
+            "page": "fnol-summary",
             "role": "tested-visible",
             "hint": "Generate it here, then **Go to claim**: Claim Overview shows the same letter (or still \"Generating…\")."
           }
@@ -74,10 +74,7 @@
             "selectedPolicy": {
               "policyId": "POL-2024-001",
               "policyNumber": "POL-2024-001"
-            },
-            "submittedClaims": [
-              "CLM-2024-001"
-            ]
+            }
           }
         },
         "postLand": [
@@ -87,15 +84,15 @@
         ]
       },
       "expectedUI": {
-        "description": "A page of its own after **Submit claim**, titled **FNOL acknowledgement**, with the panel and **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim, each titled with its claim number. **Go to claim** opens Claim Overview.",
+        "description": "The last FNOL page to review (nothing created yet). After **Submit claim**, a page of its own opens: **FNOL acknowledgement**, with the panel and **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim. **Go to claim** opens Claim Overview.",
         "visualCues": [
-          "A page of its own after **Submit claim**, titled **FNOL acknowledgement**, with the panel and **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim, each titled with its claim number. **Go to claim** opens Claim Overview."
+          "The last FNOL page to review (nothing created yet). After **Submit claim**, a page of its own opens: **FNOL acknowledgement**, with the panel and **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim. **Go to claim** opens Claim Overview."
         ]
       },
       "howToTest": {
-        "route": "/fnol/acknowledgement",
-        "trigger": "Opens on the step after **Submit claim**: claim CLM-2024-001 was just opened.",
-        "expectedResult": "A page of its own after **Submit claim**, titled **FNOL acknowledgement**, with the panel and **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim, each titled with its claim number. **Go to claim** opens Claim Overview."
+        "route": "/fnol/summary",
+        "trigger": "Opens on the FNOL Summary, ready to review. Press **Submit claim**.",
+        "expectedResult": "The last FNOL page to review (nothing created yet). After **Submit claim**, a page of its own opens: **FNOL acknowledgement**, with the panel and **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim. **Go to claim** opens Claim Overview."
       },
       "expectedOutcome": {
         "overviewStatus": "Open"
