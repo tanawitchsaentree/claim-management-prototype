@@ -56,7 +56,7 @@
     {
       "id": "AC-02",
       "statement": "AC1 · Same trigger on the FNOL confirmation screen",
-      "plainStatement": "**Opens:** the FNOL Summary right after **Submit claim**: claim CLM-2024-001 was just opened.\n\n**You see:** Under the green \"1 claim opened: CLM-2024-001\" message, the same **FNOL acknowledgement** panel with **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim, each titled with its claim number.\n\n**Try:** Generate it here, then **Go to claim**: Claim Overview shows the same letter (or still \"Generating…\").",
+      "plainStatement": "**Opens:** the FNOL Summary right after **Submit claim**: claim CLM-2024-001 was just opened.\n\n**You see:** A full-screen window opens by itself on top of the Summary (in production this is the document service). It holds the **FNOL acknowledgement** panel with **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim, each titled with its claim number. **Done** (or the X) closes it; the same panel stays under the green \"1 claim opened: CLM-2024-001\" message.\n\n**Try:** Generate it in the window, close it, then **Go to claim**: Claim Overview shows the same letter (or still \"Generating…\").",
       "page": "fnol-search",
       "buildStatus": "done",
       "setup": {

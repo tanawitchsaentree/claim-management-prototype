@@ -61,7 +61,7 @@ import {
   isNarrativeActive,
   narrativeReasonLabel
 } from '../../../../shared/utils/reserve-narrative.util';
-import { FnolAcknowledgementPanelComponent } from '../../../../shared/components/fnol-acknowledgement-panel/fnol-acknowledgement-panel.component';
+import { FnolAcknowledgementLauncherComponent } from '../../../../shared/components/fnol-acknowledgement-window/fnol-acknowledgement-launcher.component';
 
 export interface ClaimGroup {
   policyNumber: string;
@@ -104,7 +104,7 @@ const CREATOR: AccessListEntry = {
   selector: 'app-step-summary',
   standalone: true,
   imports: [
-    FnolAcknowledgementPanelComponent,
+    FnolAcknowledgementLauncherComponent,
     CommonModule,
     ReactiveFormsModule,
     NxAccordionModule,

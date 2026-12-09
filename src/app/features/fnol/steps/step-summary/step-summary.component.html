@@ -21,8 +21,8 @@
         </nx-message>
       }
       <!-- BMPCC-22635: FNOL Acknowledgement panel, for both results (banner or per-policy list). -->
-      @for (id of submitted ? mockClaimIds : []; track id) {
-        <app-fnol-acknowledgement-panel [claimId]="id" [showClaimId]="mockClaimIds.length > 1" />
+      @if (submitted) {
+        <app-fnol-acknowledgement-launcher [claimIds]="mockClaimIds" />
       }
     </div>
     @if (loadError) {

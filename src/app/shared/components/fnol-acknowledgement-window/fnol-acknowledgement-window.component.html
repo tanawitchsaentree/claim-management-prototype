@@ -1,0 +1,24 @@
+<div class="fw-header">
+  <div class="fw-header-row">
+    <h2 class="fw-title">FNOL acknowledgement</h2>
+    <button nxIconButton="tertiary small" type="button" (click)="close()" aria-label="Close">
+      <nx-icon name="close"></nx-icon>
+    </button>
+  </div>
+  <p class="fw-caption">
+    {{ data.claimIds.length === 1 ? 'The claim is opened.' : data.claimIds.length + ' claims are opened.' }}
+    Generate the letter that confirms we received it. You can also do this later on Claim Overview.
+  </p>
+</div>
+
+<div class="fw-body" tabindex="0">
+  <div class="fw-content">
+    @for (id of data.claimIds; track id) {
+      <app-fnol-acknowledgement-panel [claimId]="id" [showClaimId]="data.claimIds.length > 1" />
+    }
+  </div>
+</div>
+
+<div class="fw-footer">
+  <button nxButton="primary small" type="button" (click)="close()">Done</button>
+</div>
