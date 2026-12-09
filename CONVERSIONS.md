@@ -4,6 +4,12 @@ Append-only log of ticket → JSON conversions. Newest at top. Each entry should
 
 ---
 
+## 2026-12-09 (later) · Figma: three concepts, two states, for the three check cards
+
+- Designer asked (with a screenshot of Trade sanctions, Recovery potential, File restriction): lay the three boxes out shorter, in one row, 3 concepts, and a smaller state after an answer is recorded. Drawn on the Kit `📄 Screens` page, section "Check cards · 3 concepts · 2 states" (A compact tiles, B one strip, C slim pills; each with State 1 not answered and State 2 answered, smaller).
+- ASSUMPTION CC-1: no new component. Chips are `CO/Status Badge` instances with the text changed (Not started variant says "Not answered", Done variant says "Answered" or the answer), the button is a clone of the Kit outline button, the switch is the claim manager `Toggle` (library). Cards are drawn frames with Kit text and paint styles, as in the BMPCC-22395 concepts.
+- Not repo-generated: it was drawn with one-off use_figma code and is not in the pipeline manifest, so it has no stamp and `cli.mjs audit` does not know it. If a concept is chosen it should become a spec and a generator.
+
 ## 2026-12-09 · Figma Claim overview: 67 mismatches to 3
 
 - Superseded in part by the review round entry below: the count is 3, the code now lives in `fit/` parts run by `fit-run.mjs`, and the overlay glyphs are anchored and covered by a dated audit exception.
