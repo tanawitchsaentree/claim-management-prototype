@@ -83,3 +83,6 @@ public/workspace/shots/
 ndbx-starter-kit.zip
 Screenshot *.png
 *.zip
+
+# Loom: company-internal project settings (hosts), never in the public copy
+loom.project.local.json

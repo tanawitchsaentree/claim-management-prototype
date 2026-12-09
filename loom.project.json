@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "name": "Commercial Claims prototype",
+  "start": [
+    "npm",
+    "start"
+  ],
+  "devPorts": [
+    4200,
+    4201,
+    4202,
+    4203,
+    4204,
+    4205
+  ],
+  "sharedLink": "https://tanawitchsaentree.github.io/claim-management-prototype",
+  "deploy": "npm run deploy",
+  "verify": "npm run verify:live",
+  "ticketKey": "BMPCC-\\d+",
+  "defaultTicket": "BMPCC-22666",
+  "personas": [
+    {
+      "id": "usr-mara",
+      "name": "Mara Mustermann",
+      "role": "Claims handler"
+    },
+    {
+      "id": "usr-klaus",
+      "name": "Klaus Schmidt",
+      "role": "KCM"
+    },
+    {
+      "id": "usr-tobias",
+      "name": "Tobias Grau",
+      "role": "Claims manager"
+    }
+  ],
+  "figma": {
+    "kit": "EjNi6o8f17n4Xg9CbKpQ8N",
+    "kitName": "Claims Kit",
+    "files": {
+      "SEaqxbB0mm9SixeyOP2G9D": {
+        "name": "the team file",
+        "write": false
+      },
+      "9y6ELcWWB89H6SZct3UbKN": {
+        "name": "NDBX Web library",
+        "write": false
+      },
+      "tpV5MXk9BqKoWnPvKHH6Ny": {
+        "name": "NDBX Icons library",
+        "write": false
+      },
+      "lp7p5wPxcwF1IvsbLlSkW1": {
+        "name": "A1 Components library",
+        "write": false
+      }
+    }
+  },
+  "index": {
+    "src": "src/app",
+    "tickets": "public/tickets",
+    "patterns": [
+      ".claude/BLESSED.md",
+      "docs/NDBX_RECIPES.md"
+    ]
+  },
+  "ui": {
+    "pages": [
+      "today",
+      "tickets",
+      "screens",
+      "preview",
+      "compare",
+      "workspace",
+      "sync",
+      "figma",
+      "learn",
+      "cost",
+      "doctor"
+    ],
+    "previewSources": [
+      "main",
+      "local",
+      "ideas"
+    ]
+  },
+  "streams": [
+    {
+      "id": "workspace",
+      "name": "Workspace for BA and design",
+      "where": "Prototype, /workspace page",
+      "session": "claim-management-c9",
+      "room": "workspace",
+      "check": {
+        "label": "Open in Loom",
+        "url": "#/workspace"
+      },
+      "paths": "^(src/app/features/workspace/|src/app/core/models/workspace|scripts/(workspace|proto-version|version-build|proto-announce)|public/workspace/|docs/ux/prototype-versions)"
+    },
+    {
+      "id": "cookbook",
+      "name": "Figma work: Kit and cookbook",
+      "where": "Claims UI Kit in Figma",
+      "session": "claim-management-a4",
+      "room": "figma",
+      "check": {
+        "label": "Open in Figma",
+        "url": "https://www.figma.com/design/EjNi6o8f17n4Xg9CbKpQ8N"
+      },
+      "paths": "^(scripts/cookbook/|docs/cookbook/|scripts/figma-|docs/figma-library/|docs/ux/figma-files|\\.claude/skills/figma)"
+    },
+    {
+      "id": "screens",
+      "name": "Prototype screens",
+      "where": "Prototype app (claims, FNOL, dashboard)",
+      "session": null,
+      "room": null,
+      "check": {
+        "label": "Open in Preview",
+        "url": "#/preview"
+      },
+      "paths": null
+    }
+  ]
+}
