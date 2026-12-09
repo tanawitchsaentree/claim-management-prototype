@@ -1,0 +1,758 @@
+{
+  "key": "BMPCC-22666",
+  "kind": "flow",
+  "kindWhy": "",
+  "summary": "A handler or manager can now move a claim to another handler or a team queue by hand, from the claim, the claims list, the dashboard and the last registration step, with rules on who may do it and who is told.",
+  "anchors": [
+    {
+      "step": "assign-reassign",
+      "change": "changed",
+      "what": "Reassign by hand now exists as one dialog (handler or team queue, reason, confirm), with a bulk version on the claims list. Handlers move their own claims, managers what their team holds, KCM anything open.",
+      "source": "AC-02, AC-11, AC-04",
+      "confidence": "stated"
+    },
+    {
+      "step": "handle-review",
+      "change": "new",
+      "what": "Reassign (own claim) or Take claim (colleague, same team) sits beside the Assigned Claim handler. When not allowed, a reason and the name of who can do it replace the action.",
+      "source": "AC-02, AC-03, AC-04, AC-05, route /claims/:id/overview",
+      "confidence": "stated"
+    },
+    {
+      "step": "fnol-submit",
+      "change": "new",
+      "what": "The summary shows Claim handler: you, with Change handler and Keep it myself. Every claim the notification creates goes to the pick, and the toast says who was notified.",
+      "source": "AC-01, route /fnol/summary",
+      "confidence": "stated"
+    },
+    {
+      "step": "assign-initial",
+      "change": "rule",
+      "what": "A new claim goes to the registering handler by default, unless she picks someone else. It is not decided whether routing may later overwrite a manual move.",
+      "source": "AC-01, OQ-1",
+      "confidence": "assumed"
+    },
+    {
+      "step": "assign-workload",
+      "change": "changed",
+      "what": "A manager moves a claim from the row menu on Team workload. Both handlers are notified and both counts change.",
+      "source": "AC-06, route /dashboard",
+      "confidence": "stated"
+    },
+    {
+      "step": "assign-tasks",
+      "change": "state",
+      "what": "The receiving handler gets a bell message under Needs you and the claim shows in My claims. The losing handler gets one under Someone else is on it. Open tasks do not move with the claim.",
+      "source": "AC-06, OQ-2",
+      "confidence": "assumed"
+    },
+    {
+      "step": "close-bulk",
+      "change": "same",
+      "what": "The bulk bar on the claims list is reused for reassignment, but closing many claims itself is not changed.",
+      "source": "AC-11, route /claims",
+      "confidence": "assumed"
+    }
+  ],
+  "flows": [
+    {
+      "type": "task",
+      "title": "Reassign my own claim",
+      "where": "Claim Overview, /claims/:id/overview",
+      "nodes": [
+        {
+          "id": "a1",
+          "text": "Reads the claim and sees Reassign beside the handler name",
+          "shape": "step",
+          "role": "Claims handler",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-02"
+          ],
+          "source": "AC-02",
+          "confidence": "stated"
+        },
+        {
+          "id": "a2",
+          "text": "Does the list of who can take it load?",
+          "shape": "decision",
+          "role": "System",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-07",
+            "AC-08",
+            "AC-10"
+          ],
+          "source": "AC-07, AC-08, AC-10",
+          "confidence": "stated"
+        },
+        {
+          "id": "a3",
+          "text": "Sees 'We couldn't load the list of handlers' and presses Try again",
+          "shape": "step",
+          "role": "Claims handler",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-08"
+          ],
+          "source": "AC-08",
+          "confidence": "stated"
+        },
+        {
+          "id": "a4",
+          "text": "Nobody else can take it: 'Ask your team manager'",
+          "shape": "terminal",
+          "role": "Claims handler",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-10"
+          ],
+          "source": "AC-10",
+          "confidence": "stated"
+        },
+        {
+          "id": "a5",
+          "text": "Chooses a handler or a team queue, types a reason",
+          "shape": "step",
+          "role": "Claims handler",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-02"
+          ],
+          "source": "AC-02",
+          "confidence": "stated"
+        },
+        {
+          "id": "a6",
+          "text": "Confirms: 'will move from Mara to Lena'",
+          "shape": "step",
+          "role": "Claims handler",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-02"
+          ],
+          "source": "AC-02",
+          "confidence": "stated"
+        },
+        {
+          "id": "a7",
+          "text": "Did the save work?",
+          "shape": "decision",
+          "role": "System",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-09"
+          ],
+          "source": "AC-09",
+          "confidence": "stated"
+        },
+        {
+          "id": "a8",
+          "text": "Dialog stays open, claim still with her, pick and reason kept, Try again",
+          "shape": "step",
+          "role": "Claims handler",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-09"
+          ],
+          "source": "AC-09",
+          "confidence": "stated"
+        },
+        {
+          "id": "a9",
+          "text": "Toast, handler field and activity log update",
+          "shape": "terminal",
+          "role": "Claims handler",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-02"
+          ],
+          "source": "AC-02",
+          "confidence": "stated"
+        }
+      ],
+      "edges": [
+        {
+          "from": "a1",
+          "to": "a2"
+        },
+        {
+          "from": "a2",
+          "to": "a5",
+          "label": "list ready"
+        },
+        {
+          "from": "a2",
+          "to": "a3",
+          "label": "list fails"
+        },
+        {
+          "from": "a3",
+          "to": "a2"
+        },
+        {
+          "from": "a2",
+          "to": "a4",
+          "label": "no one eligible"
+        },
+        {
+          "from": "a5",
+          "to": "a6"
+        },
+        {
+          "from": "a6",
+          "to": "a7",
+          "label": "Yes, reassign"
+        },
+        {
+          "from": "a6",
+          "to": "a5",
+          "label": "Back"
+        },
+        {
+          "from": "a7",
+          "to": "a9",
+          "label": "saved"
+        },
+        {
+          "from": "a7",
+          "to": "a8",
+          "label": "fails"
+        },
+        {
+          "from": "a8",
+          "to": "a6"
+        }
+      ]
+    },
+    {
+      "type": "decision",
+      "title": "What can I do on this claim?",
+      "where": "Claim Overview, /claims/:id/overview",
+      "nodes": [
+        {
+          "id": "c1",
+          "text": "Opens a claim and looks at the handler line",
+          "shape": "step",
+          "role": "Claims handler",
+          "route": "/claims/:id/overview",
+          "change": "same",
+          "acs": [
+            "AC-02"
+          ],
+          "source": "AC-02",
+          "confidence": "stated"
+        },
+        {
+          "id": "c2",
+          "text": "Whose claim is it, and is it within my authority?",
+          "shape": "decision",
+          "role": "System",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-03",
+            "AC-04",
+            "AC-05"
+          ],
+          "source": "AC-03, AC-04, AC-05",
+          "confidence": "stated"
+        },
+        {
+          "id": "c3",
+          "text": "Reassign is offered (own claim)",
+          "shape": "terminal",
+          "role": "Claims handler",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-02"
+          ],
+          "source": "AC-02",
+          "confidence": "stated"
+        },
+        {
+          "id": "c4",
+          "text": "Take claim is offered, confirm 'moves from Nina to you', Nina is told",
+          "shape": "terminal",
+          "role": "Claims handler",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-03"
+          ],
+          "source": "AC-03",
+          "confidence": "stated"
+        },
+        {
+          "id": "c5",
+          "text": "No action: 'Held by the Marine team. Ask Marcus Fehr (team manager)'",
+          "shape": "terminal",
+          "role": "Claims handler",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-04"
+          ],
+          "source": "AC-04",
+          "confidence": "stated"
+        },
+        {
+          "id": "c6",
+          "text": "No action: 'Above your handling authority (up to EUR 500,000). Ask Tobias Grau'. The manager gets Reassign.",
+          "shape": "terminal",
+          "role": "Claims handler",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-05"
+          ],
+          "source": "AC-05",
+          "confidence": "stated"
+        },
+        {
+          "id": "c7",
+          "text": "Own claim is closed: reason 'Reopen it first'",
+          "shape": "terminal",
+          "role": "Claims handler",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [],
+          "source": "UX doc: Audit RA-BLK-03",
+          "confidence": "assumed"
+        }
+      ],
+      "edges": [
+        {
+          "from": "c1",
+          "to": "c2"
+        },
+        {
+          "from": "c2",
+          "to": "c3",
+          "label": "my own claim"
+        },
+        {
+          "from": "c2",
+          "to": "c4",
+          "label": "colleague, same team"
+        },
+        {
+          "from": "c2",
+          "to": "c5",
+          "label": "another team"
+        },
+        {
+          "from": "c2",
+          "to": "c6",
+          "label": "above my authority"
+        },
+        {
+          "from": "c2",
+          "to": "c7",
+          "label": "closed"
+        }
+      ]
+    },
+    {
+      "type": "task",
+      "title": "Choose the handler while registering",
+      "where": "FNOL Summary, /fnol/summary",
+      "nodes": [
+        {
+          "id": "f1",
+          "text": "Summary shows 'Claim handler: Mara Mustermann (you)' with Change handler",
+          "shape": "step",
+          "role": "Claims handler",
+          "route": "/fnol/summary",
+          "change": "new",
+          "acs": [
+            "AC-01"
+          ],
+          "source": "AC-01",
+          "confidence": "stated"
+        },
+        {
+          "id": "f2",
+          "text": "Change the handler?",
+          "shape": "decision",
+          "role": "Claims handler",
+          "route": "/fnol/summary",
+          "change": "new",
+          "acs": [
+            "AC-01"
+          ],
+          "source": "AC-01",
+          "confidence": "stated"
+        },
+        {
+          "id": "f3",
+          "text": "Picks Lena or a team queue. Line says 'They will be notified when you submit', with Keep it myself",
+          "shape": "step",
+          "role": "Claims handler",
+          "route": "/fnol/summary",
+          "change": "new",
+          "acs": [
+            "AC-01"
+          ],
+          "source": "AC-01",
+          "confidence": "stated"
+        },
+        {
+          "id": "f4",
+          "text": "Submits",
+          "shape": "step",
+          "role": "Claims handler",
+          "route": "/fnol/summary",
+          "change": "same",
+          "acs": [
+            "AC-01"
+          ],
+          "source": "AC-01",
+          "confidence": "stated"
+        },
+        {
+          "id": "f5",
+          "text": "Every claim created is Lena's, reason in the activity log, toast 'Assigned to Lena Zorn. They have been notified.'",
+          "shape": "terminal",
+          "role": "System",
+          "route": "/fnol/summary",
+          "change": "new",
+          "acs": [
+            "AC-01"
+          ],
+          "source": "AC-01",
+          "confidence": "stated"
+        }
+      ],
+      "edges": [
+        {
+          "from": "f1",
+          "to": "f2"
+        },
+        {
+          "from": "f2",
+          "to": "f4",
+          "label": "keep it"
+        },
+        {
+          "from": "f2",
+          "to": "f3",
+          "label": "pick someone"
+        },
+        {
+          "from": "f3",
+          "to": "f1",
+          "label": "Keep it myself"
+        },
+        {
+          "from": "f3",
+          "to": "f4"
+        },
+        {
+          "from": "f4",
+          "to": "f5"
+        }
+      ]
+    },
+    {
+      "type": "task",
+      "title": "Hand over many claims before leave",
+      "where": "Claims list, /claims?assignee=me",
+      "nodes": [
+        {
+          "id": "b1",
+          "text": "Filters the list to her claims and ticks them or Select all",
+          "shape": "step",
+          "role": "Claims handler",
+          "route": "/claims",
+          "change": "new",
+          "acs": [
+            "AC-11"
+          ],
+          "source": "AC-11",
+          "confidence": "stated"
+        },
+        {
+          "id": "b2",
+          "text": "Presses Reassign: dialog lists the claims, others' claims are left out with a note",
+          "shape": "step",
+          "role": "Claims handler",
+          "route": "/claims",
+          "change": "new",
+          "acs": [
+            "AC-11"
+          ],
+          "source": "AC-11",
+          "confidence": "stated"
+        },
+        {
+          "id": "b3",
+          "text": "Is any selected claim hers to move?",
+          "shape": "decision",
+          "role": "System",
+          "route": "/claims",
+          "change": "new",
+          "acs": [
+            "AC-11"
+          ],
+          "source": "UX doc: RA-BULK-03",
+          "confidence": "assumed"
+        },
+        {
+          "id": "b4",
+          "text": "Nothing to reassign, told why",
+          "shape": "terminal",
+          "role": "Claims handler",
+          "route": "/claims",
+          "change": "new",
+          "acs": [],
+          "source": "UX doc: RA-BULK-03",
+          "confidence": "assumed"
+        },
+        {
+          "id": "b5",
+          "text": "Picks Lena and confirms",
+          "shape": "step",
+          "role": "Claims handler",
+          "route": "/claims",
+          "change": "new",
+          "acs": [
+            "AC-11"
+          ],
+          "source": "AC-11",
+          "confidence": "stated"
+        },
+        {
+          "id": "b6",
+          "text": "Toast '5 claims reassigned', list refreshes, Lena gets one notification",
+          "shape": "terminal",
+          "role": "Claims handler",
+          "route": "/claims",
+          "change": "new",
+          "acs": [
+            "AC-11"
+          ],
+          "source": "AC-11",
+          "confidence": "stated"
+        }
+      ],
+      "edges": [
+        {
+          "from": "b1",
+          "to": "b2"
+        },
+        {
+          "from": "b2",
+          "to": "b3"
+        },
+        {
+          "from": "b3",
+          "to": "b4",
+          "label": "none"
+        },
+        {
+          "from": "b3",
+          "to": "b5",
+          "label": "some or all"
+        },
+        {
+          "from": "b5",
+          "to": "b6"
+        }
+      ]
+    },
+    {
+      "type": "roles",
+      "title": "Manager moves a claim, both handlers hear",
+      "where": "Dashboard, /dashboard",
+      "nodes": [
+        {
+          "id": "r1",
+          "text": "Opens Team workload, View claims of Nina, row menu, Reassign, picks Mara, confirms",
+          "shape": "step",
+          "role": "Claims manager",
+          "route": "/dashboard",
+          "change": "new",
+          "acs": [
+            "AC-06"
+          ],
+          "source": "AC-06",
+          "confidence": "stated"
+        },
+        {
+          "id": "r2",
+          "text": "Bell: 'was assigned to you by Tobias Grau' under Needs you. Claim at the top of My claims",
+          "shape": "step",
+          "role": "Receiving handler",
+          "route": "/claims",
+          "change": "new",
+          "acs": [
+            "AC-06"
+          ],
+          "source": "AC-06",
+          "confidence": "stated"
+        },
+        {
+          "id": "r3",
+          "text": "Bell: 'was moved to Mara by Tobias Grau' under Someone else is on it",
+          "shape": "step",
+          "role": "Losing handler",
+          "route": "/tasks",
+          "change": "new",
+          "acs": [
+            "AC-06"
+          ],
+          "source": "AC-06",
+          "confidence": "stated"
+        },
+        {
+          "id": "r4",
+          "text": "Counts on the workload view: Nina one lower, Mara one higher",
+          "shape": "terminal",
+          "role": "Claims manager",
+          "route": "/dashboard",
+          "change": "changed",
+          "acs": [
+            "AC-06"
+          ],
+          "source": "AC-06",
+          "confidence": "stated"
+        }
+      ],
+      "edges": [
+        {
+          "from": "r1",
+          "to": "r2"
+        },
+        {
+          "from": "r1",
+          "to": "r3"
+        },
+        {
+          "from": "r2",
+          "to": "r4"
+        },
+        {
+          "from": "r3",
+          "to": "r4"
+        }
+      ]
+    }
+  ],
+  "beforeAfter": {
+    "summary": "A new action in 4 places (claim, claims list, dashboard row, registration), 1 new decision about who may act, and notifications to both sides.",
+    "before": [
+      "The handler on a claim was a read-only field in production. Nobody could change it from the claim.",
+      "A claim registered by Mara stayed with Mara first, whoever should handle it.",
+      "Moving claims was done by team leaders outside the claim, and routing was often wrong.",
+      "Before leave there was no way to hand over several claims at once."
+    ],
+    "after": [
+      "Mara reassigns her own claim in one dialog: pick a person or team queue, give a reason, confirm.",
+      "She can take a colleague's claim in her team, or is told why she cannot and who can.",
+      "At registration she can send the new claims straight to the right handler and undo it.",
+      "Before leave she moves her claims in one go and sees which were left out.",
+      "A manager moves claims from the dashboard. Both handlers are told and both lists update."
+    ]
+  },
+  "gaps": [
+    {
+      "text": "Open tasks stay with the old handler when the claim moves. No AC says what the dialog or confirm tells her, especially for bulk before leave.",
+      "step": "a6",
+      "question": "When a claim is reassigned, do its open tasks stay with the old handler, move, or get a prompt? Should the confirm (single and bulk) say so?"
+    },
+    {
+      "text": "Take claim has no reason field, so the losing handler only gets 'was moved to Mara' with no why.",
+      "step": "c4",
+      "question": "Should Take claim let the handler give a reason that the losing handler sees and that goes in the activity log?"
+    },
+    {
+      "text": "The KCM role is named in the rules (anything open) but no AC gives KCM a step or a screen.",
+      "step": "c2",
+      "question": "What does a KCM see and do when reassigning? Is it the same dialog as for a Claims Manager?"
+    },
+    {
+      "text": "A claim moved to a team queue has no handler. Who owns it, who is told, and who then picks it up is not written in any AC (the design note says the team manager is notified).",
+      "step": "a5",
+      "question": "When a claim goes to a team queue, who is notified, who assigns it from there, and is there a time limit before someone must pick it up?"
+    },
+    {
+      "text": "Closed claims: the UX doc audit assumes a 'Reopen it first' reason, but no AC covers a closed claim in single or bulk.",
+      "step": "c7",
+      "question": "Can a closed claim be reassigned? If not, which message should the handler see, and how are closed claims shown in a bulk selection?"
+    },
+    {
+      "text": "The receiving handler may be on leave, over capacity or not accept. AC-02 only greys out out-of-office and above-authority people. There is no step for the receiver to decline or to see the claim arrive.",
+      "step": "r2",
+      "question": "Can the receiving handler refuse or send a claim back? Is an out-of-office pick blocked or only warned?"
+    },
+    {
+      "text": "Bulk: what happens if some claims save and others fail is not written. AC-09 covers only one claim.",
+      "step": "b5",
+      "question": "In bulk, if 3 of 5 claims fail to save, what does the handler see and are the 2 successful moves kept?"
+    },
+    {
+      "text": "Notifications to the losing handler cannot be seen in the prototype because no persona exists for her, so AC-06 is only half proved there.",
+      "step": "r3",
+      "question": "Can we get a persona or a recorded example for the losing handler's notification so design can check the wording?"
+    },
+    {
+      "text": "Overlap: BMPCC-22395 also changes assign-reassign and assign-workload. Which ticket owns the dashboard row menu and bell wording is not stated.",
+      "step": "assign-workload",
+      "question": "BMPCC-22395 and BMPCC-22666 both touch Reassign and Team workload. Which ticket owns which part, so the two designs match?"
+    },
+    {
+      "text": "The reason typed at registration and the 'Claims manager is told about a queue' rule have no AC proving them (design notes AD-1 and AD-3 only).",
+      "step": "f3",
+      "question": "Is the reason typed at registration meant to reach the new claim's activity log and the notification? Who is told when the pick is a team queue?"
+    }
+  ],
+  "questions": [
+    {
+      "text": "Can routing overwrite a manual reassignment later? In the German CTR stream it does (Confluence 3366776946, K-148 / K-149). Not decided for Commercial.",
+      "step": "assign-initial",
+      "changesFlow": true
+    },
+    {
+      "text": "Open tasks do not move with the claim (Confluence 3302433795). Should the bulk confirm say so?",
+      "step": "b5",
+      "changesFlow": true
+    },
+    {
+      "text": "Is bulk reassignment from the claims list in scope? Jira says this must be confirmed with the Product Owner. The prototype assumes yes.",
+      "step": "b1",
+      "changesFlow": true
+    },
+    {
+      "text": "Who may take or reassign what, and what 'authority' means (prototype: loss amount ceiling EUR 500,000 for handlers, no currency conversion). Not in Jira, pending product sign-off.",
+      "step": "c2",
+      "changesFlow": true
+    },
+    {
+      "text": "AC-12 is still to do: Figma file, German text length, small screens and PO / developer review happen outside the prototype.",
+      "step": "assign-reassign",
+      "changesFlow": false
+    }
+  ],
+  "version": 1,
+  "analysedAt": "2026-12-09T07:24:46.109Z",
+  "model": "sonnet",
+  "costUsd": 0.173,
+  "inputs": {
+    "ticket": "b58e3cd1feec",
+    "ux": "f8deb116c035",
+    "jira": "5cf3ed234c7a",
+    "domain": "1376c7063125"
+  },
+  "overrides": {}
+}

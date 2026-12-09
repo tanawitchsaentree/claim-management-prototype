@@ -1,0 +1,507 @@
+{
+  "key": "BMPCC-22635",
+  "kind": "flow",
+  "kindWhy": "",
+  "summary": "The claims handler now starts the FNOL acknowledgement letter themselves from one panel, on the FNOL confirmation screen and on Claim Overview, with clear states for running, ready, failed and not available.",
+  "anchors": [
+    {
+      "step": "setup-acknowledge",
+      "change": "changed",
+      "what": "The map shows the notice acknowledgement as a System step. In this ticket the claims handler starts it with a button and a confirm, and nothing is sent automatically.",
+      "source": "AC-01, UX doc: Story",
+      "confidence": "stated"
+    },
+    {
+      "step": "fnol-submit",
+      "change": "new",
+      "what": "Under the green 'claim opened' message, a panel with Generate FNOL acknowledgement appears, one panel per claim with its claim number when several claims are opened.",
+      "source": "AC-02",
+      "confidence": "stated"
+    },
+    {
+      "step": "handle-review",
+      "change": "new",
+      "what": "Claim Overview gets an FNOL acknowledgement panel under General information. It shows the button, the running state, the letter link with when and by whom, Generate again, and the error with Try again.",
+      "source": "AC-01, AC-04, AC-05, AC-06, AC-07",
+      "confidence": "stated"
+    },
+    {
+      "step": "setup-orphan-convert",
+      "change": "state",
+      "what": "While an orphan claim has no policy, the button is greyed out and the text beside it says 'Link a policy first'. After linking a policy the button becomes available.",
+      "source": "AC-03",
+      "confidence": "stated"
+    },
+    {
+      "step": "close-claim",
+      "change": "state",
+      "what": "On closed and abandoned claims the button is disabled with the reason shown as text. An existing letter can still be opened.",
+      "source": "AC-03, UX doc: ACK-OV-09",
+      "confidence": "stated"
+    },
+    {
+      "step": "book-bell",
+      "change": "new",
+      "what": "A line in the bell, under Done, tells the handler the letter is ready. The prototype invented this and it is not in Jira.",
+      "source": "AC-04 note (accepted deviation)",
+      "confidence": "stated"
+    },
+    {
+      "step": "handle-documents",
+      "change": "new",
+      "what": "The finished letter should appear among the claim documents so the handler can attach it to a message. Today it does not.",
+      "source": "UX doc: ACK-XX-01",
+      "confidence": "assumed"
+    }
+  ],
+  "flows": [
+    {
+      "type": "task",
+      "title": "Generate the FNOL acknowledgement",
+      "where": "FNOL confirmation screen and Claim Overview",
+      "nodes": [
+        {
+          "id": "n1",
+          "text": "I have just opened the claim, or I open a new claim and see the letter is not made yet",
+          "shape": "step",
+          "role": "Claims handler",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-01",
+            "AC-02"
+          ],
+          "source": "AC-01, AC-02",
+          "confidence": "stated"
+        },
+        {
+          "id": "n2",
+          "text": "Can the letter be made? Policy linked and claim still open",
+          "shape": "decision",
+          "role": "System",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-03"
+          ],
+          "source": "AC-03",
+          "confidence": "stated"
+        },
+        {
+          "id": "n3",
+          "text": "Button is greyed out and the reason is written beside it",
+          "shape": "terminal",
+          "role": "System",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-03"
+          ],
+          "source": "AC-03",
+          "confidence": "stated"
+        },
+        {
+          "id": "n4",
+          "text": "I press Generate FNOL acknowledgement",
+          "shape": "step",
+          "role": "Claims handler",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-01"
+          ],
+          "source": "AC-01",
+          "confidence": "stated"
+        },
+        {
+          "id": "n5",
+          "text": "A confirm says the letter uses the details as they are now and nothing is sent. Do I go on?",
+          "shape": "decision",
+          "role": "Claims handler",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-01"
+          ],
+          "source": "AC-01",
+          "confidence": "stated"
+        },
+        {
+          "id": "n6",
+          "text": "Nothing changes",
+          "shape": "terminal",
+          "role": "Claims handler",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [],
+          "source": "UX doc: ACK-OV-02",
+          "confidence": "stated"
+        },
+        {
+          "id": "n7",
+          "text": "The letter is being made, button reads Generating, I can leave the page",
+          "shape": "step",
+          "role": "System",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-04"
+          ],
+          "source": "AC-04",
+          "confidence": "stated"
+        },
+        {
+          "id": "n8",
+          "text": "Did the document service answer?",
+          "shape": "decision",
+          "role": "System",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-04",
+            "AC-06"
+          ],
+          "source": "AC-04, AC-06",
+          "confidence": "stated"
+        },
+        {
+          "id": "n9",
+          "text": "Green toast, bell line, and the panel shows the letter link with when and by whom",
+          "shape": "step",
+          "role": "System",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-01",
+            "AC-05"
+          ],
+          "source": "AC-01, AC-05",
+          "confidence": "stated"
+        },
+        {
+          "id": "n10",
+          "text": "Red message that no letter was made, red toast, and Try again",
+          "shape": "step",
+          "role": "System",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-06"
+          ],
+          "source": "AC-06",
+          "confidence": "stated"
+        },
+        {
+          "id": "n11",
+          "text": "I open the letter and check claim reference, dates, insured and policy number",
+          "shape": "step",
+          "role": "Claims handler",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-05"
+          ],
+          "source": "AC-05",
+          "confidence": "stated"
+        },
+        {
+          "id": "n12",
+          "text": "I get the letter to the policyholder or broker myself",
+          "shape": "step",
+          "role": "Claims handler",
+          "route": "",
+          "change": "new",
+          "acs": [],
+          "source": "UX doc: Journey step 5",
+          "confidence": "assumed"
+        },
+        {
+          "id": "n13",
+          "text": "Details were corrected, so I press Generate again and confirm; the earlier letter stays",
+          "shape": "step",
+          "role": "Claims handler",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-07"
+          ],
+          "source": "AC-07",
+          "confidence": "stated"
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "No policy, closed or abandoned"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "Policy linked and claim open"
+        },
+        {
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Cancel"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "Generate"
+        },
+        {
+          "from": "n7",
+          "to": "n8"
+        },
+        {
+          "from": "n8",
+          "to": "n9",
+          "label": "Yes"
+        },
+        {
+          "from": "n8",
+          "to": "n10",
+          "label": "No, timed out"
+        },
+        {
+          "from": "n10",
+          "to": "n7",
+          "label": "Try again, no second confirm"
+        },
+        {
+          "from": "n9",
+          "to": "n11"
+        },
+        {
+          "from": "n11",
+          "to": "n12"
+        },
+        {
+          "from": "n9",
+          "to": "n13",
+          "label": "Details corrected later"
+        },
+        {
+          "from": "n13",
+          "to": "n7",
+          "label": "Confirmed"
+        }
+      ]
+    },
+    {
+      "type": "state",
+      "title": "States of the FNOL acknowledgement panel",
+      "where": "FNOL confirmation screen and Claim Overview",
+      "nodes": [
+        {
+          "id": "s1",
+          "text": "Not generated: button available",
+          "shape": "step",
+          "role": "System",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-01"
+          ],
+          "source": "AC-01",
+          "confidence": "stated"
+        },
+        {
+          "id": "s2",
+          "text": "Not available: orphan, closed or abandoned, reason in text",
+          "shape": "step",
+          "role": "System",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-03"
+          ],
+          "source": "AC-03",
+          "confidence": "stated"
+        },
+        {
+          "id": "s3",
+          "text": "Generating: button cannot be pressed",
+          "shape": "step",
+          "role": "System",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-04"
+          ],
+          "source": "AC-04",
+          "confidence": "stated"
+        },
+        {
+          "id": "s4",
+          "text": "Ready: letter link, when and by whom, Generate again",
+          "shape": "step",
+          "role": "System",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-05",
+            "AC-07"
+          ],
+          "source": "AC-05, AC-07",
+          "confidence": "stated"
+        },
+        {
+          "id": "s5",
+          "text": "Failed: message and Try again",
+          "shape": "step",
+          "role": "System",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-06"
+          ],
+          "source": "AC-06",
+          "confidence": "stated"
+        }
+      ],
+      "edges": [
+        {
+          "from": "s2",
+          "to": "s1",
+          "label": "Policy linked"
+        },
+        {
+          "from": "s1",
+          "to": "s3",
+          "label": "Generate and confirm"
+        },
+        {
+          "from": "s3",
+          "to": "s4",
+          "label": "Done"
+        },
+        {
+          "from": "s3",
+          "to": "s5",
+          "label": "Failed"
+        },
+        {
+          "from": "s5",
+          "to": "s3",
+          "label": "Try again"
+        },
+        {
+          "from": "s4",
+          "to": "s3",
+          "label": "Generate again and confirm"
+        }
+      ]
+    }
+  ],
+  "beforeAfter": {
+    "summary": "1 new manual trigger with a confirm, 5 visible states, and the handler now owns a step the map shows as System.",
+    "before": [
+      "The map treats the notice acknowledgement as a System step after submit.",
+      "No letter or panel exists in the prototype or in the production frontend.",
+      "The handler has no way to see whether an acknowledgement exists for a claim."
+    ],
+    "after": [
+      "The handler presses Generate on the FNOL confirmation screen or on Claim Overview.",
+      "A confirm says nothing is sent, then the letter runs in the background while the handler works on.",
+      "A toast and a bell line say it is ready, and the panel shows the letter with when and by whom.",
+      "If it fails, the handler uses Try again without a second confirm.",
+      "After corrections the handler can generate again; the earlier letter should stay.",
+      "Orphan, closed and abandoned claims show why the button is off."
+    ]
+  },
+  "gaps": [
+    {
+      "text": "The handler has no way to send the letter. The confirm says 'you send the letter yourself', but the letter dialog has only Close, no Download, and the letter is not among the claim documents.",
+      "step": "n12",
+      "question": "After the handler generates the FNOL acknowledgement, how does it reach the policyholder or broker: download, attach from the claim documents, or sent from the system? Should the letter be saved in the claim documents automatically?"
+    },
+    {
+      "text": "Nobody wrote down who receives the letter. The panel says 'policyholder or broker', but the letter always starts with the insured. The older UK design lets the handler choose the recipient, and the channel is email with the recipient TBD.",
+      "step": "n11",
+      "question": "Who is the recipient of the FNOL acknowledgement (insured, broker, claimant), does the handler choose, and does the letter text change with the recipient?"
+    },
+    {
+      "text": "Roles: a claims manager or claim approver may open the claim, but no AC says who may generate. The panel has no permission check.",
+      "step": "n4",
+      "question": "Who may generate or regenerate the FNOL acknowledgement: only the assigned handler, any handler, or also managers and approvers? What do the others see?"
+    },
+    {
+      "text": "Generating a third time loses the first letter: only the newest and one earlier letter are shown. This conflicts with 'the earlier letter stays on the claim' and with auditors needing to know which letter went out.",
+      "step": "n13",
+      "question": "Must all versions of the FNOL acknowledgement be kept and visible? Is there a limit on versions, and how do we mark which one was actually sent?"
+    },
+    {
+      "text": "After the Policies step with several policies, the result list shows claims created but no acknowledgement panel, although AC-02 asks for one panel per claim. Several claim groups without that step are not tested.",
+      "step": "fnol-submit",
+      "question": "When one FNOL creates several claims, should the handler generate every letter from the confirmation screen, one by one or all at once? Is one letter per claim correct?"
+    },
+    {
+      "text": "An orphan FNOL ends on a summary with no panel. The reason only appears later on Claim Overview.",
+      "step": "setup-orphan-convert",
+      "question": "On the summary of an orphan claim, should the panel show as disabled with 'Link a policy first', or is nothing needed there? Is the letter made automatically once the policy is linked?"
+    },
+    {
+      "text": "The map lists this as a System step, but the ticket makes it a handler action. Nobody wrote down whether any automatic acknowledgement stays.",
+      "step": "setup-acknowledge",
+      "question": "Is the FNOL acknowledgement now fully manual, or does the system still make or send one on its own for some claims?"
+    },
+    {
+      "text": "Closed claims: the Heads-Up card hides its button, this panel shows a disabled one. No AC sets one rule for Claim Overview cards.",
+      "step": "close-claim",
+      "question": "On a closed claim, should Claim Overview cards hide the action or show it disabled with the reason? Can a closed claim ever get an acknowledgement?"
+    },
+    {
+      "text": "No AC covers the claim details changing while the letter is being made, or the handler leaving and the service never answering. The letter freezes the data at the moment of Generate.",
+      "step": "n7",
+      "question": "If claim details change while the letter is running, which data goes into the letter? How long may generation run before it counts as failed, and who is told?"
+    },
+    {
+      "text": "The Claim Overview card has no status marker in its header, unlike the Heads-Up card, so a handler cannot see at a glance whether the letter is done.",
+      "step": "handle-review",
+      "question": "Should the FNOL acknowledgement card show a status (Not generated / Generated) like the Heads-Up card?"
+    }
+  ],
+  "questions": [
+    {
+      "text": "Recipient of the letter is TBD in the AOMS use-case page, and the delivery channel is email.",
+      "step": "n11",
+      "changesFlow": true
+    },
+    {
+      "text": "The bell line when the letter is ready is not in Jira and waits for product sign-off.",
+      "step": "book-bell",
+      "changesFlow": false
+    },
+    {
+      "text": "The preview dialog for opening the letter is not in Jira and waits for product sign-off.",
+      "step": "n11",
+      "changesFlow": false
+    },
+    {
+      "text": "Permissions for managers and approvers are unknown in production.",
+      "step": "n4",
+      "changesFlow": true
+    }
+  ],
+  "version": 1,
+  "analysedAt": "2026-12-09T07:25:36.169Z",
+  "model": "sonnet",
+  "costUsd": 0.137,
+  "inputs": {
+    "ticket": "ce79652c4a86",
+    "ux": "ae575c9b3bb8",
+    "jira": "6970309a545c",
+    "domain": "1376c7063125"
+  },
+  "overrides": {}
+}

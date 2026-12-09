@@ -1,0 +1,665 @@
+{
+  "version": 1,
+  "title": "Commercial claims",
+  "roles": [
+    "Claims handler",
+    "Claims manager",
+    "Claim approver",
+    "Recovery handler",
+    "Fraud investigator",
+    "Head of Fraud",
+    "Loss adjuster",
+    "System"
+  ],
+  "stages": [
+    {
+      "id": "fnol",
+      "title": "First notice of loss",
+      "steps": [
+        {
+          "id": "fnol-notifier",
+          "title": "Record who reports the loss and how",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/fnol",
+          "domain": "First notice of loss"
+        },
+        {
+          "id": "fnol-loss-info",
+          "title": "Enter date, cause and case type questions",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/fnol",
+          "domain": "Loss details"
+        },
+        {
+          "id": "fnol-location",
+          "title": "Add the loss location or none",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/fnol",
+          "domain": "Loss location"
+        },
+        {
+          "id": "fnol-duplicate-check",
+          "title": "Check for duplicate claims",
+          "roles": [
+            "System",
+            "Claims handler"
+          ],
+          "route": "/fnol",
+          "domain": "First notice of loss"
+        },
+        {
+          "id": "fnol-policy-select",
+          "title": "Pick the policy from impacted policies",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/fnol",
+          "domain": "Policy and coverage"
+        },
+        {
+          "id": "fnol-entities-damages",
+          "title": "Choose entities and damages",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/fnol",
+          "domain": "Loss details"
+        },
+        {
+          "id": "fnol-reserves",
+          "title": "Set first reserves for each claim",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/fnol",
+          "domain": "Financials"
+        },
+        {
+          "id": "fnol-submit",
+          "title": "Review summary and create the claims",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/fnol/summary",
+          "domain": "First notice of loss"
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "title": "Claim set up and coverage",
+      "steps": [
+        {
+          "id": "setup-acknowledge",
+          "title": "Send the notice acknowledgement",
+          "roles": [
+            "System"
+          ],
+          "route": "/fnol/summary",
+          "domain": "Communication"
+        },
+        {
+          "id": "setup-loss-event",
+          "title": "Link claim to a loss event or mass event",
+          "roles": [
+            "Claims handler",
+            "Claims manager"
+          ],
+          "route": "/loss-events/:id/overview",
+          "domain": "Loss events"
+        },
+        {
+          "id": "setup-sections",
+          "title": "Create sections of cover",
+          "roles": [
+            "System",
+            "Claims handler"
+          ],
+          "route": "/claims/:id/sections",
+          "domain": "Policy and coverage"
+        },
+        {
+          "id": "setup-coverage-check",
+          "title": "Check coverage and location against policy",
+          "roles": [
+            "System"
+          ],
+          "route": "/claims/:id/policy",
+          "domain": "Policy and coverage"
+        },
+        {
+          "id": "setup-parties",
+          "title": "Add insured, broker and other parties with roles",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/claims/:id/parties",
+          "domain": "Parties"
+        },
+        {
+          "id": "setup-orphan-convert",
+          "title": "Link a policy to turn an orphan claim into a regular claim",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/claims/:id/policy",
+          "domain": "Policy and coverage"
+        }
+      ]
+    },
+    {
+      "id": "assignment",
+      "title": "Assignment and triage",
+      "steps": [
+        {
+          "id": "assign-initial",
+          "title": "Assign the claim to a handler",
+          "roles": [
+            "System",
+            "Claims manager"
+          ],
+          "route": "/claims",
+          "domain": "Work allocation"
+        },
+        {
+          "id": "assign-reassign",
+          "title": "Reassign claims by hand",
+          "roles": [
+            "Claims manager"
+          ],
+          "route": "/claims",
+          "domain": "Work allocation"
+        },
+        {
+          "id": "assign-workload",
+          "title": "Watch team workload and portfolio",
+          "roles": [
+            "Claims manager"
+          ],
+          "route": "/dashboard",
+          "domain": "Dashboard and reporting"
+        },
+        {
+          "id": "assign-tasks",
+          "title": "Work the task list",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/tasks",
+          "domain": "Task management"
+        },
+        {
+          "id": "assign-heads-up",
+          "title": "Raise a large loss heads-up",
+          "roles": [
+            "Claims handler",
+            "Claims manager"
+          ],
+          "route": "/claims/:id/heads-up",
+          "domain": "Large loss"
+        },
+        {
+          "id": "assign-admin",
+          "title": "Maintain users, teams and mass events",
+          "roles": [
+            "Claims manager"
+          ],
+          "route": "/administration",
+          "domain": "Administration"
+        }
+      ]
+    },
+    {
+      "id": "handling",
+      "title": "Investigation and handling",
+      "steps": [
+        {
+          "id": "handle-review",
+          "title": "Read the claim overview",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/claims/:id/overview",
+          "domain": "Claim file"
+        },
+        {
+          "id": "handle-edit-loss",
+          "title": "Correct loss information",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/claims/:id/loss-information/edit",
+          "domain": "Loss details"
+        },
+        {
+          "id": "handle-notes",
+          "title": "Write claim notes",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/claims/:id/notes",
+          "domain": "Notes"
+        },
+        {
+          "id": "handle-providers",
+          "title": "Instruct and manage providers",
+          "roles": [
+            "Claims handler",
+            "Loss adjuster"
+          ],
+          "route": "/claims/:id/providers",
+          "domain": "Providers"
+        },
+        {
+          "id": "handle-documents",
+          "title": "Create and send documents",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/claims/:id/overview",
+          "domain": "Documents"
+        },
+        {
+          "id": "handle-fraud",
+          "title": "Refer a suspected fraud case",
+          "roles": [
+            "Claims handler",
+            "Fraud investigator",
+            "Head of Fraud"
+          ],
+          "route": "/claims/:id/risk",
+          "domain": "Fraud"
+        },
+        {
+          "id": "handle-litigation",
+          "title": "Track litigation",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/claims/:id/litigation",
+          "domain": "Litigation"
+        },
+        {
+          "id": "handle-rating",
+          "title": "Rate the loss adjuster",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": null,
+          "domain": "Providers"
+        }
+      ]
+    },
+    {
+      "id": "reserves",
+      "title": "Reserves and limits",
+      "steps": [
+        {
+          "id": "reserve-limits",
+          "title": "Check limits and deductibles",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/claims/:id/limits",
+          "domain": "Limits and deductibles"
+        },
+        {
+          "id": "reserve-set",
+          "title": "Set indemnity and expense reserves",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/claims/:id/financial",
+          "domain": "Financials"
+        },
+        {
+          "id": "reserve-amend",
+          "title": "Amend reserves",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/claims/:id/financial",
+          "domain": "Financials"
+        },
+        {
+          "id": "reserve-approve",
+          "title": "Approve reserves above authority",
+          "roles": [
+            "Claim approver"
+          ],
+          "route": "/approvals",
+          "domain": "Approvals"
+        },
+        {
+          "id": "reserve-erosion",
+          "title": "Track limit and deductible erosion and warnings",
+          "roles": [
+            "System"
+          ],
+          "route": "/claims/:id/limits",
+          "domain": "Limits and deductibles"
+        },
+        {
+          "id": "reserve-overview",
+          "title": "Read the financial overview",
+          "roles": [
+            "Claims handler",
+            "Claims manager"
+          ],
+          "route": "/claims/:id/financial",
+          "domain": "Financials"
+        }
+      ]
+    },
+    {
+      "id": "payments",
+      "title": "Payments and approvals",
+      "steps": [
+        {
+          "id": "pay-create",
+          "title": "Create a payment",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/claims/:id/financial/new-payment",
+          "domain": "Financials"
+        },
+        {
+          "id": "pay-checks",
+          "title": "Check payee, sanctions, VAT and currency",
+          "roles": [
+            "System",
+            "Claims handler"
+          ],
+          "route": "/claims/:id/financial/new-payment",
+          "domain": "Financials"
+        },
+        {
+          "id": "pay-approve",
+          "title": "Approve or send back a payment",
+          "roles": [
+            "Claim approver"
+          ],
+          "route": "/approvals/claims/:claimId",
+          "domain": "Approvals"
+        },
+        {
+          "id": "pay-confirm",
+          "title": "Confirm the payment",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/claims/:id/financial",
+          "domain": "Financials"
+        },
+        {
+          "id": "pay-unsuccessful",
+          "title": "Handle an unsuccessful payment",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/claims/:id/financial",
+          "domain": "Financials"
+        },
+        {
+          "id": "pay-reverse",
+          "title": "Reverse a payment",
+          "roles": [
+            "Claims handler",
+            "Claim approver"
+          ],
+          "route": "/claims/:id/financial",
+          "domain": "Financials"
+        }
+      ]
+    },
+    {
+      "id": "booking",
+      "title": "Booking to Global Genius",
+      "steps": [
+        {
+          "id": "book-send",
+          "title": "Send reserves and payments for booking",
+          "roles": [
+            "System"
+          ],
+          "route": "/claims/:id/financial",
+          "domain": "Global Genius booking"
+        },
+        {
+          "id": "book-status",
+          "title": "See booking status on lists",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/claims/:id/financial",
+          "domain": "Global Genius booking"
+        },
+        {
+          "id": "book-failed-notice",
+          "title": "Learn that a booking failed",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/claims/:id/overview",
+          "domain": "Global Genius booking"
+        },
+        {
+          "id": "book-retry",
+          "title": "Send the booking again",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/claims/:id/financial",
+          "domain": "Global Genius booking"
+        },
+        {
+          "id": "book-bell",
+          "title": "Find problems in tasks and notifications",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/tasks",
+          "domain": "Task management"
+        },
+        {
+          "id": "book-portfolio",
+          "title": "Watch booking problems and downtime across the portfolio",
+          "roles": [
+            "Claims manager"
+          ],
+          "route": "/dashboard",
+          "domain": "Dashboard and reporting"
+        }
+      ]
+    },
+    {
+      "id": "recoveries",
+      "title": "Recoveries",
+      "steps": [
+        {
+          "id": "rec-flag",
+          "title": "Flag recovery potential",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/claims/:id/recoveries",
+          "domain": "Recoveries"
+        },
+        {
+          "id": "rec-register",
+          "title": "Register subrogation, salvage or deductible recovery",
+          "roles": [
+            "Recovery handler"
+          ],
+          "route": "/claims/:id/recoveries",
+          "domain": "Recoveries"
+        },
+        {
+          "id": "rec-estimate",
+          "title": "Estimate and follow the recovery",
+          "roles": [
+            "Recovery handler"
+          ],
+          "route": "/claims/:id/recoveries",
+          "domain": "Recoveries"
+        },
+        {
+          "id": "rec-receive",
+          "title": "Record money received",
+          "roles": [
+            "Recovery handler",
+            "System"
+          ],
+          "route": "/claims/:id/recoveries",
+          "domain": "Recoveries"
+        },
+        {
+          "id": "rec-book",
+          "title": "Book the recovery",
+          "roles": [
+            "System"
+          ],
+          "route": "/claims/:id/recoveries",
+          "domain": "Global Genius booking"
+        }
+      ]
+    },
+    {
+      "id": "closure",
+      "title": "Closing the claim",
+      "steps": [
+        {
+          "id": "close-checklist",
+          "title": "Read the pre-closure checklist",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/claims/:id/overview",
+          "domain": "Claim status"
+        },
+        {
+          "id": "close-tasks",
+          "title": "Finish or cancel open tasks",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/tasks",
+          "domain": "Task management"
+        },
+        {
+          "id": "close-validate",
+          "title": "Validate litigation, reserves, providers and sections",
+          "roles": [
+            "System"
+          ],
+          "route": "/claims/:id/overview",
+          "domain": "Claim status"
+        },
+        {
+          "id": "close-section",
+          "title": "Close sections",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/claims/:id/sections",
+          "domain": "Claim status"
+        },
+        {
+          "id": "close-claim",
+          "title": "Close the claim and set the retention date",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/claims/:id/overview",
+          "domain": "Claim status"
+        },
+        {
+          "id": "close-last-payment",
+          "title": "Close the claim after the last payment",
+          "roles": [
+            "System"
+          ],
+          "route": "/claims/:id/financial",
+          "domain": "Claim status"
+        },
+        {
+          "id": "close-bulk",
+          "title": "Close many claims at once",
+          "roles": [
+            "Claims manager"
+          ],
+          "route": "/claims",
+          "domain": "Claim status"
+        }
+      ]
+    },
+    {
+      "id": "reopen",
+      "title": "Reopening",
+      "steps": [
+        {
+          "id": "reopen-request",
+          "title": "Start a reopen",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/claims/:id/overview",
+          "domain": "Claim status"
+        },
+        {
+          "id": "reopen-sections",
+          "title": "Select the sections to reopen",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/claims/:id/sections",
+          "domain": "Claim status"
+        },
+        {
+          "id": "reopen-reserves",
+          "title": "Set reserves again",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/claims/:id/financial",
+          "domain": "Financials"
+        },
+        {
+          "id": "reopen-assign",
+          "title": "Assign the reopened claim",
+          "roles": [
+            "Claims manager"
+          ],
+          "route": "/claims",
+          "domain": "Work allocation"
+        },
+        {
+          "id": "reopen-link-event",
+          "title": "Check the link to the loss event or mass event",
+          "roles": [
+            "Claims handler"
+          ],
+          "route": "/loss-events/:id/overview",
+          "domain": "Loss events"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "Stages and steps come from the ticket files in the prototype, grouped by where the work happens in a claim.",
+    "Prototype routes come from the route list and the screens given.",
+    "Roles come from the ticket titles, the dashboard screen and the Jira epic names, for example approval, fraud referral, recovery and provider work.",
+    "Stages with no prototype screen yet, such as fraud referral, documents and rating, come from the Jira epic titles.",
+    "Global Genius booking steps come from the GG 1 to GG 9 ticket files and the booking failed ticket."
+  ],
+  "builtAt": "2026-12-09T07:22:42.562Z",
+  "model": "sonnet",
+  "costUsd": 0.079
+}

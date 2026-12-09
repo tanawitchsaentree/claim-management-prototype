@@ -1,0 +1,601 @@
+{
+  "key": "BMPCC-22395",
+  "kind": "flow",
+  "kindWhy": "",
+  "summary": "A claims manager gets one page at /dashboard to see own and team claims, spot late, large or review-flagged ones, open them, and reassign them without leaving the page.",
+  "anchors": [
+    {
+      "step": "assign-workload",
+      "change": "new",
+      "what": "Team workload on the dashboard: one row per direct team member plus the team queue, one line of team counts, drill-down into a member, list of claims with flags, sort and filters.",
+      "source": "AC-01, AC-02, AC-03",
+      "confidence": "stated"
+    },
+    {
+      "step": "assign-workload",
+      "change": "rule",
+      "what": "A team is the manager's direct reports only. Claims of other teams never appear. A claim is flagged when it is overdue (open task past due), high value (250,000 or more in its own currency) or marked For review.",
+      "source": "AC-10, AC-02, design notes AN-1 and AN-3",
+      "confidence": "stated"
+    },
+    {
+      "step": "assign-workload",
+      "change": "state",
+      "what": "Loading, empty (no claims, no team members), stale data with Refresh now, partial data, error with Try again, and no permission.",
+      "source": "AC-04 to AC-10",
+      "confidence": "stated"
+    },
+    {
+      "step": "assign-reassign",
+      "change": "changed",
+      "what": "The manager can reassign from a row menu on the dashboard, with the same dialog, confirm and notifications as the claims list.",
+      "source": "AC-13",
+      "confidence": "stated"
+    },
+    {
+      "step": "assign-tasks",
+      "change": "new",
+      "what": "A Team task requests card shows the open and in-progress tasks of the team, overdue first, and follows the member picked in Team workload.",
+      "source": "AC-16",
+      "confidence": "stated"
+    },
+    {
+      "step": "handle-review",
+      "change": "same",
+      "what": "Opening a claim from the dashboard lands on the normal claim overview. Back returns to the dashboard with the same member and filter.",
+      "source": "AC-11",
+      "confidence": "stated"
+    },
+    {
+      "step": "assign-initial",
+      "change": "state",
+      "what": "Claims with no handler in the team's group show as a Team queue row. Nobody is named as the one who picks them up.",
+      "source": "AC-01, design note AN-3",
+      "confidence": "assumed"
+    },
+    {
+      "step": "assign-workload",
+      "change": "same",
+      "what": "The handler dashboard stays exactly as before.",
+      "source": "AC-12",
+      "confidence": "stated"
+    }
+  ],
+  "flows": [
+    {
+      "type": "task",
+      "title": "Manager checks the team and acts on a claim",
+      "where": "/dashboard",
+      "nodes": [
+        {
+          "id": "n1",
+          "text": "Open the dashboard",
+          "shape": "step",
+          "role": "Claims manager",
+          "route": "/dashboard",
+          "change": "new",
+          "acs": [
+            "AC-01"
+          ],
+          "source": "AC-01",
+          "confidence": "stated"
+        },
+        {
+          "id": "n2",
+          "text": "Read my own claims and the one line of team counts",
+          "shape": "step",
+          "role": "Claims manager",
+          "route": "/dashboard",
+          "change": "new",
+          "acs": [
+            "AC-01"
+          ],
+          "source": "AC-01",
+          "confidence": "stated"
+        },
+        {
+          "id": "n3",
+          "text": "Does something need me?",
+          "shape": "decision",
+          "role": "Claims manager",
+          "route": "/dashboard",
+          "change": "new",
+          "acs": [
+            "AC-02"
+          ],
+          "source": "UX doc: Journey step 1",
+          "confidence": "assumed"
+        },
+        {
+          "id": "n4",
+          "text": "Click a count, or set Show to Overdue, High value or For review",
+          "shape": "step",
+          "role": "Claims manager",
+          "route": "/dashboard",
+          "change": "new",
+          "acs": [
+            "AC-02",
+            "AC-03"
+          ],
+          "source": "AC-02",
+          "confidence": "stated"
+        },
+        {
+          "id": "n5",
+          "text": "Read the list and hover a badge to see why it is flagged",
+          "shape": "step",
+          "role": "Claims manager",
+          "route": "/dashboard",
+          "change": "new",
+          "acs": [
+            "AC-02",
+            "AC-03"
+          ],
+          "source": "AC-02",
+          "confidence": "stated"
+        },
+        {
+          "id": "n6",
+          "text": "Look at one person's claims with View claims",
+          "shape": "step",
+          "role": "Claims manager",
+          "route": "/dashboard",
+          "change": "new",
+          "acs": [
+            "AC-01",
+            "AC-16"
+          ],
+          "source": "AC-01",
+          "confidence": "stated"
+        },
+        {
+          "id": "n7",
+          "text": "Do I step in on this claim?",
+          "shape": "decision",
+          "role": "Claims manager",
+          "route": "/dashboard",
+          "change": "new",
+          "acs": [],
+          "source": "UX doc: Journey step 5",
+          "confidence": "assumed"
+        },
+        {
+          "id": "n8",
+          "text": "Open the claim",
+          "shape": "step",
+          "role": "Claims manager",
+          "route": "/claims/:id/overview",
+          "change": "same",
+          "acs": [
+            "AC-11"
+          ],
+          "source": "AC-11",
+          "confidence": "stated"
+        },
+        {
+          "id": "n9",
+          "text": "Reassign: pick a person, confirm",
+          "shape": "step",
+          "role": "Claims manager",
+          "route": "/dashboard",
+          "change": "changed",
+          "acs": [
+            "AC-13"
+          ],
+          "source": "AC-13",
+          "confidence": "stated"
+        },
+        {
+          "id": "n10",
+          "text": "Toast shows, the row moves, the new handler is notified",
+          "shape": "step",
+          "role": "Claims manager",
+          "route": "/dashboard",
+          "change": "changed",
+          "acs": [
+            "AC-13"
+          ],
+          "source": "AC-13",
+          "confidence": "stated"
+        },
+        {
+          "id": "n11",
+          "text": "Nothing needs me, I leave the page",
+          "shape": "terminal",
+          "role": "Claims manager",
+          "route": "/dashboard",
+          "change": "new",
+          "acs": [],
+          "source": "UX doc: Journey step 1",
+          "confidence": "assumed"
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Yes"
+        },
+        {
+          "from": "n3",
+          "to": "n11",
+          "label": "No"
+        },
+        {
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "from": "n5",
+          "to": "n6"
+        },
+        {
+          "from": "n6",
+          "to": "n7"
+        },
+        {
+          "from": "n7",
+          "to": "n8",
+          "label": "Look first"
+        },
+        {
+          "from": "n7",
+          "to": "n9",
+          "label": "Move it"
+        },
+        {
+          "from": "n9",
+          "to": "n10"
+        }
+      ]
+    },
+    {
+      "type": "state",
+      "title": "What the manager sees when data is not normal",
+      "where": "/dashboard",
+      "nodes": [
+        {
+          "id": "s1",
+          "text": "Loading your team's claims",
+          "shape": "step",
+          "role": "Claims manager",
+          "route": "/dashboard",
+          "change": "new",
+          "acs": [
+            "AC-04"
+          ],
+          "source": "AC-04",
+          "confidence": "stated"
+        },
+        {
+          "id": "s2",
+          "text": "What came back?",
+          "shape": "decision",
+          "role": "System",
+          "route": "/dashboard",
+          "change": "new",
+          "acs": [
+            "AC-04"
+          ],
+          "source": "AC-04 to AC-10",
+          "confidence": "assumed"
+        },
+        {
+          "id": "s3",
+          "text": "Everything shows, with the time it is from",
+          "shape": "step",
+          "role": "Claims manager",
+          "route": "/dashboard",
+          "change": "new",
+          "acs": [
+            "AC-01",
+            "AC-07"
+          ],
+          "source": "AC-07",
+          "confidence": "stated"
+        },
+        {
+          "id": "s4",
+          "text": "One member did not load: warning names them, numbers left out",
+          "shape": "step",
+          "role": "Claims manager",
+          "route": "/dashboard",
+          "change": "new",
+          "acs": [
+            "AC-08"
+          ],
+          "source": "AC-08",
+          "confidence": "stated"
+        },
+        {
+          "id": "s5",
+          "text": "Could not load: red line and Try again",
+          "shape": "step",
+          "role": "Claims manager",
+          "route": "/dashboard",
+          "change": "new",
+          "acs": [
+            "AC-09"
+          ],
+          "source": "AC-09",
+          "confidence": "stated"
+        },
+        {
+          "id": "s6",
+          "text": "No access to the team dashboard, with a way back to own claims",
+          "shape": "terminal",
+          "role": "Claims manager",
+          "route": "/dashboard",
+          "change": "new",
+          "acs": [
+            "AC-10"
+          ],
+          "source": "AC-10, UX doc: D-17",
+          "confidence": "stated"
+        },
+        {
+          "id": "s7",
+          "text": "Nobody reports to me: message and hint to ask the admin, own claims still shown",
+          "shape": "terminal",
+          "role": "Claims manager",
+          "route": "/dashboard",
+          "change": "new",
+          "acs": [
+            "AC-06"
+          ],
+          "source": "AC-06",
+          "confidence": "stated"
+        },
+        {
+          "id": "s8",
+          "text": "Data older than 15 minutes: out of date warning with Refresh now",
+          "shape": "step",
+          "role": "Claims manager",
+          "route": "/dashboard",
+          "change": "new",
+          "acs": [
+            "AC-07"
+          ],
+          "source": "AC-07",
+          "confidence": "stated"
+        }
+      ],
+      "edges": [
+        {
+          "from": "s1",
+          "to": "s2"
+        },
+        {
+          "from": "s2",
+          "to": "s3",
+          "label": "All loaded"
+        },
+        {
+          "from": "s2",
+          "to": "s4",
+          "label": "One member failed"
+        },
+        {
+          "from": "s2",
+          "to": "s5",
+          "label": "Loading failed"
+        },
+        {
+          "from": "s2",
+          "to": "s6",
+          "label": "No manager role"
+        },
+        {
+          "from": "s2",
+          "to": "s7",
+          "label": "No team members"
+        },
+        {
+          "from": "s3",
+          "to": "s8"
+        },
+        {
+          "from": "s8",
+          "to": "s3"
+        },
+        {
+          "from": "s4",
+          "to": "s3"
+        },
+        {
+          "from": "s5",
+          "to": "s1"
+        }
+      ]
+    },
+    {
+      "type": "navigation",
+      "title": "Leaving the dashboard and coming back",
+      "where": "/dashboard, /claims/:id/overview, /claims",
+      "nodes": [
+        {
+          "id": "v1",
+          "text": "Dashboard with a member and a filter chosen, kept in the address",
+          "shape": "step",
+          "role": "Claims manager",
+          "route": "/dashboard",
+          "change": "new",
+          "acs": [
+            "AC-11"
+          ],
+          "source": "AC-11",
+          "confidence": "stated"
+        },
+        {
+          "id": "v2",
+          "text": "Where do I go?",
+          "shape": "decision",
+          "role": "Claims manager",
+          "route": "/dashboard",
+          "change": "new",
+          "acs": [
+            "AC-03",
+            "AC-11"
+          ],
+          "source": "AC-03, AC-11",
+          "confidence": "assumed"
+        },
+        {
+          "id": "v3",
+          "text": "Claim overview",
+          "shape": "step",
+          "role": "Claims manager",
+          "route": "/claims/:id/overview",
+          "change": "same",
+          "acs": [
+            "AC-11"
+          ],
+          "source": "AC-11",
+          "confidence": "stated"
+        },
+        {
+          "id": "v4",
+          "text": "Claims list with the same handler and status only. Team and flag filters are not carried.",
+          "shape": "step",
+          "role": "Claims manager",
+          "route": "/claims",
+          "change": "changed",
+          "acs": [
+            "AC-03"
+          ],
+          "source": "AC-03",
+          "confidence": "stated"
+        }
+      ],
+      "edges": [
+        {
+          "from": "v1",
+          "to": "v2"
+        },
+        {
+          "from": "v2",
+          "to": "v3",
+          "label": "Open a claim"
+        },
+        {
+          "from": "v2",
+          "to": "v4",
+          "label": "View all claims"
+        },
+        {
+          "from": "v3",
+          "to": "v1",
+          "label": "Back"
+        }
+      ]
+    }
+  ],
+  "beforeAfter": {
+    "summary": "One new page for the manager instead of hunting through a flat list. One new decision (does something need me), reassign possible from the page.",
+    "before": [
+      "No manager view exists in production. The only list is the portfolio widget with claim, client, status, date, assignee.",
+      "A manager had no way to see who carries what, or which claims are late or large, without checking each handler.",
+      "Reassigning meant going to the claims list and finding the claim there."
+    ],
+    "after": [
+      "The manager opens /dashboard and sees own claims, one line of team counts and one row per team member.",
+      "Each count filters the list. A badge says why a claim is flagged.",
+      "From the list the manager opens a claim or reassigns it, and Back returns to the same view.",
+      "A task card shows the team's open tasks, overdue first.",
+      "Loading, empty, stale, partial, error and no-permission each have a message."
+    ]
+  },
+  "gaps": [
+    {
+      "text": "No Claims Manager role exists in the access system today, so nobody is yet allowed onto this page. The no-permission state may be what early users see.",
+      "step": "s6",
+      "question": "Which role gives access to the team dashboard, and when will it exist? Who decides which users get it?"
+    },
+    {
+      "text": "Claims in the Team queue have no handler, but no AC says who takes them or whether the manager can assign them from the row menu.",
+      "step": "assign-initial",
+      "question": "For a claim in the Team queue, can the manager assign it from the dashboard? Who else watches the queue?"
+    },
+    {
+      "text": "Reassign shows names without how many open claims each person has. A team member who is out of office is only marked, not blocked. The business use cases mention a capacity check that blocks overload.",
+      "step": "n9",
+      "question": "When the manager reassigns to someone out of office or over capacity, should the system warn, block, or allow? Should the dialog show each person's open count?"
+    },
+    {
+      "text": "High value and sort by loss amount compare amounts in different currencies as plain numbers.",
+      "step": "n5",
+      "question": "Which base currency and exchange rate should the dashboard use for High value and for sorting?"
+    },
+    {
+      "text": "The thresholds for the flags were open and were set by the design team as placeholders (overdue means a task past due, high value means 250,000 or more). No business owner has confirmed them.",
+      "step": "n3",
+      "question": "Are these the real rules for Overdue, High value and For review, and who sets the thresholds?"
+    },
+    {
+      "text": "Counts and lists may disagree: the list shows the top 8 rows with no way to see the rest on the page, and View all claims in the claims list does not carry the team or flag filter. The claims list also counts orphan claims awaiting a policy, which the dashboard leaves out (1 open claim here, 8 there).",
+      "step": "v4",
+      "question": "Should the dashboard page through all claims? Should the claims list gain team and flag filters? Should orphan claims count as open team claims?"
+    },
+    {
+      "text": "Nobody wrote down what happens if the manager acts on stale data, for example reassigning a claim that someone else already moved or closed.",
+      "step": "n9",
+      "question": "If the claim changed since the page loaded, what should the manager see when confirming a reassign?"
+    },
+    {
+      "text": "Flag reasons are reachable only by hover, so a keyboard user cannot read why a claim is flagged.",
+      "step": "n5",
+      "question": "Should the flag reason also be reachable by keyboard or shown in the row?"
+    },
+    {
+      "text": "Bulk reassign of many claims (for example when a handler is on long leave) is wanted in the assignment documents but this ticket only has one claim at a time.",
+      "step": "assign-reassign",
+      "question": "Is bulk reassign from the dashboard in scope for this epic, or a separate story?"
+    },
+    {
+      "text": "The Jira story still says Figma, German text length and small screens are to do. The prototype reflows but German lengths and a dedicated small screen layout are not reviewed. Three Figma concepts (A, B, C) exist with no chosen one.",
+      "step": "assign-workload",
+      "question": "Which Figma concept (A, B or C) is chosen? Who reviews German copy and small screens?"
+    },
+    {
+      "text": "AC-15 asks for review by a developer from the old team, but the epic moved to Phoenix on 24-11-2026. No reviewer is named.",
+      "step": "assign-workload",
+      "question": "Which developer from Phoenix reviews this design, and do they know about the prototype?"
+    }
+  ],
+  "questions": [
+    {
+      "text": "Which base currency and exchange rate for High value and sort by loss amount (OQ-1)?",
+      "step": "n5",
+      "changesFlow": false
+    },
+    {
+      "text": "Should the reassign dialog show each person's open claim count (OQ-2)?",
+      "step": "n9",
+      "changesFlow": true
+    },
+    {
+      "text": "Who reviews the design on the developer side now the epic is with Phoenix, and is that team aware of this prototype (OQ-3)?",
+      "step": "assign-workload",
+      "changesFlow": false
+    }
+  ],
+  "version": 1,
+  "analysedAt": "2026-12-09T07:23:48.108Z",
+  "model": "sonnet",
+  "costUsd": 0.149,
+  "inputs": {
+    "ticket": "fa882836773b",
+    "ux": "6ea72c342e97",
+    "jira": "dbcd2fa74534",
+    "domain": "1376c7063125"
+  },
+  "overrides": {}
+}
