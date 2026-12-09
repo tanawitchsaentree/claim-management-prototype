@@ -17,7 +17,6 @@ for (const k of ['Greyscale/350', 'Greyscale/450', 'Greyscale/500']) { const s =
 const loaded = new Set();
 const font = async (style) => { if (!loaded.has(style)) { await figma.loadFontAsync({ family: FAM, style }); loaded.add(style); } };
 const ancestors = (t, stop) => { const a = []; for (let p = t.parent; p && p !== stop; p = p.parent) a.push(p.name); return a; };
-const hexOf = (n) => { const f = (n.fills || []).find((x) => x.type === 'SOLID' && x.visible !== false); return f ? [f.color.r, f.color.g, f.color.b].map((v) => Math.round(v * 255).toString(16).padStart(2, '0')).join('') : null; };
 async function fit(t, { fs, lh, weight, fill }) {
   for (const f of t.getRangeAllFontNames(0, Math.max(1, t.characters.length))) await figma.loadFontAsync(f);
   if (weight) { await font(weight); t.fontName = { family: FAM, style: weight }; }
@@ -25,9 +24,9 @@ async function fit(t, { fs, lh, weight, fill }) {
   if (lh) t.lineHeight = { unit: 'PIXELS', value: lh };
   if (fill) await t.setFillStyleIdAsync(fill);
 }
-// chip background in the Kit -> an NDBX style close to the chip's dark text in the prototype (#006192 on blue, #155724 on green)
-const chipText = { cfe9ee: await styleId('Primary/Action/600'), e3ebaf: await styleId('Signal/Success/650') };
-const GREEN = chipText.e3ebaf;
+// chip text: dark blue on the blue chips (Open, In progress), dark green on the green ones (Done, Low risk, Risk 1/5, Risk 2/5). Found by the chip's words, not by its fill colour.
+const BLUE_TEXT = await styleId('Primary/Action/600'), GREEN = await styleId('Signal/Success/650');
+const chipWords = { Open: BLUE_TEXT, 'In progress': BLUE_TEXT, Done: GREEN, 'Low risk': GREEN, 'Risk 1/5': GREEN, 'Risk 2/5': GREEN };
 let n = 0;
 for (const [name, m] of Object.entries(masters)) {
   const variants = m.type === 'COMPONENT_SET' ? m.children : [m];
@@ -36,7 +35,7 @@ for (const [name, m] of Object.entries(masters)) {
       const up = ancestors(t, v); const inLink = up.some((a) => /link/i.test(a)); const inBtn = up.some((a) => /button/i.test(a));
       let r = null;
       if (name === 'CO/Field') r = inLink ? { fs: 14, lh: 17, weight: 'Regular', fill: LINK } : t.name === 'Label' ? { fs: 14, lh: 17, weight: 'SemiBold' } : { fs: 14, lh: 17, weight: 'Regular' };
-      else if (name === 'CO/Status Badge') r = { fs: 14, lh: 24, weight: v.name.includes('Risk') ? 'SemiBold' : 'Regular' };
+      else if (name === 'CO/Status Badge') r = { fs: 14, lh: 17, weight: v.name.includes('Risk') ? 'SemiBold' : 'Regular' };
       else if (name === 'CO/Nav Item') r = { fs: 14, lh: 17, weight: v.name.includes('State=Active') ? 'SemiBold' : 'Regular' };
       else if (name === 'CO/Card Header' || name === 'CO/Card') r = t.name === 'Title' ? { fs: 16, lh: 20, weight: 'Bold' } : inLink ? { fs: 14, lh: 17, weight: 'SemiBold' } : null;
       else if (name.startsWith('CO/Body/')) {
@@ -51,12 +50,9 @@ for (const [name, m] of Object.entries(masters)) {
     }
   }
 }
-// chip text: the Kit chip is a pale NDBX badge, the prototype's chip text is dark green or blue; read the chip's own fill
-const badge = masters['CO/Status Badge'];
-for (const v of badge.children) {
-  const bgNode = v.findAll((x) => (x.type === 'FRAME' || x.type === 'INSTANCE') && (x.fills || []).some((f) => f.type === 'SOLID' && f.visible !== false))[0];
-  const bg = bgNode ? hexOf(bgNode) : null;
-  const want = bg && chipText[bg];
+// Status Badge variants: text colour by the variant's words (Status=<words>)
+for (const v of masters['CO/Status Badge'].children) {
+  const want = chipWords[v.name.replace(/^Status=/, '')];
   if (!want) continue;
   for (const t of v.findAll((x) => x.type === 'TEXT')) { await t.setFillStyleIdAsync(want); n++; }
 }

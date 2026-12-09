@@ -103,4 +103,4 @@ component; names, types and text of the first 400 descendants for a frame or sec
 
 Measure the running page first (`npm run figma:measure`), draw from the numbers, then verify
 (`npm run figma:verify`) and keep `npm run audit:figma-fit` green. Steps and tolerances: the section
-"Measure first, verify after" in `.claude/skills/figma-doc/SKILL.md`. Generators: `scripts/figma-doc/fit-text.js`, `fit-layout.js`.
+"Measure first, verify after" in `.claude/skills/figma-doc/SKILL.md`. Run them only through `scripts/figma-doc/fit-run.mjs` (`npm run figma:fit`), which orders fit-text, the layout parts in `scripts/figma-doc/fit/` and fit-text again.

@@ -464,5 +464,14 @@
       ],
       "case": "BMPCC-22395:AC-01"
     }
+  ],
+  "auditExceptions": [
+    {
+      "frame": "Claim overview / CLM-2024-001",
+      "namePrefix": "Proto icon / ",
+      "owner": "L2 Kit",
+      "until": "2027-01-31",
+      "reason": "Glyphs the prototype shows that no Kit master can hold yet: the NDBX Link is plain text with no icon slot, a Field label sits inside an NDBX Data Display instance so an inline glyph cannot follow its width, and Nav Item Group=Yes puts its chevron on the left. Drawn by scripts/figma-doc/fit screen part, anchored to the real text nodes. Proper fix: Kit variants (Field with info and refresh, Nav Item expandable on the right, Task table launch link)."
+    }
   ]
 }

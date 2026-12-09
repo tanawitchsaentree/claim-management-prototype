@@ -29,7 +29,7 @@ if (cmd === 'list') {
   console.log(readFileSync(new URL('annotate-screen.js', DIR), 'utf8').replace('const SCREENS = __SCREENS__;', 'const SCREENS = ' + JSON.stringify(list) + ';'));
 } else if (cmd === 'audit') {
   const screens = (specs.screens || []).map((s) => ({ name: s.name, page: s.page, section: s.section, frame: s.frame, targets: s.notes.map((n) => n.target) }));
-  console.log(readFileSync(new URL('audit.js', DIR), 'utf8').replace('__SPECS__', JSON.stringify(specs.docs.map((d) => ({ target: d.target, page: d.page })))).replace('__SCREENS__', JSON.stringify(screens)));
+  console.log(readFileSync(new URL('audit.js', DIR), 'utf8').replace('__SPECS__', JSON.stringify(specs.docs.map((d) => ({ target: d.target, page: d.page })))).replace('__SCREENS__', JSON.stringify(screens)).replace('__EXCEPTIONS__', JSON.stringify(specs.auditExceptions || [])));
 } else {
   console.error('usage: figma-doc.mjs doc "<component>" | page "<page>" | all | screen "<name>" | list | audit');
   process.exit(1);

@@ -5,8 +5,13 @@
 // in masters, screens are built only from CO/ instances, annotated screens match their notes spec, no emoji
 // in text (the brand font has none).
 const SPECS = __SPECS__;
+const EXCEPTIONS = __EXCEPTIONS__; // [{ frame, namePrefix, reason, owner, until }]: a screen part allowed to be no kit instance, with a stated end date
 const SCREENS = __SCREENS__; // [{ name, page, section, frame, targets[] }]
 const issues = [];
+const excepted = [];
+const today = new Date().toISOString().slice(0, 10);
+// a listed exception hides the 'not a kit instance' line only until its date; after that the line comes back with a note
+const excuse = (frameName, nodeName) => { const e = EXCEPTIONS.find((x) => x.frame === frameName && nodeName.startsWith(x.namePrefix)); if (!e) return false; if (e.until < today) { issues.push(`exception for ${e.namePrefix} on ${frameName} expired ${e.until}: ${e.reason}`); return false; } excepted.push(nodeName); return true; };
 const isMaster = (n) => n.type === 'COMPONENT_SET' || (n.type === 'COMPONENT' && n.parent.type !== 'COMPONENT_SET');
 const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
 const masters = {};
@@ -47,7 +52,7 @@ if (screens) {
   const isShell = (c) => c.type === 'INSTANCE' && c.mainComponent && c.mainComponent.name === 'CO/App Shell';
   for (const f of screens.findAll((n) => n.type === 'FRAME' && n.children && n.children.some(isShell))) {
     for (const c of f.children) {
-      if (c.type === 'INSTANCE') { const mc = c.mainComponent; const nm = mc.parent && mc.parent.type === 'COMPONENT_SET' ? mc.parent.name : mc.name; if (!nm.startsWith('CO/')) issues.push(`screen ${f.name}: ${c.name} is not a kit instance`); }
+      if (c.type === 'INSTANCE') { const mc = c.mainComponent; const nm = mc.parent && mc.parent.type === 'COMPONENT_SET' ? mc.parent.name : mc.name; if (!nm.startsWith('CO/') && !excuse(f.name, c.name)) issues.push(`screen ${f.name}: ${c.name} is not a kit instance`); }
       else if (c.type === 'FRAME') { for (const g of c.children) { const mc = g.type === 'INSTANCE' && g.mainComponent; const nm = mc && (mc.parent && mc.parent.type === 'COMPONENT_SET' ? mc.parent.name : mc.name); if (!nm || !nm.startsWith('CO/')) issues.push(`screen ${f.name} › ${c.name}: ${g.name} is not a kit instance`); } }
     }
   }
@@ -65,4 +70,4 @@ for (const S of SCREENS) {
   else if (col.children.length !== S.targets.length) issues.push(`screen ${S.name}: ${col.children.length} notes on canvas, spec has ${S.targets.length}; regenerate`);
 }
 for (const p of figma.root.children) for (const t of p.findAllWithCriteria({ types: ['TEXT'] })) if (EMOJI.test(t.characters)) issues.push(`emoji in text on ${p.name}: "${t.characters.slice(0, 40)}"`);
-return { ok: issues.length === 0, checked: { masters: Object.keys(masters).length, specs: SPECS.length }, issues: issues.slice(0, 60) };
+return { ok: issues.length === 0, excepted: excepted.length ? { count: excepted.length, names: [...new Set(excepted)] } : undefined, checked: { masters: Object.keys(masters).length, specs: SPECS.length }, issues: issues.slice(0, 60) };
