@@ -30,4 +30,4 @@ The Claim overview draws 8 glyphs as `Proto icon / ...` instances because no Kit
 2. CO/Nav Item expandable, chevron on the right (the "Financial" item).
 3. CO/Body/Task table with a launch glyph after the task key.
 
-Not yet entered in the ticket tracker (that needs the designer or the Kit owner); this section is the record until it is.
+Owner: L2 Kit. Due: 2027-01-31. This section is the only record: the prototype's ticket tracker is not used for Kit work (CLAUDE.md RULE -2 covers prototype tickets). `figma-doc.mjs audit` goes red on that date by itself.
