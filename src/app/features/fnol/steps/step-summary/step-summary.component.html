@@ -22,7 +22,7 @@
       }
       <!-- BMPCC-22635: FNOL Acknowledgement panel, for both results (banner or per-policy list). -->
       @if (submitted) {
-        <app-fnol-acknowledgement-launcher [claimIds]="mockClaimIds" />
+        <app-fnol-acknowledgement-launcher [claimIds]="mockClaimIds" [autoOpen]="!freshSubmit" />
       }
     </div>
     @if (loadError) {

@@ -61,6 +61,8 @@ import {
   isNarrativeActive,
   narrativeReasonLabel
 } from '../../../../shared/utils/reserve-narrative.util';
+import { NxDialogService } from '@allianz/ng-aquila/modal';
+import { openFnolAckWindow } from '../../../../shared/components/fnol-acknowledgement-window/fnol-acknowledgement-launcher.component';
 import { FnolAcknowledgementLauncherComponent } from '../../../../shared/components/fnol-acknowledgement-window/fnol-acknowledgement-launcher.component';
 
 export interface ClaimGroup {
@@ -151,11 +153,7 @@ export class StepSummaryComponent implements OnInit {
   readonly vm$ = new BehaviorSubject<SummaryViewModel | null>(null);
   loadError = false;
   submitted = false;
-  // Handler walkthrough self-QA — onSubmit() had no re-entry guard at all, so
-  // a fast double-click fired createSectionsFromEntitiesDamages() twice
-  // concurrently and produced duplicate sections on the same claim. `submitted`
-  // alone doesn't guard this — it's only set true at the very end, after both
-  // awaited calls below.
+  // Re-entry guard: a fast double-click created duplicate sections (`submitted` is only set at the end).
   readonly submitting = signal(false);
   submitError: string | null = null;
   // Filled in doSubmit() with freshly-generated IDs — never hardcoded. A
@@ -164,6 +162,8 @@ export class StepSummaryComponent implements OnInit {
   // was there before (a seeded demo claim, or the claim submitted five
   // minutes earlier in the same session).
   mockClaimIds: string[] = [];
+  freshSubmit = false; // true only in the run where Submit was pressed
+  private readonly dialogSvc = inject(NxDialogService);
 
   // ── Restriction form ────────────────────────────────────────────────
   readonly restrictionForm = new FormGroup({
@@ -317,11 +317,7 @@ export class StepSummaryComponent implements OnInit {
   }
 
   private async doSubmit(): Promise<void> {
-    // Written onto fnolState.restriction/recoveryPotential AND onto the
-    // created claim's ClaimOverview record below (see writeLossInformationToClaim) —
-    // this comment used to claim the fnolState assignment alone "carries to
-    // Claim Overview," which was never true (nothing read it). Now it is:
-    // the overview patch a few lines down is what actually makes it true.
+    // Written onto fnolState and onto the created claim's overview (see writeLossInformationToClaim).
     const reason = this.isOtherReason
       ? (this.restrictionForm.get('otherReason')?.value ?? '')
       : this.selectedReason;
@@ -381,6 +377,8 @@ export class StepSummaryComponent implements OnInit {
     };
     this.lockSubmittedConfig();
     this.reportOutcome();
+    this.freshSubmit = true; // BMPCC-22635: Submit opens the window itself
+    setTimeout(() => openFnolAckWindow(this.dialogSvc, this.mockClaimIds), 0);
   }
 
   /** Toast with the real outcome (failures too), and the result scrolled into view. */

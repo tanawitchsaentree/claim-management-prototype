@@ -24,16 +24,25 @@ export class FnolAcknowledgementLauncherComponent implements OnInit {
   private readonly stateSvc = inject(MockStateService);
 
   readonly claimIds = input.required<string[]>();
+  /** False right after a real Submit: the Summary opens the window itself then. */
+  readonly autoOpen = input(true);
 
   ngOnInit(): void {
+    if (!this.autoOpen()) return;
     const overviews = this.stateSvc.state().overviews;
     if (this.claimIds().length && this.claimIds().every(id => !overviews[id]?.fnolAck)) this.openWindow();
   }
 
   openWindow(): void {
-    this.dialogSvc.open<FnolAcknowledgementWindowComponent, FnolAckWindowData>(FnolAcknowledgementWindowComponent, {
-      data: { claimIds: this.claimIds() },
-      fullscreen: true
-    });
+    openFnolAckWindow(this.dialogSvc, this.claimIds());
   }
+}
+
+/** Opens the full-screen window (the document service MFE in production). */
+export function openFnolAckWindow(dialogSvc: NxDialogService, claimIds: string[]): void {
+  if (!claimIds.length) return;
+  dialogSvc.open<FnolAcknowledgementWindowComponent, FnolAckWindowData>(FnolAcknowledgementWindowComponent, {
+    data: { claimIds },
+    fullscreen: true
+  });
 }
