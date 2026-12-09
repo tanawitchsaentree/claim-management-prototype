@@ -1418,3 +1418,9 @@ Open: scripts/audit-ac-logic.mjs still reads `buttonEnabled` / `tooltipContains`
 - **New checks (in pre-commit):** `audit:state-version` (mock data changed without a STATE_VERSION bump; proved on a staged lookups.json change), `audit:token-traps` (white tokens as a visible colour, ratchet, 13 frozen), `audit:frozen-json` (screens importing mock JSON directly, ratchet, 4 frozen, lookups.json allowed).
 - **Deploy:** `deploy-guard` stops `npm run deploy` on a dirty tree.
 - **Debris:** the `${local_app_data}` Chrome cache ignore pattern never matched (trailing backslash); now `${local_app_data}*`, and the 20 cache files in git are removed from the index. `*.tmp.mjs` scratch scripts are ignored.
+
+## 2026-12-09: BMPCC-22635 AC-02 opens on the Summary after Submit (schema v2.10)
+
+- **Why:** the case opened `/fnol/search` with steps to click through, so a link to "the Summary with the acknowledgement panel" landed on an empty search; Loom's Claude kept telling the designer to register a claim first.
+- **New:** `fnolStateOverride.submittedClaims` (PROJECT.md v2.10) sets `FnolStateService.submission`, the same state browser Back after Submit uses, so StepSummary shows the result banner and one FNOL acknowledgement panel per claim. AC-02 now uses route `/fnol/summary`, `selectedPolicy` POL-2024-001 and `submittedClaims` [CLM-2024-001]. Checked: `npm run shots -- BMPCC-22635 --ac AC-02` shows "1 claim opened: CLM-2024-001" and Generate FNOL acknowledgement.
+- **Shots:** review-shots now says "Nothing answers at <address>" when no dev server runs, instead of a blank page and a localStorage error.

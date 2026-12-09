@@ -204,6 +204,8 @@ export class PrototypeScenarioService {
     if (seed.selectedPolicy) this.fnolStateSvc.setSelectedPolicy(seed.selectedPolicy);
     if (seed.path !== undefined) this.fnolStateSvc.path = seed.path;
     await this.applyPolicyStepOverride(seed);
+    // v2.10: Summary opens on its result, the way browser Back after Submit shows it (StepSummary ngOnInit).
+    if (seed.submittedClaims?.length) this.fnolStateSvc.submission = { claimIds: [...seed.submittedClaims], policyResults: [] };
     // FNOL-RESERVES-MULTI: every scenario starts with no reserves; reservesStep
     // ticks the entities, adds parties and can enter a first reserve.
     this.injector.get(MockReservesService).resetState();

@@ -4,7 +4,10 @@
   "module": "FNOL",
   "title": "Generate the FNOL Acknowledgement: trigger and its states",
   "targetClaim": "CLM-2024-001",
-  "pages": ["overview", "fnol-search"],
+  "pages": [
+    "overview",
+    "fnol-search"
+  ],
   "walkthroughSteps": [
     "One panel, in two places: the FNOL confirmation screen and Claim Overview.",
     "Generate asks to confirm, runs for a few seconds (mock of AOMS), then the letter can be opened. Failures say why and offer Try again.",
@@ -53,7 +56,7 @@
     {
       "id": "AC-02",
       "statement": "AC1 · Same trigger on the FNOL confirmation screen",
-      "plainStatement": "**Opens:** FNOL search. Register any claim with a policy and press **Submit claim** on the Summary.\n\n**You see:** Under the green \"1 claim opened: CL-...\" message, the same **FNOL acknowledgement** panel with **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim, each titled with its claim number.\n\n**Try:** Generate it here, then **Go to claim**: Claim Overview shows the same letter (or still \"Generating…\").",
+      "plainStatement": "**Opens:** the FNOL Summary right after **Submit claim**: claim CLM-2024-001 was just opened.\n\n**You see:** Under the green \"1 claim opened: CLM-2024-001\" message, the same **FNOL acknowledgement** panel with **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim, each titled with its claim number.\n\n**Try:** Generate it here, then **Go to claim**: Claim Overview shows the same letter (or still \"Generating…\").",
       "page": "fnol-search",
       "buildStatus": "done",
       "setup": {
@@ -61,12 +64,22 @@
         "preconditions": [
           {
             "text": "Under the green \"1 claim opened: CL-...\" message, the same **FNOL acknowledgement** panel with **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim, each titled with its claim number.",
-            "page": "fnol-search",
+            "page": "fnol-summary",
             "role": "tested-visible",
             "hint": "Generate it here, then **Go to claim**: Claim Overview shows the same letter (or still \"Generating…\")."
           }
         ],
-        "stateOverrides": {},
+        "stateOverrides": {
+          "fnolStateOverride": {
+            "selectedPolicy": {
+              "policyId": "POL-2024-001",
+              "policyNumber": "POL-2024-001"
+            },
+            "submittedClaims": [
+              "CLM-2024-001"
+            ]
+          }
+        },
         "postLand": [
           {
             "kind": "none"
@@ -80,8 +93,8 @@
         ]
       },
       "howToTest": {
-        "route": "/fnol/search",
-        "trigger": "FNOL search. Register any claim with a policy and press **Submit claim** on the Summary.",
+        "route": "/fnol/summary",
+        "trigger": "Opens on the FNOL Summary as it is after **Submit claim**: claim CLM-2024-001 was just opened.",
         "expectedResult": "Under the green \"1 claim opened: CL-...\" message, the same **FNOL acknowledgement** panel with **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim, each titled with its claim number."
       },
       "expectedOutcome": {
@@ -266,7 +279,9 @@
       },
       "expectedUI": {
         "description": "The panel with **Generate FNOL acknowledgement**.",
-        "visualCues": ["The panel with **Generate FNOL acknowledgement**."]
+        "visualCues": [
+          "The panel with **Generate FNOL acknowledgement**."
+        ]
       },
       "howToTest": {
         "route": "/claims/CLM-2024-001/overview",
@@ -323,7 +338,9 @@
       },
       "expectedUI": {
         "description": "Same as AC-05: the letter generated on 10-11-2026 by Nina Feld.",
-        "visualCues": ["Same as AC-05: the letter generated on 10-11-2026 by Nina Feld."]
+        "visualCues": [
+          "Same as AC-05: the letter generated on 10-11-2026 by Nina Feld."
+        ]
       },
       "howToTest": {
         "route": "/claims/CLM-2024-001/overview",

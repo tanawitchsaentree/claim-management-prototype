@@ -129,6 +129,11 @@ async function settled(page, max = 20000) {
   return last;
 }
 
+if (!FROM_DIR) {
+  // Nothing answering at the dev address looks like a blank page later; say what it is instead.
+  const up = await fetch(`${DEV}/`, { signal: AbortSignal.timeout(5000) }).then((r) => r.ok, () => false);
+  if (!up) { console.log(`Nothing answers at ${DEV}. Start the dev server first (npm start), or pass BASE_URL=<address>.`); process.exit(2); }
+}
 const browser = await chromium.launch();
 const results = [];
 

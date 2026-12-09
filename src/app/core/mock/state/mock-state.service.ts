@@ -41,6 +41,9 @@ export interface ScenarioOverrides {
     impactedPoliciesError?: boolean;
     // v2.6 (FNOL-RESERVES-MULTI), Reserves step ready to use, see ReservesStepOverride.
     reservesStep?: ReservesStepOverride;
+    // v2.10 (BMPCC-22635), the Summary as it is after Submit claim: these claims were opened,
+    // so the result banner and their FNOL acknowledgement panels show without clicking through.
+    submittedClaims?: string[];
   };
   cwbLocationsAppend?: CwbLocation[];
   notesAppend?: { claimId: string; notes: Note[] };
