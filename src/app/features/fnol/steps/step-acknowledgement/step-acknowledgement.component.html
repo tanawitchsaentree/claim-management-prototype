@@ -1,0 +1,15 @@
+<div class="step-page">
+  <p class="step-breadcrumb">Claim notification</p>
+  <h1 class="step-title">FNOL acknowledgement</h1>
+  <p class="ack-caption">
+    {{ claimIds.length === 1 ? 'The claim is opened.' : claimIds.length + ' claims are opened.' }}
+    Generate the letter that confirms we received it. You can also do this later on Claim Overview.
+  </p>
+  @for (id of claimIds; track id) {
+    <app-fnol-acknowledgement-panel [claimId]="id" [showClaimId]="claimIds.length > 1" />
+  }
+  <div class="step-footer">
+    <span></span>
+    <button nxButton="primary small" type="button" (click)="onGoToClaim()">Go to claim</button>
+  </div>
+</div>

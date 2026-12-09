@@ -1,0 +1,37 @@
+// BLESSED: layout from step-summary.component.scss (.step-page, .step-footer)
+.step-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-sm) 0 var(--space-4xl);
+  max-width: 960px;
+}
+
+.step-breadcrumb {
+  font-size: var(--paragraph-03-font-size);
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.step-title {
+  font-size: var(--heading-04-font-size);
+  font-weight: 400;
+  color: var(--text-01);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.ack-caption {
+  margin: 0;
+  font-size: var(--paragraph-03-font-size);
+  color: var(--text-muted);
+}
+
+.step-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-xl);
+  padding-top: var(--space-base);
+  border-top: 1px solid var(--ui-04);
+}

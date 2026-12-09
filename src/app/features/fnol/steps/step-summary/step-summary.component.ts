@@ -61,9 +61,6 @@ import {
   isNarrativeActive,
   narrativeReasonLabel
 } from '../../../../shared/utils/reserve-narrative.util';
-import { NxDialogService } from '@allianz/ng-aquila/modal';
-import { openFnolAckWindow } from '../../../../shared/components/fnol-acknowledgement-window/fnol-acknowledgement-launcher.component';
-import { FnolAcknowledgementLauncherComponent } from '../../../../shared/components/fnol-acknowledgement-window/fnol-acknowledgement-launcher.component';
 
 export interface ClaimGroup {
   policyNumber: string;
@@ -106,7 +103,6 @@ const CREATOR: AccessListEntry = {
   selector: 'app-step-summary',
   standalone: true,
   imports: [
-    FnolAcknowledgementLauncherComponent,
     CommonModule,
     ReactiveFormsModule,
     NxAccordionModule,
@@ -162,8 +158,6 @@ export class StepSummaryComponent implements OnInit {
   // was there before (a seeded demo claim, or the claim submitted five
   // minutes earlier in the same session).
   mockClaimIds: string[] = [];
-  freshSubmit = false; // true only in the run where Submit was pressed
-  private readonly dialogSvc = inject(NxDialogService);
 
   // ── Restriction form ────────────────────────────────────────────────
   readonly restrictionForm = new FormGroup({
@@ -377,8 +371,8 @@ export class StepSummaryComponent implements OnInit {
     };
     this.lockSubmittedConfig();
     this.reportOutcome();
-    this.freshSubmit = true; // BMPCC-22635: Submit opens the window itself
-    setTimeout(() => openFnolAckWindow(this.dialogSvc, this.mockClaimIds), 0);
+    // BMPCC-22635: Submit goes on to the acknowledgement step (document service in production).
+    if (this.mockClaimIds.length) this.router.navigate(['/fnol/acknowledgement']);
   }
 
   /** Toast with the real outcome (failures too), and the result scrolled into view. */

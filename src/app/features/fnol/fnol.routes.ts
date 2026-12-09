@@ -72,6 +72,13 @@ export const FNOL_ROUTES: Routes = [
         path: 'summary',
         loadComponent: () =>
           import('./steps/step-summary/step-summary.component').then(m => m.StepSummaryComponent)
+      },
+      {
+        path: 'acknowledgement',
+        loadComponent: () =>
+          import('./steps/step-acknowledgement/step-acknowledgement.component').then(
+            m => m.StepAcknowledgementComponent
+          )
       }
     ]
   }

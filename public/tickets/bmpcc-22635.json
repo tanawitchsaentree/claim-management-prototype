@@ -55,16 +55,16 @@
     },
     {
       "id": "AC-02",
-      "statement": "AC1 · Same trigger on the FNOL confirmation screen",
-      "plainStatement": "**Opens:** the FNOL Summary right after **Submit claim**: claim CLM-2024-001 was just opened.\n\n**You see:** A full-screen window opens by itself on top of the Summary (in production this is the document service). It holds the **FNOL acknowledgement** panel with **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim, each titled with its claim number. **Done** (or the X) closes it; the same panel stays under the green \"1 claim opened: CLM-2024-001\" message.\n\n**Try:** Generate it in the window, close it, then **Go to claim**: Claim Overview shows the same letter (or still \"Generating…\").",
+      "statement": "AC1 · Same trigger on the step after Submit claim",
+      "plainStatement": "**Opens:** the step right after **Submit claim**: claim CLM-2024-001 was just opened.\n\n**You see:** A page of its own, **FNOL acknowledgement** (in production this is the document service). It holds the panel with **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim, each titled with its claim number. **Go to claim** opens Claim Overview.\n\n**Try:** Generate it here, then **Go to claim**: Claim Overview shows the same letter (or still \"Generating…\").",
       "page": "fnol-search",
       "buildStatus": "done",
       "setup": {
-        "description": "Same trigger on the FNOL confirmation screen",
+        "description": "Same trigger on the step after Submit claim",
         "preconditions": [
           {
-            "text": "Under the green \"1 claim opened: CL-...\" message, the same **FNOL acknowledgement** panel with **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim, each titled with its claim number.",
-            "page": "fnol-summary",
+            "text": "A page of its own after **Submit claim**, titled **FNOL acknowledgement**, with the panel and **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim, each titled with its claim number. **Go to claim** opens Claim Overview.",
+            "page": "fnol-acknowledgement",
             "role": "tested-visible",
             "hint": "Generate it here, then **Go to claim**: Claim Overview shows the same letter (or still \"Generating…\")."
           }
@@ -87,15 +87,15 @@
         ]
       },
       "expectedUI": {
-        "description": "Under the green \"1 claim opened: CL-...\" message, the same **FNOL acknowledgement** panel with **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim, each titled with its claim number.",
+        "description": "A page of its own after **Submit claim**, titled **FNOL acknowledgement**, with the panel and **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim, each titled with its claim number. **Go to claim** opens Claim Overview.",
         "visualCues": [
-          "Under the green \"1 claim opened: CL-...\" message, the same **FNOL acknowledgement** panel with **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim, each titled with its claim number."
+          "A page of its own after **Submit claim**, titled **FNOL acknowledgement**, with the panel and **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim, each titled with its claim number. **Go to claim** opens Claim Overview."
         ]
       },
       "howToTest": {
-        "route": "/fnol/summary",
-        "trigger": "Opens on the FNOL Summary as it is after **Submit claim**: claim CLM-2024-001 was just opened.",
-        "expectedResult": "Under the green \"1 claim opened: CL-...\" message, the same **FNOL acknowledgement** panel with **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim, each titled with its claim number."
+        "route": "/fnol/acknowledgement",
+        "trigger": "Opens on the step after **Submit claim**: claim CLM-2024-001 was just opened.",
+        "expectedResult": "A page of its own after **Submit claim**, titled **FNOL acknowledgement**, with the panel and **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim, each titled with its claim number. **Go to claim** opens Claim Overview."
       },
       "expectedOutcome": {
         "overviewStatus": "Open"
