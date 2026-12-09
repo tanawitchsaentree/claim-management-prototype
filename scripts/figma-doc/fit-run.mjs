@@ -8,9 +8,8 @@
 // Why text, layout, text: fit-text creates the two local text styles that the layout parts rely on and re-applies them last.
 // Why one body: a part that fails writes to `log`; the layout tail then throws, so use_figma shows an error instead of a quiet result.
 // Idempotent: running it twice changes nothing the second time.
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { writeFileSync, mkdtempSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
