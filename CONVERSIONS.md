@@ -6,7 +6,7 @@ Append-only log of ticket → JSON conversions. Newest at top. Each entry should
 
 ## 2026-12-09 · Figma Claim overview: 67 mismatches to 3
 
-- Superseded in part by the review round entry below: the count is 3 (not 4), the code now lives in `fit/` parts run by `fit-run.mjs`, and the overlay glyphs are anchored and covered by a dated audit exception.
+- Superseded in part by the review round entry below: the count is 3, the code now lives in `fit/` parts run by `fit-run.mjs`, and the overlay glyphs are anchored and covered by a dated audit exception.
 - Measured again with `npm run figma:measure`, fixed in the `fit/` parts and `fit-text.js`, run by `fit-run.mjs` (no hand edits), read back with `figma-body`, `npm run figma:verify`: 67 before, 3 after. Baseline lowered to 3.
 - What moved the numbers: collapsed cards padding 26 / 22, gap 31 (title 29 below the top, card 123 high); table text starts 16 in from the column edge (was 20); header cells all 47 high (padding 15 when there is no sort glyph); Action cells 56 high; white header and Action cells; chips painted with two local styles `Claims/Chip green` (#d4edda) and `Claims/Chip blue` (#dce9f8); Trade Sanctions summary muted; Heads-Up body gap 16; Recent activities card 74 high; search button 32 px with the field padded 4 / 5 / 4 / 13 and its text centred; white main area (`Main content`, 1104 wide) in CO/App Shell.
 - Found: `resize()` and `min-size` do not stick on an NDBX instance nested in another instance (search Postfix, sort glyphs); hug plus padding does. Forcing a header height gave 56, not 47: change the padding that makes it.
