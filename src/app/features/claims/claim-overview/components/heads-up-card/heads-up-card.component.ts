@@ -60,7 +60,7 @@ export class HeadsUpCardComponent {
   open(): void {
     this.dialogSvc.open<HeadsUpPageComponent, HeadsUpModalData, void>(HeadsUpPageComponent, {
       data: { claimId: this.claimId() },
-      width: '1200px',
+      width: '95vw',
       maxWidth: '95vw',
       ariaLabel: 'Large loss Heads-Up'
     });
