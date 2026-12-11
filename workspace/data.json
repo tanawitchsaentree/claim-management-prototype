@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-01T04:46:15.482Z",
- "head": "5a072968",
+ "generatedAt": "2026-12-11T09:02:54.497Z",
+ "head": "4e35f278",
  "repo": {
   "BMPCC-11006": {
    "prototype": {
@@ -2152,7 +2152,7 @@
      },
      {
       "id": "AC-14",
-      "statement": "Opens: Not built in the prototype. You see: Figma file, German copy review and a dedicated small-screen layout are design-file work. The page reflows (the summary line wraps, tables scroll sideways) but was not reviewed for German lengths. Try: Review in Figma once the file exists.",
+      "statement": "Opens: Not built in the prototype. You see: Figma: three concepts (A, B, C) are drawn and annotated on the Kit Screens page (1 Dec 2026). German copy review and a dedicated small-screen layout are still open. The page reflows (the summary line wraps, tables scroll sideways) but was not reviewed for German lengths. Try: Open the Kit Screens page in Figma and look for BMPCC-22395 concept A, B and C.",
       "buildStatus": "todo",
       "deviation": false,
       "page": "any",
@@ -2293,9 +2293,18 @@
     ],
     "aheadOfTicket": true
    },
-   "commitCount": 8,
+   "commitCount": 9,
    "lastChange": "2026-12-01",
    "commits": [
+    {
+     "sha": "76cec657",
+     "date": "2026-12-01",
+     "kind": "New",
+     "headline": "BMPCC-22395 Claims Manager dashboard drawn in the Kit (Screens page): concepts A, B, C built, annotated (4 notes each) and stamped",
+     "detail": "specs.json screens[] and pipeline manifest entries screen-22395-a/b/c added. AC-14 text now says the Figma part exists; German length and small screens stay open. Known: figma-doc audit lists 13 'not a kit instance' items for the drawn cards (a CO/Card with a table inside loses column widths, tried and rejected, assumption C22395-4); not a check error, the Kit needs a card that takes a table. Pre-build: pattern copied from scripts/figma-doc/concepts-22395.js (committed b62e1a21) and the Claim overview screen spec.",
+     "bulk": 0,
+     "subject": "feat: BMPCC-22395 Claims Manager dashboard drawn in the Kit (Screens page): concepts A, B, C built, annotated (4 notes each) and stamped. specs.json screens[] and pipeline manifest entries screen-22395-a/b/c added. AC-14 text now says the Figma part exists; German length and small screens stay open. Known: figma-doc audit lists 13 'not a kit instance' items for the drawn cards (a CO/Card with a table inside loses column widths, tried and rejected, assumption C22395-4); not a check error, the Kit needs a card that takes a table. Pre-build: pattern copied from scripts/figma-doc/concepts-22395.js (committed b62e1a21) and the Claim overview screen spec."
+    },
     {
      "sha": "5a072968",
      "date": "2026-12-01",
@@ -2479,11 +2488,11 @@
      },
      {
       "id": "AC-02",
-      "statement": "Opens: FNOL search. Register any claim with a policy and press Submit claim on the Summary. You see: Under the green \"1 claim opened: CL-...\" message, the same FNOL acknowledgement panel with Generate FNOL acknowledgement. Several claims opened at once: one panel per claim, each titled with its claim number. Try: Generate it here, then Go to claim: Claim Overview shows the same letter (or still \"Generating…\").",
+      "statement": "Opens: the last page of FNOL, the Summary, to review. Nothing is created yet. You see: The claim as it will be created, and Submit claim at the bottom. You stay here as long as you like. Try: Press Submit claim. The next page opens by itself: FNOL acknowledgement (in production this is the document service). It holds the panel with Generate FNOL acknowledgement. Several claims opened at once: one panel per claim, each titled with its claim number. Generate it here, then Go to claim: Claim Overview shows the same letter (or still \"Generating…\").",
       "buildStatus": "done",
       "deviation": false,
       "page": "fnol-search",
-      "route": "/fnol/search"
+      "route": "/fnol/summary"
      },
      {
       "id": "AC-03",
@@ -2530,9 +2539,63 @@
     "designNotes": [],
     "aheadOfTicket": false
    },
-   "commitCount": 2,
-   "lastChange": "2026-11-17",
+   "commitCount": 8,
+   "lastChange": "2026-12-09",
    "commits": [
+    {
+     "sha": "6b89717d",
+     "date": "2026-12-09",
+     "kind": "Fix",
+     "headline": "AC-02 opens on the FNOL Summary to review (nothing created yet)",
+     "detail": "Submit claim then opens the FNOL acknowledgement step. Pre-build: no new UI; ticket setup only.",
+     "bulk": 0,
+     "subject": "fix(BMPCC-22635): AC-02 opens on the FNOL Summary to review (nothing created yet); Submit claim then opens the FNOL acknowledgement step. Pre-build: no new UI; ticket setup only."
+    },
+    {
+     "sha": "7d694e43",
+     "date": "2026-12-09",
+     "kind": "New",
+     "headline": "Submit claim now goes on to its own FNOL acknowledgement step (/fnol/acknowledgement, the document service MFE in production) with the panel and Go to claim, instead of a floating window",
+     "detail": "AC-02 text and route updated. Pre-build: no new pattern; layout copied from step-summary.",
+     "bulk": 0,
+     "subject": "feat(BMPCC-22635): Submit claim now goes on to its own FNOL acknowledgement step (/fnol/acknowledgement, the document service MFE in production) with the panel and Go to claim, instead of a floating window. AC-02 text and route updated. Pre-build: no new pattern; layout copied from step-summary."
+    },
+    {
+     "sha": "5d796da2",
+     "date": "2026-12-09",
+     "kind": "Fix",
+     "headline": "Pressing Submit on the FNOL Summary opens the full-screen window itself (after the result renders), instead of relying on the panel's init",
+     "detail": "restored pages still auto-open once. Pre-build: no new UI; same window as 582f5020.",
+     "bulk": 0,
+     "subject": "fix(BMPCC-22635): pressing Submit on the FNOL Summary opens the full-screen window itself (after the result renders), instead of relying on the panel's init; restored pages still auto-open once. Pre-build: no new UI; same window as 582f5020."
+    },
+    {
+     "sha": "582f5020",
+     "date": "2026-12-09",
+     "kind": "New",
+     "headline": "After Submit the FNOL Summary opens a full-screen window (the document service MFE in production) holding the acknowledgement panel",
+     "detail": "the panel stays on the page after closing. AC-02 text updated. Pre-build: no new pattern; NxDialog fullscreen + modal-layout mixins as fnol-acknowledgement-preview.",
+     "bulk": 0,
+     "subject": "feat(BMPCC-22635): after Submit the FNOL Summary opens a full-screen window (the document service MFE in production) holding the acknowledgement panel; the panel stays on the page after closing. AC-02 text updated. Pre-build: no new pattern; NxDialog fullscreen + modal-layout mixins as fnol-acknowledgement-preview."
+    },
+    {
+     "sha": "6dd7ca90",
+     "date": "2026-12-09",
+     "kind": "Fix",
+     "headline": "FNOL acknowledgement panel also shows on the FNOL Summary when the Policies step was used (per-policy result), not only after the single-banner result",
+     "detail": "Pre-build: no new UI; same panel, moved out of the else-if branch.",
+     "bulk": 0,
+     "subject": "fix(BMPCC-22635): FNOL acknowledgement panel also shows on the FNOL Summary when the Policies step was used (per-policy result), not only after the single-banner result. Pre-build: no new UI; same panel, moved out of the else-if branch."
+    },
+    {
+     "sha": "b99eb3b0",
+     "date": "2026-12-09",
+     "kind": "New",
+     "headline": "AC-02 opens on the FNOL Summary after Submit (fnolStateOverride.submittedClaims, schema v2.10), so its link shows the acknowledgement panel at once",
+     "detail": "review-shots says when no dev server answers. Pre-build: no new UI; the Summary's own Back-after-Submit state is reused.",
+     "bulk": 0,
+     "subject": "feat(BMPCC-22635): AC-02 opens on the FNOL Summary after Submit (fnolStateOverride.submittedClaims, schema v2.10), so its link shows the acknowledgement panel at once; review-shots says when no dev server answers. Pre-build: no new UI; the Summary's own Back-after-Submit state is reused."
+    },
     {
      "sha": "8e3ac9c7",
      "date": "2026-11-17",
@@ -3180,7 +3243,7 @@
    ],
    "shots": {
     "p-bmpcc-22666-1": {
-     "takenAt": "2026-11-25T10:06:26.609Z",
+     "takenAt": "2026-12-11T09:00:09.720Z",
      "acs": [
       {
        "ac": "AC-01",
@@ -3191,25 +3254,25 @@
       {
        "ac": "AC-02",
        "file": "AC-02-dev.png",
-       "md5": "5ad24433bcfa456618e8627fa6600614",
+       "md5": "0184dbced61c5b23613eb5d90ec95275",
        "flagged": false
       },
       {
        "ac": "AC-03",
        "file": "AC-03-dev.png",
-       "md5": "a16a0e1a45323d17b7b32b0ba3b382d1",
+       "md5": "1b33d9cc28be76b019566b35ab6f51e8",
        "flagged": false
       },
       {
        "ac": "AC-04",
        "file": "AC-04-dev.png",
-       "md5": "c5859c034c7fa2760734f500065eb854",
+       "md5": "aaaf3e40367bff96773100c89e37dabb",
        "flagged": false
       },
       {
        "ac": "AC-05",
        "file": "AC-05-dev.png",
-       "md5": "9d1ce657ba3c2b53782b5d355478accc",
+       "md5": "29207db0defa7ac2f6b78813d800c40b",
        "flagged": false
       },
       {
@@ -3221,25 +3284,25 @@
       {
        "ac": "AC-07",
        "file": "AC-07-dev.png",
-       "md5": "5ad24433bcfa456618e8627fa6600614",
+       "md5": "0184dbced61c5b23613eb5d90ec95275",
        "flagged": false
       },
       {
        "ac": "AC-08",
        "file": "AC-08-dev.png",
-       "md5": "5ad24433bcfa456618e8627fa6600614",
+       "md5": "0184dbced61c5b23613eb5d90ec95275",
        "flagged": false
       },
       {
        "ac": "AC-09",
        "file": "AC-09-dev.png",
-       "md5": "5ad24433bcfa456618e8627fa6600614",
+       "md5": "0184dbced61c5b23613eb5d90ec95275",
        "flagged": false
       },
       {
        "ac": "AC-10",
        "file": "AC-10-dev.png",
-       "md5": "5ad24433bcfa456618e8627fa6600614",
+       "md5": "0184dbced61c5b23613eb5d90ec95275",
        "flagged": false
       },
       {
@@ -3251,7 +3314,7 @@
      ]
     },
     "p-bmpcc-22666-2": {
-     "takenAt": "2026-11-25T10:07:09.302Z",
+     "takenAt": "2026-12-11T09:01:03.740Z",
      "acs": [
       {
        "ac": "AC-01",
@@ -3262,25 +3325,25 @@
       {
        "ac": "AC-02",
        "file": "AC-02-dev.png",
-       "md5": "5ad24433bcfa456618e8627fa6600614",
+       "md5": "0184dbced61c5b23613eb5d90ec95275",
        "flagged": false
       },
       {
        "ac": "AC-03",
        "file": "AC-03-dev.png",
-       "md5": "002af912ea94976e9df0851288e711aa",
+       "md5": "bcf19790d544f14fb00e1e1676ba2491",
        "flagged": false
       },
       {
        "ac": "AC-04",
        "file": "AC-04-dev.png",
-       "md5": "64c60e2ff8db654acdbdb96652f2fd78",
+       "md5": "25b655f1fa709eb6fdefdeb1027934f3",
        "flagged": false
       },
       {
        "ac": "AC-05",
        "file": "AC-05-dev.png",
-       "md5": "9d1ce657ba3c2b53782b5d355478accc",
+       "md5": "29207db0defa7ac2f6b78813d800c40b",
        "flagged": false
       },
       {
@@ -3292,25 +3355,25 @@
       {
        "ac": "AC-07",
        "file": "AC-07-dev.png",
-       "md5": "5ad24433bcfa456618e8627fa6600614",
+       "md5": "0184dbced61c5b23613eb5d90ec95275",
        "flagged": false
       },
       {
        "ac": "AC-08",
        "file": "AC-08-dev.png",
-       "md5": "5ad24433bcfa456618e8627fa6600614",
+       "md5": "0184dbced61c5b23613eb5d90ec95275",
        "flagged": false
       },
       {
        "ac": "AC-09",
        "file": "AC-09-dev.png",
-       "md5": "5ad24433bcfa456618e8627fa6600614",
+       "md5": "0184dbced61c5b23613eb5d90ec95275",
        "flagged": false
       },
       {
        "ac": "AC-10",
        "file": "AC-10-dev.png",
-       "md5": "5ad24433bcfa456618e8627fa6600614",
+       "md5": "0184dbced61c5b23613eb5d90ec95275",
        "flagged": false
       },
       {
@@ -3322,7 +3385,7 @@
      ]
     },
     "p-bmpcc-22666-3": {
-     "takenAt": "2026-11-25T10:07:50.105Z",
+     "takenAt": "2026-12-11T09:01:57.525Z",
      "acs": [
       {
        "ac": "AC-01",
@@ -3333,25 +3396,25 @@
       {
        "ac": "AC-02",
        "file": "AC-02-dev.png",
-       "md5": "b098c74622b7f1a6585da70ce9dc049d",
+       "md5": "709462e0eb8dcce90ec6be83bb8cedbf",
        "flagged": false
       },
       {
        "ac": "AC-03",
        "file": "AC-03-dev.png",
-       "md5": "a16a0e1a45323d17b7b32b0ba3b382d1",
+       "md5": "1b33d9cc28be76b019566b35ab6f51e8",
        "flagged": false
       },
       {
        "ac": "AC-04",
        "file": "AC-04-dev.png",
-       "md5": "c5859c034c7fa2760734f500065eb854",
+       "md5": "aaaf3e40367bff96773100c89e37dabb",
        "flagged": false
       },
       {
        "ac": "AC-05",
        "file": "AC-05-dev.png",
-       "md5": "9d1ce657ba3c2b53782b5d355478accc",
+       "md5": "29207db0defa7ac2f6b78813d800c40b",
        "flagged": false
       },
       {
@@ -3363,25 +3426,25 @@
       {
        "ac": "AC-07",
        "file": "AC-07-dev.png",
-       "md5": "b098c74622b7f1a6585da70ce9dc049d",
+       "md5": "709462e0eb8dcce90ec6be83bb8cedbf",
        "flagged": false
       },
       {
        "ac": "AC-08",
        "file": "AC-08-dev.png",
-       "md5": "b098c74622b7f1a6585da70ce9dc049d",
+       "md5": "709462e0eb8dcce90ec6be83bb8cedbf",
        "flagged": false
       },
       {
        "ac": "AC-09",
        "file": "AC-09-dev.png",
-       "md5": "b098c74622b7f1a6585da70ce9dc049d",
+       "md5": "709462e0eb8dcce90ec6be83bb8cedbf",
        "flagged": false
       },
       {
        "ac": "AC-10",
        "file": "AC-10-dev.png",
-       "md5": "b098c74622b7f1a6585da70ce9dc049d",
+       "md5": "709462e0eb8dcce90ec6be83bb8cedbf",
        "flagged": false
       },
       {
@@ -5987,6 +6050,11 @@
    },
    "changesSince": [
     {
+     "sha": "76cec657",
+     "date": "2026-12-01",
+     "subject": "feat: BMPCC-22395 Claims Manager dashboard drawn in the Kit (Screens page): concepts A, B, C built, annotated (4 notes each) and stamped. specs.json screens[] and pipeline manifest entries screen-22395-a/b/c added. AC-14 text now says the Figma part exists; German length and small screens stay open. Known: figma-doc audit lists 13 'not a kit instance' items for the drawn cards (a CO/Card with a table inside loses column widths, tried and rejected, assumption C22395-4); not a check error, the Kit needs a card that takes a table. Pre-build: pattern copied from scripts/figma-doc/concepts-22395.js (committed b62e1a21) and the Claim overview screen spec."
+    },
+    {
      "sha": "5a072968",
      "date": "2026-12-01",
      "subject": "feat: opening an AC in \"Why you're here\" shows it on screen"
@@ -6003,7 +6071,7 @@
   {
    "branch": "idea/bmpcc-22666-1",
    "ideasPath": "ideas/p-bmpcc-22666-1/",
-   "published": false,
+   "published": true,
    "id": "P-BMPCC-22666-1",
    "ticket": "BMPCC-22666",
    "title": "Take claim as a small button instead of a link",
@@ -6041,7 +6109,7 @@
   {
    "branch": "idea/bmpcc-22666-2",
    "ideasPath": "ideas/p-bmpcc-22666-2/",
-   "published": false,
+   "published": true,
    "id": "P-BMPCC-22666-2",
    "ticket": "BMPCC-22666",
    "title": "Shorter reason when you cannot take a claim",
@@ -6079,7 +6147,7 @@
   {
    "branch": "idea/bmpcc-22666-3",
    "ideasPath": "ideas/p-bmpcc-22666-3/",
-   "published": false,
+   "published": true,
    "id": "P-BMPCC-22666-3",
    "ticket": "BMPCC-22666",
    "title": "Take claim and Reassign both as buttons",

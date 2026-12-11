@@ -1,6 +1,6 @@
 {
  "ticket": "BMPCC-22666",
- "takenAt": "2026-11-25T10:06:26.609Z",
+ "takenAt": "2026-12-11T09:00:09.720Z",
  "source": "frozen build /claim-management-prototype/ideas/p-bmpcc-22666-1/",
  "acs": [
   {
@@ -12,25 +12,25 @@
   {
    "ac": "AC-02",
    "file": "AC-02-dev.png",
-   "md5": "5ad24433bcfa456618e8627fa6600614",
+   "md5": "0184dbced61c5b23613eb5d90ec95275",
    "flags": []
   },
   {
    "ac": "AC-03",
    "file": "AC-03-dev.png",
-   "md5": "a16a0e1a45323d17b7b32b0ba3b382d1",
+   "md5": "1b33d9cc28be76b019566b35ab6f51e8",
    "flags": []
   },
   {
    "ac": "AC-04",
    "file": "AC-04-dev.png",
-   "md5": "c5859c034c7fa2760734f500065eb854",
+   "md5": "aaaf3e40367bff96773100c89e37dabb",
    "flags": []
   },
   {
    "ac": "AC-05",
    "file": "AC-05-dev.png",
-   "md5": "9d1ce657ba3c2b53782b5d355478accc",
+   "md5": "29207db0defa7ac2f6b78813d800c40b",
    "flags": []
   },
   {
@@ -42,25 +42,25 @@
   {
    "ac": "AC-07",
    "file": "AC-07-dev.png",
-   "md5": "5ad24433bcfa456618e8627fa6600614",
+   "md5": "0184dbced61c5b23613eb5d90ec95275",
    "flags": []
   },
   {
    "ac": "AC-08",
    "file": "AC-08-dev.png",
-   "md5": "5ad24433bcfa456618e8627fa6600614",
+   "md5": "0184dbced61c5b23613eb5d90ec95275",
    "flags": []
   },
   {
    "ac": "AC-09",
    "file": "AC-09-dev.png",
-   "md5": "5ad24433bcfa456618e8627fa6600614",
+   "md5": "0184dbced61c5b23613eb5d90ec95275",
    "flags": []
   },
   {
    "ac": "AC-10",
    "file": "AC-10-dev.png",
-   "md5": "5ad24433bcfa456618e8627fa6600614",
+   "md5": "0184dbced61c5b23613eb5d90ec95275",
    "flags": []
   },
   {
