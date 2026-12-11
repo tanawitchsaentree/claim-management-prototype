@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "theme-exempt": 65,
+    "audit-exempt": 47,
+    "eslint-disable": 7,
+    "ts-ignore": 0,
+    "inverse": 0,
+    "file-size baseline": 41,
+    "token-traps baseline": 5,
+    "frozen-json baseline": 4
+  },
+  "log": [
+    "2026-12-11 first count, 2026-12-11: every exit that existed when this audit was written"
+  ]
+}

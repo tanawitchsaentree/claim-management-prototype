@@ -86,3 +86,6 @@ Screenshot *.png
 
 # Loom: company-internal project settings (hosts), never in the public copy
 loom.project.local.json
+
+# Repo scan report and history (npm run scan), local only
+/.scan

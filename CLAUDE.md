@@ -62,6 +62,8 @@ For **any** task involving UI, layout, components, or SCSS — answer the pre-bu
 3. Wait for "proceed" / "go" / "ได้เลย"
 4. THEN write code
 
+**Name the target first.** When a message names a screen by one word ("compare", "summary", "loss information"), run `npm run where -- <word>` before editing. It lists every page the word could mean in this prototype and in Loom. One hit: go. Several, and the message or screenshot does not say which: name them back and confirm. Asking which page costs one message; fixing the wrong one costs the whole job, and every check still passes (2026-12-11: /workspace Compare was fixed while Loom's Compare was meant). This is about the target only. Spec details are still assumptions, not questions (RULE -2).
+
 **When the wait does NOT apply** (the user has been explicit about these):
 
 - Fixing a bug in work from this session, or a bug found in self-QA: fix it, then report. Asking "want me to fix?" reads as stalling.
