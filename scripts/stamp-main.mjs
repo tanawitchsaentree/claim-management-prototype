@@ -12,6 +12,9 @@ import { execSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
+// One source for the site path: the production base href the deploy builds with (angular.json).
+const SITE = JSON.parse(readFileSync('angular.json', 'utf8')).projects['claim-management'].architect.build.configurations.production.baseHref;
+
 const DIST = 'dist/claim-management/browser';
 const commit = execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim();
 const when = new Date().toLocaleString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' }).replace(/\//g, '-').replace(',', '');
@@ -20,13 +23,40 @@ const when = new Date().toLocaleString('en-GB', { day: '2-digit', month: '2-digi
 // A second, injected pill was tried first and sat next to it saying the same thing (2026-12-11).
 const stamp = `<script>/* main link build, scripts/stamp-main.mjs */ window.__PROTO_BUILD__ = ${JSON.stringify({ commit, when })};</script>`;
 
+// Why (2026-12-11, found on the second report "the link jumps to the main page"): GitHub Pages serves ONLY
+// the root 404.html for an address that is not a real file. A frozen link with a page on the end, like
+// /v/bmpcc-22350-v1/dashboard, has no file, so GitHub gave the MAIN build, which then opened the main
+// prototype. The frozen folder's own 404.html is never used. This script, first in the root 404.html,
+// sees the address is inside a frozen folder (v/ or ideas/), loads that folder's own index.html and
+// shows it under the same address, so its router opens the page asked for. Nothing in the frozen build changes.
+// A stopgap: it uses a synchronous request and document.write (browsers warn) and the page still answers 404.
+// The clean fix is a copy of each frozen index.html at deploy time for the known routes, or a redirect page per folder.
+// If the frozen file does not look right the script does nothing, so `npm run verify:live` opens a
+// frozen link with a page on the end for every published version and fails if it lands on main.
+const sitePattern = SITE.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&');
+const handOver = `<script>/* frozen link with a page on the end, scripts/stamp-main.mjs */
+(function () {
+  var m = location.pathname.match(/^(${sitePattern}(?:v|ideas)\\/[^\\/]+\\/)(.+)$/);
+  if (!m) return;
+  try {
+    var x = new XMLHttpRequest();
+    x.open('GET', m[1] + 'index.html', false);
+    x.send();
+    if (x.status !== 200 || !/<base\\s[^>]*href=["']?/.test(x.responseText) || x.responseText.indexOf(m[1]) < 0) return;
+    document.open();
+    document.write(x.responseText);
+    document.close();
+  } catch (e) {}
+})();
+</script>`;
+
 let n = 0;
 for (const f of ['index.html', '404.html']) {
   const p = join(DIST, f);
   if (!existsSync(p)) continue;
   const html = readFileSync(p, 'utf8');
   if (html.includes('scripts/stamp-main.mjs')) continue;
-  writeFileSync(p, html.replace('<head>', `<head>\n${stamp}`));
+  writeFileSync(p, html.replace('<head>', () => `<head>\n${f === '404.html' ? handOver + '\n' : ''}${stamp}`));
   n++;
 }
 if (!n) { console.error('[stamp-main] no index.html in dist: build first.'); process.exit(1); }

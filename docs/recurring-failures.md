@@ -23,6 +23,10 @@ The pre-commit gate was not connected to git. Audits sat red for days (e2b29c91,
 13. **Date format** (5; daa2ec7a still showed 2024-01-14). audit:date-format flags hand-rolled formatters, not raw ISO in templates. Next: template interpolation of date fields without the appDate pipe.
 14. **Mock state cache not invalidated** (936a260b; STATE_VERSION bumped 17 times across about 100 data commits). **New check: `audit:state-version`** (mock data JSON changed without a STATE_VERSION bump).
 
+## Frozen link with a page on the end opens the main prototype
+
+2026-12-11, reported twice. GitHub Pages serves only the root `404.html` for an address that is not a real file, so `/v/bmpcc-22350-v1/dashboard` gave the main build and the address jumped. Every local check passed because the dev server answers every route. Fix: a hand-over script in the root 404.html (`scripts/stamp-main.mjs`). Check: `npm run verify:live` opens every published version and idea with a page on the end and fails if it lands on main. It can only be tested on the deployed site.
+
 ## Who finds the bugs
 
 About 49 commits credit the user or the team; about 10 fixes say self-QA or an audit found them. Most of the rest describe symptoms seen on screen. The checks above move some of that left; design calls (theme 1) stay with the designer.

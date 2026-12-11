@@ -72,6 +72,23 @@ if (!viaStrip && !viaBanner) {
   console.log('ok   dashboard: user switch is in the DEV banner menu');
 }
 
+// Frozen links with a page on the end (2026-12-11). GitHub Pages has no file for /v/<name>/dashboard, so it
+// serves the root 404.html; stamp-main.mjs puts a hand-over script there. This opens every published
+// version and idea that way and fails if the address changes or the page is not that version's own build.
+import { readFileSync } from 'node:fs';
+const reg = JSON.parse(readFileSync('public/workspace/versions.json', 'utf8'));
+const frozen = [...(reg.versions ?? []), ...(reg.proposals ?? [])].filter(x => x.published && (x.path || x.ideasPath));
+for (const x of frozen) {
+  const folder = x.path ?? x.ideasPath;
+  errors = [];
+  await page.goto(`${BASE}/${folder}dashboard`, { waitUntil: 'load', timeout: 45000 }).catch(e => errors.push(String(e)));
+  await page.waitForTimeout(1500);
+  const base = await page.evaluate(() => document.querySelector('base')?.getAttribute('href') ?? '');
+  const ok = page.url().includes(`/${folder}dashboard`) && base.endsWith(`/${folder}`);
+  console.log(`${ok ? 'ok  ' : 'FAIL'} frozen link with a page on the end: /${folder}dashboard${ok ? '' : `  (landed on ${page.url()}, base ${base})`}`);
+  if (!ok) problems.push(`frozen ${folder}`);
+}
+
 await browser.close();
 console.log(problems.length ? `\n${problems.length} problem(s) on ${BASE}` : `\nAll good on ${BASE}`);
 process.exit(problems.length ? 1 : 0);
