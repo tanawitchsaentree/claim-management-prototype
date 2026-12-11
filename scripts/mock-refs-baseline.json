@@ -1,0 +1,16 @@
+[
+  "claim-activities.json: claimId=CL-2025-001",
+  "claim-overview.json: claimId=CL-2025-001",
+  "claim-overview.json: lossEventId=LE12345678",
+  "claim-overview.json: lossEventId=LE20240308",
+  "claim-overview.json: lossEventId=LE20240511",
+  "claim-overview.json: lossEventId=LE98765432",
+  "financial-overview.json: claimId=CL-2025-001",
+  "loss-information.json: claimId=CL-2025-001",
+  "loss-information.json: claimId=CLM-123456",
+  "loss-information.json: claimId=CLM-345678",
+  "loss-information.json: claimId=CLM-910111",
+  "risk-analyses.json: claimId=123456.1",
+  "risk-analyses.json: claimId=CL-2024-002",
+  "risk-analyses.json: claimId=CL-2024-003"
+]

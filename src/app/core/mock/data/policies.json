@@ -271,5 +271,70 @@
     "clientNameCode": "C-00063697",
     "broker": "Greta Böck Assekuranz",
     "brokerNameCode": "GRBK1211"
+  },
+  {
+    "policyNumber": "POL-2024-025",
+    "clientName": "Rheinfeld Logistics AG",
+    "lineOfBusiness": "Property",
+    "effectiveDate": "2026-01-01",
+    "expiryDate": "2027-01-01",
+    "premium": 68000,
+    "currency": "EUR",
+    "status": "Active",
+    "clientNameCode": "C-00071025",
+    "broker": "Sabine Holt",
+    "brokerNameCode": "BR1025"
+  },
+  {
+    "policyNumber": "POL-2024-026",
+    "clientName": "Baltic Freight Partners",
+    "lineOfBusiness": "Liability",
+    "effectiveDate": "2026-01-01",
+    "expiryDate": "2027-01-01",
+    "premium": 41000,
+    "currency": "EUR",
+    "status": "Active",
+    "clientNameCode": "C-00071026",
+    "broker": "Jens Lorenz",
+    "brokerNameCode": "BR1026"
+  },
+  {
+    "policyNumber": "POL-2024-027",
+    "clientName": "Nordsee Marine Services",
+    "lineOfBusiness": "Marine",
+    "effectiveDate": "2026-01-01",
+    "expiryDate": "2027-01-01",
+    "premium": 93000,
+    "currency": "EUR",
+    "status": "Active",
+    "clientNameCode": "C-00071027",
+    "broker": "Direct",
+    "brokerNameCode": "DIRECT"
+  },
+  {
+    "policyNumber": "POL-2024-028",
+    "clientName": "Vantage Data Systems GmbH",
+    "lineOfBusiness": "Cyber",
+    "effectiveDate": "2026-01-01",
+    "expiryDate": "2027-01-01",
+    "premium": 57000,
+    "currency": "EUR",
+    "status": "Active",
+    "clientNameCode": "C-00071028",
+    "broker": "Petra Krause",
+    "brokerNameCode": "BR1028"
+  },
+  {
+    "policyNumber": "POL-2024-029",
+    "clientName": "Alpenbau Engineering GmbH",
+    "lineOfBusiness": "Engineering",
+    "effectiveDate": "2026-01-01",
+    "expiryDate": "2027-01-01",
+    "premium": 76000,
+    "currency": "EUR",
+    "status": "Active",
+    "clientNameCode": "C-00071029",
+    "broker": "Felix Amann",
+    "brokerNameCode": "BR1029"
   }
 ]

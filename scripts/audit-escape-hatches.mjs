@@ -37,7 +37,8 @@ const BASELINE_FILES = {
   'file-size baseline': 'scripts/file-size-baseline.json',
   'token-traps baseline': 'scripts/token-traps-baseline.json',
   'frozen-json baseline': 'scripts/frozen-json-baseline.json',
-  'layers baseline': 'scripts/layers-baseline.json'
+  'layers baseline': 'scripts/layers-baseline.json',
+  'mock-refs baseline': 'scripts/mock-refs-baseline.json'
 };
 
 function trackedSources() {

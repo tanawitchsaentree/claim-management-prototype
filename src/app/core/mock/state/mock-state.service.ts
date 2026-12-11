@@ -134,7 +134,7 @@ const STORAGE_VERSION_KEY = 'champ-mock-version';
 // Bumped again: `addedParties` (parties a Link policy adds to the converted claim).
 // Bumped again: section entities are now the loss location's address (as in production's
 // Entity column), not names of buildings and things; cached sections keep the old names.
-const STATE_VERSION = 'pi5-all-v3'; // v3: team tasks due relative to today (BMPCC-22395 AC-16); v2: CLM-2024-028 seeded overview (gg-9-dashboard)
+const STATE_VERSION = 'pi5-all-v4'; // v4: policies POL-2024-025..029 added, so the five claims that pointed at them open a policy (audit:mock-refs); v3: team tasks due relative to today (BMPCC-22395 AC-16); v2: CLM-2024-028 seeded overview (gg-9-dashboard)
 
 // Seed dates written as literal ISO strings silently rot: the dashboard's
 // "Last 30 days" filter compares against real wall-clock Date.now(), so a
