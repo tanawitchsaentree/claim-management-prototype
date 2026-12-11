@@ -1,5 +1,6 @@
 // BLESSED: Make payment page (header, sections, sticky footer) + form-rhythm body.
 @use '../../../shared/styles/form-rhythm' as fr;
+@use '../../../shared/styles/modal-layout' as modal;
 
 :host {
   display: block;
@@ -76,3 +77,35 @@
   gap: var(--space-xl);
 }
 
+
+// Opened as a modal: header and footer stay in view, the sections scroll between them.
+:host(.hu-in-modal) {
+  @include modal.shell;
+
+  .hu-modal-header {
+    @include modal.header;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .hu-modal-title {
+    @include modal.title;
+  }
+
+  .hu-modal-sub {
+    @include modal.subtitle;
+  }
+
+  .hu-scroll {
+    @include modal.body;
+    display: block;
+  }
+
+  .hu-footer {
+    position: static;
+    margin: 0;
+    padding: var(--space-lg) 0 0;
+    flex-shrink: 0;
+  }
+}

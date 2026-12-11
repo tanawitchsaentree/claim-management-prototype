@@ -1,6 +1,5 @@
 import { Component, computed, inject, input, ChangeDetectionStrategy } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
-import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { NxButtonModule } from '@allianz/ng-aquila/button';
 import { NxMessageModule } from '@allianz/ng-aquila/message';
@@ -15,6 +14,7 @@ import {
 import { StatusChipComponent } from '../../../../../shared/components/status-chip/status-chip.component';
 import { AppDatePipe } from '../../../../../shared/pipes/app-date.pipe';
 import { ToastService } from '../../../../../shared/components/toast/toast.service';
+import { HeadsUpModalData, HeadsUpPageComponent } from '../../../heads-up/heads-up-page.component';
 import {
   CreateHeadsUpDialogComponent,
   CreateHeadsUpDialogData,
@@ -39,7 +39,6 @@ export class HeadsUpCardComponent {
   private readonly stateSvc = inject(MockStateService);
   private readonly headsUpSvc = inject(MockLargeLossHeadsUpService);
   private readonly dialogSvc = inject(NxDialogService);
-  private readonly router = inject(Router);
   private readonly toast = inject(ToastService);
 
   readonly claimId = input.required<string>();
@@ -59,7 +58,12 @@ export class HeadsUpCardComponent {
   });
 
   open(): void {
-    this.router.navigate(['/claims', this.claimId(), 'heads-up']);
+    this.dialogSvc.open<HeadsUpPageComponent, HeadsUpModalData, void>(HeadsUpPageComponent, {
+      data: { claimId: this.claimId() },
+      width: '1200px',
+      maxWidth: '95vw',
+      ariaLabel: 'Large loss Heads-Up'
+    });
   }
 
   async create(): Promise<void> {

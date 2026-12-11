@@ -1,5 +1,6 @@
 import {
   Component,
+  ElementRef,
   computed,
   effect,
   inject,
@@ -13,9 +14,10 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { FormGroup } from '@angular/forms';
 import { firstValueFrom, map } from 'rxjs';
 import { NxButtonModule } from '@allianz/ng-aquila/button';
+import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { NxMessageModule } from '@allianz/ng-aquila/message';
 import { NxSpinnerModule } from '@allianz/ng-aquila/spinner';
-import { NxDialogService } from '@allianz/ng-aquila/modal';
+import { NX_MODAL_DATA, NxDialogService, NxModalRef } from '@allianz/ng-aquila/modal';
 import { MockStateService } from '../../../core/mock/state/mock-state.service';
 import { MockClaimOverviewService } from '../../../core/mock/services/mock-claim-overview.service';
 import { MockLargeLossHeadsUpService } from '../../../core/mock/services/mock-large-loss-heads-up.service';
@@ -53,8 +55,14 @@ import {
 } from './heads-up-form';
 import { confirmLeave, confirmSave } from './heads-up-confirm';
 
-// BMPCC-22350 Large Loss Heads-Up form, a full page in the Make payment shape
-// (header, sections, sticky footer). See DESIGN DECISION HU-1 in
+/** Data when the form is opened as a modal over Claim Overview. */
+export interface HeadsUpModalData {
+  claimId: string;
+}
+
+// BMPCC-22350 Large Loss Heads-Up form. Opens as a full modal from the Claim
+// Overview card (header, scrolling sections, pinned footer); the same component
+// also serves the route /claims/:id/heads-up (notification link) as a page. See DESIGN DECISION HU-1 in
 // large-loss-heads-up.model.ts. States: loading, error, no Heads-Up yet,
 // draft (pre-fill complete, partial, or financial data pending), save failed,
 // submitted (read-only).
@@ -64,6 +72,7 @@ import { confirmLeave, confirmSave } from './heads-up-confirm';
   imports: [
     DecimalPipe,
     NxButtonModule,
+    NxIconModule,
     NxMessageModule,
     NxSpinnerModule,
     PageHeaderComponent,
@@ -76,6 +85,7 @@ import { confirmLeave, confirmSave } from './heads-up-confirm';
   ],
   templateUrl: './heads-up-page.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
+  host: { '[class.hu-in-modal]': 'inModal' },
   styleUrl: './heads-up-page.component.scss'
 })
 export class HeadsUpPageComponent {
@@ -86,9 +96,15 @@ export class HeadsUpPageComponent {
   private readonly headsUpSvc = inject(MockLargeLossHeadsUpService);
   private readonly dialogSvc = inject(NxDialogService);
   private readonly toast = inject(ToastService);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly modalData = inject<HeadsUpModalData | null>(NX_MODAL_DATA, { optional: true });
+  private readonly modalRef = inject<NxModalRef<HeadsUpPageComponent, void> | null>(NxModalRef, { optional: true });
 
+  readonly inModal = !!this.modalData;
   readonly threshold = HEADS_UP_THRESHOLD;
-  readonly claimId = toSignal(this.route.paramMap.pipe(map(p => p.get('id') ?? '')), { initialValue: '' });
+  readonly claimId = this.modalData
+    ? signal(this.modalData.claimId)
+    : toSignal(this.route.paramMap.pipe(map(p => p.get('id') ?? '')), { initialValue: '' });
   readonly status = signal<'loading' | 'ready' | 'error'>('loading');
   readonly claim = computed(() => this.stateSvc.state().overviews[this.claimId()]);
   readonly headsUp = computed(() => this.claim()?.headsUp);
@@ -150,7 +166,7 @@ export class HeadsUpPageComponent {
     this.formatProblems.set(formatErrors(form));
     this.missing.set(mode === 'submit' ? requireForSubmit(form) : []);
     if (this.formatProblems().length || this.missing().length) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      this.scrollTop();
       return;
     }
     if (this.attachments().some(a => a.status === 'uploading')) {
@@ -174,7 +190,7 @@ export class HeadsUpPageComponent {
     if (saved) this.build(saved);
     if (mode === 'submit') {
       this.toast.success('Heads-Up submitted', 'Key Case Management has it now.');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      this.scrollTop();
     } else {
       this.toast.success('Draft saved', 'It is not sent to Key Case Management until you submit it.');
     }
@@ -182,6 +198,10 @@ export class HeadsUpPageComponent {
 
   async onCancel(): Promise<void> {
     if (this.isDirty() && !(await this.confirm(confirmLeave()))) return;
+    if (this.modalRef) {
+      this.modalRef.close();
+      return;
+    }
     this.router.navigate(['/claims', this.claimId(), 'overview']);
   }
 
@@ -212,6 +232,11 @@ export class HeadsUpPageComponent {
 
   retryLoad(): void {
     void this.load(this.claimId());
+  }
+
+  private scrollTop(): void {
+    const box = this.inModal ? this.host.nativeElement.querySelector('.hu-scroll') : null;
+    (box ?? window).scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   private build(hu: LargeLossHeadsUp): void {

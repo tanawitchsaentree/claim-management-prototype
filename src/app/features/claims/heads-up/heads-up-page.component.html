@@ -1,10 +1,22 @@
-<app-page-header
-  title="Large loss Heads-Up"
-  [eyebrow]="claimId() + (claim()?.client ? ' · ' + claim()!.client : '')"
-  [showBack]="true"
-  backLabel="Back to claim overview"
-  (back)="onCancel()"
-></app-page-header>
+@if (inModal) {
+  <div class="hu-modal-header">
+    <div class="hu-modal-titles">
+      <h2 class="hu-modal-title">Large loss Heads-Up</h2>
+      <p class="hu-modal-sub">{{ claimId() + (claim()?.client ? ' · ' + claim()!.client : '') }}</p>
+    </div>
+    <button nxIconButton="tertiary small" type="button" (click)="onCancel()" aria-label="Close">
+      <nx-icon name="close"></nx-icon>
+    </button>
+  </div>
+} @else {
+  <app-page-header
+    title="Large loss Heads-Up"
+    [eyebrow]="claimId() + (claim()?.client ? ' · ' + claim()!.client : '')"
+    [showBack]="true"
+    backLabel="Back to claim overview"
+    (back)="onCancel()"
+  ></app-page-header>
+}
 
 @switch (status()) {
   @case ('loading') {
@@ -29,6 +41,7 @@
   }
   @case ('ready') {
     @if (headsUp(); as hu) {
+      <div class="hu-scroll">
       <div class="hu-status">
         <app-status-chip
           domain="task"
@@ -114,6 +127,7 @@
           ></app-heads-up-attachments-section>
         </div>
       }
+      </div>
 
       @if (!readonly()) {
         <footer class="hu-footer">
