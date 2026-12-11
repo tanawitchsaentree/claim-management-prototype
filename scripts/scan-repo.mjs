@@ -153,6 +153,8 @@ function scan() {
     ''
   ].join('\n');
   writeFileSync(join(OUT, 'latest.md'), md);
+  // The same list for Loom's Today page (one shape with Loom's own scan: t, d, a).
+  writeFileSync(join(OUT, 'latest.json'), JSON.stringify({ at: when.toISOString(), total: items.length, items: shown.map(x => ({ t: x.title, d: x.detail, a: x.ask })), notes }, null, 2) + '\n');
   appendFileSync(join(OUT, 'history.jsonl'), JSON.stringify({ at: when.toISOString(), items: items.map(x => x.title), hatches }) + '\n');
   console.log(md);
 
