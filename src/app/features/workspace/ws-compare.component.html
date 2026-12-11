@@ -5,21 +5,20 @@
   </div>
 } @else {
   <div class="wc-bar">
-    <div class="wc-pick">
-      <span class="wc-pick-label">From</span>
+    <span class="wc-pick-label">From</span>
+    <div class="wc-pick" role="group" aria-label="Compare from">
       @for (n of names(); track n) {
-        <button type="button" [class.is-on]="left() === n" [disabled]="right() === n" (click)="set('left', n)">{{ label(n) }}</button>
+        <button type="button" [class.is-on]="left() === n" [attr.aria-pressed]="left() === n" [disabled]="right() === n" [title]="n" (click)="set('left', n)">{{ label(n) }}</button>
       }
     </div>
-    <span class="wc-arrow" aria-hidden="true">→</span>
-    <div class="wc-pick">
-      <span class="wc-pick-label">To</span>
+    <span class="wc-pick-label">To</span>
+    <div class="wc-pick" role="group" aria-label="Compare to">
       @for (n of names(); track n) {
-        <button type="button" [class.is-on]="right() === n" [disabled]="left() === n" (click)="set('right', n)">{{ label(n) }}</button>
+        <button type="button" [class.is-on]="right() === n" [attr.aria-pressed]="right() === n" [disabled]="left() === n" [title]="n" (click)="set('right', n)">{{ label(n) }}</button>
       }
     </div>
-    <span class="wc-sum">{{ changedCount() }} of {{ rows().length }} ACs look different</span>
   </div>
+  <p class="wc-sum">{{ changedCount() }} of {{ rows().length }} ACs look different</p>
   @if (unsureCount()) {
     <p class="wc-warn">
       {{ unsureCount() }} AC{{ unsureCount() === 1 ? '' : 's' }} could not be pictured on their own in one of these sets: versions made before

@@ -2,6 +2,7 @@
 
 :host {
   display: block;
+  container-type: inline-size; // the ticket panel is half the screen; pictures stack when it is narrow
 }
 
 .wc-empty {
@@ -19,21 +20,22 @@
 }
 
 .wc-bar {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-md);
-  margin-bottom: var(--space-md);
+  gap: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-sm);
 }
 
 .wc-pick {
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-xs);
 
   button {
     @include ws.btn;
     padding: var(--space-xs) var(--space-sm);
+    white-space: nowrap;
 
     &.is-on {
       background: var(--ws-text);
@@ -55,13 +57,9 @@
   text-transform: uppercase;
 }
 
-.wc-arrow {
-  color: var(--ws-muted);
-}
-
 .wc-sum {
   @include ws.meta;
-  margin-left: auto;
+  margin: 0 0 var(--space-md);
   font-weight: 600;
 }
 
@@ -122,9 +120,14 @@
 
 .wc-pair {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-md);
   margin-top: var(--space-sm);
+
+  // Side by side only when each picture gets enough width to read.
+  @container (min-width: 1000px) { // theme-exempt: container breakpoint
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
   figure {
     margin: 0;

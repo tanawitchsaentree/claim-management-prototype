@@ -50,24 +50,28 @@ export class WsDiffCanvasComponent {
     octx.drawImage(ia, 0, 0);
     const da = octx.getImageData(0, 0, w, h).data;
     ctx.drawImage(ib, 0, 0);
-    const img = ctx.getImageData(0, 0, w, h);
-    const db = img.data;
+    const db = ctx.getImageData(0, 0, w, h).data;
+    // Count changed pixels, but paint whole CELL x CELL squares in see-through
+    // red over the new picture: painting each pixel solid red erased the text,
+    // so a BA could see that something moved but not what (11-12-2026).
+    const cols = Math.ceil(w / CELL);
+    const hit = new Uint8Array(cols * Math.ceil(h / CELL));
     let diff = 0;
-    for (let i = 0; i < db.length; i += 4) {
+    for (let i = 0, p = 0; i < db.length; i += 4, p++) {
       const d = Math.abs(db[i] - da[i]) + Math.abs(db[i + 1] - da[i + 1]) + Math.abs(db[i + 2] - da[i + 2]);
       if (d > 48) {
         diff++;
-        db[i] = 230;
-        db[i + 1] = 30;
-        db[i + 2] = 40;
-      } else {
-        db[i + 3] = 90; // fade what did not change
+        hit[Math.floor(p / w / CELL) * cols + Math.floor((p % w) / CELL)] = 1;
       }
     }
-    ctx.putImageData(img, 0, 0);
+    ctx.fillStyle = 'rgba(230, 30, 40, 0.28)';
+    hit.forEach((on, c) => on && ctx.fillRect((c % cols) * CELL, Math.floor(c / cols) * CELL, CELL, CELL));
     this.changed.set(diff === 0 ? 0 : Math.max(0.01, Math.round((diff / (w * h)) * 1000) / 10));
   }
 }
+
+/** Size of the red squares, in screenshot pixels. */
+const CELL = 12;
 
 function load(src: string): Promise<HTMLImageElement> {
   return new Promise((ok, fail) => {

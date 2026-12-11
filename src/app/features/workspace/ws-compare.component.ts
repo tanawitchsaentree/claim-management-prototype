@@ -73,7 +73,11 @@ export class WsCompareComponent {
   readonly unsureCount = computed(() => this.rows().filter(r => r.state === 'unsure').length);
 
   label(name: string): string {
-    return name === 'working' ? 'Working copy' : name.startsWith('p-') ? 'Idea ' + name.toUpperCase() : name;
+    // p-bmpcc-22666-3 -> "Idea 3": the ticket key is already in the header,
+    // and the long id wrapped every button onto two lines (11-12-2026).
+    if (name === 'working') return 'Working copy';
+    if (name.startsWith('p-')) return 'Idea ' + (name.match(/-(\d+)$/)?.[1] ?? name);
+    return name;
   }
 
   set(side: 'left' | 'right', name: string): void {
