@@ -78,15 +78,31 @@ if (!viaStrip && !viaBanner) {
 import { readFileSync } from 'node:fs';
 const reg = JSON.parse(readFileSync('public/workspace/versions.json', 'utf8'));
 const frozen = [...(reg.versions ?? []), ...(reg.proposals ?? [])].filter(x => x.published && (x.path || x.ideasPath));
+// Several routes per folder: a top page, a page with an id, a page two levels deep, and the address with no
+// slash. The registry is the committed one: a version marked published that was never deployed is reported
+// as MISSING (not deployed yet), which is a different problem from a broken hand-over.
+const ROUTES = ['dashboard', 'claims/CLM-2024-001/overview', 'fnol/search'];
+const SLOW_MS = 10000;
 for (const x of frozen) {
   const folder = x.path ?? x.ideasPath;
-  errors = [];
-  await page.goto(`${BASE}/${folder}dashboard`, { waitUntil: 'load', timeout: 45000 }).catch(e => errors.push(String(e)));
-  await page.waitForTimeout(1500);
-  const base = await page.evaluate(() => document.querySelector('base')?.getAttribute('href') ?? '');
-  const ok = page.url().includes(`/${folder}dashboard`) && base.endsWith(`/${folder}`);
-  console.log(`${ok ? 'ok  ' : 'FAIL'} frozen link with a page on the end: /${folder}dashboard${ok ? '' : `  (landed on ${page.url()}, base ${base})`}`);
-  if (!ok) problems.push(`frozen ${folder}`);
+  const probe = await page.request.get(`${BASE}/${folder}index.html`).catch(() => null);
+  if (!probe || probe.status() !== 200) {
+    console.log(`MISSING /${folder}: not on the live site (status ${probe?.status() ?? 'no answer'}). Run npm run ship; this is not a hand-over bug.`);
+    problems.push(`missing ${folder}`);
+    continue;
+  }
+  const targets = [...ROUTES.map(r => ({ url: `${folder}${r}`, want: `/${folder}${r}`, label: r })), { url: folder.replace(/\/$/, ''), want: `/${folder}`, label: '(no slash)' }];
+  for (const t of targets) {
+    errors = [];
+    const t0 = Date.now();
+    await page.goto(`${BASE}/${t.url}`, { waitUntil: 'load', timeout: 45000 }).catch(e => errors.push(String(e)));
+    await page.waitForTimeout(1500);
+    const ms = Date.now() - t0;
+    const base = await page.evaluate(() => document.querySelector('base')?.getAttribute('href') ?? '');
+    const ok = page.url().includes(t.want) && base.endsWith(`/${folder}`) && ms < SLOW_MS;
+    console.log(`${ok ? 'ok  ' : 'FAIL'} frozen link ${t.label}: /${folder}${ok ? ` (${ms} ms)` : `  (landed on ${page.url()}, base ${base}, ${ms} ms)`}`);
+    if (!ok) problems.push(`frozen ${folder}${t.label}`);
+  }
 }
 
 await browser.close();

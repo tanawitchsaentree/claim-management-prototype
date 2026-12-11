@@ -36,15 +36,20 @@ const stamp = `<script>/* main link build, scripts/stamp-main.mjs */ window.__PR
 const sitePattern = SITE.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&');
 const handOver = `<script>/* frozen link with a page on the end, scripts/stamp-main.mjs */
 (function () {
+  // /v/<name> with no slash: add the slash, the folder's own index.html is there.
+  var bare = location.pathname.match(/^(${sitePattern}(?:v|ideas)\\/[^\\/]+)$/);
+  if (bare) { location.replace(bare[1] + '/' + location.search + location.hash); return; }
   var m = location.pathname.match(/^(${sitePattern}(?:v|ideas)\\/[^\\/]+\\/)(.+)$/);
-  if (!m) return;
+  // A path that ends in a file name (.js, .css, .png ...) is a missing file, not a page: leave the 404.
+  if (!m || /\\.[A-Za-z0-9]+$/.test(m[2])) return;
   try {
     var x = new XMLHttpRequest();
     x.open('GET', m[1] + 'index.html', false);
     x.send();
     if (x.status !== 200 || !/<base\\s[^>]*href=["']?/.test(x.responseText) || x.responseText.indexOf(m[1]) < 0) return;
     document.open();
-    document.write(x.responseText);
+    // Older frozen builds still carry the "Main link, working copy" stamp: hide it, a frozen link has its own.
+    document.write(x.responseText.replace('<head>', function () { return '<head><style>app-working-copy-stamp{display:none!important}</style>'; }));
     document.close();
   } catch (e) {}
 })();

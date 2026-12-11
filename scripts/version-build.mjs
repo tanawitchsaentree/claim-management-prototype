@@ -82,7 +82,8 @@ const href = `${BASE}${destPath}`;
 run('npx', ['ng', 'build', '--configuration', 'production', '--base-href', href], { cwd: tree });
 
 // 3. storage prefix + stamp
-const stamp = `<script>/* frozen prototype version, scripts/version-build.mjs */
+const stamp = `<style>app-working-copy-stamp{display:none!important}</style>
+<script>/* frozen prototype version, scripts/version-build.mjs */
 (function () {
   var P = '${isIdea ? 'idea' : 'v'}:${slug}:', KEEP = { 'app:access-granted': 1 }, S = Storage.prototype;
   var g = S.getItem, s = S.setItem, r = S.removeItem, c = S.clear;
