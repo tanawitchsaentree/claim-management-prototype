@@ -5,11 +5,14 @@
     "eslint-disable": 7,
     "ts-ignore": 0,
     "inverse": 0,
-    "file-size baseline": 41,
+    "file-size baseline": 52,
     "token-traps baseline": 5,
-    "frozen-json baseline": 4
+    "frozen-json baseline": 4,
+    "layers baseline": 27
   },
   "log": [
-    "2026-12-11 first count, 2026-12-11: every exit that existed when this audit was written"
+    "2026-12-11 first count, 2026-12-11: every exit that existed when this audit was written",
+    "2026-12-11 layers baseline: 27 import crossings that existed when audit:imports started resolving paths (2026-12-11), frozen to only go down",
+    "2026-12-11 file-size baseline: 11 oversized non-component files (mock-state.service.ts, sections.*, dashboard.*, core services) frozen when the audit widened to every .ts/.html/.scss, 2026-12-11; all entries tightened to today's size"
   ]
 }

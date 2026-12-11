@@ -13,7 +13,7 @@
  *
  * Checks: each top page opens without a crash, stuck "Loading", "undefined"/"NaN"
  * text or console errors; the dashboard can switch to every persona and the
- * welcome line follows. Exit 1 if anything fails. Needs playwright (dev dep).
+ * welcome line follows. Exit 1 if anything fails. Needs playwright (in devDependencies since 2026-12-11).
  */
 import { chromium } from 'playwright';
 
