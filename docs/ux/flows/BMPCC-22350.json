@@ -1,0 +1,441 @@
+{
+  "key": "BMPCC-22350",
+  "kind": "flow",
+  "kindWhy": "",
+  "summary": "A claims handler can now start, fill in and submit a Large Loss Heads-Up to Key Case Management from the claim, either from a system draft at 1M incurred or by hand below 1M.",
+  "anchors": [
+    {
+      "step": "assign-heads-up",
+      "change": "new",
+      "what": "The full Heads-Up form page: values from the claim with their source, the handler's assessment, attachments, save draft, submit, and read-only after submit.",
+      "source": "AC-04, AC-05, AC-09, AC-10, route /claims/:id/heads-up",
+      "confidence": "stated"
+    },
+    {
+      "step": "handle-review",
+      "change": "changed",
+      "what": "A new Large loss Heads-Up card on Claim Overview. It shows no Heads-Up with Create, Draft with Continue, or Submitted with View, plus a note when the system made the draft or one already existed.",
+      "source": "AC-01, AC-02, AC-03, AC-10",
+      "confidence": "stated"
+    },
+    {
+      "step": "book-bell",
+      "change": "new",
+      "what": "A bell line tells the handler once that a draft Heads-Up is ready, or that an existing one needs checking. The line disappears after it is opened.",
+      "source": "AC-01, AC-02",
+      "confidence": "assumed"
+    },
+    {
+      "step": "reserve-overview",
+      "change": "rule",
+      "what": "When incurred reaches 1M, the system makes a draft Heads-Up. If one already exists, it makes no second one and only sends a notice. Detection is a backend (Finance event) job, and the prototype shows only the result.",
+      "source": "AC-01, AC-02",
+      "confidence": "assumed"
+    },
+    {
+      "step": "handle-documents",
+      "change": "same",
+      "what": "Attachments on the form reuse the claim's own documents (tick to add) and also allow new uploads, with limits of 25 MB and 10 files.",
+      "source": "AC-09",
+      "confidence": "assumed"
+    },
+    {
+      "step": "close-claim",
+      "change": "state",
+      "what": "On a closed claim the card hides Create without saying why, and an existing draft stays editable. The behaviour is built but not in any AC.",
+      "source": "UX doc: Audit HU-CL-01",
+      "confidence": "assumed"
+    }
+  ],
+  "flows": [
+    {
+      "type": "task",
+      "title": "Handler writes and submits a Large Loss Heads-Up",
+      "where": "Claim Overview, then /claims/:id/heads-up",
+      "nodes": [
+        {
+          "id": "n1",
+          "text": "Handler hears about a big claim: a bell line, or opens the claim themselves",
+          "shape": "step",
+          "role": "Claims handler",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-01"
+          ],
+          "source": "AC-01",
+          "confidence": "stated"
+        },
+        {
+          "id": "n2",
+          "text": "Handler reads the Large loss Heads-Up card. Is there already a Heads-Up?",
+          "shape": "decision",
+          "role": "Claims handler",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-10"
+          ],
+          "source": "AC-03",
+          "confidence": "stated"
+        },
+        {
+          "id": "n3",
+          "text": "Handler presses Create Heads-Up and ticks one or more reasons, with an optional note",
+          "shape": "step",
+          "role": "Claims handler",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-03"
+          ],
+          "source": "AC-03",
+          "confidence": "stated"
+        },
+        {
+          "id": "n4",
+          "text": "Handler checks the values that came from the claim, corrects them, and types what is missing",
+          "shape": "step",
+          "role": "Claims handler",
+          "route": "/claims/:id/heads-up",
+          "change": "new",
+          "acs": [
+            "AC-04",
+            "AC-06",
+            "AC-07"
+          ],
+          "source": "AC-04",
+          "confidence": "stated"
+        },
+        {
+          "id": "n5",
+          "text": "Handler answers Cat event and Multiple LOBs, then writes Loss, Policy structure, Rationale and Strategy",
+          "shape": "step",
+          "role": "Claims handler",
+          "route": "/claims/:id/heads-up",
+          "change": "new",
+          "acs": [
+            "AC-05"
+          ],
+          "source": "AC-05",
+          "confidence": "stated"
+        },
+        {
+          "id": "n6",
+          "text": "Handler adds attachments from the claim documents or uploads files, and retries any that failed",
+          "shape": "step",
+          "role": "Claims handler",
+          "route": "/claims/:id/heads-up",
+          "change": "new",
+          "acs": [
+            "AC-09"
+          ],
+          "source": "AC-09",
+          "confidence": "stated"
+        },
+        {
+          "id": "n7",
+          "text": "Handler saves a draft and confirms. If saving fails, the text stays and they try again",
+          "shape": "step",
+          "role": "Claims handler",
+          "route": "/claims/:id/heads-up",
+          "change": "new",
+          "acs": [
+            "AC-08"
+          ],
+          "source": "AC-08",
+          "confidence": "stated"
+        },
+        {
+          "id": "n8",
+          "text": "Handler presses Submit Heads-Up. Is everything required filled in?",
+          "shape": "decision",
+          "role": "Claims handler",
+          "route": "/claims/:id/heads-up",
+          "change": "new",
+          "acs": [
+            "AC-05",
+            "AC-06"
+          ],
+          "source": "AC-05",
+          "confidence": "stated"
+        },
+        {
+          "id": "n9",
+          "text": "Handler confirms the submit to Key Case Management",
+          "shape": "step",
+          "role": "Claims handler",
+          "route": "/claims/:id/heads-up",
+          "change": "new",
+          "acs": [
+            "AC-05"
+          ],
+          "source": "AC-05",
+          "confidence": "stated"
+        },
+        {
+          "id": "n10",
+          "text": "Heads-Up is with Key Case Management and read-only. The card says Submitted with View Heads-Up",
+          "shape": "terminal",
+          "role": "Claims handler",
+          "route": "/claims/:id/heads-up",
+          "change": "new",
+          "acs": [
+            "AC-10"
+          ],
+          "source": "AC-10",
+          "confidence": "stated"
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "No Heads-Up, below 1M"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "A draft exists (system made, or started earlier): Continue Heads-Up"
+        },
+        {
+          "from": "n2",
+          "to": "n10",
+          "label": "Already submitted: View Heads-Up"
+        },
+        {
+          "from": "n3",
+          "to": "n4"
+        },
+        {
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "from": "n5",
+          "to": "n6"
+        },
+        {
+          "from": "n6",
+          "to": "n7"
+        },
+        {
+          "from": "n7",
+          "to": "n8"
+        },
+        {
+          "from": "n8",
+          "to": "n5",
+          "label": "No: red list of missing fields"
+        },
+        {
+          "from": "n8",
+          "to": "n9",
+          "label": "Yes"
+        },
+        {
+          "from": "n9",
+          "to": "n10"
+        }
+      ]
+    },
+    {
+      "type": "state",
+      "title": "Life of a Heads-Up on a claim",
+      "where": "Card on Claim Overview and /claims/:id/heads-up",
+      "nodes": [
+        {
+          "id": "s1",
+          "text": "No Heads-Up for this claim",
+          "shape": "step",
+          "role": "Claims handler",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-03"
+          ],
+          "source": "AC-03",
+          "confidence": "stated"
+        },
+        {
+          "id": "s2",
+          "text": "Draft made by the system when incurred reached 1M",
+          "shape": "step",
+          "role": "System",
+          "route": "/claims/:id/overview",
+          "change": "new",
+          "acs": [
+            "AC-01"
+          ],
+          "source": "AC-01",
+          "confidence": "stated"
+        },
+        {
+          "id": "s3",
+          "text": "Draft started by the handler by hand",
+          "shape": "step",
+          "role": "Claims handler",
+          "route": "/claims/:id/heads-up",
+          "change": "new",
+          "acs": [
+            "AC-03"
+          ],
+          "source": "AC-03",
+          "confidence": "stated"
+        },
+        {
+          "id": "s4",
+          "text": "Submitted: read-only, later news goes to Key Case Management",
+          "shape": "terminal",
+          "role": "Claims handler",
+          "route": "/claims/:id/heads-up",
+          "change": "new",
+          "acs": [
+            "AC-10"
+          ],
+          "source": "AC-10",
+          "confidence": "stated"
+        }
+      ],
+      "edges": [
+        {
+          "from": "s1",
+          "to": "s2",
+          "label": "Incurred reaches 1M"
+        },
+        {
+          "from": "s1",
+          "to": "s3",
+          "label": "Handler creates by hand"
+        },
+        {
+          "from": "s2",
+          "to": "s4",
+          "label": "Handler submits"
+        },
+        {
+          "from": "s3",
+          "to": "s4",
+          "label": "Handler submits"
+        }
+      ]
+    }
+  ],
+  "beforeAfter": {
+    "summary": "A whole new job in the new product: 1 new trigger, 1 new card, 1 new form page, 1 new bell line. Before, there was nothing in the product to follow.",
+    "before": [
+      "The new product has no Heads-Up at all (no code in the production repo).",
+      "The legacy tool (CLAWS) was the only reference: a 48 hour rule, a 1M warning, and review by another person before submit.",
+      "A handler had to know the rules and tell Key Case Management outside the claim."
+    ],
+    "after": [
+      "At 1M incurred the system makes a draft and tells the handler once in the bell.",
+      "Below 1M the handler starts one from the card with a reason.",
+      "The form is pre-filled from the claim and shows where each value came from.",
+      "The handler writes the assessment, adds attachments, saves, and submits with a confirm.",
+      "After submit the Heads-Up is read-only and the card says Submitted."
+    ]
+  },
+  "gaps": [
+    {
+      "text": "No deadline anywhere. The legacy 48 hour rule is not on the bell line, the card or the form, so a system draft can be forgotten.",
+      "step": "n1",
+      "question": "Does the 48 hour rule from CLAWS apply in the new product? If so, from which moment does it count, and where should the handler see the deadline?"
+    },
+    {
+      "text": "After the bell line is read, a draft is only found by opening the right claim. No task or list shows open drafts, and no step in the map covers it.",
+      "step": "assign-tasks",
+      "question": "Should open Heads-Up drafts appear in the handler's task list or bell until they are submitted? Who owns that list?"
+    },
+    {
+      "text": "The review step is missing. In CLAWS a manager or a second person often reviews or starts the request, and the claims manager is named in the UX doc but has no step.",
+      "step": "n8",
+      "question": "Does a claims manager start, review or approve a Heads-Up before submit? If yes, what do they see and what can they do?"
+    },
+    {
+      "text": "Who may edit is not decided. Anyone who opens the draft (for example a Key Case Management user) sees Save draft and Submit, so two people could overwrite each other.",
+      "step": "n4",
+      "question": "Who is allowed to edit and submit a Heads-Up: only the assigned handler, or also a manager or a reassigned handler? What does everyone else see?"
+    },
+    {
+      "text": "Closed claim: the card hides Create with no reason, and an existing draft can still be edited and submitted.",
+      "step": "close-claim",
+      "question": "May a Heads-Up be started or submitted on a closed claim? If not, which message should the handler see, and should the draft become read-only?"
+    },
+    {
+      "text": "AC-02 covers an existing draft, but not a Heads-Up that is already submitted when incurred reaches 1M. The note says 'submit it', yet a submitted one is locked.",
+      "step": "reserve-overview",
+      "question": "If the Heads-Up is already submitted and incurred then crosses 1M, what should the handler see and do? Is a new Heads-Up allowed?"
+    },
+    {
+      "text": "Many claims at once: nothing says what the bell or a list shows when several claims cross 1M on the same day. The 5M block from CLAWS is also not mentioned.",
+      "step": "book-bell",
+      "question": "How are several Heads-Up notices grouped in the bell? Does the 5M threshold from CLAWS exist in the new product, and what happens at it?"
+    },
+    {
+      "text": "Leaving the form by the side menu, a header link or browser back loses typed text with no warning. Only the Cancel button warns.",
+      "step": "n5",
+      "question": "Can we require a warning before unsaved text is lost, whichever way the handler leaves the form?"
+    },
+    {
+      "text": "Pre-filled values are a snapshot and later claim changes do not reach the form, so values can be stale at submit. It is not said whether the handler is warned.",
+      "step": "n4",
+      "question": "Should the form warn when the claim has changed since the Heads-Up was made, or is the snapshot rule final?"
+    },
+    {
+      "text": "The Jira ticket is still To Do while the prototype is marked done. Several answers (save confirm, read-only after submit, reason list, file limits) are prototype decisions not in Jira.",
+      "step": "n7",
+      "question": "Can the PO confirm the prototype decisions marked accepted-deviation, so the BA can update the Jira ticket?"
+    }
+  ],
+  "questions": [
+    {
+      "text": "Can a Heads-Up be edited after submission, by whom, and which fields lock? The prototype decided read-only (Jira open question 3).",
+      "step": "n10",
+      "changesFlow": true
+    },
+    {
+      "text": "What are the real attachment limits and types? The prototype uses placeholders: 25 MB, 10 files (Jira open question 5).",
+      "step": "n6",
+      "changesFlow": false
+    },
+    {
+      "text": "Which business labels (OE, LOE, IIP, ART share, AZRe) need to be spelled out? Key Case Management has not said yet (Jira open questions 6 and 7).",
+      "step": "n4",
+      "changesFlow": false
+    },
+    {
+      "text": "Does the 48 hour rule apply in the new system? This needs product sign-off.",
+      "step": "n1",
+      "changesFlow": true
+    },
+    {
+      "text": "The 1M detection is a backend (Finance event) job. The prototype shows only the result and is treated as done pending product sign-off.",
+      "step": "reserve-overview",
+      "changesFlow": false
+    },
+    {
+      "text": "German text length is not reviewed and there is no mobile layout beyond the narrower grid (AC-11 is partial).",
+      "step": "n5",
+      "changesFlow": false
+    }
+  ],
+  "version": 1,
+  "analysedAt": "2026-12-10T04:48:08.652Z",
+  "model": "sonnet",
+  "costUsd": 0.141,
+  "inputs": {
+    "ticket": "605a8a4df955",
+    "ux": "bac42e878c33",
+    "jira": "d9c45a4b15d7",
+    "domain": "1376c7063125"
+  },
+  "overrides": {}
+}
