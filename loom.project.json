@@ -15,7 +15,7 @@
   ],
   "sharedLink": "https://tanawitchsaentree.github.io/claim-management-prototype",
   "firstPage": "/claims/CLM-2024-001/overview",
-  "deploy": "npm run deploy",
+  "deploy": "npm run ship",
   "verify": "npm run verify:live",
   "ticketKey": "BMPCC-\\d+",
   "defaultTicket": "BMPCC-22666",
