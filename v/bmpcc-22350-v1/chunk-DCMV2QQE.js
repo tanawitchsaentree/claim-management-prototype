@@ -1,0 +1,1 @@
+import{At as Sw}from"./chunk-DTyPcwI8.js";import{t as r}from"./chunk-CRgGt-PB.js";var i=r;var n=class e{transform(r){return r?i.typeOfDamage.find(o=>o.value===r)?.label??r:`–`}static ɵfac=function(o){return new(o||e)};static ɵpipe=Sw({name:`damageTypeLabel`,type:e,pure:!0})};export{n as t};

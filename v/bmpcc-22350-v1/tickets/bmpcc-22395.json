@@ -1,0 +1,772 @@
+{
+  "ticketId": "BMPCC-22395",
+  "epicId": "BMPCC-22394",
+  "module": "Dashboard",
+  "title": "Claims Manager dashboard",
+  "targetClaim": "CLM-2024-016",
+  "pages": [
+    "any",
+    "overview"
+  ],
+  "walkthroughSteps": [
+    "Switch the persona to Tobias Grau (Manager). The dashboard opens on his own claims and his team's, no extra navigation.",
+    "The five numbers at the top are filters: click one to jump to the team list filtered to it.",
+    "Team workload: one row per direct team member plus the team queue, each with View claims (drill-down).",
+    "Every flagged claim shows why: Overdue (task past due), High value (250,000 or more), For review (a handler marked it).",
+    "Open a claim and press Back: you return to the same filtered view (filters live in the address).",
+    "Decisions on the open questions are in AC notes. Thresholds are placeholders until the business confirms them."
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-01",
+      "statement": "AC1 · Own cases, team workload and drill-down into a member",
+      "plainStatement": "**Opens:** Dashboard as Tobias Grau (Claims Manager).\n\n**You see:** Role badge Claims Manager, **My claims** (CLM-2024-021, CLM-2024-102), and **Team workload** for the Property claims team: one row per member (Mara, Lena, Nina, Elke, Dirk, Sabine) plus the team queue, with one line of team counts under the Team workload heading (18 open team claims · 8 need attention · 5 overdue · 4 high value · 3 for review); each count filters the team list. Sabine shows \"(Out of office until a date 5 days from today)\" after her name, from the same user directory as the reassign dialog.\n\n**Try:** Press **View claims** on Lena Zorn: the list below shows only Lena's claims with a **View whole team** link to go back.\n\nDecision (open question 3): a team is the manager's direct reports only, one manager per handler (DESIGN DECISION CM-TEAM-1). Claims with no handler in the team's group show as the **Team queue** row. Team size in the mock: 6 people; the member table has no paging, rows stay one line each so 20 to 30 people stay scannable.\n\n**NOTE [accepted-deviation]:** Jira open question 3 asks: \"How is a team defined (direct team members only, or also indirect reports)?\" The prototype decides direct reports only. Not in Jira, pending product sign-off.\n\n**NOTE [accepted-deviation]:** Jira says nothing about a team queue. The Team queue row for claims with no handler is made up by the prototype. Not in Jira, pending product sign-off.\n\n**NOTE [accepted-deviation]:** Jira says nothing about out-of-office. The \"(Out of office until ...)\" text after a member name is made up by the prototype. Not in Jira, pending product sign-off.\n\n**NOTE [accepted-deviation]:** Jira open question 5 asks: \"Should the dashboard show a summary (counts, charts) in addition to case lists?\" The prototype decides one line of counts (open, need attention, overdue, high value, for review). Not in Jira, pending product sign-off.",
+      "page": "any",
+      "buildStatus": "done",
+      "setup": {
+        "description": "Own cases, team workload and drill-down into a member",
+        "preconditions": [
+          {
+            "text": "Role badge Claims Manager, **My claims** (CLM-2024-021, CLM-2024-102), and **Team workload** for the Property claims team: one row per member (Mara, Lena, Nina, Elke, Dirk, Sabine) plus the team queue, with one line of team counts under the Team workload heading (18 open team claims · 8 need attention · 5 overdue · 4 high value · 3 for review); each count filters the team list. Sabine shows \"(Out of office until a date 5 days from today)\" after her name, from the same user directory as the reassign dialog.",
+            "page": "any",
+            "role": "tested-visible",
+            "hint": "Press **View claims** on Lena Zorn: the list below shows only Lena's claims with a **View whole team** link to go back."
+          }
+        ],
+        "stateOverrides": {
+          "activePersona": "usr-tobias"
+        },
+        "postLand": [
+          {
+            "kind": "none"
+          }
+        ]
+      },
+      "expectedUI": {
+        "description": "Role badge Claims Manager, **My claims** (CLM-2024-021, CLM-2024-102), and **Team workload** for the Property claims team: one row per member (Mara, Lena, Nina, Elke, Dirk, Sabine) plus the team queue, with one line of team counts under the Team workload heading (18 open team claims · 8 need attention · 5 overdue · 4 high value · 3 for review); each count filters the team list. Sabine shows \"(Out of office until a date 5 days from today)\" after her name, from the same user directory as the reassign dialog.",
+        "visualCues": [
+          "Role badge Claims Manager, **My claims** (CLM-2024-021, CLM-2024-102), and **Team workload** for the Property claims team: one row per member (Mara, Lena, Nina, Elke, Dirk, Sabine) plus the team queue, with one line of team counts under the Team workload heading (18 open team claims · 8 need attention · 5 overdue · 4 high value · 3 for review); each count filters the team list. Sabine shows \"(Out of office until a date 5 days from today)\" after her name, from the same user directory as the reassign dialog."
+        ]
+      },
+      "howToTest": {
+        "route": "/dashboard",
+        "trigger": "Dashboard as Tobias Grau (Claims Manager).",
+        "expectedResult": "Role badge Claims Manager, **My claims** (CLM-2024-021, CLM-2024-102), and **Team workload** for the Property claims team: one row per member (Mara, Lena, Nina, Elke, Dirk, Sabine) plus the team queue, with one line of team counts under the Team workload heading (18 open team claims · 8 need attention · 5 overdue · 4 high value · 3 for review); each count filters the team list. Sabine shows \"(Out of office until a date 5 days from today)\" after her name, from the same user directory as the reassign dialog.",
+        "focus": "#mgr-team"
+      }
+    },
+    {
+      "id": "AC-02",
+      "statement": "AC2 · Flagged claims are highlighted, say why, and can be filtered",
+      "plainStatement": "**Opens:** Dashboard as Tobias Grau.\n\n**You see:** Each flag is a badge in the **Needs attention** column (same badge + tooltip as \"Review needed\" on Sections). Hover a badge for the reason, e.g. on CLM-2024-016 **Overdue** \"1 task late, oldest due 20 days before today\", **High value** \"CHF 250,000 or more\", **For review** \"Lena Zorn: Coverage question...\".\n\n**Try:** Click the **Need attention** number (the list comes into view, headed \"Open team claims: Needs attention\" with \"8 claims\"), or set **Show** to Overdue / High value / For review: only those claims remain.\n\n**NOTE [accepted-deviation]:** thresholds were open (open question 1). Implemented: Overdue = an open task past its due date; High value = loss amount 250,000 or more in the claim currency (no FX); For review = a handler marked the claim (review-flags.json). See DESIGN DECISION CM-FLAG-1. Treated as `done` pending product sign-off.",
+      "page": "any",
+      "buildStatus": "done",
+      "setup": {
+        "description": "Flagged claims are highlighted, say why, and can be filtered",
+        "preconditions": [
+          {
+            "text": "Each flag is a badge in the **Needs attention** column (same badge + tooltip as \"Review needed\" on Sections). Hover a badge for the reason, e.g. on CLM-2024-016 **Overdue** \"1 task late, oldest due 20 days before today\", **High value** \"CHF 250,000 or more\", **For review** \"Lena Zorn: Coverage question...\".",
+            "page": "any",
+            "role": "tested-visible",
+            "hint": "Click the **Need attention** number (the list comes into view, headed \"Open team claims: Needs attention\" with \"8 claims\"), or set **Show** to Overdue / High value / For review: only those claims remain."
+          }
+        ],
+        "stateOverrides": {
+          "activePersona": "usr-tobias"
+        },
+        "postLand": [
+          {
+            "kind": "none"
+          }
+        ]
+      },
+      "expectedUI": {
+        "description": "Each flag is a badge in the **Needs attention** column (same badge + tooltip as \"Review needed\" on Sections). Hover a badge for the reason, e.g. on CLM-2024-016 **Overdue** \"1 task late, oldest due 20 days before today\", **High value** \"CHF 250,000 or more\", **For review** \"Lena Zorn: Coverage question...\".",
+        "visualCues": [
+          "Each flag is a badge in the **Needs attention** column (same badge + tooltip as \"Review needed\" on Sections). Hover a badge for the reason, e.g. on CLM-2024-016 **Overdue** \"1 task late, oldest due 20 days before today\", **High value** \"CHF 250,000 or more\", **For review** \"Lena Zorn: Coverage question...\"."
+        ]
+      },
+      "howToTest": {
+        "route": "/dashboard",
+        "trigger": "Dashboard as Tobias Grau.",
+        "expectedResult": "Each flag is a badge in the **Needs attention** column (same badge + tooltip as \"Review needed\" on Sections). Hover a badge for the reason, e.g. on CLM-2024-016 **Overdue** \"1 task late, oldest due 20 days before today\", **High value** \"CHF 250,000 or more\", **For review** \"Lena Zorn: Coverage question...\".",
+        "focus": ".mgr-summary"
+      }
+    },
+    {
+      "id": "AC-03",
+      "statement": "AC3 · Prioritisation fields, sort and filter by member, status and flag",
+      "plainStatement": "**Opens:** Dashboard as Tobias Grau, Team workload.\n\n**You see:** Columns: Claim (with a Closed chip if closed), Client, Handler, Needs attention, Last updated, Loss amount. Filters: Team member, Status, Show (flag). Each list shows its top 8 rows with the count above it (\"Showing 8 of 18 claims\"), and the heading says which claims they are (e.g. \"Open team claims: Overdue\", \"Lena Zorn's open claims\"). **View all claims** in the card header opens the claims list with the same handler and status; the claims list has no team or flag filter, so those are not carried.\n\n**Try:** Click the **Loss amount** header to sort, again to reverse. Amounts are not converted (no exchange rates in the prototype), so claims are grouped by currency and sorted within it; the header tooltip says so. Set Status to All statuses: closed claims show with a Closed chip.\n\nDecision (open question 2): the fields above (DESIGN DECISION CM-FIELDS-1). Default sort: most flags first, so what needs the manager is on top. The Handler column hides once you drill into one person.\n\n**NOTE [accepted-deviation]:** Jira open question 2 asks: \"Which fields, groupings and filters does a Claims Manager need?\" The prototype decides the row fields above. Not in Jira, pending product sign-off.\n\n**NOTE [accepted-deviation]:** Jira says nothing about default order or list length. Sorting most flags first and showing only the top 8 rows per list are made up by the prototype. Not in Jira, pending product sign-off.",
+      "page": "any",
+      "buildStatus": "done",
+      "setup": {
+        "description": "Prioritisation fields, sort and filter by member, status and flag",
+        "preconditions": [
+          {
+            "text": "Columns: Claim (with a Closed chip if closed), Client, Handler, Needs attention, Last updated, Loss amount. Filters: Team member, Status, Show (flag). Each list shows its top 8 rows with the count above it (\"Showing 8 of 18 claims\"), and the heading says which claims they are (e.g. \"Open team claims: Overdue\", \"Lena Zorn's open claims\"). **View all claims** in the card header opens the claims list with the same handler and status; the claims list has no team or flag filter, so those are not carried.",
+            "page": "any",
+            "role": "tested-visible",
+            "hint": "Click the **Loss amount** header to sort, again to reverse. Amounts are not converted (no exchange rates in the prototype), so claims are grouped by currency and sorted within it; the header tooltip says so. Set Status to All statuses: closed claims show with a Closed chip."
+          }
+        ],
+        "stateOverrides": {
+          "activePersona": "usr-tobias"
+        },
+        "postLand": [
+          {
+            "kind": "none"
+          }
+        ]
+      },
+      "expectedUI": {
+        "description": "Columns: Claim (with a Closed chip if closed), Client, Handler, Needs attention, Last updated, Loss amount. Filters: Team member, Status, Show (flag). Each list shows its top 8 rows with the count above it (\"Showing 8 of 18 claims\"), and the heading says which claims they are (e.g. \"Open team claims: Overdue\", \"Lena Zorn's open claims\"). **View all claims** in the card header opens the claims list with the same handler and status; the claims list has no team or flag filter, so those are not carried.",
+        "visualCues": [
+          "Columns: Claim (with a Closed chip if closed), Client, Handler, Needs attention, Last updated, Loss amount. Filters: Team member, Status, Show (flag). Each list shows its top 8 rows with the count above it (\"Showing 8 of 18 claims\"), and the heading says which claims they are (e.g. \"Open team claims: Overdue\", \"Lena Zorn's open claims\"). **View all claims** in the card header opens the claims list with the same handler and status; the claims list has no team or flag filter, so those are not carried."
+        ]
+      },
+      "howToTest": {
+        "route": "/dashboard",
+        "trigger": "Dashboard as Tobias Grau, Team workload.",
+        "expectedResult": "Columns: Claim (with a Closed chip if closed), Client, Handler, Needs attention, Last updated, Loss amount. Filters: Team member, Status, Show (flag). Each list shows its top 8 rows with the count above it (\"Showing 8 of 18 claims\"), and the heading says which claims they are (e.g. \"Open team claims: Overdue\", \"Lena Zorn's open claims\"). **View all claims** in the card header opens the claims list with the same handler and status; the claims list has no team or flag filter, so those are not carried.",
+        "focus": "app-team-workload"
+      }
+    },
+    {
+      "id": "AC-04",
+      "statement": "AC4 · Loading state",
+      "plainStatement": "**Opens:** Dashboard as Tobias Grau, data still loading.\n\n**You see:** Spinner with \"Loading your team's claims…\".\n\n**Try:** Nothing to do; Reset or pick another AC to leave it.",
+      "page": "any",
+      "buildStatus": "done",
+      "setup": {
+        "description": "Loading state",
+        "preconditions": [
+          {
+            "text": "Spinner with \"Loading your team's claims…\".",
+            "page": "any",
+            "role": "tested-visible",
+            "hint": "Nothing to do; Reset or pick another AC to leave it."
+          }
+        ],
+        "stateOverrides": {
+          "activePersona": "usr-tobias",
+          "simulate": {
+            "managerDashboard": "loading"
+          }
+        },
+        "postLand": [
+          {
+            "kind": "none"
+          }
+        ]
+      },
+      "expectedUI": {
+        "description": "Spinner with \"Loading your team's claims…\".",
+        "visualCues": [
+          "Spinner with \"Loading your team's claims…\"."
+        ]
+      },
+      "howToTest": {
+        "route": "/dashboard",
+        "trigger": "Dashboard as Tobias Grau, data still loading.",
+        "expectedResult": "Spinner with \"Loading your team's claims…\".",
+        "focus": ".widget-loading"
+      }
+    },
+    {
+      "id": "AC-05",
+      "statement": "AC4 · Empty: no claims, and no team members",
+      "plainStatement": "**Opens:** Dashboard as Tobias Grau with no claims anywhere.\n\n**You see:** **My claims**: \"No claims are assigned to you.\" Team list per member shows 0, and the case list \"No claims match\" / \"has no open claims\" when drilled into.\n\n**Try:** Then apply AC-06 for the team with nobody in it.",
+      "page": "any",
+      "buildStatus": "done",
+      "setup": {
+        "description": "Empty: no claims, and no team members",
+        "preconditions": [
+          {
+            "text": "**My claims**: \"No claims are assigned to you.\" Team list per member shows 0, and the case list \"No claims match\" / \"has no open claims\" when drilled into.",
+            "page": "any",
+            "role": "tested-visible",
+            "hint": "Then apply AC-06 for the team with nobody in it."
+          }
+        ],
+        "stateOverrides": {
+          "activePersona": "usr-tobias",
+          "simulate": {
+            "managerDashboard": "no-cases"
+          }
+        },
+        "postLand": [
+          {
+            "kind": "none"
+          }
+        ]
+      },
+      "expectedUI": {
+        "description": "**My claims**: \"No claims are assigned to you.\" Team list per member shows 0, and the case list \"No claims match\" / \"has no open claims\" when drilled into.",
+        "visualCues": [
+          "**My claims**: \"No claims are assigned to you.\" Team list per member shows 0, and the case list \"No claims match\" / \"has no open claims\" when drilled into."
+        ]
+      },
+      "howToTest": {
+        "route": "/dashboard",
+        "trigger": "Dashboard as Tobias Grau with no claims anywhere.",
+        "expectedResult": "**My claims**: \"No claims are assigned to you.\" Team list per member shows 0, and the case list \"No claims match\" / \"has no open claims\" when drilled into.",
+        "focus": "#mgr-team"
+      }
+    },
+    {
+      "id": "AC-06",
+      "statement": "AC4 · Empty: no team members",
+      "plainStatement": "**Opens:** Dashboard as Tobias Grau, nobody reports to him.\n\n**You see:** Team workload: \"No one reports to you yet.\" with a hint to ask the admin. My claims still shows his own claims.\n\n**Try:** Compare with AC-01.",
+      "page": "any",
+      "buildStatus": "done",
+      "setup": {
+        "description": "Empty: no team members",
+        "preconditions": [
+          {
+            "text": "Team workload: \"No one reports to you yet.\" with a hint to ask the admin. My claims still shows his own claims.",
+            "page": "any",
+            "role": "tested-visible",
+            "hint": "Compare with AC-01."
+          }
+        ],
+        "stateOverrides": {
+          "activePersona": "usr-tobias",
+          "simulate": {
+            "managerDashboard": "no-team"
+          }
+        },
+        "postLand": [
+          {
+            "kind": "none"
+          }
+        ]
+      },
+      "expectedUI": {
+        "description": "Team workload: \"No one reports to you yet.\" with a hint to ask the admin. My claims still shows his own claims.",
+        "visualCues": [
+          "Team workload: \"No one reports to you yet.\" with a hint to ask the admin. My claims still shows his own claims."
+        ]
+      },
+      "howToTest": {
+        "route": "/dashboard",
+        "trigger": "Dashboard as Tobias Grau, nobody reports to him.",
+        "expectedResult": "Team workload: \"No one reports to you yet.\" with a hint to ask the admin. My claims still shows his own claims.",
+        "focus": "app-team-workload"
+      }
+    },
+    {
+      "id": "AC-07",
+      "statement": "AC4 · Stale data with last updated and refresh",
+      "plainStatement": "**Opens:** Dashboard as Tobias Grau, data two hours old.\n\n**You see:** Warning: \"This data is from <time> and may be out of date.\" with **Refresh now**; the Team workload header shows the same time next to **Refresh**.\n\n**Try:** Press **Refresh now**: the button shows a small spinner for a moment while the page stays where it is, then the warning goes away and the time is now. **Refresh** in the Team workload header works the same way.\n\nDecision (open question 6): data loads when the page opens and on Refresh, no live polling, so rows don't jump while the manager reads. Older than 15 minutes = marked out of date (DESIGN DECISION CM-REFRESH-1).\n\n**NOTE [accepted-deviation]:** Jira says: \"the refresh behaviour is agreed during solutioning\". The prototype decides load on open plus manual Refresh, and marks data older than 15 minutes as out of date. Not in Jira, pending product sign-off.",
+      "page": "any",
+      "buildStatus": "done",
+      "setup": {
+        "description": "Stale data with last updated and refresh",
+        "preconditions": [
+          {
+            "text": "Warning: \"This data is from <time> and may be out of date.\" with **Refresh now**; the Team workload header shows the same time next to **Refresh**.",
+            "page": "any",
+            "role": "tested-visible",
+            "hint": "Press **Refresh now**: the button shows a small spinner for a moment while the page stays where it is, then the warning goes away and the time is now. **Refresh** in the Team workload header works the same way."
+          }
+        ],
+        "stateOverrides": {
+          "activePersona": "usr-tobias",
+          "simulate": {
+            "managerDashboard": "stale"
+          }
+        },
+        "postLand": [
+          {
+            "kind": "none"
+          }
+        ]
+      },
+      "expectedUI": {
+        "description": "Warning: \"This data is from <time> and may be out of date.\" with **Refresh now**; the Team workload header shows the same time next to **Refresh**.",
+        "visualCues": [
+          "Warning: \"This data is from <time> and may be out of date.\" with **Refresh now**; the Team workload header shows the same time next to **Refresh**."
+        ]
+      },
+      "howToTest": {
+        "route": "/dashboard",
+        "trigger": "Dashboard as Tobias Grau, data two hours old.",
+        "expectedResult": "Warning: \"This data is from <time> and may be out of date.\" with **Refresh now**; the Team workload header shows the same time next to **Refresh**.",
+        "focus": ".mgr-stale"
+      }
+    },
+    {
+      "id": "AC-08",
+      "statement": "AC4 · Partial data",
+      "plainStatement": "**Opens:** Dashboard as Tobias Grau, one member's claims didn't load.\n\n**You see:** Warning above the team table: \"We couldn't load the claims of 1 team member: Dirk Haas. Their numbers are left out of the numbers on this page.\" Dirk's row says Couldn't load.\n\n**Try:** Refresh is the way out (in the demo the state stays until you pick another AC).",
+      "page": "any",
+      "buildStatus": "done",
+      "setup": {
+        "description": "Partial data",
+        "preconditions": [
+          {
+            "text": "Warning above the team table: \"We couldn't load the claims of 1 team member: Dirk Haas. Their numbers are left out of the numbers on this page.\" Dirk's row says Couldn't load.",
+            "page": "any",
+            "role": "tested-visible",
+            "hint": "Refresh is the way out (in the demo the state stays until you pick another AC)."
+          }
+        ],
+        "stateOverrides": {
+          "activePersona": "usr-tobias",
+          "simulate": {
+            "managerDashboard": "partial"
+          }
+        },
+        "postLand": [
+          {
+            "kind": "none"
+          }
+        ]
+      },
+      "expectedUI": {
+        "description": "Warning above the team table: \"We couldn't load the claims of 1 team member: Dirk Haas. Their numbers are left out of the numbers on this page.\" Dirk's row says Couldn't load.",
+        "visualCues": [
+          "Warning above the team table: \"We couldn't load the claims of 1 team member: Dirk Haas. Their numbers are left out of the numbers on this page.\" Dirk's row says Couldn't load."
+        ]
+      },
+      "howToTest": {
+        "route": "/dashboard",
+        "trigger": "Dashboard as Tobias Grau, one member's claims didn't load.",
+        "expectedResult": "Warning above the team table: \"We couldn't load the claims of 1 team member: Dirk Haas. Their numbers are left out of the numbers on this page.\" Dirk's row says Couldn't load.",
+        "focus": "app-team-workload nx-message"
+      }
+    },
+    {
+      "id": "AC-09",
+      "statement": "AC4 · Error",
+      "plainStatement": "**Opens:** Dashboard as Tobias Grau, loading failed.\n\n**You see:** Red line: \"We couldn't load your team's claims. Please try again in a moment.\" with **Try again**.\n\n**Try:** Press Try again: it loads again (and fails again in this demo state).",
+      "page": "any",
+      "buildStatus": "done",
+      "setup": {
+        "description": "Error",
+        "preconditions": [
+          {
+            "text": "Red line: \"We couldn't load your team's claims. Please try again in a moment.\" with **Try again**.",
+            "page": "any",
+            "role": "tested-visible",
+            "hint": "Press Try again: it loads again (and fails again in this demo state)."
+          }
+        ],
+        "stateOverrides": {
+          "activePersona": "usr-tobias",
+          "simulate": {
+            "managerDashboard": "error"
+          }
+        },
+        "postLand": [
+          {
+            "kind": "none"
+          }
+        ]
+      },
+      "expectedUI": {
+        "description": "Red line: \"We couldn't load your team's claims. Please try again in a moment.\" with **Try again**.",
+        "visualCues": [
+          "Red line: \"We couldn't load your team's claims. Please try again in a moment.\" with **Try again**."
+        ]
+      },
+      "howToTest": {
+        "route": "/dashboard",
+        "trigger": "Dashboard as Tobias Grau, loading failed.",
+        "expectedResult": "Red line: \"We couldn't load your team's claims. Please try again in a moment.\" with **Try again**.",
+        "focus": ".widget-error"
+      }
+    },
+    {
+      "id": "AC-10",
+      "statement": "AC4 · No permission",
+      "plainStatement": "**Opens:** Dashboard as a user whose Claims Manager role was removed.\n\n**You see:** \"You don't have access to the team dashboard\" and why, in the same empty state the rest of the app uses.\n\n**Try:** Nothing to do; Reset or pick another AC to leave it.\n\nScope rule (epic Scenario 5): the manager sees own claims, direct members' claims and the team queue only. Georg Stein's claims (Marine team) never appear.",
+      "page": "any",
+      "buildStatus": "done",
+      "setup": {
+        "description": "No permission",
+        "preconditions": [
+          {
+            "text": "\"You don't have access to the team dashboard\" and why, in the same empty state the rest of the app uses.",
+            "page": "any",
+            "role": "tested-visible",
+            "hint": "Press Go to my claims: the claims list opens filtered to your claims."
+          }
+        ],
+        "stateOverrides": {
+          "activePersona": "usr-tobias",
+          "simulate": {
+            "managerDashboard": "no-permission"
+          }
+        },
+        "postLand": [
+          {
+            "kind": "none"
+          }
+        ]
+      },
+      "expectedUI": {
+        "description": "\"You don't have access to the team dashboard\" and why, in the same empty state the rest of the app uses.",
+        "visualCues": [
+          "\"You don't have access to the team dashboard\" and why, in the same empty state the rest of the app uses."
+        ]
+      },
+      "howToTest": {
+        "route": "/dashboard",
+        "trigger": "Dashboard as a user whose Claims Manager role was removed.",
+        "expectedResult": "\"You don't have access to the team dashboard\" and why, in the same empty state the rest of the app uses.",
+        "focus": "main .widget-card"
+      }
+    },
+    {
+      "id": "AC-11",
+      "statement": "Navigation to a claim and back",
+      "plainStatement": "**Opens:** Dashboard as Tobias Grau.\n\n**You see:** Drill into a member, set a filter, open a claim from the Claim column or the row menu.\n\n**Try:** Press the browser Back button: the dashboard comes back with the same member and filter (they are kept in the address, e.g. ?member=Lena%20Zorn&flag=any).",
+      "page": "any",
+      "buildStatus": "done",
+      "setup": {
+        "description": "Navigation to a claim and back",
+        "preconditions": [
+          {
+            "text": "Drill into a member, set a filter, open a claim from the Claim column or the row menu.",
+            "page": "any",
+            "role": "tested-visible",
+            "hint": "Press the browser Back button: the dashboard comes back with the same member and filter (they are kept in the address, e.g. ?member=Lena%20Zorn&flag=any)."
+          }
+        ],
+        "stateOverrides": {
+          "activePersona": "usr-tobias"
+        },
+        "postLand": [
+          {
+            "kind": "none"
+          }
+        ]
+      },
+      "expectedUI": {
+        "description": "Drill into a member, set a filter, open a claim from the Claim column or the row menu.",
+        "visualCues": [
+          "Drill into a member, set a filter, open a claim from the Claim column or the row menu."
+        ]
+      },
+      "howToTest": {
+        "route": "/dashboard",
+        "trigger": "Dashboard as Tobias Grau.",
+        "expectedResult": "Drill into a member, set a filter, open a claim from the Claim column or the row menu.",
+        "focus": "app-team-workload"
+      }
+    },
+    {
+      "id": "AC-12",
+      "statement": "AC5 · Handler dashboard unchanged, same patterns",
+      "plainStatement": "**Opens:** Dashboard as Mara Mustermann (Handler).\n\n**You see:** The handler dashboard exactly as before. The manager page reuses its page shell, cards, tables, badges and action card (dashboard.scss is shared, the handler files are not edited).\n\n**Try:** Switch between Handler and Manager in the persona bar and compare.",
+      "page": "any",
+      "buildStatus": "done",
+      "setup": {
+        "description": "Handler dashboard unchanged, same patterns",
+        "preconditions": [
+          {
+            "text": "The handler dashboard exactly as before. The manager page reuses its page shell, cards, tables, badges and action card (dashboard.scss is shared, the handler files are not edited).",
+            "page": "any",
+            "role": "tested-visible",
+            "hint": "Switch between Handler and Manager in the persona bar and compare."
+          }
+        ],
+        "stateOverrides": {
+          "activePersona": "usr-mara"
+        },
+        "postLand": [
+          {
+            "kind": "none"
+          }
+        ]
+      },
+      "expectedUI": {
+        "description": "The handler dashboard exactly as before. The manager page reuses its page shell, cards, tables, badges and action card (dashboard.scss is shared, the handler files are not edited).",
+        "visualCues": [
+          "The handler dashboard exactly as before. The manager page reuses its page shell, cards, tables, badges and action card (dashboard.scss is shared, the handler files are not edited)."
+        ]
+      },
+      "howToTest": {
+        "route": "/dashboard",
+        "trigger": "Dashboard as Mara Mustermann (Handler).",
+        "expectedResult": "The handler dashboard exactly as before. The manager page reuses its page shell, cards, tables, badges and action card (dashboard.scss is shared, the handler files are not edited).",
+        "focus": "main"
+      }
+    },
+    {
+      "id": "AC-13",
+      "statement": "Reassign from the dashboard (open question 4)",
+      "plainStatement": "**Opens:** Dashboard as Tobias Grau.\n\n**You see:** Row menu (⋮) on a team claim: **Open claim** and **Reassign**.\n\n**Try:** View claims of Nina Feld, row menu on CLM-2024-022 > Reassign > Mara Mustermann > Reassign > Yes, reassign: toast, the row moves to Mara. Switch to Mara: the bell says it was assigned to her.\n\nDecision: view and open first; the only action is Reassign, because it reuses the BMPCC-22666 dialog with the same rules, confirm and notifications (DESIGN DECISION CM-ACT-1). Escalate and add note stay on the claim. Decision (open question 5): one line of summary counts, no tiles, no charts (DESIGN DECISION CM-SUM-1).\n\n**NOTE [accepted-deviation]:** the Jira story lists reassigning from the dashboard as out of scope unless the business confirms it (open question 4). Kept so the business can see it in review; pending product sign-off.",
+      "page": "any",
+      "buildStatus": "done",
+      "setup": {
+        "description": "Reassign from the dashboard (open question 4)",
+        "preconditions": [
+          {
+            "text": "Row menu (⋮) on a team claim: **Open claim** and **Reassign**.",
+            "page": "any",
+            "role": "tested-visible",
+            "hint": "View claims of Nina Feld, row menu on CLM-2024-022 > Reassign > Mara Mustermann > Reassign > Yes, reassign: toast, the row moves to Mara. Switch to Mara: the bell says it was assigned to her."
+          }
+        ],
+        "stateOverrides": {
+          "activePersona": "usr-tobias"
+        },
+        "postLand": [
+          {
+            "kind": "none"
+          }
+        ]
+      },
+      "expectedUI": {
+        "description": "Row menu (⋮) on a team claim: **Open claim** and **Reassign**.",
+        "visualCues": [
+          "Row menu (⋮) on a team claim: **Open claim** and **Reassign**."
+        ]
+      },
+      "howToTest": {
+        "route": "/dashboard",
+        "trigger": "Dashboard as Tobias Grau.",
+        "expectedResult": "Row menu (⋮) on a team claim: **Open claim** and **Reassign**.",
+        "focus": "app-team-workload"
+      }
+    },
+    {
+      "id": "AC-16",
+      "statement": "Team task requests widget (dev stories BMPCC-23537 / 23538)",
+      "plainStatement": "**Opens:** Dashboard as Tobias Grau.\n\n**You see:** Under Team workload, a **Team task requests** card (same table as the handler dashboard Task list): one line \"N open · M overdue\", **Show overdue only**, then the team's open and in-progress tasks, overdue first with \"(Nd overdue)\" in red, each with its Assignee and **See details** to the claim.\n\n**Try:** Press **View claims** on Lena Zorn in Team workload: the task card follows and says \"Lena Zorn's open tasks\". Turn on **Show overdue only**: only late tasks stay.\n\nDecision (new in Jira 23-11-2026, dev stories \"Retrieve task requests of my team\" and \"Task requests widget\"): task requests are the open and in-progress tasks assigned to the manager's direct team members (DESIGN DECISION CM-TASK-1). The card follows the member picked in Team workload (CM-TASK-2).\n\n**NOTE [accepted-deviation]:** Jira does not say what a \"task request\" is. The prototype reads it as the team's open tasks. Not in Jira, pending product sign-off.",
+      "page": "dashboard",
+      "buildStatus": "done",
+      "setup": {
+        "description": "Team task requests widget",
+        "preconditions": [
+          {
+            "text": "Under Team workload, a Team task requests card (same table as the handler dashboard Task list): one line \"N open · M overdue\", Show overdue only, then the team's open and in-progress tasks, overdue first with \"(Nd overdue)\" in red, each with its Assignee and See details to the claim.",
+            "page": "dashboard",
+            "role": "tested-visible",
+            "hint": "Press View claims on Lena Zorn in Team workload: the task card follows and says \"Lena Zorn's open tasks\". Turn on Show overdue only: only late tasks stay."
+          }
+        ],
+        "stateOverrides": {
+          "activePersona": "usr-tobias"
+        },
+        "postLand": [
+          {
+            "kind": "none"
+          }
+        ]
+      },
+      "expectedUI": {
+        "description": "Team task requests card under Team workload",
+        "visualCues": [
+          "Under Team workload, a Team task requests card (same table as the handler dashboard Task list): one line \"N open · M overdue\", Show overdue only, then the team's open and in-progress tasks, overdue first with \"(Nd overdue)\" in red, each with its Assignee and See details to the claim."
+        ]
+      },
+      "howToTest": {
+        "route": "/dashboard",
+        "trigger": "Dashboard as Tobias Grau.",
+        "expectedResult": "Under Team workload, a Team task requests card (same table as the handler dashboard Task list): one line \"N open · M overdue\", Show overdue only, then the team's open and in-progress tasks, overdue first with \"(Nd overdue)\" in red, each with its Assignee and See details to the claim.",
+        "focus": "app-team-tasks"
+      }
+    },
+    {
+      "id": "AC-14",
+      "statement": "AC6 · Figma, German text length, small screens",
+      "plainStatement": "**Opens:** Not built in the prototype.\n\n**You see:** Figma: three concepts (A, B, C) are drawn and annotated on the Kit Screens page (1 Dec 2026). German copy review and a dedicated small-screen layout are still open. The page reflows (the summary line wraps, tables scroll sideways) but was not reviewed for German lengths.\n\n**Try:** Open the Kit Screens page in Figma and look for BMPCC-22395 concept A, B and C.",
+      "page": "any",
+      "buildStatus": "todo",
+      "setup": {
+        "description": "Figma, German text length, small screens",
+        "preconditions": [
+          {
+            "text": "Figma: three concepts (A, B, C) are drawn and annotated on the Kit Screens page (1 Dec 2026). German copy review and a dedicated small-screen layout are still open. The page reflows (the summary line wraps, tables scroll sideways) but was not reviewed for German lengths.",
+            "page": "any",
+            "role": "tested-visible",
+            "hint": "Open the Kit Screens page in Figma and look for BMPCC-22395 concept A, B and C."
+          }
+        ],
+        "stateOverrides": {
+          "activePersona": "usr-tobias"
+        },
+        "postLand": [
+          {
+            "kind": "none"
+          }
+        ]
+      },
+      "expectedUI": {
+        "description": "Figma: three concepts (A, B, C) are drawn and annotated on the Kit Screens page (1 Dec 2026). German copy review and a dedicated small-screen layout are still open. The page reflows (the summary line wraps, tables scroll sideways) but was not reviewed for German lengths.",
+        "visualCues": [
+          "Figma: three concepts (A, B, C) are drawn and annotated on the Kit Screens page (1 Dec 2026). German copy review and a dedicated small-screen layout are still open. The page reflows (the summary line wraps, tables scroll sideways) but was not reviewed for German lengths."
+        ]
+      },
+      "howToTest": {
+        "route": "/dashboard",
+        "trigger": "Not built in the prototype.",
+        "expectedResult": "Figma: three concepts (A, B, C) are drawn and annotated on the Kit Screens page (1 Dec 2026). German copy review and a dedicated small-screen layout are still open. The page reflows (the summary line wraps, tables scroll sideways) but was not reviewed for German lengths."
+      }
+    },
+    {
+      "id": "AC-15",
+      "statement": "AC7 · Review by PO, a claims manager and a developer",
+      "plainStatement": "**Opens:** Not built in the prototype.\n\n**You see:** Review and sign-off happen outside the prototype.\n\n**Try:** Add the Figma link to the story and the epic after review.\n\n**NOTE:** Jira AC7 asks for a review by \"a Ranger developer\", but the epic BMPCC-22394 moved to team Phoenix on 24-11-2026. The developer reviewer should probably come from Phoenix (design note OQ-3).",
+      "page": "any",
+      "buildStatus": "todo",
+      "setup": {
+        "description": "Review by PO, a claims manager and a developer",
+        "preconditions": [
+          {
+            "text": "Review and sign-off happen outside the prototype.",
+            "page": "any",
+            "role": "tested-visible",
+            "hint": "Add the Figma link to the story and the epic after review."
+          }
+        ],
+        "stateOverrides": {
+          "activePersona": "usr-tobias"
+        },
+        "postLand": [
+          {
+            "kind": "none"
+          }
+        ]
+      },
+      "expectedUI": {
+        "description": "Review and sign-off happen outside the prototype.",
+        "visualCues": [
+          "Review and sign-off happen outside the prototype."
+        ]
+      },
+      "howToTest": {
+        "route": "/dashboard",
+        "trigger": "Not built in the prototype.",
+        "expectedResult": "Review and sign-off happen outside the prototype."
+      }
+    }
+  ],
+  "aheadOfTicket": true,
+  "designNotes": [
+    {
+      "id": "AN-1",
+      "kind": "assumed",
+      "acs": [
+        "AC-02"
+      ],
+      "text": "A claim needs attention when it is overdue (a task past its due date), high value (loss amount 250,000 or more in the claim currency) or marked For review.",
+      "why": "Jira open question 1: thresholds are still to be defined during solutioning.",
+      "status": "waiting"
+    },
+    {
+      "id": "AN-2",
+      "kind": "assumed",
+      "acs": [
+        "AC-03"
+      ],
+      "text": "Each claim row shows claim, client, handler, needs attention (the flags and why), last updated and loss amount; a Closed chip appears only on closed claims. The team list filters by member, status and flag.",
+      "why": "Jira open question 2: fields and filters are to be agreed. The Miro user insights linked in BMPCC-21579 were not readable from here.",
+      "status": "waiting"
+    },
+    {
+      "id": "AN-3",
+      "kind": "assumed",
+      "acs": [
+        "AC-01"
+      ],
+      "text": "A team is the manager's direct reports only, one manager per handler. Claims with no handler in the team's group show as a Team queue row.",
+      "why": "Jira open question 3 (direct or indirect reports, team size).",
+      "status": "waiting"
+    },
+    {
+      "id": "AN-4",
+      "kind": "assumed",
+      "acs": [
+        "AC-13"
+      ],
+      "text": "The dashboard is for spotting and opening claims. The only action on it is Reassign, using the same dialog as BMPCC-22666.",
+      "why": "Jira open question 4 (view only, or reassign / escalate / note). Jira lists reassign as out of scope unless business confirms it.",
+      "status": "waiting"
+    },
+    {
+      "id": "AN-5",
+      "kind": "assumed",
+      "acs": [
+        "AC-01"
+      ],
+      "text": "A summary is one line of team counts (open, need attention, overdue, high value, for review); each count filters the team list. No charts.",
+      "why": "Jira open question 5 (summary, counts or charts).",
+      "status": "waiting"
+    },
+    {
+      "id": "AN-6",
+      "kind": "assumed",
+      "acs": [
+        "AC-07"
+      ],
+      "text": "Data loads when the page opens and on Refresh. No live updates, so rows do not move while the manager reads. After 15 minutes the page says the data may be out of date.",
+      "why": "Jira open question 6 (live, on load or manual refresh).",
+      "status": "waiting"
+    },
+    {
+      "id": "AN-7",
+      "kind": "assumed",
+      "acs": [
+        "AC-16"
+      ],
+      "text": "\"Task requests of my team\" are the open and in-progress tasks assigned to the manager's direct team members. The card follows the member picked in Team workload.",
+      "why": "Dev stories BMPCC-23537 and BMPCC-23538 (added 23-11-2026) name a task requests widget but do not define it.",
+      "status": "waiting"
+    },
+    {
+      "id": "AD-1",
+      "kind": "added",
+      "acs": [
+        "AC-01"
+      ],
+      "text": "A team member who is out of office shows \"(Out of office until ...)\" after their name, from the same user directory as the reassign dialog.",
+      "why": "A 0 next to someone who is away reads as \"has room\"; the manager decides load from this table.",
+      "status": "waiting"
+    },
+    {
+      "id": "AD-2",
+      "kind": "added",
+      "acs": [
+        "AC-08"
+      ],
+      "text": "When one member's claims fail to load, the page says whose and leaves their numbers out, instead of failing the whole page.",
+      "why": "Jira asks for a partial data state; the prototype shows what that means for a team.",
+      "status": "waiting"
+    },
+    {
+      "id": "OQ-1",
+      "kind": "open",
+      "acs": [
+        "AC-03"
+      ],
+      "text": "High value and sort by loss amount compare amounts in different currencies as plain numbers. Which base currency and exchange rate should the dashboard use?",
+      "askWho": "PO / dev",
+      "status": "waiting"
+    },
+    {
+      "id": "OQ-2",
+      "kind": "open",
+      "acs": [
+        "AC-13"
+      ],
+      "text": "The reassign dialog lists people without how many open claims they already have, so the manager reassigns without seeing load. Should it show each person's open count?",
+      "askWho": "PO",
+      "why": "Change would touch the dialog shared with BMPCC-22666, so it is not made here.",
+      "status": "waiting"
+    },
+    {
+      "id": "OQ-3",
+      "kind": "open",
+      "acs": [
+        "AC-15"
+      ],
+      "text": "The epic moved from Rangers to Phoenix on 24-11-2026. Who reviews the design on the developer side, and is the Phoenix team aware of this prototype?",
+      "askWho": "BA",
+      "status": "waiting"
+    }
+  ]
+}
