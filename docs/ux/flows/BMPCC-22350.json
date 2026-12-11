@@ -112,7 +112,7 @@
         },
         {
           "id": "n5",
-          "text": "Handler answers Cat event and Multiple LOBs, then writes Loss, Policy structure, Rationale and Strategy",
+          "text": "Handler answers Mass event and Multiple LOBs, then writes Loss, Policy structure, Rationale and Strategy",
           "shape": "step",
           "role": "Claims handler",
           "route": "/claims/:id/heads-up",

@@ -58,7 +58,7 @@ export function requireForSubmit(form: FormGroup<HeadsUpForm>): string[] {
     if (c.invalid) missing.push(label);
   };
   for (const f of PREFILL_FIELDS) if (f.required) need(form.controls.values.controls[f.key], f.label);
-  need(form.controls.cat, 'Cat event');
+  need(form.controls.cat, 'Mass event');
   need(form.controls.multipleLobs, 'Multiple LOBs affected');
   for (const t of HEADS_UP_TEXTS) if (t.required) need(form.controls.texts.controls[t.key], t.label);
   return missing;
@@ -70,7 +70,7 @@ export function stillMissing(form: FormGroup<HeadsUpForm>): string[] {
   for (const f of PREFILL_FIELDS) {
     if (f.required && form.controls.values.controls[f.key].hasError('required')) out.push(f.label);
   }
-  if (form.controls.cat.hasError('required')) out.push('Cat event');
+  if (form.controls.cat.hasError('required')) out.push('Mass event');
   if (form.controls.multipleLobs.hasError('required')) out.push('Multiple LOBs affected');
   for (const t of HEADS_UP_TEXTS) if (t.required && form.controls.texts.controls[t.key].hasError('required')) out.push(t.label);
   return out;

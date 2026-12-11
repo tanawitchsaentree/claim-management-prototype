@@ -250,17 +250,17 @@
     {
       "id": "AC-05",
       "statement": "AC4 · Your assessment: Yes/No, four texts with counter, validation",
-      "plainStatement": "**Opens:** Heads-Up form of CLM-2024-001 (a fresh draft).\n\n**You see:** \"Your assessment\": Cat event and Multiple LOBs affected as Yes/No (nothing ticked), then Loss, Policy structure, Rationale for loss estimation, Strategy / next steps, each with a hint and a 0/4000 counter. Attachments: \"No attachments yet.\"\n\n**Try:** Press **Submit Heads-Up** without filling anything: a red message at the top lists the fields to fill (Cat event, Multiple LOBs affected, Loss, Rationale, Strategy), each field shows its own error. Fill them and submit again: a confirm, then the green toast.\n\n**Decision (open questions 1 and 4):** needed before submit: Cat, Multiple LOBs, Loss, Rationale, Strategy and the main claim facts; Policy structure is optional. 4000 characters is the limit, plain text. **Save draft** works with gaps. Same rules for every LoB until KCM says otherwise.\n\n**NOTE [accepted-deviation]:** Jira open questions 1 and 4 ask which fields are required and whether 4000 characters is a minimum or a limit. The prototype decides the required fields and a 4000 character limit, the same for every LoB. Not in Jira, pending product sign-off.",
+      "plainStatement": "**Opens:** Heads-Up form of CLM-2024-001 (a fresh draft).\n\n**You see:** \"Your assessment\": Mass event and Multiple LOBs affected as Yes/No (nothing ticked), then Loss, Policy structure, Rationale for loss estimation, Strategy / next steps, each with a hint and a 0/4000 counter. Attachments: \"No attachments yet.\"\n\n**Try:** Press **Submit Heads-Up** without filling anything: a red message at the top lists the fields to fill (Mass event, Multiple LOBs affected, Loss, Rationale, Strategy), each field shows its own error. Fill them and submit again: a confirm, then the green toast.\n\n**Decision (open questions 1 and 4):** needed before submit: Cat, Multiple LOBs, Loss, Rationale, Strategy and the main claim facts; Policy structure is optional. 4000 characters is the limit, plain text. **Save draft** works with gaps. Same rules for every LoB until KCM says otherwise.\n\n**NOTE [accepted-deviation]:** Jira open questions 1 and 4 ask which fields are required and whether 4000 characters is a minimum or a limit. The prototype decides the required fields and a 4000 character limit, the same for every LoB. Not in Jira, pending product sign-off.",
       "page": "heads-up",
       "buildStatus": "done",
       "setup": {
         "description": "Your assessment: Yes/No, four texts with counter, validation",
         "preconditions": [
           {
-            "text": "\"Your assessment\": Cat event and Multiple LOBs affected as Yes/No (nothing ticked), then Loss, Policy structure, Rationale for loss estimation, Strategy / next steps, each with a hint and a 0/4000 counter. Attachments: \"No attachments yet.\"",
+            "text": "\"Your assessment\": Mass event and Multiple LOBs affected as Yes/No (nothing ticked), then Loss, Policy structure, Rationale for loss estimation, Strategy / next steps, each with a hint and a 0/4000 counter. Attachments: \"No attachments yet.\"",
             "page": "heads-up",
             "role": "tested-visible",
-            "hint": "Press **Submit Heads-Up** without filling anything: a red message at the top lists the fields to fill (Cat event, Multiple LOBs affected, Loss, Rationale, Strategy), each field shows its own error. Fill them and submit again: a confirm, then the green toast."
+            "hint": "Press **Submit Heads-Up** without filling anything: a red message at the top lists the fields to fill (Mass event, Multiple LOBs affected, Loss, Rationale, Strategy), each field shows its own error. Fill them and submit again: a confirm, then the green toast."
           }
         ],
         "stateOverrides": {
@@ -288,15 +288,15 @@
         ]
       },
       "expectedUI": {
-        "description": "\"Your assessment\": Cat event and Multiple LOBs affected as Yes/No (nothing ticked), then Loss, Policy structure, Rationale for loss estimation, Strategy / next steps, each with a hint and a 0/4000 counter. Attachments: \"No attachments yet.\"",
+        "description": "\"Your assessment\": Mass event and Multiple LOBs affected as Yes/No (nothing ticked), then Loss, Policy structure, Rationale for loss estimation, Strategy / next steps, each with a hint and a 0/4000 counter. Attachments: \"No attachments yet.\"",
         "visualCues": [
-          "\"Your assessment\": Cat event and Multiple LOBs affected as Yes/No (nothing ticked), then Loss, Policy structure, Rationale for loss estimation, Strategy / next steps, each with a hint and a 0/4000 counter. Attachments: \"No attachments yet.\""
+          "\"Your assessment\": Mass event and Multiple LOBs affected as Yes/No (nothing ticked), then Loss, Policy structure, Rationale for loss estimation, Strategy / next steps, each with a hint and a 0/4000 counter. Attachments: \"No attachments yet.\""
         ]
       },
       "howToTest": {
         "route": "/claims/CLM-2024-001/heads-up",
         "trigger": "Heads-Up form of CLM-2024-001 (a fresh draft).",
-        "expectedResult": "\"Your assessment\": Cat event and Multiple LOBs affected as Yes/No (nothing ticked), then Loss, Policy structure, Rationale for loss estimation, Strategy / next steps, each with a hint and a 0/4000 counter. Attachments: \"No attachments yet.\""
+        "expectedResult": "\"Your assessment\": Mass event and Multiple LOBs affected as Yes/No (nothing ticked), then Loss, Policy structure, Rationale for loss estimation, Strategy / next steps, each with a hint and a 0/4000 counter. Attachments: \"No attachments yet.\""
       },
       "expectedOutcome": {
         "overviewStatus": "Open"
