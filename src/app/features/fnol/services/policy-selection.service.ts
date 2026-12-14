@@ -42,7 +42,48 @@ export class PolicySelectionService {
       return '/fnol/entities-damages';
     }
     this.fnolState.policyStep ??= { searched, selection: null, added: [] };
+    // BMPCC-22665 AC04: Cause of Loss, Damage Type, Date of Loss or Location
+    // changed since the handler chose, so the choice no longer holds. The list
+    // is read again on the step and nothing is chosen.
+    const step = this.fnolState.policyStep;
+    const lossKey = this.lossKey();
+    if (step.selection && step.lossKey !== lossKey) {
+      await this.clearSelection();
+    }
+    step.lossKey = lossKey;
     return '/fnol/policies';
+  }
+
+  /** Cause of Loss, Damage Type, Date of Loss and Location as one comparable key. */
+  private lossKey(): string {
+    const loss = this.fnolState.fnolForm.get('lossInformation');
+    return JSON.stringify([
+      loss?.get('causeOfLoss')?.value,
+      loss?.get('typeOfDamage')?.value,
+      this.fnolState.getDateOfLossGroup().getRawValue(),
+      this.fnolState.getLossLocationControl().value
+    ]);
+  }
+
+  /**
+   * Takes the chosen policy back out: the FNOL goes back to the searched
+   * policy, the entities pulled in from another policy are removed, and
+   * nothing is chosen.
+   */
+  async clearSelection(): Promise<void> {
+    const step = this.fnolState.policyStep;
+    if (!step) return;
+    const lead = this.fnolState.selectedPolicy?.policyNumber;
+    if (lead) {
+      for (const p of this.impactedSvc.addedFor(lead)) {
+        await firstValueFrom(this.entitiesSvc.removeEntitiesFromPolicy(lead, p));
+        this.impactedSvc.unmarkAdded(lead, [p]);
+      }
+    }
+    if (lead !== step.searched.policyNumber) {
+      this.fnolState.setLeadPolicy(step.searched, this.policy(step.searched.policyNumber));
+    }
+    step.selection = null;
   }
 
   policy(policyNumber: string): Policy | null {
@@ -50,11 +91,11 @@ export class PolicySelectionService {
   }
 
   /**
-   * Confirmed selection, in list order. The first selected policy carries the
-   * FNOL (Entities & Damages, Parties, Reserves are captured on it); the
-   * entities of the other selected policies are pulled into its tree with the
-   * same merge the banner uses, tagged with their policy, so each lands on its
-   * own claim at Submit. Deselected policies are taken out again.
+   * Confirmed selection (one policy since the Jira rewrite of 2026-12; the
+   * list form is kept because Summary and Reserves read it). The first policy
+   * carries the FNOL (Entities & Damages, Parties, Reserves are captured on
+   * it). Any extra entries would be merged into its tree with the banner's
+   * merge; a policy that is no longer chosen is taken out again.
    */
   async applySelection(selection: string[]): Promise<void> {
     const step = this.fnolState.policyStep;

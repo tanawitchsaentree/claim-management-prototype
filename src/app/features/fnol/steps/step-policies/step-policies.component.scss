@@ -70,7 +70,8 @@
 }
 
 .sp-row--selected {
-  background: var(--claim-overlay-hover);
+  background: var(--ui-02);
+  box-shadow: inset 4px 0 0 var(--interactive-primary);
 }
 
 .sp-below-table {

@@ -228,7 +228,12 @@ export class PrototypeScenarioService {
     impacted.setCreationFailures(seed.policyCreationFailFor ?? []);
     const searched = this.fnolStateSvc.selectedPolicy;
     if (!searched || !(seed.policiesStep || seed.policySelection?.length)) return;
-    this.fnolStateSvc.policyStep = { searched, selection: null, added: [] };
+    this.fnolStateSvc.policyStep = {
+      searched,
+      selection: null,
+      added: [],
+      flow: seed.policiesStepClient ? 'client' : 'policy'
+    };
     if (seed.policySelection?.length) {
       // Lazy, like MockStateService's own cross-service resets: core does not load features eagerly.
       const m = await import('../../features/fnol/services/policy-selection.service');

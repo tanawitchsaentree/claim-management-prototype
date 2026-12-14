@@ -140,13 +140,13 @@ export class FnolStateService {
   // the unaudited answer the rule exists to prevent.
   recoveryPotentialNote: string | null = null;
   selectedPolicyFull: Policy | null = null;
-  /**
-   * BMPCC-22665: null = no Policies step in this FNOL. `searched` is the policy
-   * picked on Search; `selection` the policies that get a claim (null until
-   * the handler confirms the step); `added` those found via policy search.
-   */
-  policyStep: { searched: FnolSelectedPolicy; selection: string[] | null; added: string[] } | null =
-    null;
+  // BMPCC-22665: null = no Policies step. selection = the chosen policy (null until confirmed).
+  policyStep: {
+    searched: FnolSelectedPolicy;
+    selection: string[] | null;
+    added: string[];
+    flow?: 'policy' | 'client'; lossKey?: string;
+  } | null = null;
   /**
    * BMPCC-22666 AC-01: the handler (or team queue) picked on Summary, and the
    * reason typed with it. Lives as long as the rest of this FNOL, so going

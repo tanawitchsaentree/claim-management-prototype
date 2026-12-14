@@ -21,10 +21,17 @@
         </button>
       </div>
     } @else {
-      <p class="sp-intro">
-        Other policies cover this cause of loss and type of damage too. Select every policy that
-        should get a claim. One claim is created on each, with the loss information you entered.
-      </p>
+      @if (isClientFlow) {
+        <nx-message context="info" class="sp-message">
+          Other policies of this client have the same cover for this loss. Choose the one that gets
+          the claim.
+        </nx-message>
+      } @else {
+        <p class="sp-intro">
+          Other policies cover this cause of loss and type of damage too. Choose the one policy
+          that gets the claim. One claim is created, with the loss information you entered.
+        </p>
+      }
     }
 
     <!-- audit-exempt: never empty. The searched policy is always the first row
@@ -32,7 +39,7 @@
     <table nxTable class="sp-table">
       <thead>
         <tr nxTableRow>
-          <th nxHeaderCell class="sp-col-check" aria-label="Create a claim"></th>
+          <th nxHeaderCell class="sp-col-check" aria-label="Choose a policy"></th>
           <th nxHeaderCell>Policy</th>
           <th nxHeaderCell>Product</th>
           <th nxHeaderCell>Policy period</th>
@@ -45,15 +52,18 @@
         @for (row of rows(); track row.policyNumber) {
           <tr nxTableRow [class.sp-row--selected]="isSelected(row.policyNumber)">
             <td nxCell class="sp-col-check">
-              <nx-checkbox
+              <nx-radio
+                name="policy"
+                [value]="row.policyNumber"
                 [checked]="isSelected(row.policyNumber)"
-                (checkedChange)="toggle(row.policyNumber)"
-                [attr.aria-label]="'Create a claim on ' + row.policyNumber"
-              ></nx-checkbox>
+                (valueChange)="choose(row.policyNumber)"
+                [attr.aria-label]="'Create the claim on ' + row.policyNumber"
+                labelSize="small"
+              ></nx-radio>
             </td>
             <td nxCell>
               <span class="sp-policy-number">{{ row.policyNumber }}</span>
-              @if (row.source === 'searched') {
+              @if (row.source === 'searched' && !isClientFlow) {
                 <nx-badge type="active" class="sp-badge">Searched policy</nx-badge>
               } @else if (row.source === 'search') {
                 <nx-badge class="sp-badge">Added by you</nx-badge>
@@ -66,7 +76,7 @@
             </td>
             <td nxCell>{{ row.currency }}</td>
             <td nxCell class="sp-reason">
-              {{ row.source === 'searched' ? 'The policy this notification started from.' : row.matchReason }}
+              {{ row.source === 'searched' ? (isClientFlow ? 'Covers this cause of loss and type of damage.' : 'The policy this notification started from.') : row.matchReason }}
             </td>
             <td nxCell><app-status-chip [status]="row.status" domain="policy"></app-status-chip></td>
           </tr>
@@ -80,28 +90,13 @@
         Search for another policy
       </button>
       <span class="sp-count" aria-live="polite">
-        {{ selectedRows().length }} selected ·
-        {{ selectedRows().length }} {{ selectedRows().length === 1 ? 'claim' : 'claims' }} will be
-        created
+        {{ selected() ? selected() + ' chosen · one claim will be created' : 'No policy chosen yet' }}
       </span>
     </div>
 
     @if (showNoneError()) {
-      <nx-message context="error" class="sp-message">Select at least one policy to continue.</nx-message>
-    }
-    <!-- DESIGN DECISION IMP-5: different currencies, clients or lines of business
-         are allowed. Each claim keeps its own policy's; the handler is told when
-         the selection mixes them, so nothing is converted or merged silently. -->
-    @if (currencies().length > 1) {
-      <nx-message context="info" class="sp-message">
-        The selected policies use different currencies ({{ currencies().join(', ') }}). Each claim
-        keeps the currency of its own policy.
-      </nx-message>
-    }
-    @if (clients().length > 1) {
-      <nx-message context="info" class="sp-message">
-        The selected policies belong to different clients ({{ clients().join(', ') }}). Check this is
-        one loss before you continue.
+      <nx-message context="error" class="sp-message">
+        Select a policy to continue. The claim cannot be submitted until one is chosen.
       </nx-message>
     }
   }

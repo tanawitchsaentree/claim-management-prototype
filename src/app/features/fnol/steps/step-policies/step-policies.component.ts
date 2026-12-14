@@ -13,7 +13,7 @@ import { NxButtonModule } from '@allianz/ng-aquila/button';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { NxMessageModule } from '@allianz/ng-aquila/message';
 import { NxTableModule } from '@allianz/ng-aquila/table';
-import { NxCheckboxModule } from '@allianz/ng-aquila/checkbox';
+import { NxRadioModule } from '@allianz/ng-aquila/radio-button';
 import { NxBadgeModule } from '@allianz/ng-aquila/badge';
 import { NxSpinnerModule } from '@allianz/ng-aquila/spinner';
 import { NxDialogService } from '@allianz/ng-aquila/modal';
@@ -37,8 +37,9 @@ import {
 /**
  * BMPCC-22665: FNOL "Policies" step. One table of the searched policy, the
  * policies the coverage check suggests, and any found with policy search;
- * the handler ticks every policy that gets a claim. Decisions IMP-1..IMP-6 are
- * recorded in public/tickets/bmpcc-22665.json and in the code they shape.
+ * the handler chooses ONE policy and exactly one claim is created on it (Jira
+ * rewrite of 2026-12: it used to be one claim per ticked policy). Decisions
+ * are recorded in public/tickets/bmpcc-22665.json and in the code they shape.
  */
 @Component({
   selector: 'app-step-policies',
@@ -48,7 +49,7 @@ import {
     NxIconModule,
     NxMessageModule,
     NxTableModule,
-    NxCheckboxModule,
+    NxRadioModule,
     NxBadgeModule,
     NxSpinnerModule,
     WizardFooterComponent,
@@ -72,14 +73,18 @@ export class StepPoliciesComponent implements OnInit {
   readonly error = signal(false);
   readonly saving = signal(false);
   readonly rows = signal<PolicyChoice[]>([]);
-  readonly selected = signal<ReadonlySet<string>>(new Set());
+  /** The one chosen policy number, or null until the handler chooses. */
+  readonly selected = signal<string | null>(null);
   readonly showNoneError = signal(false);
 
-  readonly selectedRows = computed(() =>
-    this.rows().filter(r => this.selected().has(r.policyNumber))
+  readonly selectedRow = computed(
+    () => this.rows().find(r => r.policyNumber === this.selected()) ?? null
   );
-  readonly currencies = computed(() => [...new Set(this.selectedRows().map(r => r.currency))]);
-  readonly clients = computed(() => [...new Set(this.selectedRows().map(r => r.clientName))]);
+
+  /** Client flow: the handler started from the client, no policy was searched. */
+  get isClientFlow(): boolean {
+    return this.fnolState.policyStep?.flow === 'client';
+  }
 
   get searchedNumber(): string {
     return this.fnolState.policyStep?.searched.policyNumber ?? '';
@@ -115,13 +120,14 @@ export class StepPoliciesComponent implements OnInit {
         this.impactedSvc.getSuggestions(step.searched.policyNumber)
       );
       this.rows.set([...(searched ? [searched] : []), ...suggested, ...added]);
-      // DESIGN DECISION IMP-2: only the searched policy starts ticked. A claim
-      // is a commitment (reserves, reporting), so suggestions are opted into,
-      // each one in plain view with why it was suggested.
-      this.selected.set(new Set(step.selection ?? [step.searched.policyNumber]));
+      // DESIGN DECISION IMP-2 (changed): nothing starts chosen. Jira AC02: the
+      // claim cannot be submitted until the handler chooses a policy, so the
+      // handler reads each policy and why it was suggested first. A choice
+      // already confirmed (handler came back with Back) stays chosen.
+      this.selected.set(step.selection?.[0] ?? null);
     } catch {
       this.rows.set(searched ? [searched] : []);
-      this.selected.set(new Set([step.searched.policyNumber]));
+      this.selected.set(null);
       this.error.set(true);
       this.live.announce("We couldn't check the client's other policies.", 'assertive');
     } finally {
@@ -130,15 +136,12 @@ export class StepPoliciesComponent implements OnInit {
   }
 
   isSelected(p: string): boolean {
-    return this.selected().has(p);
+    return this.selected() === p;
   }
 
-  toggle(p: string): void {
-    const next = new Set(this.selected());
-    if (next.has(p)) next.delete(p);
-    else next.add(p);
-    this.selected.set(next);
-    if (next.size) this.showNoneError.set(false);
+  choose(p: string): void {
+    this.selected.set(p);
+    this.showNoneError.set(false);
   }
 
   async openSearch(): Promise<void> {
@@ -164,10 +167,8 @@ export class StepPoliciesComponent implements OnInit {
       )
       .filter((c): c is PolicyChoice => !!c);
     this.rows.update(r => [...r, ...choices]);
-    this.selected.update(s => new Set([...s, ...picked]));
-    this.showNoneError.set(false);
     const what = picked.length === 1 ? picked[0] : `${picked.length} policies`;
-    this.toast.success(`${what} added to the list`, 'Selected, so a claim will be created on it.');
+    this.toast.success(`${what} added to the list`, 'Choose the one that gets the claim.');
   }
 
   onBack(): void {
@@ -179,16 +180,18 @@ export class StepPoliciesComponent implements OnInit {
   }
 
   async onNext(): Promise<void> {
-    const chosen = this.selectedRows().map(r => r.policyNumber);
-    if (!chosen.length) {
+    const pick = this.selected();
+    if (!pick) {
       this.showNoneError.set(true);
-      this.live.announce('Select at least one policy to continue.', 'assertive');
+      this.live.announce('Select a policy to continue.', 'assertive');
       return;
     }
+    const chosen = [pick];
     // DESIGN DECISION IMP-3: confirm only when the result differs from a plain
-    // FNOL (more than one claim, or not on the searched policy). Ticking just
-    // the searched policy is what happens without this step, nothing to confirm.
-    const asToday = chosen.length === 1 && chosen[0] === this.searchedNumber;
+    // FNOL (the claim is not on the searched policy). Choosing the searched
+    // policy is what happens without this step, nothing to confirm. In the
+    // client flow nothing was searched, so there is nothing to compare with.
+    const asToday = !this.isClientFlow && pick === this.searchedNumber;
     // AC-02: unticking a policy (or changing the first one) takes the entities
     // already chosen for it off Entities & Damages. Say so before it happens.
     const lost = await this.selectionSvc.entitiesLostBy(chosen);
@@ -204,8 +207,8 @@ export class StepPoliciesComponent implements OnInit {
       : '';
     if (!asToday) {
       this.toast.success(
-        `${chosen.length} ${chosen.length === 1 ? 'policy' : 'policies'} selected`,
-        `${removed ? `${removed}. ` : ''}Entities & Damages now lists the entities of every selected policy.`
+        `${pick} selected`,
+        `${removed ? `${removed}. ` : ''}Entities & Damages now lists the entities of this policy.`
       );
     } else if (removed) {
       this.toast.success(removed, `${lost.flatMap(l => l.names).join(', ')}.`);
@@ -215,7 +218,7 @@ export class StepPoliciesComponent implements OnInit {
 
   /** Error state: carry on as a normal FNOL on the searched policy. */
   async continueSearchedOnly(): Promise<void> {
-    this.selected.set(new Set([this.searchedNumber]));
+    this.selected.set(this.searchedNumber);
     await this.onNext();
   }
 
@@ -226,21 +229,18 @@ export class StepPoliciesComponent implements OnInit {
   }
 
   private async confirm(chosen: string[], lostText: string): Promise<boolean> {
-    const list = this.selectedRows()
-      .map(r => `${r.policyNumber} (${r.lineOfBusiness})`)
-      .join(', ');
-    const n = chosen.length;
+    const row = this.selectedRow();
+    const list = row ? `${row.policyNumber} (${row.lineOfBusiness})` : chosen[0];
     const data: ConfirmDialogData = {
-      title:
-        n === 1 ? 'Create the claim on this policy?' : `Create a claim on each of ${n} policies?`,
+      title: 'Create the claim on this policy?',
       message:
-        `${n === 1 ? 'One claim' : `${n} claims`} will be created when you submit this notification: ${list}. ` +
-        `${n === 1 ? 'It gets' : 'They all get'} the loss information you entered. You can come back and change this until you submit.`,
+        `One claim will be created when you submit this notification, on ${list}. ` +
+        'It gets the loss information you entered. You can come back and change this until you submit.',
       // Same warning note the Edit loss information confirm uses for "something
       // else will change" (edit-loss-information.component.ts:568-579).
       note: lostText || undefined,
       noteContext: lostText ? 'warning' : undefined,
-      confirmLabel: n === 1 ? 'Continue with this policy' : `Continue with ${n} policies`,
+      confirmLabel: 'Continue with this policy',
       cancelLabel: 'Back to selection'
     };
     const ref = this.dialog.open(ConfirmDialogComponent, {
