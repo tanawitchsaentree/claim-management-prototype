@@ -291,27 +291,19 @@
 
     <app-heads-up-card [claimId]="claim.claimId"></app-heads-up-card>
 
-    <app-trade-sanctions-card
+    <app-check-pills
       [claim]="claim"
       [namedThirdParties]="namedThirdParties()"
-      [expanded]="vm.tradeSanctionsExpanded"
-      (toggled)="toggleTradeSanctions()"
-      (updated)="onTradeSanctionsUpdated($event)"
-    ></app-trade-sanctions-card>
-
-    <app-recovery-potential-card
-      [claim]="claim"
-      [expanded]="vm.recoveryExpanded"
-      (toggled)="toggleRecovery()"
-      (updated)="onRecoveryUpdated($event)"
-    ></app-recovery-potential-card>
-
-    <app-file-restriction-card
-      [restriction]="claim.restriction"
-      [expanded]="vm.fileRestrictionExpanded"
-      (toggled)="toggleFileRestriction()"
-      (restrictionChanged)="onRestrictionChanged($event)"
-    ></app-file-restriction-card>
+      [tsExpanded]="vm.tradeSanctionsExpanded"
+      [rpExpanded]="vm.recoveryExpanded"
+      [frExpanded]="vm.fileRestrictionExpanded"
+      (tsToggled)="toggleTradeSanctions()"
+      (rpToggled)="toggleRecovery()"
+      (frToggled)="toggleFileRestriction()"
+      (tsUpdated)="onTradeSanctionsUpdated($event)"
+      (rpUpdated)="onRecoveryUpdated($event)"
+      (frChanged)="onRestrictionChanged($event)"
+    ></app-check-pills>
 
     <app-pending-tasks-widget
       data-tour-id="co-tasks-widget"

@@ -52,18 +52,12 @@ import {
   ClaimReopenModalComponent,
   ClaimReopenModalResult
 } from './components/claim-reopen-modal/claim-reopen-modal.component';
-import {
-  RecoveryPotentialCardComponent,
-  RecoveryPotentialUpdated
-} from './components/recovery-potential-card/recovery-potential-card.component';
-import {
-  TradeSanctionsCardComponent,
-  TradeSanctionsUpdated
-} from './components/trade-sanctions-card/trade-sanctions-card.component';
+import { RecoveryPotentialUpdated } from './components/recovery-potential-card/recovery-potential-card.component';
+import { TradeSanctionsUpdated } from './components/trade-sanctions-card/trade-sanctions-card.component';
 import { RiskScoreFieldComponent } from './components/risk-score-field/risk-score-field.component';
 import { HeadsUpCardComponent } from './components/heads-up-card/heads-up-card.component';
 import { FnolAcknowledgementPanelComponent } from '../../../shared/components/fnol-acknowledgement-panel/fnol-acknowledgement-panel.component';
-import { FileRestrictionCardComponent } from './components/file-restriction-card/file-restriction-card.component';
+import { CheckPillsComponent } from './components/check-pills/check-pills.component';
 import {
   MassEventCardComponent,
   MassEventChanged
@@ -131,9 +125,7 @@ type LinkablePolicy = NonNullable<ConvertSkeletonModalResult>;
     AppDatePipe,
     CircumstanceLabelPipe,
     ClaimPreviewDirective,
-    RecoveryPotentialCardComponent,
-    TradeSanctionsCardComponent,
-    FileRestrictionCardComponent,
+    CheckPillsComponent,
     MassEventCardComponent,
     PendingTasksWidgetComponent,
     RecentActivitiesCardComponent,

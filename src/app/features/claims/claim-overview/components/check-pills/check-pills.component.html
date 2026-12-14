@@ -1,0 +1,47 @@
+<div class="cp-row">
+  @for (p of pills; track p.key) {
+    <div class="cp-pill" [class.cp-pill--open]="p.expanded">
+      <span class="cp-name">{{ p.name }}</span>
+      <app-status-chip
+        domain="task"
+        [status]="p.answered ? 'done' : 'not-assigned'"
+        [label]="p.status"
+      ></app-status-chip>
+      <button
+        class="cp-action"
+        type="button"
+        [attr.aria-expanded]="p.expanded"
+        [attr.aria-label]="(p.answered ? 'Change ' : 'Review ') + p.name"
+        (click)="toggle(p.key)"
+      >
+        {{ p.answered ? 'Change' : 'Review' }}
+      </button>
+    </div>
+  }
+</div>
+
+@if (tsExpanded) {
+  <app-trade-sanctions-card
+    [claim]="claim"
+    [namedThirdParties]="namedThirdParties"
+    [expanded]="true"
+    (toggled)="tsToggled.emit()"
+    (updated)="tsUpdated.emit($event)"
+  ></app-trade-sanctions-card>
+}
+@if (rpExpanded) {
+  <app-recovery-potential-card
+    [claim]="claim"
+    [expanded]="true"
+    (toggled)="rpToggled.emit()"
+    (updated)="rpUpdated.emit($event)"
+  ></app-recovery-potential-card>
+}
+@if (frExpanded) {
+  <app-file-restriction-card
+    [restriction]="claim.restriction"
+    [expanded]="true"
+    (toggled)="frToggled.emit()"
+    (restrictionChanged)="frChanged.emit($event)"
+  ></app-file-restriction-card>
+}
