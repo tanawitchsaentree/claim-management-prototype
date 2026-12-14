@@ -1,11 +1,5 @@
-@use '../../_wizard-layout' as wl;
-
-// FNOL step shell from the shared wizard partial (PRE_BUILD.md § FNOL Step).
-// Table cell styles follow add-policies-modal.component.scss (same policy rows
+// Sits on top of Entities & Damages (BMPCC-22665). // Table cell styles follow add-policies-modal.component.scss (same policy rows
 // with a stacked number / client / reason). @see add-policies-modal.component.scss
-
-@include wl.step-page(1100px);
-@include wl.step-header;
 
 .sp-state {
   display: flex;
@@ -85,4 +79,15 @@
 .sp-count {
   font-size: var(--paragraph-03-font-size);
   color: var(--text-muted);
+}
+
+.sp {
+  margin-bottom: var(--space-xl);
+}
+
+.sp-heading {
+  margin: 0 0 var(--space-md);
+  font-size: var(--paragraph-01-font-size);
+  font-weight: 600;
+  color: var(--text-01);
 }

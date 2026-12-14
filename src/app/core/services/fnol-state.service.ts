@@ -21,10 +21,6 @@ import { LossInformation } from '../models/loss-information.model';
 import { FileRestriction } from '../models/claim-overview.model';
 import { futureDateValidator, dateOrderValidator } from '../../shared/validators/date.validators';
 
-// BMPCC-22665: shown between Loss information and Entities & Damages only when
-// the coverage check suggests other policies (see PolicySelectionService).
-const POLICIES_STEP: StepConfig = { key: 'policies', route: '/fnol/policies', label: 'Policies' };
-
 const HAPPY_PATH_STEPS: StepConfig[] = [
   { key: 'loss-information', route: '/fnol/loss-information', label: 'Loss information' },
   { key: 'entities-damages', route: '/fnol/entities-damages', label: 'Entities & Damages' },
@@ -167,14 +163,12 @@ export class FnolStateService {
 
   getStepsForPath(wizardPath: 'happy' | 'skeleton'): StepConfig[] {
     if (wizardPath !== 'happy') return SKELETON_PATH_STEPS;
-    return this.policyStep
-      ? [HAPPY_PATH_STEPS[0], POLICIES_STEP, ...HAPPY_PATH_STEPS.slice(1)]
-      : HAPPY_PATH_STEPS;
+    return HAPPY_PATH_STEPS;
   }
 
   isWizardRoute(url: string): boolean {
     return (
-      [...HAPPY_PATH_STEPS, POLICIES_STEP].some(s => url.includes(s.route)) ||
+      HAPPY_PATH_STEPS.some(s => url.includes(s.route)) ||
       SKELETON_PATH_STEPS.some(s => url.includes(s.route))
     );
   }

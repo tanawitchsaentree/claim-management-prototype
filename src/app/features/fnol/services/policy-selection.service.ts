@@ -7,12 +7,12 @@ import { EntitiesDamagesData, Policy } from '../../../core/models';
 import rawPolicies from '../../../core/mock/data/policies.json';
 
 /**
- * BMPCC-22665: the FNOL "Policies" step around the existing impacted-policies
+ * BMPCC-22665: the policy choice on Entities & Damages, around the existing impacted-policies
  * suggestion (MockImpactedPoliciesService, the same data the Entities &
  * Damages banner reads).
  *
- * DESIGN DECISION IMP-1 (where the step sits): after Loss information, before
- * Entities & Damages. The coverage check matches on the cause of loss and
+ * DESIGN DECISION IMP-1 (where it sits, changed 2026-12-14 on the designer's call):
+ * at the top of Entities & Damages, as Jira says, not as its own step. The coverage check matches on the cause of loss and
  * damage type, so it can only run once those are entered, and the policies
  * chosen here decide whose entities Entities & Damages lists. The step only
  * exists when there is a suggestion (or the check failed and the handler must
@@ -51,7 +51,7 @@ export class PolicySelectionService {
       await this.clearSelection();
     }
     step.lossKey = lossKey;
-    return '/fnol/policies';
+    return '/fnol/entities-damages';
   }
 
   /** Cause of Loss, Damage Type, Date of Loss and Location as one comparable key. */

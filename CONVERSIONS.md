@@ -1432,3 +1432,9 @@ Open: scripts/audit-ac-logic.mjs still reads `buttonEnabled` / `tooltipContains`
 - Kept: separate Policies step instead of the Entities & Damages page (IMP-1, accepted deviation). Selection is still a `string[]` of length 1, so Summary, Reserves and per-policy submit work unchanged; the multi-claim code paths are idle, not removed.
 - Ticket JSON rewritten: AC-01 (policy flow), AC-01b (client flow), AC-02 (one choice, highlighted, no submit without), AC-03 (one policy, no step), AC-04 (loss change clears), AC-05 (search another policy), AC-06 (one claim, failure + Retry), AC-07 (states), AC-08 (Figma, todo). AC-05b (multi-claim) removed.
 - docs/ux/bmpcc-22665.md still describes the multi-claim journey; to be rewritten with the next UX pass.
+
+## 2026-12-14 BMPCC-22665: policy choice moved from its own step onto Entities & Damages
+
+- Designer: "why did you split Policies out? it belongs in the FNOL Entities step." Jira says the selection is on Entities & Damages, so the accepted deviation (IMP-1) is removed.
+- Built: `PolicyChooserComponent` (components/policy-chooser) sits at the top of Entities & Damages when other policies cover the loss. Choosing applies at once (no confirm window, IMP-3 changed); entities stay hidden and Next is blocked until a policy is chosen. Policies step, its stepper entry and route removed; `/fnol/policies` redirects to `/fnol/entities-damages`.
+- Ticket JSON routes and text updated. The audit rule for `/fnol/policies` is gone.

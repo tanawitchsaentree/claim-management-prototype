@@ -1,6 +1,5 @@
-<div class="step-page">
-  <p class="step-breadcrumb">Claim notification</p>
-  <h1 class="step-title">Policies</h1>
+<section class="sp" aria-labelledby="sp-heading">
+  <h2 class="sp-heading" id="sp-heading">Policy for this claim</h2>
 
   @if (loading()) {
     <div class="sp-state" role="status">
@@ -35,7 +34,7 @@
     }
 
     <!-- audit-exempt: never empty. The searched policy is always the first row
-         (it is what started this FNOL); the step does not exist without it. -->
+         (it is what started this FNOL); the chooser does not exist without it. -->
     <table nxTable class="sp-table">
       <thead>
         <tr nxTableRow>
@@ -100,12 +99,4 @@
       </nx-message>
     }
   }
-
-  <app-wizard-footer
-    [nextLabel]="saving() ? 'Saving…' : 'Next'"
-    [nextDisabled]="loading() || saving()"
-    (cancelClick)="onCancel()"
-    (back)="onBack()"
-    (next)="onNext()"
-  ></app-wizard-footer>
-</div>
+</section>

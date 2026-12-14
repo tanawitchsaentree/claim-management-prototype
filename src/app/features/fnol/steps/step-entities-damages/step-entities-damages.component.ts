@@ -8,6 +8,7 @@ import {
   OnDestroy,
   OnInit,
   signal,
+  viewChild,
   ChangeDetectionStrategy
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -40,6 +41,7 @@ import { EntitiesTreePanelComponent } from '../../components/entities-tree-panel
 import { askMove, confirmRemove, pickEntities, warnSelectEntity } from './entity-dialogs';
 import { ToastService } from '../../../../shared/components/toast/toast.service';
 import { WizardFooterComponent } from '../../../../shared/components/wizard-footer/wizard-footer.component';
+import { PolicyChooserComponent } from '../../components/policy-chooser/policy-chooser.component';
 import { ImpactedPoliciesBannerComponent } from '../../components/impacted-policies-banner/impacted-policies-banner.component';
 import { EmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
 import {
@@ -73,6 +75,7 @@ const EMPTY: EntitiesDamagesData = { sections: [] };
     EntitiesTreePanelComponent,
     WizardFooterComponent,
     ImpactedPoliciesBannerComponent,
+    PolicyChooserComponent,
     EmptyStateComponent
   ],
   templateUrl: './step-entities-damages.component.html',
@@ -98,10 +101,10 @@ export class StepEntitiesDamagesComponent implements OnInit, OnDestroy {
   ];
   readonly entityTypeLabels = ENTITY_TYPE_LABELS;
 
-  /** BMPCC-22665: the Policies step already asked about the other policies; don't ask again. */
-  get policiesDecided(): boolean {
-    return !!this.fnolState.policyStep?.selection;
-  }
+  /** BMPCC-22665: other policies cover this loss, so one must be chosen here first. */
+  readonly hasChooser = () => !!this.fnolState.policyStep;
+  readonly needsPolicy = () => !!this.fnolState.policyStep && !this.fnolState.policyStep.selection;
+  private readonly chooser = viewChild(PolicyChooserComponent);
 
   get hasLossLocation(): boolean {
     return (this.fnolState.getLossLocationControl().value?.locations?.length ?? 0) > 0;
@@ -159,8 +162,6 @@ export class StepEntitiesDamagesComponent implements OnInit, OnDestroy {
     this.rev.update(n => n + 1);
   }
 
-  // ── Filter ─────────────────────────────────────────────────────────────────
-
   onSearch(c: EntitySearchCriteria): void {
     this.filter.update(f => ({ ...f, text: c.text, status: c.status }));
   }
@@ -172,8 +173,6 @@ export class StepEntitiesDamagesComponent implements OnInit, OnDestroy {
   onSelectedOnly(on: boolean): void {
     this.filter.update(f => ({ ...f, selectedOnly: on }));
   }
-
-  // ── Selection / expansion ──────────────────────────────────────────────────
 
   onEntityToggle(e: { entity: EntityRow; checked: boolean }): void {
     toggleEntity(e.entity, e.checked);
@@ -200,8 +199,6 @@ export class StepEntitiesDamagesComponent implements OnInit, OnDestroy {
     this.bump();
   }
 
-  // ── Add entity ─────────────────────────────────────────────────────────────
-
   async onAddEntity(req: { type: EntityType; rule?: EntityRow }): Promise<void> {
     const selected = await pickEntities(this.dialog, this.policyNumber, req.type, req.rule);
     if (!selected?.length) return;
@@ -224,8 +221,6 @@ export class StepEntitiesDamagesComponent implements OnInit, OnDestroy {
     this.activeEntity.set(added[0]);
   }
 
-  // ── Details panel ──────────────────────────────────────────────────────────
-
   onViewDetails(entity: EntityRow): void {
     this.activeEntity.set(entity);
   }
@@ -233,6 +228,11 @@ export class StepEntitiesDamagesComponent implements OnInit, OnDestroy {
   onClosePanel(): void {
     this.activeEntity.set(null);
     this.scheduleClearHighlight();
+  }
+
+  onPolicyChosen(): void {
+    this.activeEntity.set(null);
+    this.ngOnInit();
   }
 
   onPoliciesAdded(): void {
@@ -251,8 +251,6 @@ export class StepEntitiesDamagesComponent implements OnInit, OnDestroy {
       }, 3000)
     );
   }
-
-  // ── Row actions ────────────────────────────────────────────────────────────
 
   async onMoveEntity(entity: EntityRow): Promise<void> {
     const result = await askMove(this.dialog, entity);
@@ -282,10 +280,8 @@ export class StepEntitiesDamagesComponent implements OnInit, OnDestroy {
     }
   }
 
-  // ── Navigation ─────────────────────────────────────────────────────────────
-
   onBack(): void {
-    this.router.navigate([this.fnolState.policyStep ? '/fnol/policies' : '/fnol/loss-information']);
+    this.router.navigate(['/fnol/loss-information']);
   }
 
   onCancel(): void {
@@ -293,6 +289,7 @@ export class StepEntitiesDamagesComponent implements OnInit, OnDestroy {
   }
 
   async onNext(): Promise<void> {
+    if (this.needsPolicy()) return this.chooser()?.flagNoneChosen();
     const data = await firstValueFrom(this.entitiesSvc.getByPolicyId(this.policyNumber));
     const selectedTypes = (this.fnolState.fnolForm.get('lossInformation.typeOfDamage')?.value ??
       []) as string[];

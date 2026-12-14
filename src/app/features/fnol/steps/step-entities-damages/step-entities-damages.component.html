@@ -2,6 +2,14 @@
   <p class="step-breadcrumb">Claim notification</p>
   <h1 class="step-title">Entities &amp; Damages</h1>
 
+  @if (hasChooser()) {
+    <app-policy-chooser (chosen)="onPolicyChosen()"></app-policy-chooser>
+  }
+
+  @if (needsPolicy()) {
+    <app-wizard-footer (cancelClick)="onCancel()" (back)="onBack()" (next)="onNext()">
+    </app-wizard-footer>
+  } @else {
   @if (vm().loading) {
     <div class="loading-state">
       <nx-spinner size="medium"></nx-spinner>
@@ -70,7 +78,7 @@
         </nx-context-menu>
       </div>
 
-      @if (!policiesDecided) {
+      @if (!hasChooser()) {
         <app-impacted-policies-banner
           [policyNumber]="policyNumber"
           (policiesAdded)="onPoliciesAdded()"
@@ -106,5 +114,6 @@
       <app-wizard-footer (cancelClick)="onCancel()" (back)="onBack()" (next)="onNext()">
       </app-wizard-footer>
     }
+  }
   }
 </div>

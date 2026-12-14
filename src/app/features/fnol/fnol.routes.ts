@@ -46,10 +46,9 @@ export const FNOL_ROUTES: Routes = [
           import('./steps/loss-details/loss-details.component').then(m => m.LossDetailsComponent)
       },
       {
-        // BMPCC-22665: only reachable when the coverage check suggests other policies.
+        // BMPCC-22665: the policy choice lives on Entities & Damages now; old links land there.
         path: 'policies',
-        loadComponent: () =>
-          import('./steps/step-policies/step-policies.component').then(m => m.StepPoliciesComponent)
+        redirectTo: 'entities-damages'
       },
       {
         path: 'entities-damages',
