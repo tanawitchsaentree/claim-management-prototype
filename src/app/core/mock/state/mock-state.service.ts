@@ -31,14 +31,13 @@ export interface ScenarioOverrides {
     selectedPolicy?: { policyId: string; policyNumber: string };
     selectedClient?: { clientId: string; clientName: string };
     path?: 'standard' | 'orphan' | null;
-    // v2.4 (BMPCC-22665) Policies step: open it (`policiesStep`, `policiesStepClient` = client flow),
-    // `policySelection` = as if chosen, `policyCreationFailFor` fail once at Submit,
-    // `impactedPoliciesError` = the coverage check fails.
+    // v2.4 (BMPCC-22665) Policies step + CHAMP-IMPACTED-POLICIES `impactedAddFails`: see PROJECT.md.
     policiesStep?: boolean;
     policiesStepClient?: boolean;
     policySelection?: string[];
     policyCreationFailFor?: string[];
     impactedPoliciesError?: boolean;
+    impactedAddFails?: boolean;
     // v2.6 (FNOL-RESERVES-MULTI), Reserves step ready to use, see ReservesStepOverride.
     reservesStep?: ReservesStepOverride;
     // v2.10 (BMPCC-22635), the Summary as it is after Submit claim: these claims were opened,

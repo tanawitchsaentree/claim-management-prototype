@@ -58,7 +58,8 @@ const EXEMPT = new Set([
   'convert-skeleton-modal.component.ts', // same bottom-sheet family (styles.scss .bottom-sheet-modal-panel)
   'policy-overview-modal.component.ts', // same bottom-sheet family (styles.scss .bottom-sheet-modal-panel)
   'add-location-modal.component.ts', // bottom sheet; uses shared/styles/_bottom-sheet-layout.scss like convert-skeleton-modal
-  'reserve-editor-sheet.component.ts' // FNOL reserve editor, bottom sheet on _bottom-sheet-layout.scss
+  'reserve-editor-sheet.component.ts', // FNOL reserve editor, bottom sheet on _bottom-sheet-layout.scss
+  'fnol-acknowledgement-modal.component.ts' // BMPCC-22635 bottom sheet on _bottom-sheet-layout.scss (sheet.shell), same family as convert-skeleton-modal
 ]);
 
 function walk(dir, suffix, files = []) {

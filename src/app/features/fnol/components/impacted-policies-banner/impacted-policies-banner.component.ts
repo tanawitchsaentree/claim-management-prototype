@@ -73,26 +73,36 @@ export class ImpactedPoliciesBannerComponent implements OnInit {
   }
 
   async openModal(policies: ImpactedPolicy[]): Promise<void> {
-    const data: AddPoliciesModalData = { basePolicyNumber: this.policyNumber, policies };
-    const ref = this.dialog.open<AddPoliciesModalComponent, AddPoliciesModalData, string[]>(
+    const data: AddPoliciesModalData = {
+      basePolicyNumber: this.policyNumber,
+      policies,
+      add: nums => this.addPolicies(nums)
+    };
+    this.dialog.open<AddPoliciesModalComponent, AddPoliciesModalData, boolean>(
       AddPoliciesModalComponent,
       { data, width: '900px', maxWidth: '95vw' }
     );
-    const chosen = await firstValueFrom(ref.afterClosed());
-    if (chosen?.length) await this.addPolicies(chosen);
   }
 
-  private async addPolicies(policyNumbers: string[]): Promise<void> {
+  /**
+   * Runs inside the open modal. On failure it says nothing itself: the modal
+   * shows the error next to the kept selection, which a toast behind a closed
+   * modal could not do.
+   */
+  private async addPolicies(policyNumbers: string[]): Promise<boolean> {
     let counts: number[];
     try {
+      if (this.impactedSvc.takeAddFailure()) {
+        await new Promise(r => setTimeout(r, 600));
+        throw new Error('simulated add failure');
+      }
       counts = await firstValueFrom(
         forkJoin(
           policyNumbers.map(p => this.entitiesSvc.addEntitiesFromPolicy(this.policyNumber, p))
         )
       );
     } catch {
-      this.toast.error('Failed to add policies', 'Please try again.');
-      return;
+      return false;
     }
     const entityCount = counts.reduce((a, b) => a + b, 0);
 
@@ -108,6 +118,7 @@ export class ImpactedPoliciesBannerComponent implements OnInit {
       `${entityCount} entities are now available for selection.`
     );
     this.policiesAdded.emit({ policyNumbers, entityCount });
+    return true;
   }
 
   policyList(policies: ImpactedPolicy[]): string {

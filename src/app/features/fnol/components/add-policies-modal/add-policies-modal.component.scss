@@ -38,53 +38,77 @@
   width: 100%;
 }
 
+.apm-table td {
+  vertical-align: top;
+}
+
+// NDBX draws a heavy rule under the whole table; same fix as add-location-modal.
+:host ::ng-deep .apm-table {
+  border-bottom: 0;
+
+  tbody tr:last-child td {
+    border-bottom: 1px solid var(--ui-04);
+  }
+}
+
 .apm-col-check {
   width: 48px;
   padding-left: var(--space-base) !important;
 }
-.apm-col-policy {
-  min-width: 260px;
-}
-.apm-col-lob {
-  width: 140px;
-}
 .apm-col-period {
-  width: 180px;
+  width: 210px;
+  white-space: nowrap;
 }
-.apm-col-status {
-  width: 110px;
-}
-.apm-col-count {
-  width: 80px;
-  text-align: right;
+.apm-col-brings {
+  width: 230px;
 }
 
-// Three stacked lines in one cell: the ID the handler matches on, who it
-// belongs to, and why it surfaced. The reason is the deciding information, so
-// it is on the row itself rather than behind a disclosure — one less click on
-// the only question this table asks.
-.apm-policy-number {
+// Three stacked lines in one cell: the ID the handler matches on, whose it is
+// and what kind, and why it surfaced. The reason is the deciding information,
+// so it is on the row itself rather than behind a disclosure.
+.apm-policy-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.apm-policy-number,
+.apm-count {
   display: block;
-  font-weight: 600;
+  font-weight: var(--font-weight-label);
   color: var(--text-01);
 }
 
-.apm-client {
+.apm-meta {
   display: block;
-  font-size: var(--paragraph-04-font-size);
   color: var(--text-01);
 }
 
-.apm-reason {
+.apm-reason,
+.apm-names {
   display: block;
-  margin-top: 2px;
-  font-size: var(--paragraph-04-font-size);
+  margin-top: var(--space-xs);
   color: var(--text-muted);
   line-height: 1.4;
 }
 
+// The whole row is the target, not only the 20px box.
+.apm-row {
+  cursor: pointer;
+}
+.apm-row:hover,
 .apm-row--selected {
   background: var(--claim-overlay-hover);
+}
+.apm-table--busy .apm-row {
+  cursor: progress;
+}
+
+.apm-error {
+  margin: 0;
+}
+.apm-error-title {
+  font-weight: var(--font-weight-label);
 }
 
 // ─── Footer ──────────────────────────────────────────────────────────────────

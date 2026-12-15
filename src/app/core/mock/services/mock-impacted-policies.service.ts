@@ -39,7 +39,8 @@ export class MockImpactedPoliciesService extends MockBaseService {
 
       // A policy with no entities left to offer is not worth interrupting the
       // handler over — the banner exists to unblock entity selection.
-      const count = this.countEntities(match.policyNumber);
+      const names = this.entityNames(match.policyNumber);
+      const count = names.length;
       if (count === 0) continue;
 
       result.push({
@@ -50,7 +51,8 @@ export class MockImpactedPoliciesService extends MockBaseService {
         expiryDate: policy.expiryDate,
         status: policy.status,
         matchReason: match.matchReason,
-        availableEntityCount: count
+        availableEntityCount: count,
+        entityNames: names
       });
     }
     return this.list(result);
@@ -122,12 +124,25 @@ export class MockImpactedPoliciesService extends MockBaseService {
     if (basePolicyId) this.added.delete(basePolicyId);
     else this.added.clear();
     this.simulateSuggestionError = false;
+    this.simulateAddFailure = false;
     this.failCreation.clear();
   }
 
-  private countEntities(policyId: string): number {
+  private entityNames(policyId: string): string[] {
     const data = this.entities[policyId];
-    if (!data) return 0;
-    return data.sections.flatMap(s => s.damageGroups.flatMap(g => g.entities)).length;
+    if (!data) return [];
+    return data.sections.flatMap(s => s.damageGroups.flatMap(g => g.entities.map(e => e.name)));
+  }
+
+  /**
+   * One-shot: the next add from the impacted-policies modal fails, so the demo
+   * shows the error inside the modal and a second Add going through.
+   */
+  simulateAddFailure = false;
+
+  takeAddFailure(): boolean {
+    const fail = this.simulateAddFailure;
+    this.simulateAddFailure = false;
+    return fail;
   }
 }

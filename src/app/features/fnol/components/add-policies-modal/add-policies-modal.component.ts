@@ -1,10 +1,11 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 
 import { NxModalModule, NxModalRef, NX_MODAL_DATA } from '@allianz/ng-aquila/modal';
 import { NxButtonModule } from '@allianz/ng-aquila/button';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { NxTableModule } from '@allianz/ng-aquila/table';
 import { NxCheckboxModule } from '@allianz/ng-aquila/checkbox';
+import { NxMessageModule } from '@allianz/ng-aquila/message';
 import { StatusChipComponent } from '../../../../shared/components/status-chip/status-chip.component';
 import { AppDatePipe } from '../../../../shared/pipes/app-date.pipe';
 import { ImpactedPolicy } from '../../../../core/models/impacted-policy.model';
@@ -12,14 +13,21 @@ import { ImpactedPolicy } from '../../../../core/models/impacted-policy.model';
 export interface AddPoliciesModalData {
   basePolicyNumber: string;
   policies: ImpactedPolicy[];
+  /**
+   * Does the pulling. Resolves true when the entities landed, false when they
+   * did not. The modal stays open while it runs and only closes on true, so a
+   * failure is shown where the handler made the choice and the choice is kept.
+   */
+  add: (policyNumbers: string[]) => Promise<boolean>;
 }
+
+/** Entity names shown before "+N more" in the Brings in column. */
+const NAME_PREVIEW = 1;
 
 /**
  * Pick which of the impacted policies to pull onto the claim.
  *
- * Presentational only — it returns the chosen policy numbers and lets the
- * caller do the pulling, because the caller is the one that has to refresh the
- * entity tree afterwards.
+ * Closes with true after a successful add, false on Cancel or close.
  */
 @Component({
   selector: 'app-add-policies-modal',
@@ -30,6 +38,7 @@ export interface AddPoliciesModalData {
     NxIconModule,
     NxTableModule,
     NxCheckboxModule,
+    NxMessageModule,
     StatusChipComponent,
     AppDatePipe
   ],
@@ -39,41 +48,86 @@ export interface AddPoliciesModalData {
 })
 export class AddPoliciesModalComponent {
   readonly data = inject<AddPoliciesModalData>(NX_MODAL_DATA);
-  readonly modalRef = inject<NxModalRef<AddPoliciesModalComponent, string[]>>(NxModalRef);
+  readonly modalRef = inject<NxModalRef<AddPoliciesModalComponent, boolean>>(NxModalRef);
 
-  private readonly selected = new Set<string>();
+  private readonly selected = signal<ReadonlySet<string>>(new Set());
+  readonly adding = signal(false);
+  readonly error = signal(false);
 
   isSelected(policyNumber: string): boolean {
-    return this.selected.has(policyNumber);
+    return this.selected().has(policyNumber);
   }
 
   toggle(policyNumber: string): void {
-    if (this.selected.has(policyNumber)) this.selected.delete(policyNumber);
-    else this.selected.add(policyNumber);
+    if (this.adding()) return;
+    const next = new Set(this.selected());
+    if (next.has(policyNumber)) next.delete(policyNumber);
+    else next.add(policyNumber);
+    this.selected.set(next);
+  }
+
+  get allSelected(): boolean {
+    return this.selected().size === this.data.policies.length;
+  }
+
+  get someSelected(): boolean {
+    return this.selected().size > 0 && !this.allSelected;
+  }
+
+  toggleAll(): void {
+    if (this.adding()) return;
+    this.selected.set(
+      this.allSelected ? new Set() : new Set(this.data.policies.map(p => p.policyNumber))
+    );
   }
 
   get selectedCount(): number {
-    return this.selected.size;
+    return this.selected().size;
   }
 
   /** Entities the handler would gain from the current selection. */
   get selectedEntityCount(): number {
-    return this.data.policies
-      .filter(p => this.selected.has(p.policyNumber))
-      .reduce((sum, p) => sum + p.availableEntityCount, 0);
+    return this.chosen().reduce((sum, p) => sum + p.availableEntityCount, 0);
+  }
+
+  get addLabel(): string {
+    if (this.adding()) return 'Adding…';
+    const n = this.selectedCount;
+    if (n === 0) return 'Add to claim';
+    return n === 1 ? 'Add policy' : `Add ${n} policies`;
+  }
+
+  entityLabel(n: number): string {
+    return `${n} ${n === 1 ? 'entity' : 'entities'}`;
+  }
+
+  /** "Warehouse A +5 more": the names decide, the count only sizes. Full list on hover. */
+  namePreview(policy: ImpactedPolicy): string {
+    const names = policy.entityNames;
+    const shown = names.slice(0, NAME_PREVIEW).join(', ');
+    const rest = names.length - NAME_PREVIEW;
+    return rest > 0 ? `${shown} +${rest} more` : shown;
   }
 
   onCancel(): void {
-    this.modalRef.close([]);
+    if (this.adding()) return;
+    this.modalRef.close(false);
   }
 
-  onAdd(): void {
-    if (this.selected.size === 0) return;
-    // Preserve the display order rather than Set insertion order — the caller
-    // reports "added N entities from M policies" and the order it walks them in
-    // should match what the handler just read down the table.
-    this.modalRef.close(
-      this.data.policies.filter(p => this.selected.has(p.policyNumber)).map(p => p.policyNumber)
-    );
+  async onAdd(): Promise<void> {
+    if (this.selectedCount === 0 || this.adding()) return;
+    this.adding.set(true);
+    this.error.set(false);
+    // Display order rather than click order: the success message counts them
+    // in the order the handler just read down the table.
+    const ok = await this.data.add(this.chosen().map(p => p.policyNumber));
+    this.adding.set(false);
+    if (ok) this.modalRef.close(true);
+    else this.error.set(true);
+  }
+
+  private chosen(): ImpactedPolicy[] {
+    const set = this.selected();
+    return this.data.policies.filter(p => set.has(p.policyNumber));
   }
 }

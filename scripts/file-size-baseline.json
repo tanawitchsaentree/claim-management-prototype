@@ -1,7 +1,7 @@
 {
   "src/app/core/mock/services/mock-entities-damages.service.ts": 330,
   "src/app/core/mock/services/mock-section.service.ts": 435,
-  "src/app/core/mock/state/mock-state.service.ts": 494,
+  "src/app/core/mock/state/mock-state.service.ts": 493,
   "src/app/core/services/claim-closure.service.ts": 338,
   "src/app/core/services/fnol-state.service.ts": 305,
   "src/app/features/administration/mass-events/edit-modal/mass-event-edit-modal.component.html": 212,

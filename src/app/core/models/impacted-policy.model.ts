@@ -26,6 +26,12 @@ export interface ImpactedPolicy {
   matchReason: string;
   /** Entities on this policy that would become selectable once it is added. */
   availableEntityCount: number;
+  /**
+   * Names of those entities, in tree order. The handler opens this list to
+   * answer one question, "is the thing that got damaged on this policy?", so
+   * the names are the deciding fact, not the count.
+   */
+  entityNames: string[];
 }
 
 /**

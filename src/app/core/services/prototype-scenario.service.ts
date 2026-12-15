@@ -225,6 +225,7 @@ export class PrototypeScenarioService {
     impacted.resetState();
     this.injector.get(MockEntitiesDamagesService).resetState();
     impacted.simulateSuggestionError = !!seed.impactedPoliciesError;
+    impacted.simulateAddFailure = !!seed.impactedAddFails;
     impacted.setCreationFailures(seed.policyCreationFailFor ?? []);
     const searched = this.fnolStateSvc.selectedPolicy;
     if (!searched || !(seed.policiesStep || seed.policySelection?.length)) return;
