@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-11T09:06:45.580Z",
- "head": "4bf02d4c",
+ "generatedAt": "2026-12-15T14:16:46.885Z",
+ "head": "82beee53",
  "repo": {
   "BMPCC-11006": {
    "prototype": {
@@ -1940,7 +1940,7 @@
      },
      {
       "id": "AC-04",
-      "statement": "Opens: Heads-Up form of CLM-2024-001. You see: \"From the claim\" section in three groups (Loss, Policy, Financial data). Every value is in an input. Under each: \"From the claim\". Cause of loss says \"Changed by you. Claim value: Fire\" with Use the claim value. Try: Change any value: its hint turns to \"Changed by you\" and the button appears. Press Use the claim value: it goes back. Decision: the pre-fill is a snapshot from when the Heads-Up was made; later claim changes don't touch it (story rule). Labels OE / LOE / IIP / ART share / AZRe kept as the business wrote them until KCM says what to spell out. NOTE [accepted-deviation]: Jira open questions 6 and 7 ask which pre-filled values can be missing and what OE, LOE, IIP, ART share, AZRe, Cat mean. The prototype decides the pre-fill is a snapshot and keeps the labels as written. Not in Jira, pending product sign-off.",
+      "statement": "Opens: Heads-Up form of CLM-2024-001. You see: \"From the claim\" section in three groups (Loss, Policy, Financial data). Every value is in an input. Under each: \"From the claim\". Cause of loss says \"Changed by you. Claim value: Fire\" with Use the claim value. Try: Change any value: its hint turns to \"Changed by you\" and the button appears. Press Use the claim value: it goes back. Decision: the pre-fill is a snapshot from when the Heads-Up was made; later claim changes don't touch it (story rule). Labels OE / LOE / IIP / ART share / AZRe kept as the business wrote them until KCM says what to spell out. NOTE [accepted-deviation]: Jira open questions 6 and 7 ask which pre-filled values can be missing and what OE, LOE, IIP, ART share, AZRe, Cat (now called Mass event) mean. The prototype decides the pre-fill is a snapshot and keeps the labels as written. Not in Jira, pending product sign-off.",
       "buildStatus": "done",
       "deviation": true,
       "page": "heads-up",
@@ -1948,7 +1948,7 @@
      },
      {
       "id": "AC-05",
-      "statement": "Opens: Heads-Up form of CLM-2024-001 (a fresh draft). You see: \"Your assessment\": Cat event and Multiple LOBs affected as Yes/No (nothing ticked), then Loss, Policy structure, Rationale for loss estimation, Strategy / next steps, each with a hint and a 0/4000 counter. Attachments: \"No attachments yet.\" Try: Press Submit Heads-Up without filling anything: a red message at the top lists the fields to fill (Cat event, Multiple LOBs affected, Loss, Rationale, Strategy), each field shows its own error. Fill them and submit again: a confirm, then the green toast. Decision (open questions 1 and 4): needed before submit: Cat, Multiple LOBs, Loss, Rationale, Strategy and the main claim facts; Policy structure is optional. 4000 characters is the limit, plain text. Save draft works with gaps. Same rules for every LoB until KCM says otherwise. NOTE [accepted-deviation]: Jira open questions 1 and 4 ask which fields are required and whether 4000 characters is a minimum or a limit. The prototype decides the required fields and a 4000 character limit, the same for every LoB. Not in Jira, pending product sign-off.",
+      "statement": "Opens: Heads-Up form of CLM-2024-001 (a fresh draft). You see: \"Your assessment\": Mass event and Multiple LOBs affected as Yes/No (nothing ticked), then Loss, Policy structure, Rationale for loss estimation, Strategy / next steps, each with a hint and a 0/4000 counter. Attachments: \"No attachments yet.\" Try: Press Submit Heads-Up without filling anything: a red message at the top lists the fields to fill (Mass event, Multiple LOBs affected, Loss, Rationale, Strategy), each field shows its own error. Fill them and submit again: a confirm, then the green toast. Decision (open questions 1 and 4): needed before submit: Mass event, Multiple LOBs, Loss, Rationale, Strategy and the main claim facts; Policy structure is optional. 4000 characters is the limit, plain text. Save draft works with gaps. Same rules for every LoB until KCM says otherwise. NOTE [accepted-deviation]: Jira open questions 1 and 4 ask which fields are required and whether 4000 characters is a minimum or a limit. The prototype decides the required fields and a 4000 character limit, the same for every LoB. Not in Jira, pending product sign-off.",
       "buildStatus": "done",
       "deviation": true,
       "page": "heads-up",
@@ -2007,9 +2007,27 @@
     "designNotes": [],
     "aheadOfTicket": false
    },
-   "commitCount": 2,
-   "lastChange": "2026-11-17",
+   "commitCount": 4,
+   "lastChange": "2026-12-11",
    "commits": [
+    {
+     "sha": "95c133a7",
+     "date": "2026-12-11",
+     "kind": "Fix",
+     "headline": "BMPCC-22350 ticket text uses 'Mass event' for the field (AC-05 decision line), AC-04 keeps the Jira wording 'Cat (now called Mass event)'",
+     "detail": "Comment in the assessment form says code name 'cat' = Mass event. Pre-build: text only.",
+     "bulk": 0,
+     "subject": "fix: BMPCC-22350 ticket text uses 'Mass event' for the field (AC-05 decision line), AC-04 keeps the Jira wording 'Cat (now called Mass event)'. Comment in the assessment form says code name 'cat' = Mass event. Pre-build: text only."
+    },
+    {
+     "sha": "00aeac55",
+     "date": "2026-12-11",
+     "kind": "New",
+     "headline": "Heads-Up field 'Cat event' is now 'Mass event' (form label, required-field error and list, ticket text, UX doc, flow)",
+     "detail": "Code names stay. Pre-build: text only.",
+     "bulk": 0,
+     "subject": "feat: Heads-Up field 'Cat event' is now 'Mass event' (form label, required-field error and list, ticket text, UX doc, flow). Code names stay. Pre-build: text only."
+    },
     {
      "sha": "8e3ac9c7",
      "date": "2026-11-17",
@@ -2028,7 +2046,80 @@
      "bulk": 0,
      "subject": "feat: Large Loss Heads-Up. Claim Overview has a Large loss Heads-Up card: create one at any amount (tick why), continue a draft or view the submitted one. When incurred reaches 1M a draft is made and the bell says so once; if one already exists, only a notice. The form is a full page: values from the claim, each editable and marked with where it came from, Cat and Multiple LOBs Yes/No, four 4000-character texts with a counter, attachments, Save draft and Submit, both confirmed. Covers loading, Finance figures pending, partial pre-fill, save failed and read-only after submit. DEV banner ticket BMPCC-22350."
     }
-   ]
+   ],
+   "shots": {
+    "v1": {
+     "takenAt": "2026-12-11T15:39:22.504Z",
+     "acs": [
+      {
+       "ac": "AC-01",
+       "file": "AC-01-dev.png",
+       "md5": "1c26152ce6ee04aa2ec003b5af3c7c70",
+       "flagged": false
+      },
+      {
+       "ac": "AC-02",
+       "file": "AC-02-dev.png",
+       "md5": "8f8ee34d5a6919321a76e768939e6725",
+       "flagged": false
+      },
+      {
+       "ac": "AC-03",
+       "file": "AC-03-dev.png",
+       "md5": "3d5b14b1bc4bf47e86924f6f1f1c7777",
+       "flagged": false
+      },
+      {
+       "ac": "AC-04",
+       "file": "AC-04-dev.png",
+       "md5": "6d8ba8270e738e28055d19023b4461bd",
+       "flagged": false
+      },
+      {
+       "ac": "AC-05",
+       "file": "AC-05-dev.png",
+       "md5": "ee37ab5798a3e9087fbbe487f65f98f6",
+       "flagged": false
+      },
+      {
+       "ac": "AC-06",
+       "file": "AC-06-dev.png",
+       "md5": "ee37ab5798a3e9087fbbe487f65f98f6",
+       "flagged": false
+      },
+      {
+       "ac": "AC-07",
+       "file": "AC-07-dev.png",
+       "md5": "d398ed1fac64fd2a46af98a1e8ca36bc",
+       "flagged": false
+      },
+      {
+       "ac": "AC-08",
+       "file": "AC-08-dev.png",
+       "md5": "ee37ab5798a3e9087fbbe487f65f98f6",
+       "flagged": false
+      },
+      {
+       "ac": "AC-09",
+       "file": "AC-09-dev.png",
+       "md5": "ee37ab5798a3e9087fbbe487f65f98f6",
+       "flagged": false
+      },
+      {
+       "ac": "AC-10",
+       "file": "AC-10-dev.png",
+       "md5": "c3a08c871ad8d825a378436662b57919",
+       "flagged": false
+      },
+      {
+       "ac": "AC-11",
+       "file": "AC-11-dev.png",
+       "md5": "ee37ab5798a3e9087fbbe487f65f98f6",
+       "flagged": false
+      }
+     ]
+    }
+   }
   },
   "BMPCC-22395": {
    "prototype": {
@@ -2539,9 +2630,18 @@
     "designNotes": [],
     "aheadOfTicket": false
    },
-   "commitCount": 8,
-   "lastChange": "2026-12-09",
+   "commitCount": 9,
+   "lastChange": "2026-12-15",
    "commits": [
+    {
+     "sha": "82beee53",
+     "date": "2026-12-15",
+     "kind": "New",
+     "headline": "Remaining work in the tree committed so the shared link matches a commit",
+     "detail": "BMPCC-22661 GG section booking banner on Claim overview, BMPCC-22635 acknowledgement as a modal (step removed), BMPCC-22666 reassignment, Claim overview extra fields and check cards, Loom tools for the mock. Pre-build: each piece was built in its own session with its own checklist; this commit only gathers them (RULE -2).",
+     "bulk": 0,
+     "subject": "feat: remaining work in the tree committed so the shared link matches a commit. BMPCC-22661 GG section booking banner on Claim overview, BMPCC-22635 acknowledgement as a modal (step removed), BMPCC-22666 reassignment, Claim overview extra fields and check cards, Loom tools for the mock. Pre-build: each piece was built in its own session with its own checklist; this commit only gathers them (RULE -2)."
+    },
     {
      "sha": "6b89717d",
      "date": "2026-12-09",
@@ -2744,7 +2844,7 @@
      },
      {
       "id": "AC-02",
-      "statement": "Opens: Claim Overview of CLM-2024-001. You see: Red banner \"2 sections couldn't be booked in Global Genius\". One row per section: the section name, its Message from Global Genius, a short line on what to do, and a Retry link. Decision: sections only go to Global Genius once the claim is there, so the section message is hidden while the claim banner shows. Fix the claim first, the sections follow.",
+      "statement": "Opens: Claim Overview of CLM-2024-001. You see: One slim red line: \"2 sections couldn't be booked in Global Genius. Payments and reserves on them are not in the books yet.\" with a Retry all button and a quiet Show details on the right. Show details opens one block per section: its name, then the reason in plain words with the Global Genius code after it, and its own Retry on the right. Decision: sections only go to Global Genius once the claim is there, so the section message is hidden while the claim banner shows. Fix the claim first, the sections follow.",
       "buildStatus": "done",
       "deviation": false,
       "page": "overview",
@@ -2760,7 +2860,7 @@
      },
      {
       "id": "AC-04",
-      "statement": "Opens: Claim Overview of CLM-2024-001. You see: Red banner with one section, Contents & Fixtures Damage, and its Global Genius message. Try: Press Retry: the row shows a spinner and \"Retrying\" at once. After about 3 seconds a red toast says it still couldn't be booked, the row comes back with \"Retried, still not booked. You can retry once more\" and the bell lists it. Decision: Retry has no confirm dialog, same as the claim retry from GG-2: it sends the same event again and moves no money. Feedback instead: the row turns to Retrying straight away, then a toast and a bell line say how it went. Two failed retries hand it to Finance and the Retry link goes (DESIGN DECISION GG-SEC-1).",
+      "statement": "Opens: Claim Overview of CLM-2024-001. You see: One slim red line: \"Contents & Fixtures Damage couldn't be booked in Global Genius.\" with a Retry button and a quiet Show details (the reason in plain words and the Global Genius code). Try: Press Retry: the row shows a spinner and \"Retrying\" at once. After about 3 seconds a red toast says it still couldn't be booked, the row comes back tagged \"Retried once\", with Retry still there, and the bell lists it. Decision: Retry has no confirm dialog, same as the claim retry from GG-2: it sends the same event again and moves no money. Feedback instead: the row turns to Retrying straight away, then a toast and a bell line say how it went. Two failed retries hand it to Finance and the Retry link goes (DESIGN DECISION GG-SEC-1).",
       "buildStatus": "done",
       "deviation": false,
       "page": "overview",
@@ -2768,7 +2868,7 @@
      },
      {
       "id": "AC-05",
-      "statement": "Opens: Claim Overview of CLM-2024-001. You see: Red banner with one section, Property Damage, and its Global Genius message. Try: Press Retry: \"Retrying\", then after about 3 seconds the banner is gone, a green toast says the section is now booked, and the bell shows it under Done. The claim event works the same way: apply GG 1 · AC-01 and retry, the red banner turns green.",
+      "statement": "Opens: Claim Overview of CLM-2024-001. You see: One slim red line: \"Property Damage: Warehouse & Forklift couldn't be booked in Global Genius.\" with a Retry button and a quiet Show details (the reason in plain words and the Global Genius code). Try: Press Retry: \"Retrying\", then after about 3 seconds the banner is gone, a green toast says the section is now booked, and the bell shows it under Done. The claim event works the same way: apply GG 1 · AC-01 and retry, the red banner turns green.",
       "buildStatus": "done",
       "deviation": false,
       "page": "overview",
@@ -2776,7 +2876,7 @@
      },
      {
       "id": "AC-06",
-      "statement": "Opens: Claim Overview of CLM-2024-001. You see: Red banner \"1 section still couldn't be booked in Global Genius: now with Finance\". The row keeps the Global Genius message and says Finance is fixing it. No Retry link. The bell lists it under \"Someone else is on it\". Decision (epic open point: repeated failures): after two failed retries the handler can't usefully retry again, so the Retry link goes and Finance owns it. Same rule as the claim event (GG-2). NOTE [accepted-deviation]: The epic leaves repeated failures as an open point. The prototype decides two retries, then the item goes to Finance with no Retry link. Not in Jira, pending product sign-off.",
+      "statement": "Opens: Claim Overview of CLM-2024-001. You see: One slim red line: \"Property Damage: Warehouse & Forklift still not booked in Global Genius: now with Finance.\" No Retry button, only Show details (the Global Genius message, tagged \"With Finance\"). The bell lists it under \"Someone else is on it\". Decision (epic open point: repeated failures): after two failed retries the handler can't usefully retry again, so the Retry link goes and Finance owns it. Same rule as the claim event (GG-2). NOTE [accepted-deviation]: The epic leaves repeated failures as an open point. The prototype decides two retries, then the item goes to Finance with no Retry link. Not in Jira, pending product sign-off.",
       "buildStatus": "done",
       "deviation": true,
       "page": "overview",
@@ -2795,9 +2895,18 @@
     "designNotes": [],
     "aheadOfTicket": false
    },
-   "commitCount": 5,
-   "lastChange": "2026-12-01",
+   "commitCount": 6,
+   "lastChange": "2026-12-15",
    "commits": [
+    {
+     "sha": "82beee53",
+     "date": "2026-12-15",
+     "kind": "New",
+     "headline": "Remaining work in the tree committed so the shared link matches a commit",
+     "detail": "BMPCC-22661 GG section booking banner on Claim overview, BMPCC-22635 acknowledgement as a modal (step removed), BMPCC-22666 reassignment, Claim overview extra fields and check cards, Loom tools for the mock. Pre-build: each piece was built in its own session with its own checklist; this commit only gathers them (RULE -2).",
+     "bulk": 0,
+     "subject": "feat: remaining work in the tree committed so the shared link matches a commit. BMPCC-22661 GG section booking banner on Claim overview, BMPCC-22635 acknowledgement as a modal (step removed), BMPCC-22666 reassignment, Claim overview extra fields and check cards, Loom tools for the mock. Pre-build: each piece was built in its own session with its own checklist; this commit only gathers them (RULE -2)."
+    },
     {
      "sha": "b324c2ad",
      "date": "2026-12-01",
@@ -2848,30 +2957,38 @@
   "BMPCC-22665": {
    "prototype": {
     "file": "public/tickets/bmpcc-22665.json",
-    "title": "Manual selection of policy from impacted policies",
+    "title": "Manual selection of Policy to create the claim",
     "module": "FNOL",
-    "epicId": "BMPCC-22567",
+    "epicId": "BMPCC-17930",
     "route": "fnol-policies",
     "acs": [
      {
       "id": "AC-01",
-      "statement": "Opens: FNOL step Policies for Jonas Kaufmann, started from POL-2024-021 (Property). The stepper shows Policies between Loss information and Entities & Damages. You see: A short spinner (\"Checking the client's other policies\"), then one table: POL-2024-021 marked Searched policy and ticked, then the two suggested policies POL-2024-022 (Liability) and POL-2024-023 (Engineering), not ticked. Columns: Policy, Product, Policy period, Currency, Coverage match (why it was suggested), Status. Try: Untick the searched policy: it can be left out. The counter under the table says how many claims will be created. Decision IMP-1: the step sits after Loss information (the coverage check needs the cause of loss and damage type) and before Entities & Damages (the choice decides whose entities are listed). The handler can come back to it from any later step until Submit; Entities & Damages' Back goes here. Decision IMP-2: only the searched policy starts ticked; each suggestion is opted into with its reason in view, because every tick is a claim with its own reserves. NOTE [accepted-deviation]: Jira (soft dependencies) leaves open \"whether the selection step comes before or after the loss information is complete\". The prototype decides the step sits after Loss information and before Entities & Damages (IMP-1). Not in Jira, pending product sign-off. NOTE [accepted-deviation]: Jira AC01 says the searched policy \"can be included or excluded\" but not which policies start ticked. The prototype decides only the searched policy starts ticked (IMP-2). Not in Jira, pending product sign-off.",
+      "statement": "Opens: FNOL step Entities & Damages for Jonas Kaufmann, started from policy POL-2024-021 (Property). The stepper has no separate Policies step. You see: At the top of the page, a short spinner, then one table with the info needed to choose: policy number, product (line of business), policy period, currency, why it covers this loss, status. POL-2024-021 carries the badge Searched policy, so it is clear which policy the handler started from. POL-2024-022 (Liability) and POL-2024-023 (Engineering) sit below it. No policy is chosen yet and the counter under the table says so. Decision IMP-1 (changed 2026-12-14): the choice sits at the top of Entities & Damages, as in Jira. The entities list below stays hidden until a policy is chosen, then shows that policy's entities. Decision IMP-2 (changed 2026-12 with the Jira rewrite): nothing starts chosen, so the handler reads each policy and its reason before choosing.",
       "buildStatus": "done",
-      "deviation": true,
+      "deviation": false,
       "page": "fnol-policies",
-      "route": "/fnol/policies"
+      "route": "/fnol/entities-damages"
+     },
+     {
+      "id": "AC-01b",
+      "statement": "Opens: Same Entities & Damages page, but the notification was started from the client, not from one policy. You see: A blue message above the strip: \"Other policies of this client have the same cover for this loss. Choose the one that gets the claim.\" No policy carries the Searched policy badge, because none was searched. The table still shows policy number, product and period for each. NOTE [assumption ASSUMPTION [P-1]]: The prototype has no start-from-client entry for FNOL yet, so this case is a scenario switch (`policiesStepClient`) on the same step. The list uses the same suggestions as the policy flow.",
+      "buildStatus": "done",
+      "deviation": false,
+      "page": "fnol-policies",
+      "route": "/fnol/entities-damages"
      },
      {
       "id": "AC-02",
-      "statement": "Opens: Same Policies step. You see: Untick everything and press Next: \"Select at least one policy to continue.\" Nothing moves on. Try: Tick POL-2024-022 too and press Next: a confirm \"Create a claim on each of 2 policies?\" names both policies and says they share the loss information. Continue with 2 policies goes to Entities & Damages with a toast; the entities of POL-2024-022 are listed with \"· POL-2024-022\" in Covered by, and the old \"Other policies may be impacted\" banner is not shown again. Going back and unticking it takes those entities out again. If any of them were already ticked on Entities & Damages, Next first names them (\"The entity you chose on Entities & Damages will be removed (POL-2024-022: ...)\"): as a warning inside the confirm, or as a Remove the chosen entities? confirm when only the searched policy is left. After that a toast \"Entities of POL-2024-022 removed\". Decision IMP-3: the confirm only appears when the result differs from a normal FNOL (more than one claim, or not on the searched policy). Ticking only the searched policy goes straight on. Decision IMP-7 (epic open point 1): loss information is entered once and copied onto every claim; after creation each claim's loss information is edited on its own Edit claim details. Entities come from each policy's own cover. Parties go onto every claim. Reserves are entered per claim on the Reserves step, one card per policy (changed 2026-11-23, FNOL-RESERVES-MULTI). NOTE [accepted-deviation]: Jira leaves open \"whether loss information is shared across the created claims or can differ per policy\". The prototype decides it is entered once and copied onto every claim (IMP-7). Not in Jira, pending product sign-off. NOTE [accepted-deviation]: Jira says nothing about reserves across policies. Production's Reserves page asks every claim of the FNOL for a reserve or a narrative (claims-management-main ReservesPage.ts), so the prototype now does the same (FNOL-RESERVES-MULTI). Pending product sign-off.",
+      "statement": "Opens: Same Entities & Damages page with nothing chosen. You see: One radio per policy, so only one can be chosen. Press Next with nothing chosen: \"Select a policy to continue. The claim cannot be submitted until one is chosen.\" Nothing moves on. Try: Choose POL-2024-022: its row is highlighted (plain grey tint, no bar) and the counter says \"POL-2024-022 chosen, one claim will be created\". The entities of that policy appear below at once, tagged with its policy in Covered by. Choose POL-2024-023: the highlight moves and the entities swap. If entities were already ticked, a message names the ones that will be removed before anything changes. Decision IMP-3 (changed 2026-12-14): no confirm window for the choice. It is not a save; it applies at once and a toast says so (not shown for the searched policy).",
       "buildStatus": "done",
-      "deviation": true,
+      "deviation": false,
       "page": "fnol-policies",
-      "route": "/fnol/policies"
+      "route": "/fnol/entities-damages"
      },
      {
       "id": "AC-03",
-      "statement": "Opens: FNOL Loss information on POL-2024-002 (Nordbyte SE). The coverage check has nothing to suggest for this policy. You see: The stepper has no Policies step. Try: Fill in Loss information and press Next: you land on Entities & Damages directly, the same as before this story. The claim is created on the searched policy only.",
+      "statement": "Opens: FNOL Loss information on POL-2024-002 (Nordbyte SE). The coverage check has nothing to suggest for this policy. You see: The page has no policy strip. Try: Fill in Loss information and press Next: you land on Entities & Damages directly, the same as before this story. The claim is created on the searched policy only.",
       "buildStatus": "done",
       "deviation": false,
       "page": "fnol-loss-info",
@@ -2879,52 +2996,79 @@
      },
      {
       "id": "AC-04",
-      "statement": "Opens: Same Policies step. You see: Search for another policy under the table. Try: It opens a search with the client name filled in (Jonas Kaufmann). Search: the client's policies are listed, the ones already on the step say \"already in the list\" and can't be ticked twice. Clear the client name and search POL-2024-009 to find any policy. Add to list puts it in the table, ticked, badged Added by you, with a toast. Decision IMP-4: the search is a dialog on this step, not a jump back to Search, so the loss information stays and the found policy sits next to the suggestions. Decision IMP-5 (open point 4): policies of another client, currency or line of business are allowed; each claim keeps its own policy's currency and line of business. When the selection mixes currencies or clients, a note says so under the table. NOTE [accepted-deviation]: Confluence 3341441184 section 2.2 says impacted policies come from the same customer. The prototype allows policies of another client (IMP-5). The screen differs from the source, pending product sign-off.",
+      "statement": "Opens: Loss information, after POL-2024-022 was chosen on Entities & Damages and the handler came back with Back. Try: Change the Cause of Loss, Damage Type, Date of Loss or Location and press Next. Entities & Damages opens again with the policy list read again and nothing chosen; the earlier choice is gone and the FNOL is back on the searched policy, the entities pulled in from the other policy removed. If nothing of the four changed, the earlier choice stays. NOTE [assumption ASSUMPTION [P-2]]: The prototype's suggestions come from the searched policy only, so the list itself stays the same for these mock policies. What the prototype shows is the part that matters to the handler: the old choice is cleared and they must choose again.",
       "buildStatus": "done",
-      "deviation": true,
-      "page": "fnol-policies",
-      "route": "/fnol/policies"
+      "deviation": false,
+      "page": "fnol-loss-info",
+      "route": "/fnol/loss-information"
      },
      {
       "id": "AC-05",
-      "statement": "Opens: FNOL Summary after POL-2024-021, POL-2024-022 and POL-2024-023 were selected. \"Claims to be created\" has one entry per policy with its product; each one shows the Total reserve entered on its own card on the Reserves step. Try: Tick some entities first if you want sections, or submit as is. Press Submit claim: an amber message \"2 of 3 claims created\", then one row per policy: POL-2024-021 and POL-2024-022 with their claim numbers as links, POL-2024-023 \"Not created. The policy changed after it was suggested.\" with Retry. The result is scrolled into view, and a toast says the same as the message, failures included (\"2 of 3 claims created\", \"Not created on POL-2024-023\"). Retry creates it and a toast gives the new claim number. Coming back to Summary later (browser Back from a claim) shows this result again, never a second Submit. Decision IMP-8 (open point 5): if a policy changed between suggestion and creation, that policy fails on its own and the others still go through. Decision IMP-6 (open point 2): the claims are listed together here and share the loss information; a lasting group link is left to the Loss event, the app's existing way to group claims of one event. NOTE [accepted-deviation]: Confluence 3341441184 section 2.4 creates the claims on Next of Entities & Damages. The prototype creates them on Summary Submit. The screen differs from the source, pending product sign-off. NOTE [accepted-deviation]: Jira leaves open the \"behaviour if policy data changes between suggestion and creation\". The prototype decides that policy fails on its own and the others still go through (IMP-8). Not in Jira, pending product sign-off.",
+      "statement": "Opens: Same Entities & Damages page. You see: Search for another policy inside the Choose policy modal. Try: It opens a search with the client name filled in (Jonas Kaufmann). Search: the client's policies are listed, the ones already on the step say \"already in the list\" and can't be added twice. Clear the client name and search POL-2024-009 to find any policy. Add to list puts it in the table, badged Added by you, with a toast \"Choose the one that gets the claim.\" It is not chosen for the handler. Decision IMP-4: the search is a dialog on this step, so the loss information stays and the found policy sits next to the suggestions. Decision IMP-5: policies of another client, currency or line of business are allowed; the claim keeps its own policy's currency and line of business. NOTE [accepted-deviation]: Confluence 3341441184 section 2.2 says impacted policies come from the same customer. The prototype allows policies of another client (IMP-5). Pending product sign-off.",
+      "buildStatus": "done",
+      "deviation": true,
+      "page": "fnol-policies",
+      "route": "/fnol/entities-damages"
+     },
+     {
+      "id": "AC-06",
+      "statement": "Opens: FNOL Summary after POL-2024-022 was chosen. \"Claim to be created\" has one entry, with its product and the Total reserve entered on the Reserves step. Try: Press Submit claim. The created claim shows its claim number as a link. In this case the policy changed after it was suggested, so the claim is \"Not created. The policy changed after it was suggested.\" with Retry. Retry creates it and a toast gives the claim number. Coming back to Summary later shows this result again, never a second Submit. Decision IMP-7: loss information is entered once and copied onto the claim. Parties go onto it. Reserves are entered on the Reserves step. Decision IMP-8: if the policy changed between suggestion and creation, the claim fails on its own and can be retried. NOTE [accepted-deviation]: Confluence 3341441184 section 2.4 creates the claim on Next of Entities & Damages. The prototype creates it on Summary Submit. Pending product sign-off.",
       "buildStatus": "done",
       "deviation": true,
       "page": "fnol-summary",
       "route": "/fnol/summary"
      },
      {
-      "id": "AC-05b",
-      "statement": "Opens: FNOL Summary after POL-2024-021 and POL-2024-022 were selected. Try: Submit claim: a green \"2 claims created\" with both claim numbers as links. Each opens its own Claim overview with the same loss information and its own policy, client and line of business.",
-      "buildStatus": "done",
-      "deviation": false,
-      "page": "fnol-summary",
-      "route": "/fnol/summary"
-     },
-     {
-      "id": "AC-06",
-      "statement": "Opens: Policies step while the coverage check is down. You see: A red message \"We couldn't check the client's other policies.\" with Try again and Continue with POL-2024-021 only. The searched policy is still listed and ticked, so Next also carries on as a normal FNOL. Try again: this time the check answers and the suggestions appear. Loading: every visit starts with the \"Checking the client's other policies\" spinner (AC-01). Empty: no suggestions means no step at all (AC-03); the policy search dialog has its own \"No policies match\" and \"The search didn't answer\" states.",
+      "id": "AC-07",
+      "statement": "Opens: Entities & Damages while the coverage check is down. You see: A red message \"We couldn't check the client's other policies.\" with Try again and Continue with POL-2024-021 only. The searched policy is still listed; choose it and Next carries on as a normal FNOL. Try again: this time the check answers and the suggestions appear. Loading: every visit starts with the \"Checking the client's other policies\" spinner (AC-01). Empty: no suggestions means no step at all (AC-03); the policy search dialog has its own \"No policies match\" and \"The search didn't answer\" states.",
       "buildStatus": "done",
       "deviation": false,
       "page": "fnol-policies",
-      "route": "/fnol/policies"
+      "route": "/fnol/entities-damages"
      },
      {
-      "id": "AC-07",
-      "statement": "Not done here: there is no Figma file; the working step above is the design deliverable. Keyboard and labels are in place (checkbox labels per policy, live counter, announced errors), German length, smaller-screen layout and the PO / Ranger review are still to do.",
+      "id": "AC-08",
+      "statement": "Not done here: there is no Figma file; the working step above is the design deliverable. Keyboard and labels are in place (radio labels per policy, live counter, announced errors), German length, smaller-screen layout and the PO / Ranger review are still to do.",
       "buildStatus": "todo",
       "deviation": false,
       "page": "fnol-policies",
-      "route": "/fnol/policies"
+      "route": "/fnol/entities-damages"
      }
     ],
     "uxDoc": "docs/ux/bmpcc-22665.md",
     "designNotes": [],
     "aheadOfTicket": false
    },
-   "commitCount": 4,
-   "lastChange": "2026-11-23",
+   "commitCount": 7,
+   "lastChange": "2026-12-15",
    "commits": [
+    {
+     "sha": "109ff837",
+     "date": "2026-12-15",
+     "kind": "New",
+     "headline": "BMPCC-22665 policy choice is a strip plus a Choose policy modal (Change when chosen)",
+     "detail": "Dev fallback sample policy on Entities & Damages. Ticket and UX doc follow. Pre-build: copies find-policy-modal shell and _modal-layout mixin (.claude/BLESSED.md:121).",
+     "bulk": 0,
+     "subject": "feat: BMPCC-22665 policy choice is a strip plus a Choose policy modal (Change when chosen). Dev fallback sample policy on Entities & Damages. Ticket and UX doc follow. Pre-build: copies find-policy-modal shell and _modal-layout mixin (.claude/BLESSED.md:121)."
+    },
+    {
+     "sha": "86bb8042",
+     "date": "2026-12-14",
+     "kind": "New",
+     "headline": "BMPCC-22665 policy choice now sits on top of Entities & Damages, no separate Policies step",
+     "detail": "Choice applies at once, entities hidden and Next blocked until chosen, /fnol/policies redirects. Ticket JSON follows. Pre-build: copies old step-policies table, nx-radio manual pattern docs/NDBX_RECIPES.md:214.",
+     "bulk": 0,
+     "subject": "feat: BMPCC-22665 policy choice now sits on top of Entities & Damages, no separate Policies step. Choice applies at once, entities hidden and Next blocked until chosen, /fnol/policies redirects. Ticket JSON follows. Pre-build: copies old step-policies table, nx-radio manual pattern docs/NDBX_RECIPES.md:214."
+    },
+    {
+     "sha": "135c4a13",
+     "date": "2026-12-14",
+     "kind": "New",
+     "headline": "BMPCC-22665 Policies step is now one choice, one claim (Jira rewritten from multi-claim)",
+     "detail": "Radio per policy, nothing chosen at start, Next blocked until chosen, client-flow message, loss-field change clears the choice. Ticket JSON rewritten to the new ACs. Pre-build: copies step-policies table, nx-radio manual pattern docs/NDBX_RECIPES.md:214.",
+     "bulk": 0,
+     "subject": "feat: BMPCC-22665 Policies step is now one choice, one claim (Jira rewritten from multi-claim). Radio per policy, nothing chosen at start, Next blocked until chosen, client-flow message, loss-field change clears the choice. Ticket JSON rewritten to the new ACs. Pre-build: copies step-policies table, nx-radio manual pattern docs/NDBX_RECIPES.md:214."
+    },
     {
      "sha": "a737b2bc",
      "date": "2026-11-23",
@@ -2981,7 +3125,7 @@
      },
      {
       "id": "AC-02",
-      "statement": "Opens: Claim Overview of CLM-2024-025 as Mara Mustermann (her claim). You see: Reassign beside Assigned Claim handler. The dialog has A handler / A team queue, a search, and the list. Sabine Rand is greyed out: \"Out of office until a date 5 days from today\". Try: Pick Lena Zorn, add a reason, press Reassign: a confirm pops up over the dialog, Yes, reassign: toast, the handler field and activity log update. Decision: handler or team is one radio choice above one list; people who can't take the claim stay visible with the reason (DESIGN DECISION RA-PICK-1). Eligible = any handler in a team, or any team queue. Over 500,000, handlers without the authority are greyed out \"Above their handling authority\". NOTE [accepted-deviation]: Jira says \"which handlers and teams are eligible, need to be confirmed with the Product Owner\". The prototype decides: any handler in a team, or any team queue. Not in Jira, pending product sign-off. NOTE [accepted-deviation]: Jira says nothing about out-of-office or a reason. Greying out out-of-office handlers, and the reason field that is written to the activity log, are made up by the prototype. Not in Jira, pending product sign-off.",
+      "statement": "Opens: Claim Overview of CLM-2024-025 as Mara Mustermann (her claim). You see: Assign to… beside Assigned Claim handler. The dialog has A handler / A team queue, a search, and the list. Sabine Rand is greyed out: \"Out of office until a date 5 days from today\". Try: Pick Lena Zorn, add a reason, press Reassign: a confirm pops up over the dialog, Yes, reassign: toast, the handler field and activity log update. Decision: handler or team is one radio choice above one list; people who can't take the claim stay visible with the reason (DESIGN DECISION RA-PICK-1). Eligible = any handler in a team, or any team queue. Over 500,000, handlers without the authority are greyed out \"Above their handling authority\". NOTE [accepted-deviation]: Jira says \"which handlers and teams are eligible, need to be confirmed with the Product Owner\". The prototype decides: any handler in a team, or any team queue. Not in Jira, pending product sign-off. NOTE [accepted-deviation]: Jira says nothing about out-of-office or a reason. Greying out out-of-office handlers, and the reason field that is written to the activity log, are made up by the prototype. Not in Jira, pending product sign-off.",
       "buildStatus": "done",
       "deviation": true,
       "page": "overview",
@@ -2989,7 +3133,7 @@
      },
      {
       "id": "AC-03",
-      "statement": "Opens: Claim Overview of CLM-2024-022 (Nina Feld's) as Mara Mustermann, same team. You see: Take claim instead of Reassign. Try: Press Take claim, confirm \"will move from Nina Feld to you\": toast \"Claim taken\", handler is now Mara, and the claim is in Mara's claims. Nina gets \"was moved to Mara Mustermann\". NOTE [accepted-deviation]: Jira AC03 asks for \"the case where it is not allowed for their authority or role\" but does not say who may take what. The prototype decides a handler can only take a claim held by their own team. Not in Jira, pending product sign-off.",
+      "statement": "Opens: Claim Overview of CLM-2024-022 (Nina Feld's) as Mara Mustermann, same team. You see: Assign to me instead of Assign to…. Try: Press Assign to me, confirm \"will move from Nina Feld to you\": toast \"Claim assigned to you\", handler is now Mara, and the claim is in Mara's claims. Nina gets \"was moved to Mara Mustermann\". NOTE [accepted-deviation]: Jira AC03 asks for \"the case where it is not allowed for their authority or role\" but does not say who may take what. The prototype decides a handler can only take a claim held by their own team. Not in Jira, pending product sign-off.",
       "buildStatus": "done",
       "deviation": true,
       "page": "overview",
@@ -2997,7 +3141,7 @@
      },
      {
       "id": "AC-04",
-      "statement": "Opens: Claim Overview of CLM-2024-009 (Georg Stein, Marine team) as Mara Mustermann. You see: No Take claim. Instead, under the handler: \"Held by the Marine and liability team. Ask Marcus Fehr (team manager) to move it to you.\" Try: Compare with AC-05 (authority). Decision: you can reassign your own claims; a Claims Manager also anything their team holds; KCM anything open. A handler can take a claim held by their own team, within their authority (DESIGN DECISION RA-AUTH-2 / RA-AUTH-3). NOTE [accepted-deviation]: Jira does not say who may reassign what. The prototype decides own claims for a handler, anything the team holds for a Claims Manager, and anything open for KCM. Not in Jira, pending product sign-off.",
+      "statement": "Opens: Claim Overview of CLM-2024-009 (Georg Stein, Marine team) as Mara Mustermann. You see: No Assign to me. Instead, under the handler: \"Held by the Marine and liability team. Ask Marcus Fehr (team manager) to move it to you.\" Try: Compare with AC-05 (authority). Decision: you can reassign your own claims; a Claims Manager also anything their team holds; KCM anything open. A handler can take a claim held by their own team, within their authority (DESIGN DECISION RA-AUTH-2 / RA-AUTH-3). NOTE [accepted-deviation]: Jira does not say who may reassign what. The prototype decides own claims for a handler, anything the team holds for a Claims Manager, and anything open for KCM. Not in Jira, pending product sign-off.",
       "buildStatus": "done",
       "deviation": true,
       "page": "overview",
@@ -3013,7 +3157,7 @@
      },
      {
       "id": "AC-06",
-      "statement": "Opens: Dashboard as Tobias Grau (Manager). You see: Team workload with Nina Feld's claims. Try: View claims of Nina Feld, row menu on CLM-2024-022 > Reassign > Mara Mustermann > confirm (\"will move from Nina Feld to Mara Mustermann. Mara Mustermann and Nina Feld will be notified\"). Switch to Mara: the bell has \"CLM-2024-022 was assigned to you by Tobias Grau\" under Needs you, and Claims portfolio (My claims) lists it at the top. Switch back to Tobias: Nina's count is one lower, Mara's one higher. The handler who loses a claim gets \"CLM-... was moved to ... by ...\" under Someone else is on it. Bulk moves send one notification per person (\"3 claims were assigned to you\"), not one per claim. A team queue target notifies the team manager. Notifications live for the browser session only (prototype). NOTE [accepted-deviation]: Jira AC04 asks to notify the previous and the new handler. Notifying the team manager when a claim moves to a team queue is made up by the prototype. Not in Jira, pending product sign-off.",
+      "statement": "Opens: Dashboard as Tobias Grau (Manager). You see: Team workload with Nina Feld's claims. Try: View claims of Nina Feld, row menu on CLM-2024-022 > Assign to… > Mara Mustermann > confirm (\"will move from Nina Feld to Mara Mustermann. Mara Mustermann and Nina Feld will be notified\"). Switch to Mara: the bell has \"CLM-2024-022 was assigned to you by Tobias Grau\" under Needs you, and Claims portfolio (My claims) lists it at the top. Switch back to Tobias: Nina's count is one lower, Mara's one higher. The handler who loses a claim gets \"CLM-... was moved to ... by ...\" under Someone else is on it. Bulk moves send one notification per person (\"3 claims were assigned to you\"), not one per claim. A team queue target notifies the team manager. Notifications live for the browser session only (prototype). NOTE [accepted-deviation]: Jira AC04 asks to notify the previous and the new handler. Notifying the team manager when a claim moves to a team queue is made up by the prototype. Not in Jira, pending product sign-off.",
       "buildStatus": "done",
       "deviation": true,
       "page": "any",
@@ -3053,7 +3197,7 @@
      },
      {
       "id": "AC-11",
-      "statement": "Opens: Claims list filtered to your claims, as Mara. You see: Tick claims (or Select all), press Reassign: the dialog lists them in a table. Selected claims that aren't yours are left out with a note. Try: Reassign to Lena: toast \"5 claims reassigned\", the list refreshes, Lena gets one notification. Decision: bulk reassignment is in scope on the claims list, using the same dialog and rules; a foreign claim in the selection is skipped, not a blocker (DESIGN DECISION RA-BULK-1). NOTE [accepted-deviation]: Jira says: \"Whether bulk reassignment is in scope ... need to be confirmed with the Product Owner\". The prototype decides bulk reassignment is in scope on the claims list. Not in Jira, pending product sign-off.",
+      "statement": "Opens: Claims list filtered to your claims, as Mara. You see: Tick claims (or Select all), press Assign to…: the dialog lists them in a table. Selected claims that aren't yours are left out with a note. Try: Reassign to Lena: toast \"5 claims assigned\", the list refreshes, Lena gets one notification. Decision: bulk reassignment is in scope on the claims list, using the same dialog and rules; a foreign claim in the selection is skipped, not a blocker (DESIGN DECISION RA-BULK-1). NOTE [accepted-deviation]: Jira says: \"Whether bulk reassignment is in scope ... need to be confirmed with the Product Owner\". The prototype decides bulk reassignment is in scope on the claims list. Not in Jira, pending product sign-off.",
       "buildStatus": "done",
       "deviation": true,
       "page": "any",
@@ -3183,9 +3327,27 @@
     ],
     "aheadOfTicket": true
    },
-   "commitCount": 6,
-   "lastChange": "2026-11-29",
+   "commitCount": 8,
+   "lastChange": "2026-12-15",
    "commits": [
+    {
+     "sha": "82beee53",
+     "date": "2026-12-15",
+     "kind": "New",
+     "headline": "Remaining work in the tree committed so the shared link matches a commit",
+     "detail": "BMPCC-22661 GG section booking banner on Claim overview, BMPCC-22635 acknowledgement as a modal (step removed), BMPCC-22666 reassignment, Claim overview extra fields and check cards, Loom tools for the mock. Pre-build: each piece was built in its own session with its own checklist; this commit only gathers them (RULE -2).",
+     "bulk": 0,
+     "subject": "feat: remaining work in the tree committed so the shared link matches a commit. BMPCC-22661 GG section booking banner on Claim overview, BMPCC-22635 acknowledgement as a modal (step removed), BMPCC-22666 reassignment, Claim overview extra fields and check cards, Loom tools for the mock. Pre-build: each piece was built in its own session with its own checklist; this commit only gathers them (RULE -2)."
+    },
+    {
+     "sha": "4b50ff70",
+     "date": "2026-12-15",
+     "kind": "New",
+     "headline": "BMPCC-22666 wording, 'Assign to me' and 'Assign to…' read as a pair",
+     "detail": "'Take claim' is 'Assign to me', 'Reassign' is 'Assign to…', in the buttons, the confirm dialog ('Assign this claim to you?', 'Yes, assign to me'), the toasts, the picker dialog (Assigning to, Assign) , the claims list bulk action and the manager dashboard row; ticket text and UX doc follow. The request came in the 22666 Loom room, which did most of it and stopped on a check that was not about this; finished and verified here (Claim overview shows 'Assign to me' under the handler). Pre-build: wording only, no layout.",
+     "bulk": 0,
+     "subject": "feat: BMPCC-22666 wording, 'Assign to me' and 'Assign to…' read as a pair. 'Take claim' is 'Assign to me', 'Reassign' is 'Assign to…', in the buttons, the confirm dialog ('Assign this claim to you?', 'Yes, assign to me'), the toasts, the picker dialog (Assigning to, Assign) , the claims list bulk action and the manager dashboard row; ticket text and UX doc follow. The request came in the 22666 Loom room, which did most of it and stopped on a check that was not about this; finished and verified here (Claim overview shows 'Assign to me' under the handler). Pre-build: wording only, no layout."
+    },
     {
      "sha": "9985d57c",
      "date": "2026-11-29",
@@ -3893,7 +4055,7 @@
      },
      {
       "id": "AC-02",
-      "statement": "\"See details\" opens the \"Possibly impacted policies\" modal, subtitled \"2 found alongside POL-2024-001\". One table row per policy: a checkbox, the policy number with the client name and the match reason stacked under it, line of business, cover period (dd-MM-yyyy via the appDate pipe), a status chip, and the entity count. An intro line states the limit of what adding does, it makes entities available for selection, nothing else about the claim changes. \"Add to claim\" is disabled until at least one row is ticked; once something is ticked the footer also reads back \"N selected: M entities become available\". NOTE [accepted-deviation]: Neither production nor epic BMPCC-22567 has the \"why it surfaced\" match reason, the Status column or the Entities count column in this modal. They are made up by the prototype. Not in Jira, pending product sign-off.",
+      "statement": "\"See details\" opens the \"Possibly impacted policies\" modal, subtitled \"2 found alongside POL-2024-001\". One short intro line: adding a policy brings its entities into the list, nothing else on the claim changes. Four columns: checkbox, Policy, Cover period, Brings in. The Policy cell stacks the policy number, \"client · line of business\" and the match reason in grey. A status chip shows next to the number only when the policy is not Active, so an expired or pending policy stands out instead of every row saying Active. Cover period reads \"01-09-2024 to 01-09-2025\" on one line. Brings in shows the count (\"6 entities\") and the first entity name with \"+N more\"; the full list is on hover. Clicking anywhere on a row ticks it and tints it. With more than one policy the header has a select-all box (half-ticked when only some are chosen). The main button reads \"Add to claim\" (disabled) with nothing ticked, then \"Add policy\" or \"Add 2 policies\"; the footer reads back \"N selected: M entities become available\". NOTE [accepted-deviation]: Production shows each policy as an accordion card with only the number and line of business, an empty ⋮ menu and a long \"Add selected policies to the claim\" button. The match reason, client, cover period, entity names and the status chip are made up by the prototype so the handler can decide without opening each policy. Not in Jira, pending product sign-off.",
       "buildStatus": "done",
       "deviation": true,
       "page": "fnol-entities-damages",
@@ -3901,7 +4063,7 @@
      },
      {
       "id": "AC-03",
-      "statement": "Confirming merges every entity from each chosen policy into the existing tree, grouped under the same promise status and damage type it had on its own policy. `coveredBy` is rewritten to `\"<original cover> · <source policy>\"`, the handler must be able to see the limit sits on a different policy, and that column already answers \"covered by what?\". Added entities arrive unselected and uncollapsed, with the same 3-second recently-added highlight that Add Entity uses. Toast: \"2 policies added: 9 entities are now available for selection.\"",
+      "statement": "Confirming merges every entity from each chosen policy into the existing tree, grouped under the same promise status and damage type it had on its own policy. `coveredBy` is rewritten to `\"<original cover> · <source policy>\"`, the handler must be able to see the limit sits on a different policy, and that column already answers \"covered by what?\". Added entities arrive unselected and uncollapsed, with the same 3-second recently-added highlight that Add Entity uses. Toast: \"2 policies added: 11 entities are now available for selection.\"",
       "buildStatus": "done",
       "deviation": false,
       "page": "fnol-entities-damages",
@@ -3922,15 +4084,32 @@
       "deviation": false,
       "page": "fnol-entities-damages",
       "route": "/fnol/entities-damages"
+     },
+     {
+      "id": "AC-06",
+      "statement": "After \"Add 2 policies\" the button reads \"Adding…\" and Cancel, close, the boxes and the rows are locked, so a second click cannot add twice. If the add fails, the modal does not close: an error message at the top of the body says \"The policies were not added. Nothing changed on the claim. Your selection is kept, so you can try again.\" The ticks stay as they were and the banner still lists both policies. Pressing Add again works (the prototype fails only the first try) and then the modal closes with the normal success toast from AC-03. NOTE [accepted-deviation]: Production shows no error at all here: with no loss information it only writes to the browser console, and without its store it shows a browser alert. The in-modal error is made up by the prototype.",
+      "buildStatus": "done",
+      "deviation": true,
+      "page": "fnol-entities-damages",
+      "route": "/fnol/entities-damages"
      }
     ],
     "uxDoc": null,
     "designNotes": [],
     "aheadOfTicket": false
    },
-   "commitCount": 5,
-   "lastChange": "2026-11-17",
+   "commitCount": 6,
+   "lastChange": "2026-12-15",
    "commits": [
+    {
+     "sha": "b41041c2",
+     "date": "2026-12-15",
+     "kind": "New",
+     "headline": "CHAMP-IMPACTED-POLICIES add-policies modal after critique",
+     "detail": "Each row shows why the policy is listed, client and LoB, cover period on one line, and which entities it brings in. The whole row toggles, select-all when 2 or more, live count in the footer, button says what happens (Add policy / Add N policies). The modal stays open while adding and locks; a failed add keeps the ticks and shows a plain error so the handler can retry (new AC-06, override impactedAddFails). Status chip only when not Active. AC-02 rewritten, AC-03 counts fixed 9 to 11. Pre-build: copies _modal-layout mixin and the add-location-modal table edge (add-location-modal.component.scss:111-120), status-chip, tokens only.",
+     "bulk": 0,
+     "subject": "feat: CHAMP-IMPACTED-POLICIES add-policies modal after critique. Each row shows why the policy is listed, client and LoB, cover period on one line, and which entities it brings in. The whole row toggles, select-all when 2 or more, live count in the footer, button says what happens (Add policy / Add N policies). The modal stays open while adding and locks; a failed add keeps the ticks and shows a plain error so the handler can retry (new AC-06, override impactedAddFails). Status chip only when not Active. AC-02 rewritten, AC-03 counts fixed 9 to 11. Pre-build: copies _modal-layout mixin and the add-location-modal table edge (add-location-modal.component.scss:111-120), status-chip, tokens only."
+    },
     {
      "sha": "8e3ac9c7",
      "date": "2026-11-17",
@@ -6063,6 +6242,41 @@
      "sha": "b68afc0a",
      "date": "2026-12-01",
      "subject": "feat: short workspace links. /w opens the workspace, /w/22395 (or /w/BMPCC-22395) opens that ticket in it"
+    }
+   ]
+  },
+  {
+   "ticket": "BMPCC-22350",
+   "version": 1,
+   "status": "Presented",
+   "summary": "Large Loss Heads-Up: bell message, manual start, form in a modal",
+   "commit": "6dc4e677eec0ea976987c65d45faac522c3d1b35",
+   "tag": "proto/BMPCC-22350/v1",
+   "date": "2026-12-11T16:08:16+07:00",
+   "frozenAt": "2026-12-11T15:38:27.991Z",
+   "decidedBy": null,
+   "path": "v/bmpcc-22350-v1/",
+   "published": true,
+   "includes": [],
+   "supersededBy": null,
+   "check": "ok",
+   "notes": {
+    "assumed": 0,
+    "added": 0,
+    "open": 0,
+    "waiting": 0,
+    "ids": []
+   },
+   "changesSince": [
+    {
+     "sha": "95c133a7",
+     "date": "2026-12-11",
+     "subject": "fix: BMPCC-22350 ticket text uses 'Mass event' for the field (AC-05 decision line), AC-04 keeps the Jira wording 'Cat (now called Mass event)'. Comment in the assessment form says code name 'cat' = Mass event. Pre-build: text only."
+    },
+    {
+     "sha": "00aeac55",
+     "date": "2026-12-11",
+     "subject": "feat: Heads-Up field 'Cat event' is now 'Mass event' (form label, required-field error and list, ticket text, UX doc, flow). Code names stay. Pre-build: text only."
     }
    ]
   }

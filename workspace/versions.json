@@ -14,6 +14,21 @@
    "published": true,
    "includes": [],
    "supersededBy": null
+  },
+  {
+   "ticket": "BMPCC-22350",
+   "version": 1,
+   "status": "Presented",
+   "summary": "Large Loss Heads-Up: bell message, manual start, form in a modal",
+   "commit": "6dc4e677eec0ea976987c65d45faac522c3d1b35",
+   "tag": "proto/BMPCC-22350/v1",
+   "date": "2026-12-11T16:08:16+07:00",
+   "frozenAt": "2026-12-11T15:38:27.991Z",
+   "decidedBy": null,
+   "path": "v/bmpcc-22350-v1/",
+   "published": true,
+   "includes": [],
+   "supersededBy": null
   }
  ],
  "proposals": [

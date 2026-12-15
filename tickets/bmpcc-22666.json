@@ -10,11 +10,11 @@
     "any"
   ],
   "walkthroughSteps": [
-    "Your own claim: Reassign beside Assigned Claim handler. Pick a handler or a team queue, confirm, toast.",
-    "A colleague's claim in your team: Take claim. Another team's claim, or one above your authority: the line says why and who can move it.",
+    "Your own claim: Assign to… beside Assigned Claim handler. Pick a handler or a team queue, confirm, toast.",
+    "A colleague's claim in your team: Assign to me. Another team's claim, or one above your authority: the line says why and who can move it.",
     "Both handlers hear about it in the bell, and both claims lists change straight away.",
     "Registering a claim: the Summary step shows who gets it, with Change handler.",
-    "Several claims at once (before leave): claims list, tick them, Reassign."
+    "Several claims at once (before leave): claims list, tick them, Assign to…."
   ],
   "acceptanceCriteria": [
     {
@@ -63,14 +63,14 @@
     {
       "id": "AC-02",
       "statement": "AC02 · Reassign your own claim to an eligible handler or team, with confirm",
-      "plainStatement": "**Opens:** Claim Overview of CLM-2024-025 as Mara Mustermann (her claim).\n\n**You see:** **Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until a date 5 days from today\".\n\n**Try:** Pick Lena Zorn, add a reason, press Reassign: a confirm pops up over the dialog, Yes, reassign: toast, the handler field and activity log update.\n\nDecision: handler or team is one radio choice above one list; people who can't take the claim stay visible with the reason (DESIGN DECISION RA-PICK-1). Eligible = any handler in a team, or any team queue. Over 500,000, handlers without the authority are greyed out \"Above their handling authority\".\n\n**NOTE [accepted-deviation]:** Jira says \"which handlers and teams are eligible, need to be confirmed with the Product Owner\". The prototype decides: any handler in a team, or any team queue. Not in Jira, pending product sign-off.\n\n**NOTE [accepted-deviation]:** Jira says nothing about out-of-office or a reason. Greying out out-of-office handlers, and the reason field that is written to the activity log, are made up by the prototype. Not in Jira, pending product sign-off.",
+      "plainStatement": "**Opens:** Claim Overview of CLM-2024-025 as Mara Mustermann (her claim).\n\n**You see:** **Assign to…** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until a date 5 days from today\".\n\n**Try:** Pick Lena Zorn, add a reason, press Reassign: a confirm pops up over the dialog, Yes, reassign: toast, the handler field and activity log update.\n\nDecision: handler or team is one radio choice above one list; people who can't take the claim stay visible with the reason (DESIGN DECISION RA-PICK-1). Eligible = any handler in a team, or any team queue. Over 500,000, handlers without the authority are greyed out \"Above their handling authority\".\n\n**NOTE [accepted-deviation]:** Jira says \"which handlers and teams are eligible, need to be confirmed with the Product Owner\". The prototype decides: any handler in a team, or any team queue. Not in Jira, pending product sign-off.\n\n**NOTE [accepted-deviation]:** Jira says nothing about out-of-office or a reason. Greying out out-of-office handlers, and the reason field that is written to the activity log, are made up by the prototype. Not in Jira, pending product sign-off.",
       "page": "overview",
       "buildStatus": "done",
       "setup": {
         "description": "Reassign your own claim to an eligible handler or team, with confirm",
         "preconditions": [
           {
-            "text": "**Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until a date 5 days from today\".",
+            "text": "**Assign to…** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until a date 5 days from today\".",
             "page": "overview",
             "role": "tested-visible",
             "hint": "Pick Lena Zorn, add a reason, press Reassign: a confirm pops up over the dialog, Yes, reassign: toast, the handler field and activity log update."
@@ -86,31 +86,31 @@
         ]
       },
       "expectedUI": {
-        "description": "**Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until a date 5 days from today\".",
+        "description": "**Assign to…** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until a date 5 days from today\".",
         "visualCues": [
-          "**Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until a date 5 days from today\"."
+          "**Assign to…** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until a date 5 days from today\"."
         ]
       },
       "howToTest": {
         "route": "/claims/CLM-2024-025/overview",
         "trigger": "Claim Overview of CLM-2024-025 as Mara Mustermann (her claim).",
-        "expectedResult": "**Reassign** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until a date 5 days from today\"."
+        "expectedResult": "**Assign to…** beside Assigned Claim handler. The dialog has **A handler / A team queue**, a search, and the list. Sabine Rand is greyed out: \"Out of office until a date 5 days from today\"."
       }
     },
     {
       "id": "AC-03",
       "statement": "AC03 · Take a claim from a colleague",
-      "plainStatement": "**Opens:** Claim Overview of CLM-2024-022 (Nina Feld's) as Mara Mustermann, same team.\n\n**You see:** **Take claim** instead of Reassign.\n\n**Try:** Press Take claim, confirm \"will move from Nina Feld to you\": toast \"Claim taken\", handler is now Mara, and the claim is in Mara's claims. Nina gets \"was moved to Mara Mustermann\".\n\n**NOTE [accepted-deviation]:** Jira AC03 asks for \"the case where it is not allowed for their authority or role\" but does not say who may take what. The prototype decides a handler can only take a claim held by their own team. Not in Jira, pending product sign-off.",
+      "plainStatement": "**Opens:** Claim Overview of CLM-2024-022 (Nina Feld's) as Mara Mustermann, same team.\n\n**You see:** **Assign to me** instead of Assign to….\n\n**Try:** Press Assign to me, confirm \"will move from Nina Feld to you\": toast \"Claim assigned to you\", handler is now Mara, and the claim is in Mara's claims. Nina gets \"was moved to Mara Mustermann\".\n\n**NOTE [accepted-deviation]:** Jira AC03 asks for \"the case where it is not allowed for their authority or role\" but does not say who may take what. The prototype decides a handler can only take a claim held by their own team. Not in Jira, pending product sign-off.",
       "page": "overview",
       "buildStatus": "done",
       "setup": {
         "description": "Take a claim from a colleague",
         "preconditions": [
           {
-            "text": "**Take claim** instead of Reassign.",
+            "text": "**Assign to me** instead of Assign to….",
             "page": "overview",
             "role": "tested-visible",
-            "hint": "Press Take claim, confirm \"will move from Nina Feld to you\": toast \"Claim taken\", handler is now Mara, and the claim is in Mara's claims. Nina gets \"was moved to Mara Mustermann\"."
+            "hint": "Press Assign to me, confirm \"will move from Nina Feld to you\": toast \"Claim assigned to you\", handler is now Mara, and the claim is in Mara's claims. Nina gets \"was moved to Mara Mustermann\"."
           }
         ],
         "stateOverrides": {
@@ -123,28 +123,28 @@
         ]
       },
       "expectedUI": {
-        "description": "**Take claim** instead of Reassign.",
+        "description": "**Assign to me** instead of Assign to….",
         "visualCues": [
-          "**Take claim** instead of Reassign."
+          "**Assign to me** instead of Assign to…."
         ]
       },
       "howToTest": {
         "route": "/claims/CLM-2024-022/overview",
         "trigger": "Claim Overview of CLM-2024-022 (Nina Feld's) as Mara Mustermann, same team.",
-        "expectedResult": "**Take claim** instead of Reassign."
+        "expectedResult": "**Assign to me** instead of Assign to…."
       }
     },
     {
       "id": "AC-04",
       "statement": "AC03 · Not allowed: another team's claim",
-      "plainStatement": "**Opens:** Claim Overview of CLM-2024-009 (Georg Stein, Marine team) as Mara Mustermann.\n\n**You see:** No Take claim. Instead, under the handler: \"Held by the Marine and liability team. Ask Marcus Fehr (team manager) to move it to you.\"\n\n**Try:** Compare with AC-05 (authority).\n\nDecision: you can reassign your own claims; a Claims Manager also anything their team holds; KCM anything open. A handler can take a claim held by their own team, within their authority (DESIGN DECISION RA-AUTH-2 / RA-AUTH-3).\n\n**NOTE [accepted-deviation]:** Jira does not say who may reassign what. The prototype decides own claims for a handler, anything the team holds for a Claims Manager, and anything open for KCM. Not in Jira, pending product sign-off.",
+      "plainStatement": "**Opens:** Claim Overview of CLM-2024-009 (Georg Stein, Marine team) as Mara Mustermann.\n\n**You see:** No Assign to me. Instead, under the handler: \"Held by the Marine and liability team. Ask Marcus Fehr (team manager) to move it to you.\"\n\n**Try:** Compare with AC-05 (authority).\n\nDecision: you can reassign your own claims; a Claims Manager also anything their team holds; KCM anything open. A handler can take a claim held by their own team, within their authority (DESIGN DECISION RA-AUTH-2 / RA-AUTH-3).\n\n**NOTE [accepted-deviation]:** Jira does not say who may reassign what. The prototype decides own claims for a handler, anything the team holds for a Claims Manager, and anything open for KCM. Not in Jira, pending product sign-off.",
       "page": "overview",
       "buildStatus": "done",
       "setup": {
         "description": "Not allowed: another team's claim",
         "preconditions": [
           {
-            "text": "No Take claim. Instead, under the handler: \"Held by the Marine and liability team. Ask Marcus Fehr (team manager) to move it to you.\"",
+            "text": "No Assign to me. Instead, under the handler: \"Held by the Marine and liability team. Ask Marcus Fehr (team manager) to move it to you.\"",
             "page": "overview",
             "role": "tested-visible",
             "hint": "Compare with AC-05 (authority)."
@@ -160,15 +160,15 @@
         ]
       },
       "expectedUI": {
-        "description": "No Take claim. Instead, under the handler: \"Held by the Marine and liability team. Ask Marcus Fehr (team manager) to move it to you.\"",
+        "description": "No Assign to me. Instead, under the handler: \"Held by the Marine and liability team. Ask Marcus Fehr (team manager) to move it to you.\"",
         "visualCues": [
-          "No Take claim. Instead, under the handler: \"Held by the Marine and liability team. Ask Marcus Fehr (team manager) to move it to you.\""
+          "No Assign to me. Instead, under the handler: \"Held by the Marine and liability team. Ask Marcus Fehr (team manager) to move it to you.\""
         ]
       },
       "howToTest": {
         "route": "/claims/CLM-2024-009/overview",
         "trigger": "Claim Overview of CLM-2024-009 (Georg Stein, Marine team) as Mara Mustermann.",
-        "expectedResult": "No Take claim. Instead, under the handler: \"Held by the Marine and liability team. Ask Marcus Fehr (team manager) to move it to you.\""
+        "expectedResult": "No Assign to me. Instead, under the handler: \"Held by the Marine and liability team. Ask Marcus Fehr (team manager) to move it to you.\""
       }
     },
     {
@@ -211,7 +211,7 @@
     {
       "id": "AC-06",
       "statement": "AC04 · Previous and new handler are notified, both worklists update",
-      "plainStatement": "**Opens:** Dashboard as Tobias Grau (Manager).\n\n**You see:** Team workload with Nina Feld's claims.\n\n**Try:** View claims of Nina Feld, row menu on CLM-2024-022 > Reassign > Mara Mustermann > confirm (\"will move from Nina Feld to Mara Mustermann. Mara Mustermann and Nina Feld will be notified\"). Switch to Mara: the bell has \"CLM-2024-022 was assigned to you by Tobias Grau\" under Needs you, and Claims portfolio (My claims) lists it at the top. Switch back to Tobias: Nina's count is one lower, Mara's one higher. The handler who loses a claim gets \"CLM-... was moved to ... by ...\" under Someone else is on it.\n\nBulk moves send one notification per person (\"3 claims were assigned to you\"), not one per claim. A team queue target notifies the team manager. Notifications live for the browser session only (prototype).\n\n**NOTE [accepted-deviation]:** Jira AC04 asks to notify the previous and the new handler. Notifying the team manager when a claim moves to a team queue is made up by the prototype. Not in Jira, pending product sign-off.",
+      "plainStatement": "**Opens:** Dashboard as Tobias Grau (Manager).\n\n**You see:** Team workload with Nina Feld's claims.\n\n**Try:** View claims of Nina Feld, row menu on CLM-2024-022 > Assign to… > Mara Mustermann > confirm (\"will move from Nina Feld to Mara Mustermann. Mara Mustermann and Nina Feld will be notified\"). Switch to Mara: the bell has \"CLM-2024-022 was assigned to you by Tobias Grau\" under Needs you, and Claims portfolio (My claims) lists it at the top. Switch back to Tobias: Nina's count is one lower, Mara's one higher. The handler who loses a claim gets \"CLM-... was moved to ... by ...\" under Someone else is on it.\n\nBulk moves send one notification per person (\"3 claims were assigned to you\"), not one per claim. A team queue target notifies the team manager. Notifications live for the browser session only (prototype).\n\n**NOTE [accepted-deviation]:** Jira AC04 asks to notify the previous and the new handler. Notifying the team manager when a claim moves to a team queue is made up by the prototype. Not in Jira, pending product sign-off.",
       "page": "any",
       "buildStatus": "done",
       "setup": {
@@ -221,7 +221,7 @@
             "text": "Team workload with Nina Feld's claims.",
             "page": "any",
             "role": "tested-visible",
-            "hint": "View claims of Nina Feld, row menu on CLM-2024-022 > Reassign > Mara Mustermann > confirm (\"will move from Nina Feld to Mara Mustermann. Mara Mustermann and Nina Feld will be notified\"). Switch to Mara: the bell has \"CLM-2024-022 was assigned to you by Tobias Grau\" under Needs you, and Claims portfolio (My claims) lists it at the top. Switch back to Tobias: Nina's count is one lower, Mara's one higher. The handler who loses a claim gets \"CLM-... was moved to ... by ...\" under Someone else is on it."
+            "hint": "View claims of Nina Feld, row menu on CLM-2024-022 > Assign to… > Mara Mustermann > confirm (\"will move from Nina Feld to Mara Mustermann. Mara Mustermann and Nina Feld will be notified\"). Switch to Mara: the bell has \"CLM-2024-022 was assigned to you by Tobias Grau\" under Needs you, and Claims portfolio (My claims) lists it at the top. Switch back to Tobias: Nina's count is one lower, Mara's one higher. The handler who loses a claim gets \"CLM-... was moved to ... by ...\" under Someone else is on it."
           }
         ],
         "stateOverrides": {
@@ -408,17 +408,17 @@
     {
       "id": "AC-11",
       "statement": "Bulk reassignment before leave (open question)",
-      "plainStatement": "**Opens:** Claims list filtered to your claims, as Mara.\n\n**You see:** Tick claims (or Select all), press Reassign: the dialog lists them in a table. Selected claims that aren't yours are left out with a note.\n\n**Try:** Reassign to Lena: toast \"5 claims reassigned\", the list refreshes, Lena gets one notification.\n\nDecision: bulk reassignment is in scope on the claims list, using the same dialog and rules; a foreign claim in the selection is skipped, not a blocker (DESIGN DECISION RA-BULK-1).\n\n**NOTE [accepted-deviation]:** Jira says: \"Whether bulk reassignment is in scope ... need to be confirmed with the Product Owner\". The prototype decides bulk reassignment is in scope on the claims list. Not in Jira, pending product sign-off.",
+      "plainStatement": "**Opens:** Claims list filtered to your claims, as Mara.\n\n**You see:** Tick claims (or Select all), press Assign to…: the dialog lists them in a table. Selected claims that aren't yours are left out with a note.\n\n**Try:** Reassign to Lena: toast \"5 claims assigned\", the list refreshes, Lena gets one notification.\n\nDecision: bulk reassignment is in scope on the claims list, using the same dialog and rules; a foreign claim in the selection is skipped, not a blocker (DESIGN DECISION RA-BULK-1).\n\n**NOTE [accepted-deviation]:** Jira says: \"Whether bulk reassignment is in scope ... need to be confirmed with the Product Owner\". The prototype decides bulk reassignment is in scope on the claims list. Not in Jira, pending product sign-off.",
       "page": "any",
       "buildStatus": "done",
       "setup": {
         "description": "Bulk reassignment before leave (open question)",
         "preconditions": [
           {
-            "text": "Tick claims (or Select all), press Reassign: the dialog lists them in a table. Selected claims that aren't yours are left out with a note.",
+            "text": "Tick claims (or Select all), press Assign to…: the dialog lists them in a table. Selected claims that aren't yours are left out with a note.",
             "page": "any",
             "role": "tested-visible",
-            "hint": "Reassign to Lena: toast \"5 claims reassigned\", the list refreshes, Lena gets one notification."
+            "hint": "Assign to Lena: toast \"5 claims assigned\", the list refreshes, Lena gets one notification."
           }
         ],
         "stateOverrides": {
@@ -431,15 +431,15 @@
         ]
       },
       "expectedUI": {
-        "description": "Tick claims (or Select all), press Reassign: the dialog lists them in a table. Selected claims that aren't yours are left out with a note.",
+        "description": "Tick claims (or Select all), press Assign to…: the dialog lists them in a table. Selected claims that aren't yours are left out with a note.",
         "visualCues": [
-          "Tick claims (or Select all), press Reassign: the dialog lists them in a table. Selected claims that aren't yours are left out with a note."
+          "Tick claims (or Select all), press Assign to…: the dialog lists them in a table. Selected claims that aren't yours are left out with a note."
         ]
       },
       "howToTest": {
         "route": "/claims?assignee=me",
         "trigger": "Claims list filtered to your claims, as Mara.",
-        "expectedResult": "Tick claims (or Select all), press Reassign: the dialog lists them in a table. Selected claims that aren't yours are left out with a note."
+        "expectedResult": "Tick claims (or Select all), press Assign to…: the dialog lists them in a table. Selected claims that aren't yours are left out with a note."
       }
     },
     {

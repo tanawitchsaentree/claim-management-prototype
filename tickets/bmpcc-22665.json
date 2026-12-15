@@ -1,27 +1,31 @@
 {
   "ticketId": "BMPCC-22665",
-  "epicId": "BMPCC-22567",
+  "epicId": "BMPCC-17930",
   "module": "FNOL",
-  "title": "Manual selection of policy from impacted policies",
+  "title": "Manual selection of Policy to create the claim",
   "targetClaim": "CLM-2024-001",
-  "pages": ["fnol-policies", "fnol-loss-info", "fnol-summary"],
+  "pages": [
+    "fnol-policies",
+    "fnol-loss-info",
+    "fnol-summary"
+  ],
   "walkthroughSteps": [
-    "Apply AC-01: the Policies step for Jonas Kaufmann (searched POL-2024-021, suggested POL-2024-022 and POL-2024-023).",
-    "Tick the policies that get a claim, confirm, and Entities & Damages lists all their entities, each tagged with its policy.",
-    "AC-05: Submit creates one claim per policy; a failure stays on its own row with Retry."
+    "Apply AC-01: the policy strip at the top of Entities & Damages (the list opens in a modal with Choose policy) for Jonas Kaufmann (searched POL-2024-021, suggested POL-2024-022 and POL-2024-023). Nothing is chosen.",
+    "AC-02: Next with nothing chosen is blocked; choose one policy, it is highlighted, the page below lists that policy's entities.",
+    "AC-06: Submit creates one claim on the chosen policy; a failure stays on its row with Retry."
   ],
   "acceptanceCriteria": [
     {
       "id": "AC-01",
-      "statement": "AC01 · Impacted policies listed, searched policy marked and includable",
-      "plainStatement": "**Opens:** FNOL step **Policies** for Jonas Kaufmann, started from POL-2024-021 (Property). The stepper shows Policies between Loss information and Entities & Damages.\n\n**You see:** A short spinner (\"Checking the client's other policies\"), then one table: POL-2024-021 marked **Searched policy** and ticked, then the two suggested policies POL-2024-022 (Liability) and POL-2024-023 (Engineering), not ticked. Columns: Policy, Product, Policy period, Currency, Coverage match (why it was suggested), Status.\n\n**Try:** Untick the searched policy: it can be left out. The counter under the table says how many claims will be created.\n\nDecision IMP-1: the step sits after Loss information (the coverage check needs the cause of loss and damage type) and before Entities & Damages (the choice decides whose entities are listed). The handler can come back to it from any later step until Submit; Entities & Damages' Back goes here.\nDecision IMP-2: only the searched policy starts ticked; each suggestion is opted into with its reason in view, because every tick is a claim with its own reserves.\n\n**NOTE [accepted-deviation]:** Jira (soft dependencies) leaves open \"whether the selection step comes before or after the loss information is complete\". The prototype decides the step sits after Loss information and before Entities & Damages (IMP-1). Not in Jira, pending product sign-off.\n\n**NOTE [accepted-deviation]:** Jira AC01 says the searched policy \"can be included or excluded\" but not which policies start ticked. The prototype decides only the searched policy starts ticked (IMP-2). Not in Jira, pending product sign-off.",
+      "statement": "AC01 · More than one policy available: the handler sees what is needed to choose (policy flow)",
+      "plainStatement": "**Opens:** FNOL step **Entities & Damages** for Jonas Kaufmann, started from policy POL-2024-021 (Property). The stepper has no separate Policies step.\n\n**You see:** At the top of the page, a short spinner, then one table with the info needed to choose: policy number, product (line of business), policy period, currency, why it covers this loss, status. POL-2024-021 carries the badge **Searched policy**, so it is clear which policy the handler started from. POL-2024-022 (Liability) and POL-2024-023 (Engineering) sit below it. **No policy is chosen yet** and the counter under the table says so.\n\nDecision IMP-1 (changed 2026-12-14): the choice sits at the top of Entities & Damages, as in Jira. The entities list below stays hidden until a policy is chosen, then shows that policy's entities.\nDecision IMP-2 (changed 2026-12 with the Jira rewrite): nothing starts chosen, so the handler reads each policy and its reason before choosing.",
       "page": "fnol-policies",
       "buildStatus": "done",
       "setup": {
-        "description": "AC01 · Impacted policies listed, searched policy marked and includable",
+        "description": "AC01 · More than one policy available: the handler sees what is needed to choose (policy flow)",
         "preconditions": [
           {
-            "text": "Policies table: searched POL-2024-021 ticked with a 'Searched policy' badge, POL-2024-022 and POL-2024-023 unticked with their coverage match",
+            "text": "Policy strip says 'No policy chosen yet' with a Choose policy button. The modal lists searched POL-2024-021 badged 'Searched policy' and two suggestions, no radio chosen",
             "page": "fnol-policies",
             "role": "tested-visible"
           }
@@ -37,28 +41,71 @@
         }
       },
       "expectedUI": {
-        "description": "Policies table: searched POL-2024-021 ticked with a 'Searched policy' badge, POL-2024-022 and POL-2024-023 unticked with their coverage match",
+        "description": "Policy strip says 'No policy chosen yet' with a Choose policy button. The modal lists searched POL-2024-021 badged 'Searched policy' and two suggestions, no radio chosen",
         "visualCues": [
-          "Policies table: searched POL-2024-021 ticked with a 'Searched policy' badge, POL-2024-022 and POL-2024-023 unticked with their coverage match"
+          "Policy strip says 'No policy chosen yet' with a Choose policy button. The modal lists searched POL-2024-021 badged 'Searched policy' and two suggestions, no radio chosen"
         ]
       },
       "howToTest": {
-        "route": "/fnol/policies",
-        "trigger": "Apply, then look at /fnol/policies",
-        "expectedResult": "Policies table: searched POL-2024-021 ticked with a 'Searched policy' badge, POL-2024-022 and POL-2024-023 unticked with their coverage match"
+        "route": "/fnol/entities-damages",
+        "trigger": "Apply, then look at /fnol/entities-damages",
+        "expectedResult": "Policy strip says 'No policy chosen yet' with a Choose policy button. The modal lists searched POL-2024-021 badged 'Searched policy' and two suggestions, no radio chosen",
+        "steps": [
+          {
+            "click": "Choose policy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "AC-01b",
+      "statement": "AC01 · More than one policy available (client flow): a message says the other policies have the same cover",
+      "plainStatement": "**Opens:** Same Entities & Damages page, but the notification was started from the client, not from one policy.\n\n**You see:** A blue message above the strip: \"Other policies of this client have the same cover for this loss. Choose the one that gets the claim.\" No policy carries the **Searched policy** badge, because none was searched. The table still shows policy number, product and period for each.\n\n**NOTE [assumption ASSUMPTION [P-1]]:** The prototype has no start-from-client entry for FNOL yet, so this case is a scenario switch (`policiesStepClient`) on the same step. The list uses the same suggestions as the policy flow.",
+      "page": "fnol-policies",
+      "buildStatus": "done",
+      "setup": {
+        "description": "AC01 · More than one policy available (client flow): a message says the other policies have the same cover",
+        "preconditions": [
+          {
+            "text": "Blue message 'Other policies of this client have the same cover', no 'Searched policy' badge, nothing chosen",
+            "page": "fnol-policies",
+            "role": "tested-visible"
+          }
+        ],
+        "stateOverrides": {
+          "fnolStateOverride": {
+            "selectedPolicy": {
+              "policyId": "POL-2024-021",
+              "policyNumber": "POL-2024-021"
+            },
+            "policiesStep": true,
+            "policiesStepClient": true
+          }
+        }
+      },
+      "expectedUI": {
+        "description": "Blue message 'Other policies of this client have the same cover', no 'Searched policy' badge, nothing chosen",
+        "visualCues": [
+          "Blue message 'Other policies of this client have the same cover', no 'Searched policy' badge, nothing chosen"
+        ]
+      },
+      "howToTest": {
+        "route": "/fnol/entities-damages",
+        "trigger": "Apply, then look at /fnol/entities-damages",
+        "expectedResult": "Blue message 'Other policies of this client have the same cover', no 'Searched policy' badge, nothing chosen"
       }
     },
     {
       "id": "AC-02",
-      "statement": "AC02 · Select one or many, at least one required, then confirm",
-      "plainStatement": "**Opens:** Same Policies step.\n\n**You see:** Untick everything and press Next: \"Select at least one policy to continue.\" Nothing moves on.\n\n**Try:** Tick POL-2024-022 too and press Next: a confirm \"Create a claim on each of 2 policies?\" names both policies and says they share the loss information. **Continue with 2 policies** goes to Entities & Damages with a toast; the entities of POL-2024-022 are listed with \"· POL-2024-022\" in Covered by, and the old \"Other policies may be impacted\" banner is not shown again. Going back and unticking it takes those entities out again. If any of them were already ticked on Entities & Damages, Next first names them (\"The entity you chose on Entities & Damages will be removed (POL-2024-022: ...)\"): as a warning inside the confirm, or as a **Remove the chosen entities?** confirm when only the searched policy is left. After that a toast \"Entities of POL-2024-022 removed\".\n\nDecision IMP-3: the confirm only appears when the result differs from a normal FNOL (more than one claim, or not on the searched policy). Ticking only the searched policy goes straight on.\nDecision IMP-7 (epic open point 1): loss information is entered once and copied onto every claim; after creation each claim's loss information is edited on its own Edit claim details. Entities come from each policy's own cover. Parties go onto every claim. Reserves are entered per claim on the Reserves step, one card per policy (changed 2026-11-23, FNOL-RESERVES-MULTI).\n\n**NOTE [accepted-deviation]:** Jira leaves open \"whether loss information is shared across the created claims or can differ per policy\". The prototype decides it is entered once and copied onto every claim (IMP-7). Not in Jira, pending product sign-off.\n\n**NOTE [accepted-deviation]:** Jira says nothing about reserves across policies. Production's Reserves page asks every claim of the FNOL for a reserve or a narrative (claims-management-main ReservesPage.ts), so the prototype now does the same (FNOL-RESERVES-MULTI). Pending product sign-off.",
+      "statement": "AC02 · Only one selection at a time, highlighted, no submit until a policy is chosen",
+      "plainStatement": "**Opens:** Same Entities & Damages page with nothing chosen.\n\n**You see:** One radio per policy, so only one can be chosen. Press **Next** with nothing chosen: \"Select a policy to continue. The claim cannot be submitted until one is chosen.\" Nothing moves on.\n\n**Try:** Choose POL-2024-022: its row is highlighted (plain grey tint, no bar) and the counter says \"POL-2024-022 chosen, one claim will be created\". The entities of that policy appear below at once, tagged with its policy in Covered by. Choose POL-2024-023: the highlight moves and the entities swap. If entities were already ticked, a message names the ones that will be removed before anything changes.\n\nDecision IMP-3 (changed 2026-12-14): no confirm window for the choice. It is not a save; it applies at once and a toast says so (not shown for the searched policy).\n",
       "page": "fnol-policies",
       "buildStatus": "done",
       "setup": {
-        "description": "AC02 · Select one or many, at least one required, then confirm",
+        "description": "AC02 · Only one selection at a time, highlighted, no submit until a policy is chosen",
         "preconditions": [
           {
-            "text": "Error when nothing is ticked; confirm naming both policies when two are ticked",
+            "text": "POL-2024-022 chosen and highlighted, counter 'POL-2024-022 chosen · one claim will be created'",
             "page": "fnol-policies",
             "role": "tested-visible"
           }
@@ -69,33 +116,36 @@
               "policyId": "POL-2024-021",
               "policyNumber": "POL-2024-021"
             },
-            "policiesStep": true
+            "policiesStep": true,
+            "policySelection": [
+              "POL-2024-022"
+            ]
           }
         }
       },
       "expectedUI": {
-        "description": "Error when nothing is ticked; confirm naming both policies when two are ticked",
+        "description": "POL-2024-022 chosen and highlighted, counter 'POL-2024-022 chosen · one claim will be created'",
         "visualCues": [
-          "Error when nothing is ticked; confirm naming both policies when two are ticked"
+          "POL-2024-022 chosen and highlighted, counter 'POL-2024-022 chosen · one claim will be created'"
         ]
       },
       "howToTest": {
-        "route": "/fnol/policies",
-        "trigger": "Apply, then look at /fnol/policies",
-        "expectedResult": "Error when nothing is ticked; confirm naming both policies when two are ticked"
+        "route": "/fnol/entities-damages",
+        "trigger": "Apply, then look at /fnol/entities-damages",
+        "expectedResult": "Strip shows POL-2024-022 with 'One claim will be created on this policy' and a Change button"
       }
     },
     {
       "id": "AC-03",
-      "statement": "AC03 · No suggestions, no step",
-      "plainStatement": "**Opens:** FNOL Loss information on POL-2024-002 (Nordbyte SE). The coverage check has nothing to suggest for this policy.\n\n**You see:** The stepper has no Policies step.\n\n**Try:** Fill in Loss information and press Next: you land on Entities & Damages directly, the same as before this story. The claim is created on the searched policy only.",
+      "statement": "AC03 · Only one policy available: no selection is shown, as today",
+      "plainStatement": "**Opens:** FNOL Loss information on POL-2024-002 (Nordbyte SE). The coverage check has nothing to suggest for this policy.\n\n**You see:** The page has no policy strip.\n\n**Try:** Fill in Loss information and press Next: you land on Entities & Damages directly, the same as before this story. The claim is created on the searched policy only.",
       "page": "fnol-loss-info",
       "buildStatus": "done",
       "setup": {
-        "description": "AC03 · No suggestions, no step",
+        "description": "AC03 · Only one policy available: no selection is shown, as today",
         "preconditions": [
           {
-            "text": "No Policies step in the stepper; Next goes to Entities & Damages",
+            "text": "No policy strip on Entities & Damages; Next goes to Parties as today",
             "page": "fnol-loss-info",
             "role": "tested-visible"
           }
@@ -110,26 +160,68 @@
         }
       },
       "expectedUI": {
-        "description": "No Policies step in the stepper; Next goes to Entities & Damages",
-        "visualCues": ["No Policies step in the stepper; Next goes to Entities & Damages"]
+        "description": "No policy strip on Entities & Damages; Next goes to Parties as today",
+        "visualCues": [
+          "No policy strip on Entities & Damages; Next goes to Parties as today"
+        ]
       },
       "howToTest": {
         "route": "/fnol/loss-information",
         "trigger": "Apply, then look at /fnol/loss-information",
-        "expectedResult": "No Policies step in the stepper; Next goes to Entities & Damages"
+        "expectedResult": "No policy strip on Entities & Damages; Next goes to Parties as today"
       }
     },
     {
       "id": "AC-04",
-      "statement": "AC04 · The right policy is not in the list: search for it",
-      "plainStatement": "**Opens:** Same Policies step.\n\n**You see:** **Search for another policy** under the table.\n\n**Try:** It opens a search with the client name filled in (Jonas Kaufmann). Search: the client's policies are listed, the ones already on the step say \"already in the list\" and can't be ticked twice. Clear the client name and search POL-2024-009 to find any policy. **Add to list** puts it in the table, ticked, badged **Added by you**, with a toast.\n\nDecision IMP-4: the search is a dialog on this step, not a jump back to Search, so the loss information stays and the found policy sits next to the suggestions.\nDecision IMP-5 (open point 4): policies of another client, currency or line of business are allowed; each claim keeps its own policy's currency and line of business. When the selection mixes currencies or clients, a note says so under the table.\n\n**NOTE [accepted-deviation]:** Confluence 3341441184 section 2.2 says impacted policies come from the same customer. The prototype allows policies of another client (IMP-5). The screen differs from the source, pending product sign-off.",
+      "statement": "AC04 · The handler changes Cause of Loss, Damage Type, Date of Loss or Location: the list is refreshed and the earlier choice is cleared",
+      "plainStatement": "**Opens:** Loss information, after POL-2024-022 was chosen on Entities & Damages and the handler came back with Back.\n\n**Try:** Change the Cause of Loss, Damage Type, Date of Loss or Location and press Next. Entities & Damages opens again with the policy list read again and **nothing chosen**; the earlier choice is gone and the FNOL is back on the searched policy, the entities pulled in from the other policy removed. If nothing of the four changed, the earlier choice stays.\n\n**NOTE [assumption ASSUMPTION [P-2]]:** The prototype's suggestions come from the searched policy only, so the list itself stays the same for these mock policies. What the prototype shows is the part that matters to the handler: the old choice is cleared and they must choose again.",
+      "page": "fnol-loss-info",
+      "buildStatus": "done",
+      "setup": {
+        "description": "AC04 · The handler changes Cause of Loss, Damage Type, Date of Loss or Location: the list is refreshed and the earlier choice is cleared",
+        "preconditions": [
+          {
+            "text": "Next after a loss change opens Policies with nothing chosen",
+            "page": "fnol-loss-info",
+            "role": "tested-visible"
+          }
+        ],
+        "stateOverrides": {
+          "fnolStateOverride": {
+            "selectedPolicy": {
+              "policyId": "POL-2024-021",
+              "policyNumber": "POL-2024-021"
+            },
+            "policiesStep": true,
+            "policySelection": [
+              "POL-2024-022"
+            ]
+          }
+        }
+      },
+      "expectedUI": {
+        "description": "Next after a loss change opens Policies with nothing chosen",
+        "visualCues": [
+          "Next after a loss change opens Policies with nothing chosen"
+        ]
+      },
+      "howToTest": {
+        "route": "/fnol/loss-information",
+        "trigger": "Apply, then look at /fnol/loss-information",
+        "expectedResult": "Next after a loss change opens Policies with nothing chosen"
+      }
+    },
+    {
+      "id": "AC-05",
+      "statement": "AC05 · The right policy is not in the list: search for it",
+      "plainStatement": "**Opens:** Same Entities & Damages page.\n\n**You see:** **Search for another policy** inside the Choose policy modal.\n\n**Try:** It opens a search with the client name filled in (Jonas Kaufmann). Search: the client's policies are listed, the ones already on the step say \"already in the list\" and can't be added twice. Clear the client name and search POL-2024-009 to find any policy. **Add to list** puts it in the table, badged **Added by you**, with a toast \"Choose the one that gets the claim.\" It is not chosen for the handler.\n\nDecision IMP-4: the search is a dialog on this step, so the loss information stays and the found policy sits next to the suggestions.\nDecision IMP-5: policies of another client, currency or line of business are allowed; the claim keeps its own policy's currency and line of business.\n\n**NOTE [accepted-deviation]:** Confluence 3341441184 section 2.2 says impacted policies come from the same customer. The prototype allows policies of another client (IMP-5). Pending product sign-off.",
       "page": "fnol-policies",
       "buildStatus": "done",
       "setup": {
-        "description": "AC04 · The right policy is not in the list: search for it",
+        "description": "AC05 · The right policy is not in the list: search for it",
         "preconditions": [
           {
-            "text": "Search dialog prefilled with the client; picked policy appears ticked with 'Added by you'",
+            "text": "Search dialog prefilled with the client; picked policy appears in the modal list as 'Added by you', not chosen",
             "page": "fnol-policies",
             "role": "tested-visible"
           }
@@ -145,98 +237,75 @@
         }
       },
       "expectedUI": {
-        "description": "Search dialog prefilled with the client; picked policy appears ticked with 'Added by you'",
+        "description": "Search dialog prefilled with the client; picked policy appears in the modal list as 'Added by you', not chosen",
         "visualCues": [
-          "Search dialog prefilled with the client; picked policy appears ticked with 'Added by you'"
+          "Search dialog prefilled with the client; picked policy appears in the modal list as 'Added by you', not chosen"
         ]
       },
       "howToTest": {
-        "route": "/fnol/policies",
-        "trigger": "Apply, then look at /fnol/policies",
-        "expectedResult": "Search dialog prefilled with the client; picked policy appears ticked with 'Added by you'"
-      }
-    },
-    {
-      "id": "AC-05",
-      "statement": "AC05 · One claim number per policy, failures shown without hiding the rest",
-      "plainStatement": "**Opens:** FNOL Summary after POL-2024-021, POL-2024-022 and POL-2024-023 were selected. \"Claims to be created\" has one entry per policy with its product; each one shows the Total reserve entered on its own card on the Reserves step.\n\n**Try:** Tick some entities first if you want sections, or submit as is. Press **Submit claim**: an amber message \"2 of 3 claims created\", then one row per policy: POL-2024-021 and POL-2024-022 with their claim numbers as links, POL-2024-023 \"Not created. The policy changed after it was suggested.\" with **Retry**. The result is scrolled into view, and a toast says the same as the message, failures included (\"2 of 3 claims created\", \"Not created on POL-2024-023\"). Retry creates it and a toast gives the new claim number. Coming back to Summary later (browser Back from a claim) shows this result again, never a second Submit.\n\nDecision IMP-8 (open point 5): if a policy changed between suggestion and creation, that policy fails on its own and the others still go through.\nDecision IMP-6 (open point 2): the claims are listed together here and share the loss information; a lasting group link is left to the Loss event, the app's existing way to group claims of one event.\n\n**NOTE [accepted-deviation]:** Confluence 3341441184 section 2.4 creates the claims on Next of Entities & Damages. The prototype creates them on Summary Submit. The screen differs from the source, pending product sign-off.\n\n**NOTE [accepted-deviation]:** Jira leaves open the \"behaviour if policy data changes between suggestion and creation\". The prototype decides that policy fails on its own and the others still go through (IMP-8). Not in Jira, pending product sign-off.",
-      "page": "fnol-summary",
-      "buildStatus": "done",
-      "setup": {
-        "description": "AC05 · One claim number per policy, failures shown without hiding the rest",
-        "preconditions": [
+        "route": "/fnol/entities-damages",
+        "trigger": "Apply, then look at /fnol/entities-damages",
+        "expectedResult": "Search dialog prefilled with the client; picked policy appears in the modal list as 'Added by you', not chosen",
+        "steps": [
           {
-            "text": "After Submit: '2 of 3 claims created', two claim links and one failed row with Retry",
-            "page": "fnol-summary",
-            "role": "tested-visible"
+            "click": "Choose policy"
+          },
+          {
+            "click": "Search for another policy"
           }
-        ],
-        "stateOverrides": {
-          "fnolStateOverride": {
-            "selectedPolicy": {
-              "policyId": "POL-2024-021",
-              "policyNumber": "POL-2024-021"
-            },
-            "policySelection": ["POL-2024-021", "POL-2024-022", "POL-2024-023"],
-            "policyCreationFailFor": ["POL-2024-023"]
-          }
-        }
-      },
-      "expectedUI": {
-        "description": "After Submit: '2 of 3 claims created', two claim links and one failed row with Retry",
-        "visualCues": [
-          "After Submit: '2 of 3 claims created', two claim links and one failed row with Retry"
         ]
-      },
-      "howToTest": {
-        "route": "/fnol/summary",
-        "trigger": "Apply, then look at /fnol/summary",
-        "expectedResult": "After Submit: '2 of 3 claims created', two claim links and one failed row with Retry"
-      }
-    },
-    {
-      "id": "AC-05b",
-      "statement": "AC05b · All selected policies get their claim",
-      "plainStatement": "**Opens:** FNOL Summary after POL-2024-021 and POL-2024-022 were selected.\n\n**Try:** Submit claim: a green \"2 claims created\" with both claim numbers as links. Each opens its own Claim overview with the same loss information and its own policy, client and line of business.",
-      "page": "fnol-summary",
-      "buildStatus": "done",
-      "setup": {
-        "description": "AC05b · All selected policies get their claim",
-        "preconditions": [
-          {
-            "text": "After Submit: '2 claims created' with two claim links",
-            "page": "fnol-summary",
-            "role": "tested-visible"
-          }
-        ],
-        "stateOverrides": {
-          "fnolStateOverride": {
-            "selectedPolicy": {
-              "policyId": "POL-2024-021",
-              "policyNumber": "POL-2024-021"
-            },
-            "policySelection": ["POL-2024-021", "POL-2024-022"]
-          }
-        }
-      },
-      "expectedUI": {
-        "description": "After Submit: '2 claims created' with two claim links",
-        "visualCues": ["After Submit: '2 claims created' with two claim links"]
-      },
-      "howToTest": {
-        "route": "/fnol/summary",
-        "trigger": "Apply, then look at /fnol/summary",
-        "expectedResult": "After Submit: '2 claims created' with two claim links"
       }
     },
     {
       "id": "AC-06",
-      "statement": "AC06 · Loading, error and empty",
-      "plainStatement": "**Opens:** Policies step while the coverage check is down.\n\n**You see:** A red message \"We couldn't check the client's other policies.\" with **Try again** and **Continue with POL-2024-021 only**. The searched policy is still listed and ticked, so Next also carries on as a normal FNOL. **Try again**: this time the check answers and the suggestions appear.\n\n**Loading:** every visit starts with the \"Checking the client's other policies\" spinner (AC-01). **Empty:** no suggestions means no step at all (AC-03); the policy search dialog has its own \"No policies match\" and \"The search didn't answer\" states.",
+      "statement": "AC06 · One claim, on the chosen policy; a failure stays visible with Retry",
+      "plainStatement": "**Opens:** FNOL Summary after POL-2024-022 was chosen. \"Claim to be created\" has one entry, with its product and the Total reserve entered on the Reserves step.\n\n**Try:** Press **Submit claim**. The created claim shows its claim number as a link. In this case the policy changed after it was suggested, so the claim is \"Not created. The policy changed after it was suggested.\" with **Retry**. Retry creates it and a toast gives the claim number. Coming back to Summary later shows this result again, never a second Submit.\n\nDecision IMP-7: loss information is entered once and copied onto the claim. Parties go onto it. Reserves are entered on the Reserves step.\nDecision IMP-8: if the policy changed between suggestion and creation, the claim fails on its own and can be retried.\n\n**NOTE [accepted-deviation]:** Confluence 3341441184 section 2.4 creates the claim on Next of Entities & Damages. The prototype creates it on Summary Submit. Pending product sign-off.",
+      "page": "fnol-summary",
+      "buildStatus": "done",
+      "setup": {
+        "description": "AC06 · One claim, on the chosen policy; a failure stays visible with Retry",
+        "preconditions": [
+          {
+            "text": "Summary lists one claim to be created on POL-2024-022; after Submit a failed row with Retry",
+            "page": "fnol-summary",
+            "role": "tested-visible"
+          }
+        ],
+        "stateOverrides": {
+          "fnolStateOverride": {
+            "selectedPolicy": {
+              "policyId": "POL-2024-021",
+              "policyNumber": "POL-2024-021"
+            },
+            "policySelection": [
+              "POL-2024-022"
+            ],
+            "policyCreationFailFor": [
+              "POL-2024-022"
+            ]
+          }
+        }
+      },
+      "expectedUI": {
+        "description": "Summary lists one claim to be created on POL-2024-022; after Submit a failed row with Retry",
+        "visualCues": [
+          "Summary lists one claim to be created on POL-2024-022; after Submit a failed row with Retry"
+        ]
+      },
+      "howToTest": {
+        "route": "/fnol/summary",
+        "trigger": "Apply, then look at /fnol/summary",
+        "expectedResult": "Summary lists one claim to be created on POL-2024-022; after Submit a failed row with Retry"
+      }
+    },
+    {
+      "id": "AC-07",
+      "statement": "AC07 · Loading, error and empty",
+      "plainStatement": "**Opens:** Entities & Damages while the coverage check is down.\n\n**You see:** A red message \"We couldn't check the client's other policies.\" with **Try again** and **Continue with POL-2024-021 only**. The searched policy is still listed; choose it and Next carries on as a normal FNOL. **Try again**: this time the check answers and the suggestions appear.\n\n**Loading:** every visit starts with the \"Checking the client's other policies\" spinner (AC-01). **Empty:** no suggestions means no step at all (AC-03); the policy search dialog has its own \"No policies match\" and \"The search didn't answer\" states.",
       "page": "fnol-policies",
       "buildStatus": "done",
       "setup": {
-        "description": "AC06 · Loading, error and empty",
+        "description": "AC07 · Loading, error and empty",
         "preconditions": [
           {
             "text": "Error message with Try again and Continue with the searched policy only",
@@ -257,22 +326,24 @@
       },
       "expectedUI": {
         "description": "Error message with Try again and Continue with the searched policy only",
-        "visualCues": ["Error message with Try again and Continue with the searched policy only"]
+        "visualCues": [
+          "Error message with Try again and Continue with the searched policy only"
+        ]
       },
       "howToTest": {
-        "route": "/fnol/policies",
-        "trigger": "Apply, then look at /fnol/policies",
+        "route": "/fnol/entities-damages",
+        "trigger": "Apply, then look at /fnol/entities-damages",
         "expectedResult": "Error message with Try again and Continue with the searched policy only"
       }
     },
     {
-      "id": "AC-07",
-      "statement": "AC07 · Figma file, German text length, accessibility review, PO and Ranger review",
-      "plainStatement": "Not done here: there is no Figma file; the working step above is the design deliverable. Keyboard and labels are in place (checkbox labels per policy, live counter, announced errors), German length, smaller-screen layout and the PO / Ranger review are still to do.",
+      "id": "AC-08",
+      "statement": "AC08 · Figma file, German text length, accessibility review, PO and Ranger review",
+      "plainStatement": "Not done here: there is no Figma file; the working step above is the design deliverable. Keyboard and labels are in place (radio labels per policy, live counter, announced errors), German length, smaller-screen layout and the PO / Ranger review are still to do.",
       "page": "fnol-policies",
       "buildStatus": "todo",
       "setup": {
-        "description": "AC07 · Figma file, German text length, accessibility review, PO and Ranger review",
+        "description": "AC08 · Figma file, German text length, accessibility review, PO and Ranger review",
         "preconditions": [
           {
             "text": "Figma link added to the story and the epic",
@@ -292,11 +363,13 @@
       },
       "expectedUI": {
         "description": "Figma link added to the story and the epic",
-        "visualCues": ["Figma link added to the story and the epic"]
+        "visualCues": [
+          "Figma link added to the story and the epic"
+        ]
       },
       "howToTest": {
-        "route": "/fnol/policies",
-        "trigger": "Apply, then look at /fnol/policies",
+        "route": "/fnol/entities-damages",
+        "trigger": "Apply, then look at /fnol/entities-damages",
         "expectedResult": "Figma link added to the story and the epic"
       }
     }

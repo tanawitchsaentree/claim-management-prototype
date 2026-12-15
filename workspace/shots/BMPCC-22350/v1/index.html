@@ -1,0 +1,154 @@
+<!doctype html><html><head><meta charset="utf-8"><title>BMPCC-22350 review</title>
+<style>
+body{font:15px/1.5 -apple-system,system-ui,sans-serif;margin:0;background:#f5f5f5;color:#222}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #ddd;padding:16px 32px;z-index:2}
+h1{font-size:20px;margin:0}.sub{color:#666;margin-top:4px}
+nav a{margin-right:10px;font-size:13px;color:#006192;text-decoration:none}nav a.bad{color:#b00020;font-weight:600}
+section{scroll-margin-top:110px;background:#fff;margin:24px 32px;border:1px solid #ddd;border-radius:6px;padding:20px}
+section.bad{border-color:#b00020}
+h2{font-size:17px;margin:0 0 8px}.route{font:13px monospace;color:#666}
+.expect{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}
+.box{background:#fafafa;border-radius:4px;padding:10px 12px}.box b.t{display:block;font-size:13px;color:#666;margin-bottom:4px}
+ul{margin:0;padding-left:18px}.flag{color:#b00020;font-weight:600}
+.shots{display:grid;grid-template-columns:repeat(1,1fr);gap:16px}
+.shots figure{margin:0}.shots figcaption{font-size:13px;color:#666;margin-bottom:4px}
+.note{background:#fff4e5;border-left:3px solid #c77700;padding:8px 12px;margin:10px 0;border-radius:2px}
+.shots img{width:100%;border:1px solid #ccc;border-radius:4px;cursor:zoom-in}
+</style></head><body>
+<header><h1>BMPCC-22350: Large Loss Heads-Up: notification, manual start, form</h1>
+<div class="sub">11 scenario(s) checked, nothing flagged, 4 need a click to see (marked). 12/11/2026, 10:39:22 PM</div>
+<nav><a href="#AC-01" class="">AC-01</a><a href="#AC-02" class="">AC-02</a><a href="#AC-03" class="">AC-03</a><a href="#AC-04" class="">AC-04</a><a href="#AC-05" class="">AC-05</a><a href="#AC-06" class="">AC-06</a><a href="#AC-07" class="">AC-07</a><a href="#AC-08" class="">AC-08</a><a href="#AC-09" class="">AC-09</a><a href="#AC-10" class="">AC-10</a><a href="#AC-11" class="">AC-11</a></nav></header>
+<section id="AC-01" class="">
+<h2>AC-01 </h2>
+<div><b>Opens:</b> Claim Overview of CLM-2024-001, incurred now 1,050,000 EUR.<br><br><b>You see:</b> Bell badge with &quot;incurred reached 1M, a draft Heads-Up is ready&quot;. On the page, the <b>Large loss Heads-Up</b> card: Draft chip, a blue note &quot;Incurred reached 1,050,000 EUR on 12-11-2026 ... a draft Heads-Up was made for you&quot;, <b>Continue Heads-Up</b>.<br><br><b>Try:</b> Open the bell line: the Heads-Up form opens with the same note, and the bell line is gone (told once). Back on the claim the card keeps the note.<br><br><b>NOTE [accepted-deviation]:</b> detecting the threshold is the backend's job (a Finance event). The prototype shows the result: the draft the system made and the bell line. Treated as <code>done</code>, pending product sign-off.</div>
+<div class="route">/claims/CLM-2024-001/overview</div>
+
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/bmpcc-22350-v1/claims/CLM-2024-001/overview?pt=BMPCC-22350&amp;ac=AC-01" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Bell badge with &quot;incurred reached 1M, a draft Heads-Up is ready&quot;. On the page, the **Large loss Heads-Up** card: Draft chip, a blue note &quot;Incurred reached 1,050,000 EUR on 12-11-2026 ... a draft Heads-Up was made for you&quot;, **Continue Heads-Up**.<ul><li>Bell badge with &quot;incurred reached 1M, a draft Heads-Up is ready&quot;. On the page, the **Large loss Heads-Up** card: Draft chip, a blue note &quot;Incurred reached 1,050,000 EUR on 12-11-2026 ... a draft Heads-Up was made for you&quot;, **Continue Heads-Up**.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Claim Overview of CLM-2024-001, incurred now 1,050,000 EUR.<br><b class="t" style="margin-top:6px">Expected</b>Bell badge with &quot;incurred reached 1M, a draft Heads-Up is ready&quot;. On the page, the **Large loss Heads-Up** card: Draft chip, a blue note &quot;Incurred reached 1,050,000 EUR on 12-11-2026 ... a draft Heads-Up was made for you&quot;, **Continue Heads-Up**.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-01-dev.png" target="_blank"><img src="AC-01-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-02" class="">
+<h2>AC-02 </h2>
+<div><b>Opens:</b> Claim Overview of CLM-2024-001, incurred now 1,050,000 EUR.<br><br><b>You see:</b> Card shows the Heads-Up the handler started on 10-11-2026 (reason High publicity), with the note &quot;This claim already had a Heads-Up, so no second one was made. Check it is up to date and submit it.&quot; Bell: &quot;check the Heads-Up that already exists&quot;.<br><br><b>Try:</b> Open it from the bell or <b>Continue Heads-Up</b>: the same draft, nothing new was made.</div>
+<div class="route">/claims/CLM-2024-001/overview</div>
+
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/bmpcc-22350-v1/claims/CLM-2024-001/overview?pt=BMPCC-22350&amp;ac=AC-02" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Card shows the Heads-Up the handler started on 10-11-2026 (reason High publicity), with the note &quot;This claim already had a Heads-Up, so no second one was made. Check it is up to date and submit it.&quot; Bell: &quot;check the Heads-Up that already exists&quot;.<ul><li>Card shows the Heads-Up the handler started on 10-11-2026 (reason High publicity), with the note &quot;This claim already had a Heads-Up, so no second one was made. Check it is up to date and submit it.&quot; Bell: &quot;check the Heads-Up that already exists&quot;.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Claim Overview of CLM-2024-001, incurred now 1,050,000 EUR.<br><b class="t" style="margin-top:6px">Expected</b>Card shows the Heads-Up the handler started on 10-11-2026 (reason High publicity), with the note &quot;This claim already had a Heads-Up, so no second one was made. Check it is up to date and submit it.&quot; Bell: &quot;check the Heads-Up that already exists&quot;.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-02-dev.png" target="_blank"><img src="AC-02-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-03" class="">
+<h2>AC-03 </h2>
+<div><b>Opens:</b> Claim Overview of CLM-2024-001, incurred 125,000 EUR.<br><br><b>You see:</b> Card: &quot;No Heads-Up for this claim. Incurred is 125,000 EUR.&quot; and <b>Create Heads-Up</b>.<br><br><b>Try:</b> Press it: a dialog asks why (tick one or more: May reach 1M, Public interest, High publicity, ...) with an optional note. Nothing ticked + Create shows &quot;Tick at least one reason&quot;. Tick one, <b>Create draft Heads-Up</b>: a green toast and the form opens, filled in from the claim.<br><br><b>Decision (open questions 2 and 8):</b> the way in is a card on Claim Overview; the handler can tick several reasons, each with a one-line hint so the boundaries are clear (DESIGN DECISION HU-1).<br><br><b>NOTE [accepted-deviation]:</b> Jira open question 2 asks: &quot;Does the handler pick one non-financial category or several ...? Are the category boundaries shown to the handler (help text)?&quot; and question 8 asks where the entry point lives. The prototype decides several reasons, each with its own one-line definition, and a card on Claim Overview (HU-1). Not in Jira, pending product sign-off.</div>
+<div class="route">/claims/CLM-2024-001/overview</div>
+
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/bmpcc-22350-v1/claims/CLM-2024-001/overview?pt=BMPCC-22350&amp;ac=AC-03" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Card: &quot;No Heads-Up for this claim. Incurred is 125,000 EUR.&quot; and **Create Heads-Up**.<ul><li>Card: &quot;No Heads-Up for this claim. Incurred is 125,000 EUR.&quot; and **Create Heads-Up**.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Claim Overview of CLM-2024-001, incurred 125,000 EUR.<br><b class="t" style="margin-top:6px">Expected</b>Card: &quot;No Heads-Up for this claim. Incurred is 125,000 EUR.&quot; and **Create Heads-Up**.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-03-dev.png" target="_blank"><img src="AC-03-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-04" class="">
+<h2>AC-04 </h2>
+<div><b>Opens:</b> Heads-Up form of CLM-2024-001.<br><br><b>You see:</b> &quot;From the claim&quot; section in three groups (Loss, Policy, Financial data). Every value is in an input. Under each: &quot;From the claim&quot;. Cause of loss says &quot;Changed by you. Claim value: Fire&quot; with <b>Use the claim value</b>.<br><br><b>Try:</b> Change any value: its hint turns to &quot;Changed by you&quot; and the button appears. Press <b>Use the claim value</b>: it goes back.<br><br><b>Decision:</b> the pre-fill is a snapshot from when the Heads-Up was made; later claim changes don't touch it (story rule). Labels OE / LOE / IIP / ART share / AZRe kept as the business wrote them until KCM says what to spell out.<br><br><b>NOTE [accepted-deviation]:</b> Jira open questions 6 and 7 ask which pre-filled values can be missing and what OE, LOE, IIP, ART share, AZRe, Cat mean. The prototype decides the pre-fill is a snapshot and keeps the labels as written. Not in Jira, pending product sign-off.</div>
+<div class="route">/claims/CLM-2024-001/heads-up</div>
+
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/bmpcc-22350-v1/claims/CLM-2024-001/heads-up?pt=BMPCC-22350&amp;ac=AC-04" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>&quot;From the claim&quot; section in three groups (Loss, Policy, Financial data). Every value is in an input. Under each: &quot;From the claim&quot;. Cause of loss says &quot;Changed by you. Claim value: Fire&quot; with **Use the claim value**.<ul><li>&quot;From the claim&quot; section in three groups (Loss, Policy, Financial data). Every value is in an input. Under each: &quot;From the claim&quot;. Cause of loss says &quot;Changed by you. Claim value: Fire&quot; with **Use the claim value**.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Heads-Up form of CLM-2024-001.<br><b class="t" style="margin-top:6px">Expected</b>&quot;From the claim&quot; section in three groups (Loss, Policy, Financial data). Every value is in an input. Under each: &quot;From the claim&quot;. Cause of loss says &quot;Changed by you. Claim value: Fire&quot; with **Use the claim value**.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-04-dev.png" target="_blank"><img src="AC-04-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-05" class="">
+<h2>AC-05 </h2>
+<div><b>Opens:</b> Heads-Up form of CLM-2024-001 (a fresh draft).<br><br><b>You see:</b> &quot;Your assessment&quot;: Cat event and Multiple LOBs affected as Yes/No (nothing ticked), then Loss, Policy structure, Rationale for loss estimation, Strategy / next steps, each with a hint and a 0/4000 counter. Attachments: &quot;No attachments yet.&quot;<br><br><b>Try:</b> Press <b>Submit Heads-Up</b> without filling anything: a red message at the top lists the fields to fill (Cat event, Multiple LOBs affected, Loss, Rationale, Strategy), each field shows its own error. Fill them and submit again: a confirm, then the green toast.<br><br><b>Decision (open questions 1 and 4):</b> needed before submit: Cat, Multiple LOBs, Loss, Rationale, Strategy and the main claim facts; Policy structure is optional. 4000 characters is the limit, plain text. <b>Save draft</b> works with gaps. Same rules for every LoB until KCM says otherwise.<br><br><b>NOTE [accepted-deviation]:</b> Jira open questions 1 and 4 ask which fields are required and whether 4000 characters is a minimum or a limit. The prototype decides the required fields and a 4000 character limit, the same for every LoB. Not in Jira, pending product sign-off.</div>
+<div class="route">/claims/CLM-2024-001/heads-up</div>
+
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/bmpcc-22350-v1/claims/CLM-2024-001/heads-up?pt=BMPCC-22350&amp;ac=AC-05" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>&quot;Your assessment&quot;: Cat event and Multiple LOBs affected as Yes/No (nothing ticked), then Loss, Policy structure, Rationale for loss estimation, Strategy / next steps, each with a hint and a 0/4000 counter. Attachments: &quot;No attachments yet.&quot;<ul><li>&quot;Your assessment&quot;: Cat event and Multiple LOBs affected as Yes/No (nothing ticked), then Loss, Policy structure, Rationale for loss estimation, Strategy / next steps, each with a hint and a 0/4000 counter. Attachments: &quot;No attachments yet.&quot;</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Heads-Up form of CLM-2024-001 (a fresh draft).<br><b class="t" style="margin-top:6px">Expected</b>&quot;Your assessment&quot;: Cat event and Multiple LOBs affected as Yes/No (nothing ticked), then Loss, Policy structure, Rationale for loss estimation, Strategy / next steps, each with a hint and a 0/4000 counter. Attachments: &quot;No attachments yet.&quot;</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-05-dev.png" target="_blank"><img src="AC-05-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-06" class="">
+<h2>AC-06 </h2>
+<div><b>Opens:</b> Heads-Up form of CLM-2024-001.<br><br><b>You see:</b> Under Financial data a blue note: &quot;Financial figures haven't come from Finance yet. You can save the draft now and fill them in later, or enter them yourself.&quot; The financial inputs are empty, each saying &quot;Waiting for Finance&quot;.<br><br><b>Try:</b> Save draft works. Submit asks for Currency and Current gross incurred.</div>
+<div class="route">/claims/CLM-2024-001/heads-up</div>
+<div class="note">Same starting screen as AC-05. This scenario shows up only after: <b>Heads-Up form of CLM-2024-001.</b>. Open the link and do that step.</div>
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/bmpcc-22350-v1/claims/CLM-2024-001/heads-up?pt=BMPCC-22350&amp;ac=AC-06" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Under Financial data a blue note: &quot;Financial figures haven't come from Finance yet. You can save the draft now and fill them in later, or enter them yourself.&quot; The financial inputs are empty, each saying &quot;Waiting for Finance&quot;.<ul><li>Under Financial data a blue note: &quot;Financial figures haven't come from Finance yet. You can save the draft now and fill them in later, or enter them yourself.&quot; The financial inputs are empty, each saying &quot;Waiting for Finance&quot;.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Heads-Up form of CLM-2024-001.<br><b class="t" style="margin-top:6px">Expected</b>Under Financial data a blue note: &quot;Financial figures haven't come from Finance yet. You can save the draft now and fill them in later, or enter them yourself.&quot; The financial inputs are empty, each saying &quot;Waiting for Finance&quot;.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-06-dev.png" target="_blank"><img src="AC-06-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-07" class="">
+<h2>AC-07 </h2>
+<div><b>Opens:</b> Heads-Up form of CLM-2024-003 (marine cargo claim, USD).<br><br><b>You see:</b> Most values filled from the claim; ART share and AZRe exposure are empty with &quot;Not on the claim yet. Enter it yourself.&quot;<br><br><b>Try:</b> Type a value into ART share: the hint changes to &quot;Entered by you&quot;.</div>
+<div class="route">/claims/CLM-2024-003/heads-up</div>
+
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/bmpcc-22350-v1/claims/CLM-2024-003/heads-up?pt=BMPCC-22350&amp;ac=AC-07" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Most values filled from the claim; ART share and AZRe exposure are empty with &quot;Not on the claim yet. Enter it yourself.&quot;<ul><li>Most values filled from the claim; ART share and AZRe exposure are empty with &quot;Not on the claim yet. Enter it yourself.&quot;</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Heads-Up form of CLM-2024-003 (marine cargo claim, USD).<br><b class="t" style="margin-top:6px">Expected</b>Most values filled from the claim; ART share and AZRe exposure are empty with &quot;Not on the claim yet. Enter it yourself.&quot;</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-07-dev.png" target="_blank"><img src="AC-07-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-08" class="">
+<h2>AC-08 </h2>
+<div><b>Opens:</b> Heads-Up form of CLM-2024-001 with the texts filled in.<br><br><b>You see:</b> A draft with all four texts written.<br><br><b>Try:</b> Press <b>Save draft</b>, confirm: a red message &quot;Couldn't save the Heads-Up. Your changes are still here.&quot; and a red toast. Press <b>Save draft</b> again: it saves, green toast &quot;Draft saved&quot;, and the line under the title says &quot;Last saved ...&quot;.<br><br><b>NOTE [accepted-deviation]:</b> Jira says nothing about confirming a save. The confirm step before Save draft is made up by the prototype. Not in Jira, pending product sign-off.</div>
+<div class="route">/claims/CLM-2024-001/heads-up</div>
+<div class="note">Same starting screen as AC-05. This scenario shows up only after: <b>Heads-Up form of CLM-2024-001 with the texts filled in.</b>. Open the link and do that step.</div>
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/bmpcc-22350-v1/claims/CLM-2024-001/heads-up?pt=BMPCC-22350&amp;ac=AC-08" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>A draft with all four texts written.<ul><li>A draft with all four texts written.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Heads-Up form of CLM-2024-001 with the texts filled in.<br><b class="t" style="margin-top:6px">Expected</b>A draft with all four texts written.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-08-dev.png" target="_blank"><img src="AC-08-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-09" class="">
+<h2>AC-09 </h2>
+<div><b>Opens:</b> Heads-Up form of CLM-2024-001.<br><br><b>You see:</b> Attachments list: &quot;Loss adjuster report - initial.pdf&quot; (from the claim) and &quot;Fire brigade report.pdf&quot; marked <b>Upload failed</b> with <b>Try again</b>. Below: <b>Upload files</b> and the claim's other documents with <b>Add</b>.<br><br><b>Try:</b> Try again: &quot;Uploading&quot; with a spinner, then done. Upload a PDF: it shows Uploading, then is listed. A file over 25 MB or of another type is refused with a message. Remove with the x.<br><br><b>Decision (open question 5):</b> PDF, Word, Excel, Outlook mail, JPG, PNG; up to 25 MB each, 10 files at most. Placeholders until the Document service sets the real limits.<br><br><b>NOTE [accepted-deviation]:</b> Jira open question 5 asks for &quot;allowed file types, size and number limits&quot;. The prototype decides PDF, Word, Excel, Outlook mail, JPG, PNG, 25 MB each, 10 files at most. Not in Jira, pending product sign-off.</div>
+<div class="route">/claims/CLM-2024-001/heads-up</div>
+<div class="note">Same starting screen as AC-05. This scenario shows up only after: <b>Heads-Up form of CLM-2024-001.</b>. Open the link and do that step.</div>
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/bmpcc-22350-v1/claims/CLM-2024-001/heads-up?pt=BMPCC-22350&amp;ac=AC-09" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Attachments list: &quot;Loss adjuster report - initial.pdf&quot; (from the claim) and &quot;Fire brigade report.pdf&quot; marked **Upload failed** with **Try again**. Below: **Upload files** and the claim's other documents with **Add**.<ul><li>Attachments list: &quot;Loss adjuster report - initial.pdf&quot; (from the claim) and &quot;Fire brigade report.pdf&quot; marked **Upload failed** with **Try again**. Below: **Upload files** and the claim's other documents with **Add**.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Heads-Up form of CLM-2024-001.<br><b class="t" style="margin-top:6px">Expected</b>Attachments list: &quot;Loss adjuster report - initial.pdf&quot; (from the claim) and &quot;Fire brigade report.pdf&quot; marked **Upload failed** with **Try again**. Below: **Upload files** and the claim's other documents with **Add**.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-09-dev.png" target="_blank"><img src="AC-09-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-10" class="">
+<h2>AC-10 </h2>
+<div><b>Opens:</b> Heads-Up form of CLM-2024-001, submitted.<br><br><b>You see:</b> Green &quot;Key Case Management has this Heads-Up. It can't be changed here any more.&quot; Every value is shown as text (no inputs, no footer buttons); a changed value says &quot;Changed. Claim value: ...&quot;. On Claim Overview the card says Submitted with <b>View Heads-Up</b>.<br><br><b>Decision (open question 3):</b> read-only after submit. Later news goes to Key Case Management rather than into a referral they have already read.<br><br><b>NOTE [accepted-deviation]:</b> Jira open question 3 asks: &quot;Can a Heads-Up be edited after submission, by whom, and which fields lock?&quot; The prototype decides it is read-only after submit. Not in Jira, pending product sign-off.</div>
+<div class="route">/claims/CLM-2024-001/heads-up</div>
+
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/bmpcc-22350-v1/claims/CLM-2024-001/heads-up?pt=BMPCC-22350&amp;ac=AC-10" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Green &quot;Key Case Management has this Heads-Up. It can't be changed here any more.&quot; Every value is shown as text (no inputs, no footer buttons); a changed value says &quot;Changed. Claim value: ...&quot;. On Claim Overview the card says Submitted with **View Heads-Up**.<ul><li>Green &quot;Key Case Management has this Heads-Up. It can't be changed here any more.&quot; Every value is shown as text (no inputs, no footer buttons); a changed value says &quot;Changed. Claim value: ...&quot;. On Claim Overview the card says Submitted with **View Heads-Up**.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Heads-Up form of CLM-2024-001, submitted.<br><b class="t" style="margin-top:6px">Expected</b>Green &quot;Key Case Management has this Heads-Up. It can't be changed here any more.&quot; Every value is shown as text (no inputs, no footer buttons); a changed value says &quot;Changed. Claim value: ...&quot;. On Claim Overview the card says Submitted with **View Heads-Up**.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-10-dev.png" target="_blank"><img src="AC-10-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-11" class="">
+<h2>AC-11 </h2>
+<div><b>Opens:</b> Heads-Up form of CLM-2024-001.<br><br><b>You see:</b> Only Aquila components and project tokens; every input has a label, errors are announced, the whole form works with the keyboard; the field grid goes from three columns to two and one on narrower windows.<br><br><b>Try:</b> Make the window narrow.<br><br>Not done: German text length has not been reviewed, and there is no mobile layout beyond the narrower grid. AC8 (Product Owner and developer review, Figma link) happens outside the prototype and is left out of this ticket.</div>
+<div class="route">/claims/CLM-2024-001/heads-up</div>
+<div class="note">Same starting screen as AC-05. This scenario shows up only after: <b>Heads-Up form of CLM-2024-001.</b>. Open the link and do that step.</div>
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/bmpcc-22350-v1/claims/CLM-2024-001/heads-up?pt=BMPCC-22350&amp;ac=AC-11" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Only Aquila components and project tokens; every input has a label, errors are announced, the whole form works with the keyboard; the field grid goes from three columns to two and one on narrower windows.<ul><li>Only Aquila components and project tokens; every input has a label, errors are announced, the whole form works with the keyboard; the field grid goes from three columns to two and one on narrower windows.</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Heads-Up form of CLM-2024-001.<br><b class="t" style="margin-top:6px">Expected</b>Only Aquila components and project tokens; every input has a label, errors are announced, the whole form works with the keyboard; the field grid goes from three columns to two and one on narrower windows.</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-11-dev.png" target="_blank"><img src="AC-11-dev.png" loading="lazy"></a></figure></div>
+</section>
+</body></html>
