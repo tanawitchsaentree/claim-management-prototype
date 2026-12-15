@@ -1,0 +1,87 @@
+<div class="pcm-header">
+  <div class="pcm-header-row">
+    <h2 class="pcm-title">Choose the policy for this claim</h2>
+    <button nxIconButton="tertiary small" type="button" (click)="onCancel()" aria-label="Close">
+      <nx-icon name="close"></nx-icon>
+    </button>
+  </div>
+  <p class="pcm-subtitle">One claim is created, on the policy you choose.</p>
+</div>
+
+<div class="pcm-body" tabindex="0">
+  <table nxTable class="pcm-table">
+    <thead>
+      <tr nxTableRow>
+        <th nxHeaderCell class="pcm-col-check" aria-label="Choose a policy"></th>
+        <th nxHeaderCell>Policy</th>
+        <th nxHeaderCell>Product</th>
+        <th nxHeaderCell>Policy period</th>
+        <th nxHeaderCell>Currency</th>
+        <th nxHeaderCell>Coverage match</th>
+        <th nxHeaderCell>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.policyNumber) {
+        <tr nxTableRow [class.pcm-row--selected]="pick() === row.policyNumber">
+          <td nxCell class="pcm-col-check">
+            <nx-radio
+              name="policy"
+              [value]="row.policyNumber"
+              [checked]="pick() === row.policyNumber"
+              (valueChange)="pick.set(row.policyNumber)"
+              [attr.aria-label]="'Create the claim on ' + row.policyNumber"
+              labelSize="small"
+            ></nx-radio>
+          </td>
+          <td nxCell>
+            <span class="pcm-policy-number">{{ row.policyNumber }}</span>
+            @if (row.source === 'searched' && !data.isClientFlow) {
+              <nx-badge type="active" class="pcm-badge">Searched policy</nx-badge>
+            } @else if (row.source === 'search') {
+              <nx-badge class="pcm-badge">Added by you</nx-badge>
+            }
+            <span class="pcm-sub">{{ row.clientName }}</span>
+          </td>
+          <td nxCell>{{ row.lineOfBusiness }}</td>
+          <td nxCell class="pcm-nowrap">
+            {{ row.effectiveDate | appDate }} to {{ row.expiryDate | appDate }}
+          </td>
+          <td nxCell>{{ row.currency }}</td>
+          <td nxCell class="pcm-reason">
+            {{
+              row.source === 'searched'
+                ? data.isClientFlow
+                  ? 'Covers this cause of loss and type of damage.'
+                  : 'The policy this notification started from.'
+                : row.matchReason
+            }}
+          </td>
+          <td nxCell>
+            <app-status-chip [status]="row.status" domain="policy"></app-status-chip>
+          </td>
+        </tr>
+      } @empty {
+        <tr nxTableRow>
+          <td nxCell colspan="7">
+            <app-empty-state message="No policy to choose from."></app-empty-state>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <div>
+    <button nxButton="tertiary small" type="button" (click)="openSearch()">
+      <nx-icon name="search" size="s" nxIconPositionStart></nx-icon>
+      Search for another policy
+    </button>
+  </div>
+</div>
+
+<div class="pcm-footer">
+  <button nxPlainButton type="button" (click)="onCancel()">Cancel</button>
+  <button nxButton="primary small" type="button" [disabled]="!canChoose" (click)="onChoose()">
+    Choose policy
+  </button>
+</div>

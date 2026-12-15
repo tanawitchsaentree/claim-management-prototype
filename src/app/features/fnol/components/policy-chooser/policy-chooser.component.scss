@@ -1,5 +1,5 @@
-// Sits on top of Entities & Damages (BMPCC-22665). // Table cell styles follow add-policies-modal.component.scss (same policy rows
-// with a stacked number / client / reason). @see add-policies-modal.component.scss
+// Sits on top of Entities & Damages (BMPCC-22665).
+// The list itself lives in policy-choose-modal; this is the strip on the page.
 
 .sp-state {
   display: flex;
@@ -27,57 +27,28 @@
   margin-bottom: var(--space-xl);
 }
 
-.sp-table {
-  width: 100%;
-}
-
-.sp-col-check {
-  width: 48px;
-  padding-left: var(--space-base) !important;
-}
-
 .sp-policy-number {
   font-weight: 600;
   color: var(--text-01);
-}
-
-.sp-badge {
-  margin-left: var(--space-sm);
-  vertical-align: middle;
-}
-
-.sp-sub {
-  display: block;
-  font-size: var(--paragraph-04-font-size);
-  color: var(--text-muted);
-}
-
-.sp-reason {
-  font-size: var(--paragraph-04-font-size);
-  color: var(--text-01);
-  line-height: 1.4;
-  max-width: 280px;
 }
 
 .sp-nowrap {
   white-space: nowrap;
 }
 
-.sp-row--selected {
-  background: var(--ui-02);
-  box-shadow: inset 4px 0 0 var(--interactive-primary);
-}
-
-.sp-below-table {
+.sp-strip {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-md);
-  margin-top: var(--space-md);
+  flex-wrap: wrap;
+  gap: var(--space-base);
+  padding: var(--space-md) var(--space-base);
+  background: var(--ui-02);
+  font-size: var(--paragraph-03-font-size);
+  color: var(--text-01);
 }
 
-.sp-count {
-  font-size: var(--paragraph-03-font-size);
+.sp-strip-note {
+  margin-left: auto;
   color: var(--text-muted);
 }
 

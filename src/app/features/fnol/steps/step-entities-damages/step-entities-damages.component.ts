@@ -4,7 +4,6 @@ import {
   computed,
   effect,
   inject,
-  Injector,
   OnDestroy,
   OnInit,
   signal,
@@ -39,6 +38,7 @@ import {
 import { EntitiesTableComponent } from '../../../../shared/components/entities-selection/entities-table/entities-table.component';
 import { EntitiesTreePanelComponent } from '../../components/entities-tree-panel/entities-tree-panel.component';
 import { askMove, confirmRemove, pickEntities, warnSelectEntity } from './entity-dialogs';
+import { ensureDevSamplePolicy } from './dev-sample-policy';
 import { ToastService } from '../../../../shared/components/toast/toast.service';
 import { WizardFooterComponent } from '../../../../shared/components/wizard-footer/wizard-footer.component';
 import { PolicyChooserComponent } from '../../components/policy-chooser/policy-chooser.component';
@@ -91,19 +91,15 @@ export class StepEntitiesDamagesComponent implements OnInit, OnDestroy {
   private readonly toast = inject(ToastService);
 
   policyNumber = '';
-  readonly entityTypes: EntityType[] = [
-    'building',
-    'vehicle',
-    'marine',
-    'employee',
-    'financial',
-    'other'
-  ];
+  readonly entityTypes = Object.keys(ENTITY_TYPE_LABELS) as EntityType[];
   readonly entityTypeLabels = ENTITY_TYPE_LABELS;
-
   /** BMPCC-22665: other policies cover this loss, so one must be chosen here first. */
-  readonly hasChooser = () => !!this.fnolState.policyStep;
-  readonly needsPolicy = () => !!this.fnolState.policyStep && !this.fnolState.policyStep.selection;
+  get hasChooser(): boolean {
+    return !!this.fnolState.policyStep;
+  }
+  get needsPolicy(): boolean {
+    return this.hasChooser && !this.fnolState.policyStep?.selection;
+  }
   private readonly chooser = viewChild(PolicyChooserComponent);
 
   get hasLossLocation(): boolean {
@@ -133,10 +129,12 @@ export class StepEntitiesDamagesComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    if (!this.fnolState.selectedPolicy && !this.fnolState.selectedClient) {
-      this.router.navigate(['/fnol/search']);
-      return;
-    }
+    if (ensureDevSamplePolicy(this.fnolState)) this.reload();
+    else this.router.navigate(['/fnol/search']);
+  }
+
+  /** The policy number changes when a policy is chosen, so read it again. */
+  private reload(): void {
     this.policyNumber = this.fnolState.selectedPolicy?.policyNumber ?? '';
     this.refresh$.next();
   }
@@ -232,7 +230,7 @@ export class StepEntitiesDamagesComponent implements OnInit, OnDestroy {
 
   onPolicyChosen(): void {
     this.activeEntity.set(null);
-    this.ngOnInit();
+    this.reload();
   }
 
   onPoliciesAdded(): void {
@@ -289,7 +287,7 @@ export class StepEntitiesDamagesComponent implements OnInit, OnDestroy {
   }
 
   async onNext(): Promise<void> {
-    if (this.needsPolicy()) return this.chooser()?.flagNoneChosen();
+    if (this.needsPolicy) return this.chooser()?.flagNoneChosen();
     const data = await firstValueFrom(this.entitiesSvc.getByPolicyId(this.policyNumber));
     const selectedTypes = (this.fnolState.fnolForm.get('lossInformation.typeOfDamage')?.value ??
       []) as string[];

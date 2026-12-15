@@ -10,11 +10,7 @@ import {
 import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { firstValueFrom } from 'rxjs';
 import { NxButtonModule } from '@allianz/ng-aquila/button';
-import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { NxMessageModule } from '@allianz/ng-aquila/message';
-import { NxTableModule } from '@allianz/ng-aquila/table';
-import { NxRadioModule } from '@allianz/ng-aquila/radio-button';
-import { NxBadgeModule } from '@allianz/ng-aquila/badge';
 import { NxSpinnerModule } from '@allianz/ng-aquila/spinner';
 import { NxDialogService } from '@allianz/ng-aquila/modal';
 import { FnolStateService } from '../../../../core/services/fnol-state.service';
@@ -29,12 +25,14 @@ import {
 } from '../../../../shared/components/confirm-dialog/confirm-dialog.component';
 import { PolicySelectionService } from '../../services/policy-selection.service';
 import {
-  FindPolicyModalComponent,
-  FindPolicyModalData
-} from '../find-policy-modal/find-policy-modal.component';
+  PolicyChooseModalComponent,
+  PolicyChooseModalData,
+  PolicyChooseModalResult
+} from '../policy-choose-modal/policy-choose-modal.component';
 
 /**
- * BMPCC-22665: policy chooser on top of Entities & Damages (Jira: the selection is on that page, not its own step). One table of the searched policy, the
+ * BMPCC-22665: policy chooser on top of Entities & Damages (Jira: the selection
+ * is on that page, not its own step). One table of the searched policy, the
  * policies the coverage check suggests, and any found with policy search;
  * the handler chooses ONE policy and exactly one claim is created on it (Jira
  * rewrite of 2026-12: it used to be one claim per ticked policy). Decisions
@@ -45,11 +43,7 @@ import {
   standalone: true,
   imports: [
     NxButtonModule,
-    NxIconModule,
     NxMessageModule,
-    NxTableModule,
-    NxRadioModule,
-    NxBadgeModule,
     NxSpinnerModule,
     StatusChipComponent,
     AppDatePipe
@@ -135,8 +129,22 @@ export class PolicyChooserComponent implements OnInit {
     }
   }
 
-  isSelected(p: string): boolean {
-    return this.selected() === p;
+  /** Choose policy / Change: the list is a modal; the pick is applied here once it closes. */
+  async openModal(): Promise<void> {
+    const data: PolicyChooseModalData = {
+      rows: this.rows(),
+      selected: this.selected(),
+      isClientFlow: this.isClientFlow
+    };
+    const ref = this.dialog.open<
+      PolicyChooseModalComponent,
+      PolicyChooseModalData,
+      PolicyChooseModalResult
+    >(PolicyChooseModalComponent, { data, width: '900px', maxWidth: '95vw' });
+    const result = await firstValueFrom(ref.afterClosed());
+    if (!result) return;
+    this.rows.set(result.rows);
+    if (result.pick) await this.choose(result.pick);
   }
 
   /** Applies the choice at once: Entities & Damages below reloads for this policy. */
@@ -146,46 +154,17 @@ export class PolicyChooserComponent implements OnInit {
     this.showNoneError.set(false);
     // AC-02: changing the policy takes the entities already chosen for the old one off the page. Say so first.
     const lost = await this.selectionSvc.entitiesLostBy([p]);
-    if (lost.length && !(await this.confirmRemoval(this.lostSentence(lost)))) {
-      this.selected.set(null);
-      await Promise.resolve();
-      this.selected.set(before);
-      return;
-    }
+    if (lost.length && !(await this.confirmRemoval(this.lostSentence(lost)))) return;
     this.selected.set(p);
     await this.selectionSvc.applySelection([p]);
     this.live.announce(`${p} chosen. Entities and damages now list this policy.`);
     if (!(p === this.searchedNumber && !this.isClientFlow)) {
-      this.toast.success(`${p} selected`, 'Entities & Damages now lists the entities of this policy.');
+      this.toast.success(
+        `${p} selected`,
+        'Entities & Damages now lists the entities of this policy.'
+      );
     }
     this.chosen.emit(p);
-  }
-
-  async openSearch(): Promise<void> {
-    const step = this.fnolState.policyStep!;
-    const data: FindPolicyModalData = {
-      clientName: this.rows()[0]?.clientName ?? '',
-      inList: this.rows().map(r => r.policyNumber)
-    };
-    const ref = this.dialog.open<FindPolicyModalComponent, FindPolicyModalData, string[]>(
-      FindPolicyModalComponent,
-      { data, width: '900px', maxWidth: '95vw' }
-    );
-    const picked = (await firstValueFrom(ref.afterClosed())) ?? [];
-    if (!picked.length) return;
-    step.added = [...step.added, ...picked];
-    const choices = picked
-      .map(p =>
-        this.impactedSvc.toChoice(
-          p,
-          'search',
-          'Added from policy search. Not checked by the coverage check.'
-        )
-      )
-      .filter((c): c is PolicyChoice => !!c);
-    this.rows.update(r => [...r, ...choices]);
-    const what = picked.length === 1 ? picked[0] : `${picked.length} policies`;
-    this.toast.success(`${what} added to the list`, 'Choose the one that gets the claim.');
   }
 
   /** Error state: carry on as a normal FNOL on the searched policy. */

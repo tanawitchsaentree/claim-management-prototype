@@ -1,0 +1,70 @@
+@use '../../../../shared/styles/modal-layout' as modal;
+
+// Same shell as find-policy-modal (BLESSED.md § Modal dialog, shared _modal-layout mixin).
+// Table cell styles moved here from policy-chooser.component.scss.
+
+:host {
+  @include modal.shell;
+}
+
+.pcm-header {
+  @include modal.header;
+}
+.pcm-header-row {
+  @include modal.header-row;
+}
+.pcm-title {
+  @include modal.title;
+}
+.pcm-subtitle {
+  @include modal.subtitle;
+}
+
+.pcm-body {
+  @include modal.body;
+}
+
+.pcm-footer {
+  @include modal.footer;
+}
+
+.pcm-table {
+  width: 100%;
+}
+
+.pcm-table .pcm-col-check {
+  width: var(--space-4xl);
+  padding-left: var(--space-base);
+}
+
+.pcm-policy-number {
+  font-weight: 600;
+  color: var(--text-01);
+}
+
+.pcm-badge {
+  margin-left: var(--space-sm);
+  vertical-align: middle;
+}
+
+.pcm-sub {
+  display: block;
+  font-size: var(--paragraph-04-font-size);
+  color: var(--text-muted);
+}
+
+.pcm-reason {
+  font-size: var(--paragraph-04-font-size);
+  color: var(--text-01);
+  line-height: 1.4;
+  max-width: 20em;
+}
+
+.pcm-nowrap {
+  white-space: nowrap;
+}
+
+.pcm-row--selected,
+.pcm-row--selected td {
+  background: var(--ui-02);
+}

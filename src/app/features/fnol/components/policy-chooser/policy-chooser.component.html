@@ -6,92 +6,53 @@
       <nx-spinner size="small"></nx-spinner>
       <span>Checking the client's other policies…</span>
     </div>
+  } @else if (error() && !selectedRow()) {
+    <nx-message context="error" class="sp-message">
+      <strong>We couldn't check the client's other policies.</strong>
+      The coverage check did not answer. Try again, or continue with {{ searchedNumber }} only, as
+      in any other notification.
+    </nx-message>
+    <div class="sp-error-actions">
+      <button nxButton="secondary small" type="button" (click)="load()">Try again</button>
+      <button nxButton="tertiary small" type="button" (click)="continueSearchedOnly()">
+        Continue with {{ searchedNumber }} only
+      </button>
+    </div>
   } @else {
-    @if (error()) {
-      <nx-message context="error" class="sp-message">
-        <strong>We couldn't check the client's other policies.</strong>
-        The coverage check did not answer. Try again, or continue with {{ searchedNumber }} only, as
-        in any other notification.
-      </nx-message>
-      <div class="sp-error-actions">
-        <button nxButton="secondary small" type="button" (click)="load()">Try again</button>
-        <button nxButton="tertiary small" type="button" (click)="continueSearchedOnly()">
-          Continue with {{ searchedNumber }} only
-        </button>
+    @if (selectedRow(); as row) {
+      <div class="sp-strip" role="group" aria-label="Chosen policy">
+        <span class="sp-policy-number">{{ row.policyNumber }}</span>
+        <span class="sp-strip-part">{{ row.lineOfBusiness }}</span>
+        <span class="sp-strip-part sp-nowrap">
+          {{ row.effectiveDate | appDate }} to {{ row.expiryDate | appDate }}
+        </span>
+        <span class="sp-strip-part">{{ row.currency }}</span>
+        <app-status-chip [status]="row.status" domain="policy"></app-status-chip>
+        <span class="sp-strip-note">One claim will be created on this policy</span>
+        @if (rows().length > 1) {
+          <button nxButton="tertiary small" type="button" (click)="openModal()">Change</button>
+        }
       </div>
     } @else {
       @if (isClientFlow) {
         <nx-message context="info" class="sp-message">
-          Other policies of this client have the same cover for this loss. Choose the one that gets
-          the claim.
+          Other policies of this client have the same cover. Choose the one that gets the claim.
         </nx-message>
       } @else {
-        <p class="sp-intro">
-          Other policies cover this cause of loss and type of damage too. Choose the one policy
-          that gets the claim. One claim is created, with the loss information you entered.
-        </p>
+        <p class="sp-intro">Choose the one policy that gets the claim.</p>
       }
+      <div class="sp-strip" role="group" aria-label="No policy chosen">
+        <span class="sp-strip-part">No policy chosen yet</span>
+        <button
+          nxButton="primary small"
+          type="button"
+          class="sp-strip-action"
+          (click)="openModal()"
+        >
+          Choose policy
+        </button>
+      </div>
     }
-
-    <!-- audit-exempt: never empty. The searched policy is always the first row
-         (it is what started this FNOL); the chooser does not exist without it. -->
-    <table nxTable class="sp-table">
-      <thead>
-        <tr nxTableRow>
-          <th nxHeaderCell class="sp-col-check" aria-label="Choose a policy"></th>
-          <th nxHeaderCell>Policy</th>
-          <th nxHeaderCell>Product</th>
-          <th nxHeaderCell>Policy period</th>
-          <th nxHeaderCell>Currency</th>
-          <th nxHeaderCell>Coverage match</th>
-          <th nxHeaderCell>Status</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (row of rows(); track row.policyNumber) {
-          <tr nxTableRow [class.sp-row--selected]="isSelected(row.policyNumber)">
-            <td nxCell class="sp-col-check">
-              <nx-radio
-                name="policy"
-                [value]="row.policyNumber"
-                [checked]="isSelected(row.policyNumber)"
-                (valueChange)="choose(row.policyNumber)"
-                [attr.aria-label]="'Create the claim on ' + row.policyNumber"
-                labelSize="small"
-              ></nx-radio>
-            </td>
-            <td nxCell>
-              <span class="sp-policy-number">{{ row.policyNumber }}</span>
-              @if (row.source === 'searched' && !isClientFlow) {
-                <nx-badge type="active" class="sp-badge">Searched policy</nx-badge>
-              } @else if (row.source === 'search') {
-                <nx-badge class="sp-badge">Added by you</nx-badge>
-              }
-              <span class="sp-sub">{{ row.clientName }}</span>
-            </td>
-            <td nxCell>{{ row.lineOfBusiness }}</td>
-            <td nxCell class="sp-nowrap">
-              {{ row.effectiveDate | appDate }} to {{ row.expiryDate | appDate }}
-            </td>
-            <td nxCell>{{ row.currency }}</td>
-            <td nxCell class="sp-reason">
-              {{ row.source === 'searched' ? (isClientFlow ? 'Covers this cause of loss and type of damage.' : 'The policy this notification started from.') : row.matchReason }}
-            </td>
-            <td nxCell><app-status-chip [status]="row.status" domain="policy"></app-status-chip></td>
-          </tr>
-        }
-      </tbody>
-    </table>
-
-    <div class="sp-below-table">
-      <button nxButton="tertiary small" type="button" (click)="openSearch()">
-        <nx-icon name="search" size="s" nxIconPositionStart></nx-icon>
-        Search for another policy
-      </button>
-      <span class="sp-count" aria-live="polite">
-        {{ selected() ? selected() + ' chosen · one claim will be created' : 'No policy chosen yet' }}
-      </span>
-    </div>
 
     @if (showNoneError()) {
       <nx-message context="error" class="sp-message">
