@@ -99,7 +99,7 @@
             </div>
             <!-- Team summary: one line of counts, each one filters the team list.
                  Links use the header's own widget-link (Refresh, View all claims above);
-                 the "·" separator follows step-policies ("1 selected · 1 claim will be created"). -->
+                 the "·" separator follows the policy chooser (policy-chooser.component) ("1 selected · 1 claim will be created"). -->
             <div class="mgr-summary" role="group" aria-label="Team summary">
               @for (t of kpiTiles(); track t.key; let last = $last) {
                 @let on = activeFlag() === t.key;

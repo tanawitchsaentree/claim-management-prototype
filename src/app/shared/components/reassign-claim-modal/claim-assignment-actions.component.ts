@@ -31,9 +31,9 @@ export interface ClaimAssignmentInput {
 }
 
 // BMPCC-22666 AC02 / AC03: the actions beside "Assigned Claim handler" on
-// Claim Overview. Your claim (or your team's, as its manager): Reassign.
-// A colleague's claim in your team: Take claim. Another team's claim, or one
-// above your authority: Take claim is not offered and the line says why and
+// Claim Overview. Your claim (or your team's, as its manager): Assign to….
+// A colleague's claim in your team: Assign to me. Another team's claim, or one
+// above your authority: Assign to me is not offered and the line says why and
 // who can move it (DESIGN DECISION RA-AUTH-3).
 @Component({
   selector: 'app-claim-assignment-actions',
@@ -43,12 +43,12 @@ export interface ClaimAssignmentInput {
     @if (reassignCheck().allowed) {
       <nx-link size="small"
         ><a tabindex="0" (click)="openReassign()" (keydown.enter)="openReassign()"
-          >Reassign</a
+          >Assign to…</a
         ></nx-link
       >
     } @else if (takeCheck().allowed) {
       <nx-link size="small"
-        ><a tabindex="0" (click)="take()" (keydown.enter)="take()">Take claim</a></nx-link
+        ><a tabindex="0" (click)="take()" (keydown.enter)="take()">Assign to me</a></nx-link
       >
     } @else if (takeCheck().reason && claim().status !== 'Closed') {
       <span class="caa-blocked">
@@ -99,7 +99,7 @@ export class ClaimAssignmentActionsComponent {
     const result = (await firstValueFrom(ref.afterClosed())) as ReassignClaimModalResult | null;
     if (!result?.saved) return;
     this.toast.success(
-      'Claim reassigned',
+      'Claim assigned',
       `${this.row().claimId} is now with ${result.saved.targetLabel}. Both handlers have been notified.`
     );
     this.reassigned.emit(result.saved.targetLabel);
@@ -110,11 +110,11 @@ export class ClaimAssignmentActionsComponent {
     const me = this.auth.user().name;
     const from = this.assignSvc.ownerLabel(row);
     const data: ConfirmDialogData = {
-      title: 'Take this claim?',
+      title: 'Assign this claim to you?',
       message: `${row.claimId} will move from ${from} to you and show in your claims. ${
         row.owner ? `${row.owner} will be notified.` : ''
       }`,
-      confirmLabel: 'Yes, take claim',
+      confirmLabel: 'Yes, assign to me',
       cancelLabel: 'Cancel',
       hideIcon: true
     };
@@ -124,10 +124,10 @@ export class ClaimAssignmentActionsComponent {
       await firstValueFrom(
         this.assignSvc.reassign([row], { kind: 'handler', name: me, detail: '' }, me)
       );
-      this.toast.success('Claim taken', `${row.claimId} is now yours.`);
+      this.toast.success('Claim assigned to you', `${row.claimId} is now yours.`);
       this.reassigned.emit(me);
     } catch {
-      this.toast.error('Could not take the claim', `${row.claimId} is still with ${from}. Try again.`);
+      this.toast.error('Could not assign the claim to you', `${row.claimId} is still with ${from}. Try again.`);
     }
   }
 }

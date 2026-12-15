@@ -129,7 +129,7 @@ export class ReassignClaimModalComponent {
     ? 'Choose who handles this claim'
     : this.claims.length > 1
       ? `Reassign ${this.claims.length} claims`
-      : 'Reassign claim';
+      : 'Assign claim';
 
   constructor() {
     this.loadTargets();
@@ -204,9 +204,9 @@ export class ReassignClaimModalComponent {
       ...(!one ? ['the current handlers'] : [])
     ].filter(n => n !== me);
     const data: ConfirmDialogData = {
-      title: one ? 'Reassign claim?' : `Reassign ${this.claims.length} claims?`,
+      title: one ? 'Assign claim?' : `Reassign ${this.claims.length} claims?`,
       message: `${what} will move${from} to ${to}.${told.length ? ` ${told.join(' and ')} will be notified.` : ''}`,
-      confirmLabel: 'Yes, reassign',
+      confirmLabel: 'Yes, assign',
       cancelLabel: 'Back',
       hideIcon: true
     };

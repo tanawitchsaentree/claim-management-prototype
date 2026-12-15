@@ -106,7 +106,7 @@
     @if (selected(); as s) {
       <p class="rcm-selected-handler">
         <nx-icon name="check-circle" size="s"></nx-icon>
-        {{ isRegistration ? 'Will be assigned to' : 'Reassigning to' }}
+        {{ isRegistration ? 'Will be assigned to' : 'Assigning to' }}
         <strong>{{ s.kind === 'team' ? s.name + ' queue' : s.name }}</strong>
       </p>
     }
@@ -136,6 +136,6 @@
     [disabled]="!selected() || saving()"
     (click)="onSubmit()"
   >
-    {{ isRegistration ? 'Choose' : saving() ? 'Reassigning…' : 'Reassign' }}
+    {{ isRegistration ? 'Choose' : saving() ? 'Assigning…' : 'Assign' }}
   </button>
 </div>

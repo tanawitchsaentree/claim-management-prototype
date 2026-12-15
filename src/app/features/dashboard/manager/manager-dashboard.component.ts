@@ -280,7 +280,7 @@ export class ManagerDashboardComponent {
     const result = (await firstValueFrom(ref.afterClosed())) as ReassignClaimModalResult | null;
     if (!result?.saved) return;
     this.toast.success(
-      'Claim reassigned',
+      'Claim assigned',
       `${c.claimId} is now with ${result.saved.targetLabel}. Both handlers have been notified.`
     );
   }

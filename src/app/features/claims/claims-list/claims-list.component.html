@@ -86,7 +86,7 @@
                   Clear selection
                 </button>
                 <button nxButton="secondary small" type="button" (click)="openBulkReassign()">
-                  Reassign {{ selectedCount() }} {{ selectedCount() === 1 ? 'claim' : 'claims' }}
+                  Assign {{ selectedCount() }} {{ selectedCount() === 1 ? 'claim' : 'claims' }} to…
                 </button>
                 <button nxButton="secondary small" type="button" (click)="openBulkClose()">
                   Close {{ selectedCount() }} {{ selectedCount() === 1 ? 'claim' : 'claims' }}

@@ -255,7 +255,7 @@ export class ClaimsListComponent {
     if (!result?.saved) return;
     const n = result.saved.moved.length;
     this.toast.success(
-      n === 1 ? 'Claim reassigned' : `${n} claims reassigned`,
+      n === 1 ? 'Claim assigned' : `${n} claims reassigned`,
       `Now with ${result.saved.targetLabel}. Everyone involved has been notified.`
     );
     await this.load(this.lastFilter, this.awaitingOnly);
