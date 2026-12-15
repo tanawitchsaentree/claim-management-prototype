@@ -178,10 +178,9 @@ export class EditLossInformationComponent implements OnInit {
   readonly cbiCaseTypeOptions = computed(() =>
     this.lookupSvc.getCbiCaseTypesForPolicy(this.policyNumber())
   );
-  // Same trigger as FNOL (BMPCC-18249 AC01): Business Interruption is a type of
-  // damage on the claim and the policy offers at least one CBI case type.
+  // Business Interruption as the cause of loss (what builds the BI section, loss-info-sync) or as a type of damage (BMPCC-18249 AC01), and the policy offers a CBI case type.
   get showCbi(): boolean {
-    return this.selectedDamages.includes('business-interruption') && this.cbiCaseTypeOptions().length > 0;
+    return (this.selectedCauses.includes('business-interruption') || this.selectedDamages.includes('business-interruption')) && this.cbiCaseTypeOptions().length > 0;
   }
   syncCbi(): void {
     syncCbiControls(this.form, this.cbiLocation, this.showCbi);
@@ -258,6 +257,7 @@ export class EditLossInformationComponent implements OnInit {
     // the ledger, so the user sees what their edit knocked out.
     const circ = this.form.get('circumstance');
     if (circ && !isCircumstanceValidFor(circ.value as string | null, selected)) circ.setValue(null);
+    this.onTypeOfDamageChange(); // choosing or dropping Business Interruption as the cause shows or hides the CBI card
   }
 
   // ── Incident circumstance (BMPCC-18160) ───────────────────────────────

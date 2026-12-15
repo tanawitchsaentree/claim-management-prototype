@@ -72,13 +72,8 @@ export const FNOL_ROUTES: Routes = [
         loadComponent: () =>
           import('./steps/step-summary/step-summary.component').then(m => m.StepSummaryComponent)
       },
-      {
-        path: 'acknowledgement',
-        loadComponent: () =>
-          import('./steps/step-acknowledgement/step-acknowledgement.component').then(
-            m => m.StepAcknowledgementComponent
-          )
-      }
+      // The acknowledgement is a modal over the Summary now (BMPCC-22635), so an old link lands on the Summary.
+      { path: 'acknowledgement', redirectTo: 'summary' }
     ]
   }
 ];

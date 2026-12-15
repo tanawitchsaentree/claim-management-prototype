@@ -1,32 +1,58 @@
 @if (banner(); as b) {
-  <!-- One nx-message for every failed section (never one banner each), laid
-       out like the claim-level banner (gg-registration-banner.component.html):
-       bold title, plain line, then one row per section with GG's own words
-       and a "Retry" nx-link as in the claim banner. -->
+  <!-- BMPCC-22661: reading order = what happened -> what it means -> one main
+       action. Retry all is the only filled button; Show details is a quiet
+       disclosure (chevron), so actions and "look closer" never look alike.
+       Each section is one block: name, then the reason in plain words, the
+       Global Genius code last. nx-message stays as is; only our content inside
+       is laid out. -->
   <nx-message [context]="b.context" class="gsb-banner" role="region" aria-label="Section bookings in Global Genius">
-    <strong>{{ b.title }}</strong>
-    <span class="gsb-body">{{ b.body }}</span>
-    @for (r of b.rows; track r.booking.sectionId) {
-      <div class="gsb-row">
-        <span class="gsb-name">{{ r.name }}</span>
-        @if (r.booking.failureMessage && !r.retrying) {
-          <span class="gsb-gg-message"><span class="gsb-gg-label">Message from Global Genius:</span> {{ r.booking.failureMessage }}</span>
-        }
-        @if (r.hint) {
-          <span class="gsb-body">{{ r.hint }}</span>
-        }
-        @if (r.canRetry) {
-          <nx-link class="gsb-action"
-            ><a
-              tabindex="0"
-              [attr.aria-label]="'Retry booking for ' + r.name"
-              (click)="retry(r.booking.sectionId)"
-              (keydown.enter)="retry(r.booking.sectionId)"
-              >Retry</a
-            ></nx-link
-          >
-        }
+    <div class="gsb-root">
+      <div class="gsb-head">
+        <p class="gsb-line"><strong>{{ b.title }}</strong> {{ b.body }}</p>
+        <div class="gsb-actions">
+          @if (b.canRetryAll) {
+            <button nxButton="secondary small" type="button" (click)="retryAll()">
+              {{ b.rows.length === 1 ? 'Retry' : 'Retry all' }}
+            </button>
+          }
+          <button nxButton="tertiary small" type="button" [attr.aria-expanded]="open()" (click)="toggle()">
+            {{ open() ? 'Hide details' : 'Show details' }}
+            <nx-icon [name]="open() ? 'chevron-up' : 'chevron-down'" size="s" nxIconPositionEnd></nx-icon>
+          </button>
+        </div>
       </div>
-    }
+      @if (open()) {
+        <ul class="gsb-list">
+          @for (r of b.rows; track r.booking.sectionId) {
+            <li class="gsb-item">
+              <div class="gsb-text">
+                <p class="gsb-name">
+                  {{ r.name }}
+                  @if (r.status) {
+                    <span class="gsb-status">{{ r.status }}</span>
+                  }
+                </p>
+                <p class="gsb-reason">
+                  {{ r.retrying ? 'Retrying in Global Genius…' : r.reason }}
+                  @if (r.code && !r.retrying) {
+                    <span class="gsb-code">{{ r.code }}</span>
+                  }
+                </p>
+              </div>
+              @if (r.canRetry && b.rows.length > 1) {
+                <button
+                  nxButton="tertiary small"
+                  type="button"
+                  [attr.aria-label]="'Retry booking for ' + r.name"
+                  (click)="retry(r.booking.sectionId)"
+                >
+                  Retry
+                </button>
+              }
+            </li>
+          }
+        </ul>
+      }
+    </div>
   </nx-message>
 }

@@ -1,0 +1,27 @@
+@use '../../card-shell' as shell;
+
+// Grid items of the parent's `.co-grid`: without `display: contents` the host would be one extra item
+// and break the 5-column layout (same as mass-event-card).
+:host {
+  display: contents;
+}
+
+.co-field {
+  @include shell.field;
+}
+.co-label {
+  @include shell.field-label;
+}
+.co-value {
+  @include shell.field-value;
+
+  &--link {
+    color: var(--interactive-primary);
+    cursor: pointer;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

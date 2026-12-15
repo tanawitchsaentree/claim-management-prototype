@@ -22,6 +22,7 @@ import { LoomBridgeService } from './core/services/loom-bridge.service';
 import { themeLoomTools } from './core/services/theme-loom-tools';
 import { claimLoomTools } from './features/claims/dev-banner/claim-loom-tools';
 import { fnolLoomTools } from './features/fnol/services/fnol-loom-tools';
+import { mockLoomTools } from './features/mock/mock-loom-tools';
 
 @Component({
   selector: 'app-root',
@@ -50,7 +51,7 @@ import { fnolLoomTools } from './features/fnol/services/fnol-loom-tools';
     @if (unlocked()) {
       <!-- Inside Loom the tools are in Loom's own shell (Loom docs/app-tools.md): the bars hide until its
            "Prototype tools" switch asks for them. Outside Loom nothing changes. -->
-      <div class="dev-banner-row" [hidden]="loom.ownsTools()">
+      <div class="dev-banner-row" [class.dev-banner-row--in-loom]="loom.ownsTools()">
         @if (devBannerMode !== 'off' && !currentRoute()?.startsWith('/workspace')) {
           <app-claim-dev-banner />
         }
@@ -112,7 +113,7 @@ export class App implements OnInit {
   );
 
   constructor() {
-    this.loom.register(themeLoomTools(), claimLoomTools(), fnolLoomTools());
+    this.loom.register(themeLoomTools(), claimLoomTools(), fnolLoomTools(), mockLoomTools());
     this.loom.start();
   }
 

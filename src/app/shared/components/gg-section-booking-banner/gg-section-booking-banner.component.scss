@@ -1,36 +1,79 @@
-// One banner for all failed sections. Inner layout copies
-// gg-registration-banner.component.scss (.ggb-*), the claim-level GG banner
-// directly above it; rows spaced like gg-claim-flag.component.scss .ggf-pop__line.
+// Three levels, told apart by weight and colour (all text stays at 14):
+//   1. banner title (bold) + one filled action,
+//   2. section name (semibold),
+//   3. reason (regular) and Global Genius code (muted).
+// Spacing groups them: the gap from the head to the list is bigger than the
+// gap inside a section block. Tokens only (audit:theme).
 .gsb-banner {
   margin-bottom: var(--space-lg);
+  // nx-message's content box is only as wide as its content, so right-hand
+  // actions moved when details opened. Measuring the banner itself (cqw) gives
+  // our own wrapper the full width without touching nx-message's inside.
+  container-type: inline-size;
 }
 
-.gsb-body {
-  display: block;
-  margin-top: var(--space-xs);
+// Full banner width minus nx-message's icon (24) and its gap (16) = 2.5rem.
+.gsb-root {
+  width: calc(100cqw - 2.5rem);
 }
 
-.gsb-row {
-  margin-top: var(--space-md);
+.gsb-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm) var(--space-lg);
+}
+
+.gsb-line {
+  margin: 0;
+}
+
+.gsb-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-left: auto;
+}
+
+.gsb-list {
+  list-style: none;
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+// One block per section: text on the left, its own Retry on the same right
+// edge as the head actions.
+.gsb-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.gsb-text {
+  min-width: 0;
+}
+
+.gsb-name,
+.gsb-reason {
+  margin: 0;
 }
 
 .gsb-name {
-  display: block;
   font-weight: 600;
 }
 
-.gsb-action {
-  display: block;
-  margin-top: var(--space-xs);
+.gsb-status,
+.gsb-code {
+  margin-left: var(--space-sm);
+  color: var(--text-muted);
+  font-weight: 400;
 }
 
-// GG's own words, kept apart from our plain-language line (BMPCC-22661 AC01).
-.gsb-gg-message {
-  display: block;
+.gsb-reason {
   margin-top: var(--space-xs);
-  font-size: var(--paragraph-03-font-size);
-}
-
-.gsb-gg-label {
-  font-weight: 600;
 }

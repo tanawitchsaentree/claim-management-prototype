@@ -1,11 +1,11 @@
-import { Component, computed, inject, input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, computed, inject, input, signal, ChangeDetectionStrategy } from '@angular/core';
 import { NxMessageModule } from '@allianz/ng-aquila/message';
-import { NxLinkModule } from '@allianz/ng-aquila/link';
+import { NxButtonModule } from '@allianz/ng-aquila/button';
+import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { MockStateService } from '../../../core/mock/state/mock-state.service';
 import { MockBookingService } from '../../../core/mock/services/mock-booking.service';
 import {
   GgSectionBooking,
-  sectionBookingHint,
   sectionCanRetry,
   sectionWithFinance
 } from '../../../core/models/gg-section-booking.model';
@@ -13,7 +13,9 @@ import {
 interface SectionRow {
   booking: GgSectionBooking;
   name: string;
-  hint: string;
+  reason: string;
+  code: string;
+  status: string;
   canRetry: boolean;
   retrying: boolean;
 }
@@ -23,30 +25,55 @@ interface SectionBanner {
   title: string;
   body: string;
   rows: SectionRow[];
+  canRetryAll: boolean;
+}
+
+// Short tag on the right of the row. First failure says nothing: the Retry link is enough.
+function shortStatus(b: GgSectionBooking): string {
+  if (b.status === 'retrying') return 'Retrying…';
+  if (sectionWithFinance(b)) return 'With Finance';
+  if ((b.retryFailures ?? 0) === 1) return 'Retried once';
+  return '';
+}
+
+// "BKG-5310 Section event rejected: section currency USD ..." -> the human
+// reason first ("Section currency USD ..."), the code kept as a quiet reference.
+function splitGg(msg: string): { reason: string; code: string } {
+  const m = /^([A-Z]+-\d+)\s+(.*)$/.exec(msg.trim());
+  if (!m) return { reason: msg, code: '' };
+  const after = m[2].replace(/^[^:]*rejected:\s*/i, '');
+  return { reason: after.charAt(0).toUpperCase() + after.slice(1), code: m[1] };
 }
 
 function sectionsWord(n: number): string {
   return n === 1 ? '1 section' : `${n} sections`;
 }
 
+// One section: say its name. Several: count them.
+function subject(rows: SectionRow[]): string {
+  return rows.length === 1 ? rows[0].name : sectionsWord(rows.length);
+}
+
 // Same wording rules as the claim-level banner (gg-claim-registration.model.ts),
 // counted over all failed sections so there is only ever one banner.
 function bannerFor(rows: SectionRow[]): SectionBanner {
   const failed = rows.filter(r => !r.retrying);
+  const canRetryAll = rows.some(r => r.canRetry);
   if (!failed.length) {
     return {
       context: 'info',
-      title: `Retrying: booking ${sectionsWord(rows.length)} in Global Genius`,
-      body: "Your retry has been sent. This usually takes a few seconds. We'll tell you if it works or not.",
-      rows
+      title: `Retrying ${subject(rows)} in Global Genius.`,
+      body: "We'll tell you how it went.",
+      rows,
+      canRetryAll: false
     };
   }
   const allWithFinance = failed.every(r => sectionWithFinance(r.booking));
   const title = allWithFinance
-    ? `${sectionsWord(failed.length)} still couldn't be booked in Global Genius: now with Finance`
-    : `${sectionsWord(failed.length)} couldn't be booked in Global Genius`;
-  const body = `Payments and reserves on ${rows.length === 1 ? 'this section are' : 'these sections are'} not in the books until the booking goes through.`;
-  return { context: 'error', title, body, rows };
+    ? `${subject(failed)} still not booked in Global Genius: now with Finance.`
+    : `${subject(failed)} couldn't be booked in Global Genius.`;
+  const body = `Payments and reserves on ${failed.length === 1 ? 'it' : 'them'} are not in the books yet.`;
+  return { context: 'error', title, body, rows, canRetryAll };
 }
 
 // BMPCC-22661: failed section bookings on Claim Overview, all in ONE
@@ -59,7 +86,7 @@ function bannerFor(rows: SectionRow[]): SectionBanner {
 @Component({
   selector: 'app-gg-section-booking-banner',
   standalone: true,
-  imports: [NxMessageModule, NxLinkModule],
+  imports: [NxMessageModule, NxButtonModule, NxIconModule],
   templateUrl: './gg-section-booking-banner.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './gg-section-booking-banner.component.scss'
@@ -83,12 +110,25 @@ export class GgSectionBookingBannerComponent {
       .map(b => ({
         booking: b,
         name: sections.find(s => s.id === b.sectionId)?.name ?? b.sectionId,
-        hint: sectionBookingHint(b),
+        ...splitGg(b.failureMessage ?? ''),
+        status: shortStatus(b),
         canRetry: sectionCanRetry(b),
         retrying: b.status === 'retrying'
       }));
     return rows.length ? bannerFor(rows) : null;
   });
+
+  readonly open = signal(false);
+
+  toggle(): void {
+    this.open.update(v => !v);
+  }
+
+  retryAll(): void {
+    for (const r of this.banner()?.rows ?? []) {
+      if (r.canRetry) this.retry(r.booking.sectionId);
+    }
+  }
 
   retry(sectionId: string): void {
     this.booking.sendSectionAgain(this.claimId(), sectionId);

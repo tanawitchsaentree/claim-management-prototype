@@ -1,7 +1,7 @@
 {
   "counts": {
     "theme-exempt": 65,
-    "audit-exempt": 47,
+    "audit-exempt": 46,
     "eslint-disable": 7,
     "ts-ignore": 0,
     "inverse": 0,

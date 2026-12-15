@@ -2,9 +2,10 @@ import { Signal } from '@angular/core';
 
 /**
  * Loom's app tools contract (loom-tools v1, Loom docs/app-tools.md). The app says which tools make sense
- * now, as data; Loom draws them in its own shell. Three kinds; an action with options runs with the one picked.
+ * now, as data; Loom draws them in its own shell. Kinds: choice, toggle, action (with options it runs with the one
+ * picked), and variant: several ways of the same page, tried one click each and shown two at a time by Compare two.
  */
-export type LoomToolKind = 'choice' | 'toggle' | 'action';
+export type LoomToolKind = 'choice' | 'toggle' | 'action' | 'variant';
 export interface LoomToolOption { value: string; label: string; hint?: string }
 export interface LoomTool {
   id: string;

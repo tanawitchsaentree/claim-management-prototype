@@ -1,11 +1,22 @@
 {
  "screen": "Claim overview",
- "count": 3,
+ "count": 114,
  "by": {
-  "text position": 2,
-  "icon missing": 1
+  "frame": 1,
+  "text position": 49,
+  "text missing": 10,
+  "text size": 3,
+  "text colour": 1,
+  "text extra": 3,
+  "box missing": 31,
+  "icon missing": 16
  },
  "mismatches": [
+  {
+   "kind": "frame",
+   "what": "height",
+   "detail": "prototype 1595, Figma 1928"
+  },
   {
    "kind": "text position",
    "what": "\"Edit claim details\"",
@@ -17,9 +28,559 @@
    "detail": "prototype 524,527, Figma 519,530 (centre)"
   },
   {
+   "kind": "text missing",
+   "what": "\"Concept\"",
+   "detail": "at 312,965 (14px)"
+  },
+  {
+   "kind": "text missing",
+   "what": "\"A\"",
+   "detail": "at 383,965 (14px)"
+  },
+  {
+   "kind": "text missing",
+   "what": "\"B\"",
+   "detail": "at 426,965 (14px)"
+  },
+  {
+   "kind": "text missing",
+   "what": "\"C\"",
+   "detail": "at 469,965 (14px)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Trade sanctions\"",
+   "detail": "prototype 333,1002, Figma 336,992 (left edge)"
+  },
+  {
+   "kind": "text size",
+   "what": "\"Trade sanctions\"",
+   "detail": "prototype 14px, Figma 16px"
+  },
+  {
+   "kind": "text missing",
+   "what": "\"Not answered\"",
+   "detail": "at 452,1002 (14px)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Review\"",
+   "detail": "prototype 611,1002, Figma 366,1513 (centre)"
+  },
+  {
+   "kind": "text colour",
+   "what": "\"Review\"",
+   "detail": "prototype #007ab3, Figma #414141"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Recovery potential\"",
+   "detail": "prototype 690,1002, Figma 336,1131 (left edge)"
+  },
+  {
+   "kind": "text size",
+   "what": "\"Recovery potential\"",
+   "detail": "prototype 14px, Figma 16px"
+  },
+  {
+   "kind": "text missing",
+   "what": "\"No recovery\"",
+   "detail": "at 829,1002 (14px)"
+  },
+  {
+   "kind": "text missing",
+   "what": "\"Change\"",
+   "detail": "at 942,1002 (14px)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"File restriction\"",
+   "detail": "prototype 1048,1002, Figma 336,1270 (left edge)"
+  },
+  {
+   "kind": "text size",
+   "what": "\"File restriction\"",
+   "detail": "prototype 14px, Figma 16px"
+  },
+  {
+   "kind": "text missing",
+   "what": "\"Restricted\"",
+   "detail": "at 1158,1002 (14px)"
+  },
+  {
+   "kind": "text missing",
+   "what": "\"Change\"",
+   "detail": "at 1299,1002 (14px)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"All tasks done\"",
+   "detail": "prototype 337,1075, Figma 336,1407 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Task type\"",
+   "detail": "prototype 345,1127, Figma 344,1458 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Description\"",
+   "detail": "prototype 461,1127, Figma 460,1462 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Status\"",
+   "detail": "prototype 827,1127, Figma 826,1458 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Priority\"",
+   "detail": "prototype 924,1127, Figma 923,1458 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Task key\"",
+   "detail": "prototype 1027,1127, Figma 1026,1462 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Last edited\"",
+   "detail": "prototype 1141,1127, Figma 1140,1458 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Action\"",
+   "detail": "prototype 1268,1127, Figma 1267,1462 (left edge)"
+  },
+  {
+   "kind": "text missing",
+   "what": "\"Review\"",
+   "detail": "at 345,1177 (14px)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Review damage assessment report from los\"",
+   "detail": "prototype 461,1177, Figma 460,1513 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Done\"",
+   "detail": "prototype 853,1177, Figma 851,1509 (centre)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"High\"",
+   "detail": "prototype 924,1177, Figma 923,1513 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"TSK-001\"",
+   "detail": "prototype 1027,1177, Figma 1026,1513 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"10-05-2026\"",
+   "detail": "prototype 1141,1177, Figma 1140,1513 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"See details\"",
+   "detail": "prototype 1268,1177, Figma 1267,1509 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Contact\"",
+   "detail": "prototype 345,1233, Figma 344,1569 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Contact Kaufmann's Warehouse management \"",
+   "detail": "prototype 461,1233, Figma 460,1569 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Done\"",
+   "detail": "prototype 853,1233, Figma 851,1565 (centre)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"High\"",
+   "detail": "prototype 924,1233, Figma 923,1569 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"TSK-002\"",
+   "detail": "prototype 1027,1233, Figma 1026,1569 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"15-05-2026\"",
+   "detail": "prototype 1141,1233, Figma 1140,1569 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"See details\"",
+   "detail": "prototype 1268,1233, Figma 1267,1569 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Document\"",
+   "detail": "prototype 345,1289, Figma 344,1625 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Request additional documentation: invoic\"",
+   "detail": "prototype 461,1289, Figma 460,1625 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Done\"",
+   "detail": "prototype 853,1289, Figma 851,1621 (centre)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Medium\"",
+   "detail": "prototype 924,1289, Figma 923,1625 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"TSK-003\"",
+   "detail": "prototype 1027,1289, Figma 1026,1625 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"20-05-2026\"",
+   "detail": "prototype 1141,1289, Figma 1140,1625 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"See details\"",
+   "detail": "prototype 1268,1289, Figma 1267,1625 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Site visit\"",
+   "detail": "prototype 345,1345, Figma 344,1681 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Schedule provider site visit for structu\"",
+   "detail": "prototype 461,1345, Figma 460,1681 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Done\"",
+   "detail": "prototype 853,1345, Figma 851,1677 (centre)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Medium\"",
+   "detail": "prototype 924,1345, Figma 923,1681 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"TSK-004\"",
+   "detail": "prototype 1027,1345, Figma 1026,1681 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"05-06-2026\"",
+   "detail": "prototype 1141,1345, Figma 1140,1681 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"See details\"",
+   "detail": "prototype 1268,1345, Figma 1267,1681 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Finance\"",
+   "detail": "prototype 345,1401, Figma 344,1737 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Update reserve estimate following adjust\"",
+   "detail": "prototype 461,1401, Figma 460,1737 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Done\"",
+   "detail": "prototype 853,1401, Figma 851,1733 (centre)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Low\"",
+   "detail": "prototype 924,1401, Figma 923,1737 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"TSK-005\"",
+   "detail": "prototype 1027,1401, Figma 1026,1737 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"06-06-2026\"",
+   "detail": "prototype 1141,1401, Figma 1140,1737 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"See details\"",
+   "detail": "prototype 1268,1401, Figma 1267,1737 (left edge)"
+  },
+  {
+   "kind": "text position",
+   "what": "\"Recent activities\"",
+   "detail": "prototype 395,1508, Figma 394,1840 (centre)"
+  },
+  {
+   "kind": "text extra",
+   "what": "\"Exposure to trade sanctions: Not answered\"",
+   "detail": "in Figma at 336,1045, not on the page"
+  },
+  {
+   "kind": "text extra",
+   "what": "\"Recovery expected: No.\"",
+   "detail": "in Figma at 336,1184, not on the page"
+  },
+  {
+   "kind": "text extra",
+   "what": "\"Restricted · 2 users with access · VIP client\"",
+   "detail": "in Figma at 336,1323, not on the page"
+  },
+  {
+   "kind": "box missing",
+   "what": "aside.app-sidebar 288x1531 at 0,64",
+   "detail": "nearest Figma box is 288x1864 at 0,64"
+  },
+  {
+   "kind": "box missing",
+   "what": "main.main-content 1104x1531 at 288,64",
+   "detail": "nearest Figma box is 1104x1864 at 288,64"
+  },
+  {
+   "kind": "box missing",
+   "what": "button.cp-switch__btn.ng-star-inserted 35x19 at 370,964",
+   "detail": "nearest Figma box is 24x24 at 402,1458"
+  },
+  {
+   "kind": "box missing",
+   "what": "button.cp-switch__btn.ng-star-inserted 35x19 at 413,964",
+   "detail": "nearest Figma box is 24x24 at 402,1458"
+  },
+  {
+   "kind": "box missing",
+   "what": "button.cp-switch__btn.cp-switch__btn--on 35x19 at 456,964",
+   "detail": "nearest Figma box is 24x24 at 402,1458"
+  },
+  {
+   "kind": "box missing",
+   "what": "div.cp-pill.ng-star-inserted 341x39 at 312,991",
+   "detail": "nearest Figma box is 366x47 at 444,1446"
+  },
+  {
+   "kind": "box missing",
+   "what": "span.status-chip 105x21 at 442,1000",
+   "detail": "nearest Figma box is 108x47 at 336,1446"
+  },
+  {
+   "kind": "box missing",
+   "what": "div.cp-pill.ng-star-inserted 341x39 at 669,991",
+   "detail": "nearest Figma box is 366x47 at 444,1446"
+  },
+  {
+   "kind": "box missing",
+   "what": "span.status-chip 93x21 at 819,1000",
+   "detail": "nearest Figma box is 97x47 at 810,1446"
+  },
+  {
+   "kind": "box missing",
+   "what": "div.cp-pill.ng-star-inserted 341x39 at 1027,991",
+   "detail": "nearest Figma box is 24x24 at 1320,990"
+  },
+  {
+   "kind": "box missing",
+   "what": "span.status-chip 80x21 at 1148,1000",
+   "detail": "nearest Figma box is 24x24 at 1320,990"
+  },
+  {
+   "kind": "box missing",
+   "what": "section.co-card 1056x418 at 312,1046",
+   "detail": "nearest Figma box is 1056x417 at 312,1381"
+  },
+  {
+   "kind": "box missing",
+   "what": "th.pt-col--type.nx-header-cell 108x47 at 337,1111",
+   "detail": "nearest Figma box is 108x47 at 336,1446"
+  },
+  {
+   "kind": "box missing",
+   "what": "th.pt-col--desc.nx-header-cell 366x47 at 445,1111",
+   "detail": "nearest Figma box is 366x47 at 444,1446"
+  },
+  {
+   "kind": "box missing",
+   "what": "th.nx-header-cell 97x47 at 811,1111",
+   "detail": "nearest Figma box is 97x47 at 810,1446"
+  },
+  {
+   "kind": "box missing",
+   "what": "th.nx-header-cell 103x47 at 908,1111",
+   "detail": "nearest Figma box is 103x47 at 907,1446"
+  },
+  {
+   "kind": "box missing",
+   "what": "th.pt-col--key.nx-header-cell 114x47 at 1011,1111",
+   "detail": "nearest Figma box is 114x47 at 1010,1446"
+  },
+  {
+   "kind": "box missing",
+   "what": "th.pt-col--date.nx-header-cell 127x47 at 1125,1111",
+   "detail": "nearest Figma box is 127x47 at 1124,1446"
+  },
+  {
+   "kind": "box missing",
+   "what": "th.pt-col--action.nx-header-cell 91x47 at 1252,1111",
+   "detail": "nearest Figma box is 24x24 at 1320,1129"
+  },
+  {
+   "kind": "box missing",
+   "what": "span.status-chip 52x24 at 827,1174",
+   "detail": "nearest Figma box is 49x24 at 826,1509"
+  },
+  {
+   "kind": "box missing",
+   "what": "td.nx-table-cell 91x55 at 1252,1159",
+   "detail": "nearest Figma box is 24x24 at 1320,1129"
+  },
+  {
+   "kind": "box missing",
+   "what": "span.status-chip 52x24 at 827,1230",
+   "detail": "nearest Figma box is 49x24 at 826,1509"
+  },
+  {
+   "kind": "box missing",
+   "what": "td.nx-table-cell 91x56 at 1252,1214",
+   "detail": "nearest Figma box is 24x24 at 1320,1268"
+  },
+  {
+   "kind": "box missing",
+   "what": "span.status-chip 52x24 at 827,1286",
+   "detail": "nearest Figma box is 49x24 at 826,1509"
+  },
+  {
+   "kind": "box missing",
+   "what": "td.nx-table-cell 91x56 at 1252,1270",
+   "detail": "nearest Figma box is 24x24 at 1320,1268"
+  },
+  {
+   "kind": "box missing",
+   "what": "span.status-chip 52x24 at 827,1342",
+   "detail": "nearest Figma box is 49x24 at 826,1509"
+  },
+  {
+   "kind": "box missing",
+   "what": "td.nx-table-cell 91x56 at 1252,1326",
+   "detail": "nearest Figma box is 91x47 at 1251,1446"
+  },
+  {
+   "kind": "box missing",
+   "what": "span.status-chip 52x24 at 827,1398",
+   "detail": "nearest Figma box is 49x24 at 826,1509"
+  },
+  {
+   "kind": "box missing",
+   "what": "td.nx-table-cell 91x56 at 1252,1382",
+   "detail": "nearest Figma box is 91x47 at 1251,1446"
+  },
+  {
+   "kind": "box missing",
+   "what": "section.co-card 1056x74 at 312,1481",
+   "detail": "nearest Figma box is 1056x123 at 312,1242"
+  },
+  {
+   "kind": "box missing",
+   "what": "div.crs-strip.ng-tns-c3419443194-1 48x1531 at 1392,64",
+   "detail": "nearest Figma box is 48x1864 at 1392,64"
+  },
+  {
+   "kind": "icon missing",
+   "what": "setting 24px",
+   "detail": "at 16,1559"
+  },
+  {
+   "kind": "icon missing",
+   "what": "Collapse 24px",
+   "detail": "at 247,1559"
+  },
+  {
    "kind": "icon missing",
    "what": "edit 14px",
    "detail": "at 1219,116"
+  },
+  {
+   "kind": "icon missing",
+   "what": "ellipsis-v 24px",
+   "detail": "at 1285,1073"
+  },
+  {
+   "kind": "icon missing",
+   "what": "Collapse 24px",
+   "detail": "at 1317,1073"
+  },
+  {
+   "kind": "icon missing",
+   "what": "chevron-down-small 14px",
+   "detail": "at 401,1128"
+  },
+  {
+   "kind": "icon missing",
+   "what": "chevron-down-small 14px",
+   "detail": "at 865,1128"
+  },
+  {
+   "kind": "icon missing",
+   "what": "chevron-down-small 14px",
+   "detail": "at 968,1128"
+  },
+  {
+   "kind": "icon missing",
+   "what": "chevron-down-small 14px",
+   "detail": "at 1206,1128"
+  },
+  {
+   "kind": "icon missing",
+   "what": "launch 14px",
+   "detail": "at 1081,1179"
+  },
+  {
+   "kind": "icon missing",
+   "what": "launch 14px",
+   "detail": "at 1081,1235"
+  },
+  {
+   "kind": "icon missing",
+   "what": "launch 14px",
+   "detail": "at 1081,1291"
+  },
+  {
+   "kind": "icon missing",
+   "what": "launch 14px",
+   "detail": "at 1081,1347"
+  },
+  {
+   "kind": "icon missing",
+   "what": "launch 14px",
+   "detail": "at 1081,1403"
+  },
+  {
+   "kind": "icon missing",
+   "what": "svg 24px",
+   "detail": "at 1319,1506"
+  },
+  {
+   "kind": "icon missing",
+   "what": "Collapse 24px",
+   "detail": "at 1405,1559"
   }
  ]
 }

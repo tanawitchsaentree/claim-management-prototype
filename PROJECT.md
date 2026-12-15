@@ -311,7 +311,7 @@ This keeps the ticket testable while documenting the gap. Search for `[accepted-
 | `fnol-skeleton-location` | `/fnol/skeleton-location`   | BMPCC-241 (orphan location — manual entry, no contract-location option) |
 | `fnol-reserves`          | `/fnol/reserves`            | FNOL Reserves step, one card per claim (FNOL-RESERVES-MULTI)            |
 | `fnol-summary`           | `/fnol/summary`             | Wizard summary (step-summary)                                           |
-| `fnol-policies`          | `/fnol/policies`            | BMPCC-22665 Policies step (only when other policies are suggested)       |
+| `fnol-policies`          | `/fnol/policies`            | redirects to Entities & Damages (BMPCC-22665 policy chooser on top)      |
 | `financial`              | `/claims/:claimId/financial` | GG booking ticket; `howToTest.route` adds `?view=payments\|reserves\|recovery` |
 | `heads-up`               | `/claims/:claimId/heads-up` | BMPCC-22350 Large Loss Heads-Up form (pageRoute's default branch)       |
 | `any`                    | (empty string)              | Metadata-only preconditions; no link rendered                           |

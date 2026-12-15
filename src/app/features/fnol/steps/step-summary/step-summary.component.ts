@@ -42,6 +42,7 @@ import { MockImpactedPoliciesService } from '../../../../core/mock/services/mock
 import { PolicySelectionService } from '../../services/policy-selection.service';
 import { ClaimCreationResultComponent } from '../../components/claim-creation-result/claim-creation-result.component';
 import { ToastService } from '../../../../shared/components/toast/toast.service';
+import { FnolAcknowledgementModalService } from '../../components/fnol-acknowledgement-modal/fnol-acknowledgement-modal.service';
 import { submitOutcome } from './submit-outcome';
 import {
   MockUserDirectoryService,
@@ -136,6 +137,7 @@ export class StepSummaryComponent implements OnInit {
   private readonly userDir = inject(MockUserDirectoryService);
   private readonly handlerChoice = inject(FnolHandlerChoiceService);
   private readonly router = inject(Router);
+  private readonly ackModal = inject(FnolAcknowledgementModalService);
   private readonly appDate = new AppDatePipe();
   private readonly live = inject(LiveAnnouncer);
   private readonly selectionSvc = inject(PolicySelectionService);
@@ -371,8 +373,8 @@ export class StepSummaryComponent implements OnInit {
     };
     this.lockSubmittedConfig();
     this.reportOutcome();
-    // BMPCC-22635: Submit goes on to the acknowledgement step (document service in production).
-    if (this.mockClaimIds.length) this.router.navigate(['/fnol/acknowledgement']);
+    // BMPCC-22635: Submit opens the acknowledgement full modal (document service in production).
+    if (this.mockClaimIds.length) void this.ackModal.openThenGo([...this.mockClaimIds]);
   }
 
   /** Toast with the real outcome (failures too), and the result scrolled into view. */
@@ -521,14 +523,8 @@ export class StepSummaryComponent implements OnInit {
   }
 
   onStartClaim(): void {
-    const count = this.claimGroupCount;
-    if (count === 0) return;
-    if (count === 1) {
-      this.router.navigate(['/claims', this.mockClaimIds[0], 'overview']);
-      return;
-    }
-    const lossEventId = `LE-${this.mockClaimIds[0]?.replace(/^CL-/, '') ?? '2025-001'}`;
-    this.router.navigate(['/loss-events', lossEventId, 'overview']);
+    if (this.claimGroupCount === 0) return;
+    this.ackModal.goToClaim(this.mockClaimIds);
   }
 
   private async buildViewModel(): Promise<SummaryViewModel> {

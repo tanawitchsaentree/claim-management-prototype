@@ -1,0 +1,39 @@
+// Full modal (bottom-sheet family), copied from convert-skeleton-modal.
+// Panel size lives in .bottom-sheet-modal-panel (src/styles/_overlays.scss).
+@use '../../../../shared/styles/bottom-sheet-layout' as sheet;
+
+:host {
+  @include sheet.shell;
+}
+
+.fam__close {
+  @include sheet.close;
+}
+
+.fam__close-x {
+  @include sheet.close-x;
+}
+
+.fam__header {
+  @include sheet.header;
+}
+
+.fam__title {
+  @include sheet.title;
+}
+
+.fam__caption {
+  @include sheet.subtitle;
+}
+
+.fam__body {
+  @include sheet.body;
+}
+
+.fam__footer {
+  @include sheet.footer;
+}
+
+.fam__footer-actions {
+  @include sheet.footer-actions;
+}

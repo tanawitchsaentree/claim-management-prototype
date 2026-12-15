@@ -1,15 +1,23 @@
-<div class="step-page">
-  <p class="step-breadcrumb">Claim notification</p>
-  <h1 class="step-title">FNOL acknowledgement</h1>
-  <p class="ack-caption">
+<button class="fam__close" type="button" aria-label="Close" (click)="onClose()">
+  <span class="fam__close-x" aria-hidden="true"></span>
+</button>
+
+<header class="fam__header">
+  <h2 class="fam__title">FNOL acknowledgement</h2>
+  <p class="fam__caption">
     {{ claimIds.length === 1 ? 'The claim is opened.' : claimIds.length + ' claims are opened.' }}
     Generate the letter that confirms we received it. You can also do this later on Claim Overview.
   </p>
+</header>
+
+<div class="fam__body" tabindex="0">
   @for (id of claimIds; track id) {
     <app-fnol-acknowledgement-panel [claimId]="id" [showClaimId]="claimIds.length > 1" />
   }
-  <div class="step-footer">
-    <span></span>
+</div>
+
+<footer class="fam__footer">
+  <div class="fam__footer-actions">
     <button nxButton="primary small" type="button" (click)="onGoToClaim()">Go to claim</button>
   </div>
-</div>
+</footer>

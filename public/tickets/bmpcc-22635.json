@@ -63,7 +63,7 @@
         "description": "Review on the FNOL Summary, then Submit claim opens the acknowledgement step",
         "preconditions": [
           {
-            "text": "The last FNOL page to review (nothing created yet). After **Submit claim**, a page of its own opens: **FNOL acknowledgement**, with the panel and **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim. **Go to claim** opens Claim Overview.",
+            "text": "The last FNOL page to review (nothing created yet). After **Submit claim**, a full modal opens over the Summary: **FNOL acknowledgement**, with the panel and **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim. **Go to claim** opens Claim Overview.",
             "page": "fnol-summary",
             "role": "tested-visible",
             "hint": "Generate it here, then **Go to claim**: Claim Overview shows the same letter (or still \"Generating…\")."
@@ -84,15 +84,15 @@
         ]
       },
       "expectedUI": {
-        "description": "The last FNOL page to review (nothing created yet). After **Submit claim**, a page of its own opens: **FNOL acknowledgement**, with the panel and **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim. **Go to claim** opens Claim Overview.",
+        "description": "The last FNOL page to review (nothing created yet). After **Submit claim**, a full modal opens over the Summary: **FNOL acknowledgement**, with the panel and **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim. **Go to claim** opens Claim Overview.",
         "visualCues": [
-          "The last FNOL page to review (nothing created yet). After **Submit claim**, a page of its own opens: **FNOL acknowledgement**, with the panel and **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim. **Go to claim** opens Claim Overview."
+          "The last FNOL page to review (nothing created yet). After **Submit claim**, a full modal opens over the Summary: **FNOL acknowledgement**, with the panel and **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim. **Go to claim** opens Claim Overview."
         ]
       },
       "howToTest": {
         "route": "/fnol/summary",
         "trigger": "Opens on the FNOL Summary, ready to review. Press **Submit claim**.",
-        "expectedResult": "The last FNOL page to review (nothing created yet). After **Submit claim**, a page of its own opens: **FNOL acknowledgement**, with the panel and **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim. **Go to claim** opens Claim Overview."
+        "expectedResult": "The last FNOL page to review (nothing created yet). After **Submit claim**, a full modal opens over the Summary: **FNOL acknowledgement**, with the panel and **Generate FNOL acknowledgement**. Several claims opened at once: one panel per claim. **Go to claim** opens Claim Overview."
       },
       "expectedOutcome": {
         "overviewStatus": "Open"

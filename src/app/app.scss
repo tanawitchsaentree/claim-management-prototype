@@ -26,6 +26,11 @@
   width: 100%;
 }
 
+/* Inside Loom its shell draws these tools (Loom docs/app-tools.md). A class, not [hidden]: the rule above sets display, which [hidden] does not beat. */
+.dev-banner-row--in-loom {
+  display: none;
+}
+
 .dev-banner-row > app-claim-dev-banner {
   flex: 1 1 auto;
   min-width: 0;

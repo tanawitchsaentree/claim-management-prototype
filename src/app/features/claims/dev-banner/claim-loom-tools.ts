@@ -14,7 +14,7 @@ export function claimLoomTools(): LoomToolSource {
   return {
     tools: computed(() => [
       ...(helper.isOverviewRoute() ? [{
-        id: 'claims.reference-view', label: 'Reference view', kind: 'choice' as const, scope: 'page' as const, group: 'Claim overview',
+        id: 'claims.reference-view', label: 'Reference view', kind: 'variant' as const, scope: 'page' as const, group: 'Claim overview',
         value: ref.variant(), options: REFERENCE_VARIANTS.map((v) => ({ value: v.value, label: v.label })),
         hint: 'How a second claim shows next to this one. Three ideas, try each.',
       }] : []),
