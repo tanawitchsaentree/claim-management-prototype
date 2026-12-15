@@ -18,10 +18,12 @@ npm run pre-commit
 # 3. File size ratchet (also in pre-commit)
 npm run audit:file-size
 
-# 4. Visual gate for a ticket: every AC opened with its own setup, screenshotted,
-#    next to its "Should show". Opens review/<ticket>/index.html. Send the owner
-#    this page, not a written report. Add --live after a deploy for side by side.
-npm run shots -- <TICKET-ID>
+# 4. AC pictures: ONLY when the owner asks to see pictures in this message.
+#    Never run it on your own and never send review/<ticket>/index.html unasked:
+#    the owner checks the page in Preview himself (2026-12-15: "ตัดออกซะ").
+#    When asked: every AC opened with its own setup, screenshotted next to its
+#    "Should show"; --live after a deploy for side by side.
+# npm run shots -- <TICKET-ID>
 
 # 5. After npm run deploy: the build the team opens (CLAUDE.md RULE 1)
 npm run verify:live
