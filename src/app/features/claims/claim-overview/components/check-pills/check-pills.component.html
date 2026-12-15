@@ -1,4 +1,21 @@
-<div class="cp-row">
+@if (showSwitch) {
+  <div class="cp-switch" role="group" aria-label="Check cards concept (dev only)">
+    <span class="cp-switch__label">Concept</span>
+    @for (v of variants; track v) {
+      <button
+        type="button"
+        class="cp-switch__btn"
+        [class.cp-switch__btn--on]="variant() === v"
+        [attr.aria-pressed]="variant() === v"
+        (click)="variant.set(v)"
+      >
+        {{ v.toUpperCase() }}
+      </button>
+    }
+  </div>
+}
+
+<div class="cp-row" [class]="'cp-row cp-row--' + variant()">
   @for (p of pills; track p.key) {
     <div class="cp-pill" [class.cp-pill--open]="p.expanded">
       <span class="cp-name">{{ p.name }}</span>

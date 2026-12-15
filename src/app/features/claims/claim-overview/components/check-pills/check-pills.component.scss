@@ -45,3 +45,60 @@
     text-decoration: underline;
   }
 }
+
+// Concept A: compact tiles, name on top, chip and action under it.
+.cp-row--a .cp-pill {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  border-radius: var(--radius-m);
+  padding: var(--space-md) var(--space-base);
+
+  .cp-action {
+    margin-left: 0;
+  }
+}
+
+// Concept B: one strip, three parts with dividers.
+.cp-row--b {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--ui-04);
+  border-radius: var(--radius-m);
+  background: var(--ui-01);
+
+  .cp-pill {
+    flex: 1;
+    border: 0;
+    border-radius: 0;
+    padding: var(--space-md) var(--space-lg);
+
+    & + .cp-pill {
+      border-left: 1px solid var(--ui-04);
+    }
+  }
+}
+
+.cp-switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+  font-size: var(--paragraph-03-font-size);
+  color: var(--text-muted);
+
+  &__btn {
+    padding: 0 var(--space-md);
+    background: var(--ui-01);
+    border: 1px solid var(--ui-04);
+    border-radius: var(--radius-pill);
+    font: inherit;
+    color: var(--interactive-primary);
+    cursor: pointer;
+
+    &--on {
+      border-color: var(--interactive-primary);
+      font-weight: 700;
+    }
+  }
+}

@@ -1442,3 +1442,7 @@ Open: scripts/audit-ac-logic.mjs still reads `buttonEnabled` / `tooltipContains`
 
 ## 2026-12-14 Check pills on Claim overview (Figma Concept C, Slim pills)
 Trade sanctions, Recovery potential and File restriction cards now show as one row of three slim pills (name, status chip, Review or Change). A pill opens the existing full card below the row. New `components/check-pills`; the page keeps the expanded flags and save handlers. ASSUMPTION [CP-1]: Concept C chosen because it is the one drawn as a full screen in Figma; A and B stay as drawings only. ASSUMPTION [CP-2]: File restriction is "answered" when restricted.
+
+## 2026-12-15 · Check cards: all three concepts in the prototype
+
+- Claim overview check cards now have A tiles, B strip, C pills in `check-pills`. C stays the default. Dev build only (buildTag dev) shows a Concept A/B/C switch; `?checks=a|b|c` also picks one. Deployed builds show C and no switch.

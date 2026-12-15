@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, signal } from '@angular/core';
+import { environment } from '../../../../../../environments/environment';
 import { ClaimOverview, FileRestriction } from '../../../../../core/models/claim-overview.model';
 import { NamedThirdParty } from '../../../../../core/models/section.model';
 import { StatusChipComponent } from '../../../../../shared/components/status-chip/status-chip.component';
@@ -12,6 +13,8 @@ import {
   TradeSanctionsUpdated
 } from '../trade-sanctions-card/trade-sanctions-card.component';
 
+type CheckVariant = 'a' | 'b' | 'c';
+
 interface Pill {
   key: 'ts' | 'rp' | 'fr';
   name: string;
@@ -21,7 +24,7 @@ interface Pill {
 }
 
 /**
- * Check pills (Figma "Check cards: three concepts", Concept C, 2026-12-14).
+ * Check cards, three concepts (Figma "Check cards: three concepts", Concept C, 2026-12-14).
  * Trade sanctions, Recovery potential and File restriction collapse to one row
  * of slim pills: name, status, Review (not answered) or Change (answered).
  * A pill opens the existing full card below the row; the cards keep all
@@ -41,6 +44,17 @@ interface Pill {
   changeDetection: ChangeDetectionStrategy.Eager
 })
 export class CheckPillsComponent {
+  // Dev-only compare of the three Figma concepts: A tiles, B strip, C pills.
+  // ?checks=a|b|c picks one; the main link keeps C.
+  readonly showSwitch = environment.buildTag === 'dev';
+  readonly variants: CheckVariant[] = ['a', 'b', 'c'];
+  readonly variant = signal<CheckVariant>(this.initialVariant());
+
+  private initialVariant(): CheckVariant {
+    const q = new URLSearchParams(globalThis.location?.search ?? '').get('checks');
+    return q === 'a' || q === 'b' ? q : 'c';
+  }
+
   @Input({ required: true }) claim!: ClaimOverview;
   @Input() namedThirdParties: NamedThirdParty[] = [];
   @Input() tsExpanded = false;
