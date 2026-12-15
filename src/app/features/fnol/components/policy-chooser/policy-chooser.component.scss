@@ -41,8 +41,8 @@
   align-items: center;
   flex-wrap: wrap;
   gap: var(--space-base);
-  padding: var(--space-md) var(--space-base);
-  background: var(--ui-02);
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--ui-04);
   font-size: var(--paragraph-03-font-size);
   color: var(--text-01);
 }
