@@ -2,6 +2,14 @@ import { Injectable, signal, computed } from '@angular/core';
 
 export type ReferenceVariant = 'none' | 'panel' | 'tabs' | 'popover';
 
+/** The ways the overview can show a reference claim: the DEV bar menu and Loom's This page both list these. */
+export const REFERENCE_VARIANTS: readonly { value: ReferenceVariant; label: string }[] = [
+  { value: 'none', label: 'Off' },
+  { value: 'panel', label: 'Variant 1: Side panel' },
+  { value: 'tabs', label: 'Variant 2: Tab bar' },
+  { value: 'popover', label: 'Variant 3: Hover preview' }
+];
+
 export interface RefTab {
   id: string;
   claimId: string;

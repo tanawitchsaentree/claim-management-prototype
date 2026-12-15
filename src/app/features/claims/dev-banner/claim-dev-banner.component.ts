@@ -20,8 +20,7 @@ import { NxContextMenuModule } from '@allianz/ng-aquila/context-menu';
 import { ClaimDevHelperService, DevTicket, BuildStatus } from './claim-dev-helper.service';
 import {
   ReferenceViewService,
-  ReferenceVariant
-} from '../claim-reference-panel/reference-view.service';
+  ReferenceVariant, REFERENCE_VARIANTS } from '../claim-reference-panel/reference-view.service';
 import { AuthService, PERSONAS, User } from '../../../core/services/auth';
 import { APP_THEMES, ThemeService } from '../../../core/services/theme.service';
 import { environment } from '../../../../environments/environment';
@@ -97,12 +96,7 @@ export class ClaimDevBannerComponent implements OnInit, OnDestroy {
   readonly variantCtrl = new FormControl<ReferenceVariant>('none');
 
   // audit-exempt: DEV-banner prototype variant toggle (dev tool), not business data.
-  readonly variantOptions: { value: ReferenceVariant; label: string }[] = [
-    { value: 'none', label: 'Off' },
-    { value: 'panel', label: 'Variant 1: Side panel' },
-    { value: 'tabs', label: 'Variant 2: Tab bar' },
-    { value: 'popover', label: 'Variant 3: Hover preview' }
-  ];
+  readonly variantOptions = REFERENCE_VARIANTS;
 
   constructor() {
     // Toasts sit just under the app's top bar; with this banner above it they

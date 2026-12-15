@@ -18,6 +18,10 @@ import { NxMessageModule } from '@allianz/ng-aquila/message';
 import { environment } from '../environments/environment';
 
 import { WorkingCopyStampComponent } from './shared/components/working-copy-stamp/working-copy-stamp.component';
+import { LoomBridgeService } from './core/services/loom-bridge.service';
+import { themeLoomTools } from './core/services/theme-loom-tools';
+import { claimLoomTools } from './features/claims/dev-banner/claim-loom-tools';
+import { fnolLoomTools } from './features/fnol/services/fnol-loom-tools';
 
 @Component({
   selector: 'app-root',
@@ -44,7 +48,9 @@ import { WorkingCopyStampComponent } from './shared/components/working-copy-stam
       >
     }
     @if (unlocked()) {
-      <div class="dev-banner-row">
+      <!-- Inside Loom the tools are in Loom's own shell (Loom docs/app-tools.md): the bars hide until its
+           "Prototype tools" switch asks for them. Outside Loom nothing changes. -->
+      <div class="dev-banner-row" [hidden]="loom.ownsTools()">
         @if (devBannerMode !== 'off' && !currentRoute()?.startsWith('/workspace')) {
           <app-claim-dev-banner />
         }
@@ -92,6 +98,8 @@ export class App implements OnInit {
   readonly unlocked = signal(false);
   readonly isExploration = environment.buildTag === 'exploration';
   readonly devBannerMode = environment.devBannerMode;
+  /** Loom's tools contract: each part of the app registers its own tools; this only starts it. */
+  readonly loom = inject(LoomBridgeService);
 
   // Path only — the arrival panel states where the reviewer is, and repeating the
   // ?pt=/?tk= entry params back at them is noise.
@@ -102,6 +110,11 @@ export class App implements OnInit {
     ),
     { initialValue: null }
   );
+
+  constructor() {
+    this.loom.register(themeLoomTools(), claimLoomTools(), fnolLoomTools());
+    this.loom.start();
+  }
 
   ngOnInit(): void {
     if (localStorage.getItem('app:access-granted') === '1') {
