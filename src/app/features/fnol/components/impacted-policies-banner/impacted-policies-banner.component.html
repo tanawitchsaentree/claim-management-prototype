@@ -1,16 +1,22 @@
 @if (policies$ | async; as policies) {
   @if (policies.length > 0 && !dismissed()) {
-    <div class="ipb-strip" role="group" aria-label="Other policies may be impacted" data-tour-id="ipb-banner">
+    <nx-message
+      context="info"
+      [closable]="true"
+      (close)="dismissed.set(true)"
+      class="ipb-message"
+      data-tour-id="ipb-banner"
+    >
+      <strong class="ipb-title">Other policies may be impacted</strong>
       <p class="ipb-text">The location of loss may also affect {{ policyList(policies) }}.</p>
       <button
-        nxButton="tertiary small"
         type="button"
+        class="ipb-link"
         (click)="openModal(policies)"
         data-tour-id="ipb-see-details"
       >
         See details
       </button>
-      <button nxButton="tertiary small" type="button" (click)="dismissed.set(true)">Dismiss</button>
-    </div>
+    </nx-message>
   }
 }
