@@ -5,7 +5,6 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { BehaviorSubject, firstValueFrom } from 'rxjs';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { ClaimNumberService } from '../../../core/services/claim-number.service';
-import { ClaimExtraFieldsComponent } from './components/claim-extra-fields/claim-extra-fields.component';
 import { ClaimNumberPipe } from '../../../shared/pipes/claim-number.pipe';
 import { NxButtonModule } from '@allianz/ng-aquila/button';
 import { NxSpinnerModule } from '@allianz/ng-aquila/spinner';
@@ -108,7 +107,6 @@ type LinkablePolicy = NonNullable<ConvertSkeletonModalResult>;
   selector: 'app-claim-overview',
   standalone: true,
   imports: [
-    ClaimExtraFieldsComponent,
     ClaimNumberPipe,
     CommonModule,
     RouterLink,

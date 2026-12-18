@@ -59,8 +59,7 @@
       </div>
 
       <!-- Row 1: 5 columns, as production's General Information: Claim ID, Client, handler, Loss event, Mass Event.
-           The fields production does not have yet (Broker, Notification date, Client contact, Policy) sit after Risk
-           status in the last row, so no ticket loses a field (ASSUMPTION GI-1, docs/ux/claim-overview-general-information.md). -->
+           Broker, Notification date, Client contact and Policy are not shown: the dev environment does not have them. -->
       <div class="co-grid">
         <div class="co-field">
           <span class="co-label">Claim ID</span>
@@ -176,7 +175,6 @@
                 <span class="co-value">{{ claim.reopeningReason ?? '–' }}</span>
               </div>
             }
-            <app-claim-extra-fields [claim]="claim"></app-claim-extra-fields>
           </div>
         </div>
       } @else {
@@ -208,7 +206,6 @@
             [riskStatus]="claim.riskStatus"
           >
           </app-risk-score-field>
-          <app-claim-extra-fields [claim]="claim"></app-claim-extra-fields>
         </div>
       }
 
