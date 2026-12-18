@@ -33,7 +33,7 @@
     <!-- General Info Card -->
     <section class="co-card">
       <div class="co-card-title-row">
-        <h2 class="co-card-title">General information</h2>
+        <h2 class="co-card-title">General Information</h2>
         @if (claim.skeletonState === 'awaiting-policy') {
           <div class="co-card-title-actions">
             <button nxButton="primary small" type="button" (click)="onConvertToClaim(claim)">
@@ -52,7 +52,7 @@
               [routerLink]="['/claims', claim.claimId, 'loss-information', 'edit']"
             >
               <nx-icon name="edit" class="co-edit-icon"></nx-icon>
-              <span class="co-edit-loss-label">Edit claim details</span>
+              <span class="co-edit-loss-label">Edit loss information</span>
             </a>
           </div>
         }
@@ -130,7 +130,7 @@
               <span class="co-value">{{ claim.incidentCircumstance | circumstanceLabel }}</span>
             </div>
             <div class="co-field">
-              <span class="co-label">Date of Loss</span>
+              <span class="co-label">Date of loss</span>
               <span class="co-value">{{
                 claim.dateOfLoss ? (claim.dateOfLoss | appDate) : '–'
               }}</span>
@@ -198,7 +198,7 @@
             <span class="co-value">{{ claim.incidentCircumstance | circumstanceLabel }}</span>
           </div>
           <div class="co-field">
-            <span class="co-label">Date of Loss</span>
+            <span class="co-label">Date of loss</span>
             <span class="co-value">{{ claim.dateOfLoss | appDate }}</span>
           </div>
           <app-risk-score-field
