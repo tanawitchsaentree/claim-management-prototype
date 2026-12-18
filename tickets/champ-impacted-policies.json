@@ -28,8 +28,8 @@
   "acceptanceCriteria": [
     {
       "id": "AC-01",
-      "statement": "Given a policy is selected in FNOL and sibling policies hold entities that may belong to this loss, when Entities & Damages loads, then an info banner names those policies and states how many extra entities they would make available.",
-      "plainStatement": "Source: the production Entities & Damages page and epic BMPCC-22567.\n\nWith POL-2024-001 selected, the page shows an info `nx-message` above the entity tree: \"Other policies may be impacted, 2 policies outside this claim hold entities that may belong to this loss, POL-2024-006, POL-2024-009. Adding them makes 9 more entities available for selection below.\" The counts are derived live from `policies.json` + `entities-damages.json`, so they cannot go stale.\n\n**NOTE [accepted-deviation]:** which policies match is authored per base policy in `core/mock/data/impacted-policies.json`, not derived. The entity model carries no site or address field, so there is nothing in this data to match on, real matching happens in the policy system upstream of this screen. Recorded on `ImpactedPolicy.matchReason` in `core/models/impacted-policy.model.ts`.\n\n**NOTE (BMPCC-22665, 2026-11-13):** in the normal flow the handler now meets these suggestions earlier, on the FNOL **Policies** step after Loss information, where each selected policy gets its own claim. Once that step is answered this banner is not shown again. It still shows when Entities & Damages is opened without the step, as this ticket does; adding from here keeps the old behaviour (entities onto this one claim).",
+      "statement": "Given a policy is selected in FNOL and sibling policies hold entities that may belong to this loss, when Entities & Damages loads, then a single blue info banner says the location of loss may also affect those policies.",
+      "plainStatement": "Source: the production Entities & Damages page and epic BMPCC-22567.\n\nWith POL-2024-001 selected, the page shows one plain strip with a See details button above the entity tree: \"Other policies may be impacted, 2 policies outside this claim hold entities that may belong to this loss, POL-2024-006, POL-2024-009. Adding them makes 9 more entities available for selection below.\" The counts are derived live from `policies.json` + `entities-damages.json`, so they cannot go stale.\n\n**NOTE [accepted-deviation]:** which policies match is authored per base policy in `core/mock/data/impacted-policies.json`, not derived. The entity model carries no site or address field, so there is nothing in this data to match on, real matching happens in the policy system upstream of this screen. Recorded on `ImpactedPolicy.matchReason` in `core/models/impacted-policy.model.ts`.\n\n**NOTE (BMPCC-22665, 2026-11-13):** in the normal flow the handler now meets these suggestions earlier, on the FNOL **Policies** step after Loss information, where each selected policy gets its own claim. Once that step is answered this banner is not shown again. It still shows when Entities & Damages is opened without the step, as this ticket does; adding from here keeps the old behaviour (entities onto this one claim).",
       "page": "fnol-entities-damages",
       "buildStatus": "done",
       "setup": {
@@ -46,7 +46,7 @@
             "role": "metadata"
           },
           {
-            "text": "Info banner \"Other policies may be impacted\" is visible above the entity tree",
+            "text": "The strip \"Other policies may be impacted\" is visible above the entity tree",
             "page": "fnol-entities-damages",
             "role": "tested-visible"
           },
@@ -251,7 +251,7 @@
     {
       "id": "AC-05",
       "statement": "Given the handler dismisses the banner, when they stay on the step, then it stays closed, and it returns on the next visit because the policies are still unadded.",
-      "plainStatement": "The banner is `[closable]=\"true\"`. Dismissing hides it for the current visit only, the state is deliberately not persisted, because dismissing is \"not now\", not \"these entities don't belong on my claim\". Navigating away and back re-offers the policies.",
+      "plainStatement": "The strip has a Dismiss button. Dismissing hides it for the current visit only, the state is deliberately not persisted, because dismissing is \"not now\", not \"these entities don't belong on my claim\". Navigating away and back re-offers the policies.",
       "page": "fnol-entities-damages",
       "buildStatus": "done",
       "setup": {
@@ -263,7 +263,7 @@
             "role": "setup"
           },
           {
-            "text": "Banner hides immediately on ×",
+            "text": "Strip hides immediately on Dismiss",
             "page": "fnol-entities-damages",
             "role": "tested-visible"
           },
@@ -283,16 +283,16 @@
         }
       },
       "expectedUI": {
-        "description": "Banner collapses out of the step on ×; the entity tree moves up to fill the space. Re-entering the step renders it again.",
+        "description": "Banner collapses out of the step on Dismiss; the entity tree moves up to fill the space. Re-entering the step renders it again.",
         "visualCues": [
           "Close (×) on the nx-message",
-          "Banner gone after ×, nothing left behind",
+          "Strip gone after Dismiss, nothing left behind",
           "Banner present again after a round trip through another FNOL step"
         ]
       },
       "howToTest": {
         "route": "/fnol/entities-damages",
-        "trigger": "Apply AC-05, navigate to /fnol/entities-damages, select × on the banner, then go Back and Next again",
+        "trigger": "Apply AC-05, navigate to /fnol/entities-damages, select Dismiss on the strip, then go Back and Next again",
         "expectedResult": "Dismissed for the visit, re-offered on return, no persistence"
       }
     },

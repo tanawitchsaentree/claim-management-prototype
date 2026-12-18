@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-15T14:16:46.885Z",
- "head": "82beee53",
+ "generatedAt": "2026-12-18T09:39:55.368Z",
+ "head": "eb0bfdfb",
  "repo": {
   "BMPCC-11006": {
    "prototype": {
@@ -4047,7 +4047,7 @@
     "acs": [
      {
       "id": "AC-01",
-      "statement": "Source: the production Entities & Damages page and epic BMPCC-22567. With POL-2024-001 selected, the page shows an info `nx-message` above the entity tree: \"Other policies may be impacted, 2 policies outside this claim hold entities that may belong to this loss, POL-2024-006, POL-2024-009. Adding them makes 9 more entities available for selection below.\" The counts are derived live from `policies.json` + `entities-damages.json`, so they cannot go stale. NOTE [accepted-deviation]: which policies match is authored per base policy in `core/mock/data/impacted-policies.json`, not derived. The entity model carries no site or address field, so there is nothing in this data to match on, real matching happens in the policy system upstream of this screen. Recorded on `ImpactedPolicy.matchReason` in `core/models/impacted-policy.model.ts`. NOTE (BMPCC-22665, 2026-11-13): in the normal flow the handler now meets these suggestions earlier, on the FNOL Policies step after Loss information, where each selected policy gets its own claim. Once that step is answered this banner is not shown again. It still shows when Entities & Damages is opened without the step, as this ticket does; adding from here keeps the old behaviour (entities onto this one claim).",
+      "statement": "Source: the production Entities & Damages page and epic BMPCC-22567. With POL-2024-001 selected, the page shows one plain strip with a See details button above the entity tree: \"Other policies may be impacted, 2 policies outside this claim hold entities that may belong to this loss, POL-2024-006, POL-2024-009. Adding them makes 9 more entities available for selection below.\" The counts are derived live from `policies.json` + `entities-damages.json`, so they cannot go stale. NOTE [accepted-deviation]: which policies match is authored per base policy in `core/mock/data/impacted-policies.json`, not derived. The entity model carries no site or address field, so there is nothing in this data to match on, real matching happens in the policy system upstream of this screen. Recorded on `ImpactedPolicy.matchReason` in `core/models/impacted-policy.model.ts`. NOTE (BMPCC-22665, 2026-11-13): in the normal flow the handler now meets these suggestions earlier, on the FNOL Policies step after Loss information, where each selected policy gets its own claim. Once that step is answered this banner is not shown again. It still shows when Entities & Damages is opened without the step, as this ticket does; adding from here keeps the old behaviour (entities onto this one claim).",
       "buildStatus": "done",
       "deviation": true,
       "page": "fnol-entities-damages",
@@ -4079,7 +4079,7 @@
      },
      {
       "id": "AC-05",
-      "statement": "The banner is `[closable]=\"true\"`. Dismissing hides it for the current visit only, the state is deliberately not persisted, because dismissing is \"not now\", not \"these entities don't belong on my claim\". Navigating away and back re-offers the policies.",
+      "statement": "The strip has a Dismiss button. Dismissing hides it for the current visit only, the state is deliberately not persisted, because dismissing is \"not now\", not \"these entities don't belong on my claim\". Navigating away and back re-offers the policies.",
       "buildStatus": "done",
       "deviation": false,
       "page": "fnol-entities-damages",
@@ -4098,9 +4098,27 @@
     "designNotes": [],
     "aheadOfTicket": false
    },
-   "commitCount": 6,
-   "lastChange": "2026-12-15",
+   "commitCount": 8,
+   "lastChange": "2026-12-18",
    "commits": [
+    {
+     "sha": "97cefb61",
+     "date": "2026-12-18",
+     "kind": "New",
+     "headline": "Impacted policies is the blue info banner again, one line about the location of loss, no stacking, no 'no location' note",
+     "detail": "",
+     "bulk": 0,
+     "subject": "feat: impacted policies is the blue info banner again, one line about the location of loss, no stacking, no 'no location' note."
+    },
+    {
+     "sha": "0d2f6be7",
+     "date": "2026-12-18",
+     "kind": "New",
+     "headline": "Impacted policies is one plain line about location, no blue banner, no 'no location' note",
+     "detail": "Pre-build: copies the policy-chooser strip pattern, tokens only.",
+     "bulk": 0,
+     "subject": "feat: impacted policies is one plain line about location, no blue banner, no 'no location' note. Pre-build: copies the policy-chooser strip pattern, tokens only."
+    },
     {
      "sha": "b41041c2",
      "date": "2026-12-15",
