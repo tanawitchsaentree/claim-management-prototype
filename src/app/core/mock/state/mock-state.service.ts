@@ -38,11 +38,10 @@ export interface ScenarioOverrides {
     policyCreationFailFor?: string[];
     impactedPoliciesError?: boolean;
     impactedAddFails?: boolean;
-    // v2.6 (FNOL-RESERVES-MULTI), Reserves step ready to use, see ReservesStepOverride.
-    reservesStep?: ReservesStepOverride;
-    // v2.10 (BMPCC-22635), the Summary as it is after Submit claim: these claims were opened,
-    // so the result banner and their FNOL acknowledgement panels show without clicking through.
+    reservesStep?: ReservesStepOverride; // v2.6 (FNOL-RESERVES-MULTI)
+    // v2.10 (BMPCC-22635): the Summary as it is after Submit claim, these claims were opened.
     submittedClaims?: string[];
+    lossInfo?: FnolLossInfoSeed; // v2.11 (BMPCC-24751)
   };
   cwbLocationsAppend?: CwbLocation[];
   notesAppend?: { claimId: string; notes: Note[] };
@@ -66,6 +65,7 @@ import activitiesData from '../data/claim-activities.json';
 import sectionsData from '../data/sections.json';
 import tasksData from '../data/tasks.json';
 import claimsData from '../data/claims.json';
+import type { FnolLossInfoSeed } from '../../models/fnol-loss-info-seed.model';
 import lossInfoData from '../data/loss-information.json';
 import lossEventsData from '../data/loss-events.json';
 import financialOverviewData from '../data/financial-overview.json';
@@ -133,7 +133,7 @@ const STORAGE_VERSION_KEY = 'champ-mock-version';
 // Bumped again: `addedParties` (parties a Link policy adds to the converted claim).
 // Bumped again: section entities are now the loss location's address (as in production's
 // Entity column), not names of buildings and things; cached sections keep the old names.
-const STATE_VERSION = 'pi5-all-v4'; // v4: policies POL-2024-025..029 added, so the five claims that pointed at them open a policy (audit:mock-refs); v3: team tasks due relative to today (BMPCC-22395 AC-16); v2: CLM-2024-028 seeded overview (gg-9-dashboard)
+const STATE_VERSION = 'pi5-all-v5'; // v5: POL-2023-010 period 2023-07-01..2024-07-01 so CLM-2024-001 is inside it (BMPCC-24751); v4: policies POL-2024-025..029 added, so the five claims that pointed at them open a policy (audit:mock-refs); v3: team tasks due relative to today (BMPCC-22395 AC-16); v2: CLM-2024-028 seeded overview (gg-9-dashboard)
 
 // Seed dates written as literal ISO strings silently rot: the dashboard's
 // "Last 30 days" filter compares against real wall-clock Date.now(), so a

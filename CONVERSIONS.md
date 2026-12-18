@@ -1446,3 +1446,12 @@ Trade sanctions, Recovery potential and File restriction cards now show as one r
 ## 2026-12-15 · Check cards: all three concepts in the prototype
 
 - Claim overview check cards now have A tiles, B strip, C pills in `check-pills`. C stays the default. Dev build only (buildTag dev) shows a Concept A/B/C switch; `?checks=a|b|c` also picks one. Deployed builds show C and no switch.
+
+## BMPCC-24751 Coverage Reasoning shown for the Coverage Review (2026-12-18)
+- Entities & Damages: full card (`app-fnol-coverage-review`). Sections: compact line (`app-claim-coverage-review`). Rules in `src/app/shared/coverage-review/coverage-review.ts`.
+- New seed `fnolStateOverride.lossInfo` (v2.11) fills cause, damage, date and location sources for the ACs.
+- ASSUMPTION [BMPCC-24751-1]: no "Other" damage type in FNOL lookups, so the rule is ready but only fires from a saved claim (Sections).
+- ASSUMPTION [BMPCC-24751-2]: location source policy = verified; manual, coordinates, cwb = manual or GIS.
+- ASSUMPTION [BMPCC-24751-3]: missing dates give no date reason.
+- Wording written by us, the ticket leaves it to UX.
+- Mock fix: POL-2023-010 period moved to 2023-07-01..2024-07-01 so CLM-2024-001 is inside it. STATE_VERSION bumped to v5.

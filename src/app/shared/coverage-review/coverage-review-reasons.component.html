@@ -1,0 +1,47 @@
+@if (compact()) {
+  <div
+    class="cr-compact"
+    data-testid="coverage-review-compact"
+    [class.cr-compact--enhanced]="enhanced()"
+  >
+    <span class="cr-compact__label">Coverage Review</span>
+    <strong class="cr-compact__result">{{ assessment().result }}</strong>
+    @if (enhanced()) {
+      <button
+        type="button"
+        class="cr-compact__more"
+        [attr.aria-expanded]="expanded()"
+        (click)="toggle()"
+      >
+        {{ assessment().reasons.length }}
+        {{ assessment().reasons.length === 1 ? 'reason' : 'reasons' }}
+        <nx-icon [name]="expanded() ? 'chevron-up-small' : 'chevron-down-small'" size="s"></nx-icon>
+      </button>
+    }
+  </div>
+  @if (enhanced() && expanded()) {
+    <ul class="cr-list cr-list--compact" data-testid="coverage-review-reasons">
+      @for (r of assessment().reasons; track r.id) {
+        <li [attr.data-reason]="r.id">{{ r.message }}</li>
+      }
+    </ul>
+  }
+} @else {
+  <nx-message [context]="enhanced() ? 'warning' : 'info'" data-testid="coverage-review">
+    <strong>Coverage Review: {{ assessment().result }}</strong>
+    @if (enhanced()) {
+      <ul class="cr-list" data-testid="coverage-review-reasons">
+        @for (r of visible(); track r.id) {
+          <li [attr.data-reason]="r.id">{{ r.message }}</li>
+        }
+      </ul>
+      @if (assessment().reasons.length > foldAfter) {
+        <button type="button" class="cr-more" [attr.aria-expanded]="expanded()" (click)="toggle()">
+          {{ expanded() ? 'Show fewer' : 'Show all ' + assessment().reasons.length + ' reasons' }}
+        </button>
+      }
+    } @else {
+      <p class="cr-standard">No reason for a closer coverage check was found.</p>
+    }
+  </nx-message>
+}

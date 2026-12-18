@@ -29,6 +29,7 @@ import { ClaimClosureService } from '../../core/services/claim-closure.service';
 import { ToastService } from '../../shared/components/toast/toast.service';
 import { StatusChipComponent } from '../../shared/components/status-chip/status-chip.component';
 import { EmptyStateComponent } from '../../shared/components/empty-state/empty-state.component';
+import { ClaimCoverageReviewComponent } from '../../shared/coverage-review/claim-coverage-review.component';
 import { PageHeaderComponent } from '../../shared/components/page-header/page-header.component';
 import { BlockerReturnBannerComponent } from '../../shared/components/blocker-return-banner/blocker-return-banner.component';
 import {
@@ -71,6 +72,7 @@ import { SectionsBulkActionsService } from './sections-bulk-actions.service';
     ])
   ],
   imports: [
+    ClaimCoverageReviewComponent,
     NxButtonModule,
     NxIconModule,
     NxContextMenuModule,
@@ -109,7 +111,6 @@ export class Sections {
   private readonly overviewSvc = inject(MockClaimOverviewService);
   private readonly live = inject(LiveAnnouncer);
   protected readonly bulk = inject(SectionsBulkActionsService);
-
   readonly sections = signal<ClaimSection[]>([]);
   readonly loading = signal(true);
   readonly loadError = signal(false);
@@ -126,7 +127,6 @@ export class Sections {
   // Handed to Add Section so a claim converted from an orphan claim — where
   // whoever creates the section may not be whoever took the original notice —
   // has an actual account of what happened to work from, not a blank form.
-
   readonly devMode = true;
 
   // ── Selection (BMPCC-22328 AC01, BMPCC-22660 AC02) ──────────────────

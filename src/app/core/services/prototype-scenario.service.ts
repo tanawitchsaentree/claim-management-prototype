@@ -204,6 +204,7 @@ export class PrototypeScenarioService {
     if (seed.selectedPolicy) this.fnolStateSvc.setSelectedPolicy(seed.selectedPolicy);
     if (seed.path !== undefined) this.fnolStateSvc.path = seed.path;
     await this.applyPolicyStepOverride(seed);
+    this.applyLossInfoSeed(seed.lossInfo);
     // v2.10: Summary opens on its result, the way browser Back after Submit shows it (StepSummary ngOnInit).
     if (seed.submittedClaims?.length) this.fnolStateSvc.submission = { claimIds: [...seed.submittedClaims], policyResults: [] };
     // FNOL-RESERVES-MULTI: every scenario starts with no reserves; reservesStep
@@ -214,6 +215,28 @@ export class PrototypeScenarioService {
       const m = await import('../../features/fnol/services/reserve-claims.service');
       await this.injector.get(m.ReserveClaimsService).applyScenario(seed.reservesStep);
     }
+  }
+
+  // BMPCC-24751: fill the FNOL loss information the Coverage Review reads.
+  private applyLossInfoSeed(
+    li: NonNullable<ScenarioOverrides['fnolStateOverride']>['lossInfo']
+  ): void {
+    if (!li) return;
+    const f = this.fnolStateSvc.fnolForm;
+    f.get('lossInformation.causeOfLoss')?.setValue(li.causeOfLoss ?? []);
+    f.get('lossInformation.typeOfDamage')?.setValue(li.typeOfDamage ?? []);
+    f.get('lossInformation.dateOfLoss.dateOfOccurrence')?.setValue(li.dateOfOccurrence ?? null);
+    f.get('lossInformation.lossLocation')?.setValue({
+      locations: (li.locationSources ?? []).map((source, i) => ({
+        id: `seed-loc-${i}`,
+        source,
+        displayName: source === 'policy' ? 'Policy location' : 'Added location',
+        addressLine1: 'Hauptstrasse 12',
+        postalCode: '80331',
+        city: 'Munich',
+        country: 'Germany'
+      }))
+    });
   }
 
   // BMPCC-22665: FNOL Policies step scenarios. Also clears entity merges left

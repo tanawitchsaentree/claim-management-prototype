@@ -1,0 +1,489 @@
+{
+  "ticketId": "BMPCC-24751",
+  "epicId": "BMPCC-17930",
+  "module": "FNOL",
+  "title": "Coverage Reasoning shown for the Coverage Review",
+  "targetClaim": "CLM-2024-001",
+  "pages": [
+    "fnol-entities-damages",
+    "sections"
+  ],
+  "walkthroughSteps": [
+    "AC-01 to AC-08: Entities & Damages for POL-2024-001, one scenario per reason, then several reasons.",
+    "AC-09: Sections page, compact line with a reasons link.",
+    "AC-10: change the loss information, the reasons follow."
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-01",
+      "statement": "AC01 · Coverage Review shows its result with the reason",
+      "plainStatement": "**Opens:** FNOL step **Entities & Damages** on POL-2024-001. The loss location was found with the GIS search.\n\n**You see:** A yellow message under the entity list: **Coverage Review: Enhanced Review** and one line saying why (the loss location could not be verified for coverage).",
+      "page": "fnol-entities-damages",
+      "buildStatus": "done",
+      "setup": {
+        "description": "AC01 · Coverage Review shows its result with the reason",
+        "preconditions": [
+          {
+            "text": "Yellow message 'Coverage Review: Enhanced Review' with one reason: the loss location was added manually or from the map, so it could not be verified",
+            "page": "fnol-entities-damages",
+            "role": "tested-visible"
+          }
+        ],
+        "stateOverrides": {
+          "fnolStateOverride": {
+            "selectedPolicy": {
+              "policyId": "POL-2024-001",
+              "policyNumber": "POL-2024-001"
+            },
+            "lossInfo": {
+              "causeOfLoss": [
+                "fire"
+              ],
+              "typeOfDamage": [
+                "material-damage"
+              ],
+              "dateOfOccurrence": "2024-06-01",
+              "locationSources": [
+                "cwb"
+              ]
+            }
+          }
+        }
+      },
+      "expectedUI": {
+        "description": "Yellow message 'Coverage Review: Enhanced Review' with one reason: the loss location was added manually or from the map, so it could not be verified",
+        "visualCues": [
+          "Yellow message 'Coverage Review: Enhanced Review' with one reason: the loss location was added manually or from the map, so it could not be verified"
+        ]
+      },
+      "howToTest": {
+        "route": "/fnol/entities-damages",
+        "trigger": "Apply AC-01, then open /fnol/entities-damages",
+        "expectedResult": "Yellow message 'Coverage Review: Enhanced Review' with one reason: the loss location was added manually or from the map, so it could not be verified"
+      }
+    },
+    {
+      "id": "AC-02",
+      "statement": "AC02 · Cause of loss 'Other': Enhanced Review with a reason",
+      "plainStatement": "**Opens:** Same page. Cause of loss is Other event.\n\n**You see:** Enhanced Review with one line: Cause of loss is \"Other\", so the cause needs a closer look for coverage.",
+      "page": "fnol-entities-damages",
+      "buildStatus": "done",
+      "setup": {
+        "description": "AC02 · Cause of loss 'Other': Enhanced Review with a reason",
+        "preconditions": [
+          {
+            "text": "Enhanced Review, one reason about Cause of loss 'Other'",
+            "page": "fnol-entities-damages",
+            "role": "tested-visible"
+          }
+        ],
+        "stateOverrides": {
+          "fnolStateOverride": {
+            "selectedPolicy": {
+              "policyId": "POL-2024-001",
+              "policyNumber": "POL-2024-001"
+            },
+            "lossInfo": {
+              "causeOfLoss": [
+                "other-event"
+              ],
+              "typeOfDamage": [
+                "material-damage"
+              ],
+              "dateOfOccurrence": "2024-06-01",
+              "locationSources": [
+                "policy"
+              ]
+            }
+          }
+        }
+      },
+      "expectedUI": {
+        "description": "Enhanced Review, one reason about Cause of loss 'Other'",
+        "visualCues": [
+          "Enhanced Review, one reason about Cause of loss 'Other'"
+        ]
+      },
+      "howToTest": {
+        "route": "/fnol/entities-damages",
+        "trigger": "Apply AC-02, then open /fnol/entities-damages",
+        "expectedResult": "Enhanced Review, one reason about Cause of loss 'Other'"
+      }
+    },
+    {
+      "id": "AC-03",
+      "statement": "AC03 · Damage type 'Other': Enhanced Review with a reason (on Sections)",
+      "plainStatement": "**Opens:** The **Sections** page of CLM-2024-001. The damage type 'Other' is not in the FNOL list yet (ASSUMPTION BMPCC-24751-1), so it is shown from the saved claim.\n\n**You see:** The compact Coverage Review line shows Enhanced Review with a reason about the damage type 'Other'.",
+      "page": "sections",
+      "buildStatus": "done",
+      "setup": {
+        "description": "AC03 · Damage type 'Other': Enhanced Review with a reason (on Sections)",
+        "preconditions": [
+          {
+            "text": "One reason: Damage type is \"Other\", so the damage needs a closer look for coverage",
+            "page": "sections",
+            "role": "tested-visible"
+          }
+        ],
+        "stateOverrides": {
+          "lossInformationPatch": {
+            "claimId": "CLM-2024-001",
+            "patch": {
+              "causeOfLoss": [
+                "fire"
+              ],
+              "typeOfDamage": [
+                "other"
+              ],
+              "dateOfLoss": {
+                "dateOfOccurrence": "2024-01-14",
+                "timeOfOccurrence": "02:30",
+                "dateOfNotification": "2024-01-15",
+                "timeOfNotification": "08:00"
+              },
+              "lossLocation": {
+                "locations": [
+                  {
+                    "id": "loc-pol",
+                    "source": "policy",
+                    "displayName": "Policy location",
+                    "addressLine1": "Hauptstrasse 12",
+                    "postalCode": "80331",
+                    "city": "Munich",
+                    "country": "Germany"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "expectedUI": {
+        "description": "One reason: Damage type is \"Other\", so the damage needs a closer look for coverage",
+        "visualCues": [
+          "One reason: Damage type is \"Other\", so the damage needs a closer look for coverage"
+        ]
+      },
+      "howToTest": {
+        "route": "/claims/CLM-2024-001/sections",
+        "trigger": "Apply AC-03, open Sections, press the reasons link",
+        "expectedResult": "One reason: Damage type is \"Other\", so the damage needs a closer look for coverage"
+      }
+    },
+    {
+      "id": "AC-04",
+      "statement": "AC04 · Date of loss outside the policy period: Enhanced Review with a reason",
+      "plainStatement": "**Opens:** Same page. Date of loss is 1 March 2026, the policy runs 2024-01-01 to 2025-01-01.\n\n**You see:** Enhanced Review with one line: Date of loss is outside the policy period (2024-01-01 to 2025-01-01).",
+      "page": "fnol-entities-damages",
+      "buildStatus": "done",
+      "setup": {
+        "description": "AC04 · Date of loss outside the policy period: Enhanced Review with a reason",
+        "preconditions": [
+          {
+            "text": "Enhanced Review, one reason: date of loss outside the policy period with both dates",
+            "page": "fnol-entities-damages",
+            "role": "tested-visible"
+          }
+        ],
+        "stateOverrides": {
+          "fnolStateOverride": {
+            "selectedPolicy": {
+              "policyId": "POL-2024-001",
+              "policyNumber": "POL-2024-001"
+            },
+            "lossInfo": {
+              "causeOfLoss": [
+                "fire"
+              ],
+              "typeOfDamage": [
+                "material-damage"
+              ],
+              "dateOfOccurrence": "2026-03-01",
+              "locationSources": [
+                "policy"
+              ]
+            }
+          }
+        }
+      },
+      "expectedUI": {
+        "description": "Enhanced Review, one reason: date of loss outside the policy period with both dates",
+        "visualCues": [
+          "Enhanced Review, one reason: date of loss outside the policy period with both dates"
+        ]
+      },
+      "howToTest": {
+        "route": "/fnol/entities-damages",
+        "trigger": "Apply AC-04, then open /fnol/entities-damages",
+        "expectedResult": "Enhanced Review, one reason: date of loss outside the policy period with both dates"
+      }
+    },
+    {
+      "id": "AC-05",
+      "statement": "AC05 · Loss location added manually or via GIS: Enhanced Review with a reason",
+      "plainStatement": "**Opens:** Same page. The loss location was picked on the map.\n\n**You see:** Enhanced Review with one line: the loss location was added manually or from the map, so it could not be verified for coverage.",
+      "page": "fnol-entities-damages",
+      "buildStatus": "done",
+      "setup": {
+        "description": "AC05 · Loss location added manually or via GIS: Enhanced Review with a reason",
+        "preconditions": [
+          {
+            "text": "Enhanced Review, one reason: location could not be verified for coverage",
+            "page": "fnol-entities-damages",
+            "role": "tested-visible"
+          }
+        ],
+        "stateOverrides": {
+          "fnolStateOverride": {
+            "selectedPolicy": {
+              "policyId": "POL-2024-001",
+              "policyNumber": "POL-2024-001"
+            },
+            "lossInfo": {
+              "causeOfLoss": [
+                "fire"
+              ],
+              "typeOfDamage": [
+                "material-damage"
+              ],
+              "dateOfOccurrence": "2024-06-01",
+              "locationSources": [
+                "coordinates"
+              ]
+            }
+          }
+        }
+      },
+      "expectedUI": {
+        "description": "Enhanced Review, one reason: location could not be verified for coverage",
+        "visualCues": [
+          "Enhanced Review, one reason: location could not be verified for coverage"
+        ]
+      },
+      "howToTest": {
+        "route": "/fnol/entities-damages",
+        "trigger": "Apply AC-05, then open /fnol/entities-damages",
+        "expectedResult": "Enhanced Review, one reason: location could not be verified for coverage"
+      }
+    },
+    {
+      "id": "AC-06",
+      "statement": "AC06 · No loss location: Enhanced Review with a reason",
+      "plainStatement": "**Opens:** Same page. No loss location is selected.\n\n**You see:** Enhanced Review with one line: No loss location is selected. A loss location is needed to check coverage.",
+      "page": "fnol-entities-damages",
+      "buildStatus": "done",
+      "setup": {
+        "description": "AC06 · No loss location: Enhanced Review with a reason",
+        "preconditions": [
+          {
+            "text": "Enhanced Review, one reason: a loss location is needed to check coverage",
+            "page": "fnol-entities-damages",
+            "role": "tested-visible"
+          }
+        ],
+        "stateOverrides": {
+          "fnolStateOverride": {
+            "selectedPolicy": {
+              "policyId": "POL-2024-001",
+              "policyNumber": "POL-2024-001"
+            },
+            "lossInfo": {
+              "causeOfLoss": [
+                "fire"
+              ],
+              "typeOfDamage": [
+                "material-damage"
+              ],
+              "dateOfOccurrence": "2024-06-01",
+              "locationSources": []
+            }
+          }
+        }
+      },
+      "expectedUI": {
+        "description": "Enhanced Review, one reason: a loss location is needed to check coverage",
+        "visualCues": [
+          "Enhanced Review, one reason: a loss location is needed to check coverage"
+        ]
+      },
+      "howToTest": {
+        "route": "/fnol/entities-damages",
+        "trigger": "Apply AC-06, then open /fnol/entities-damages",
+        "expectedResult": "Enhanced Review, one reason: a loss location is needed to check coverage"
+      }
+    },
+    {
+      "id": "AC-07",
+      "statement": "AC07 · No reason applies: Standard Review with a short confirmation",
+      "plainStatement": "**Opens:** Same page. Everything checks out.\n\n**You see:** A blue message: **Coverage Review: Standard Review** and the line 'No reason for a closer coverage check was found.'",
+      "page": "fnol-entities-damages",
+      "buildStatus": "done",
+      "setup": {
+        "description": "AC07 · No reason applies: Standard Review with a short confirmation",
+        "preconditions": [
+          {
+            "text": "Blue message 'Coverage Review: Standard Review' with a one-line confirmation",
+            "page": "fnol-entities-damages",
+            "role": "tested-visible"
+          }
+        ],
+        "stateOverrides": {
+          "fnolStateOverride": {
+            "selectedPolicy": {
+              "policyId": "POL-2024-001",
+              "policyNumber": "POL-2024-001"
+            },
+            "lossInfo": {
+              "causeOfLoss": [
+                "fire"
+              ],
+              "typeOfDamage": [
+                "material-damage"
+              ],
+              "dateOfOccurrence": "2024-06-01",
+              "locationSources": [
+                "policy"
+              ]
+            }
+          }
+        }
+      },
+      "expectedUI": {
+        "description": "Blue message 'Coverage Review: Standard Review' with a one-line confirmation",
+        "visualCues": [
+          "Blue message 'Coverage Review: Standard Review' with a one-line confirmation"
+        ]
+      },
+      "howToTest": {
+        "route": "/fnol/entities-damages",
+        "trigger": "Apply AC-07, then open /fnol/entities-damages",
+        "expectedResult": "Blue message 'Coverage Review: Standard Review' with a one-line confirmation"
+      }
+    },
+    {
+      "id": "AC-08",
+      "statement": "AC08 · More than one reason: all reasons listed",
+      "plainStatement": "**Opens:** Same page. Cause 'Other', date outside the period and a GIS location.\n\n**You see:** Enhanced Review with 3 lines, one per reason. With 4 or more reasons, the first 3 show and a link says 'Show all N reasons'.",
+      "page": "fnol-entities-damages",
+      "buildStatus": "done",
+      "setup": {
+        "description": "AC08 · More than one reason: all reasons listed",
+        "preconditions": [
+          {
+            "text": "Enhanced Review listing 3 reasons, each on its own line",
+            "page": "fnol-entities-damages",
+            "role": "tested-visible"
+          }
+        ],
+        "stateOverrides": {
+          "fnolStateOverride": {
+            "selectedPolicy": {
+              "policyId": "POL-2024-001",
+              "policyNumber": "POL-2024-001"
+            },
+            "lossInfo": {
+              "causeOfLoss": [
+                "other-event"
+              ],
+              "typeOfDamage": [
+                "material-damage"
+              ],
+              "dateOfOccurrence": "2026-03-01",
+              "locationSources": [
+                "cwb"
+              ]
+            }
+          }
+        }
+      },
+      "expectedUI": {
+        "description": "Enhanced Review listing 3 reasons, each on its own line",
+        "visualCues": [
+          "Enhanced Review listing 3 reasons, each on its own line"
+        ]
+      },
+      "howToTest": {
+        "route": "/fnol/entities-damages",
+        "trigger": "Apply AC-08, then open /fnol/entities-damages",
+        "expectedResult": "Enhanced Review listing 3 reasons, each on its own line"
+      }
+    },
+    {
+      "id": "AC-09",
+      "statement": "AC09 · Sections page: the same result and reasons, compact",
+      "plainStatement": "**Opens:** The **Sections** page of CLM-2024-001 (cause Fire, GIS location).\n\n**You see:** One line under the title: Coverage Review, **Enhanced Review**, and a link '1 reason' that opens the same reason as on Entities & Damages.",
+      "page": "sections",
+      "buildStatus": "done",
+      "setup": {
+        "description": "AC09 · Sections page: the same result and reasons, compact",
+        "preconditions": [
+          {
+            "text": "Compact line 'Coverage Review Enhanced Review 1 reason', the link opens the same reason text",
+            "page": "sections",
+            "role": "tested-visible"
+          }
+        ],
+        "stateOverrides": {}
+      },
+      "expectedUI": {
+        "description": "Compact line 'Coverage Review Enhanced Review 1 reason', the link opens the same reason text",
+        "visualCues": [
+          "Compact line 'Coverage Review Enhanced Review 1 reason', the link opens the same reason text"
+        ]
+      },
+      "howToTest": {
+        "route": "/claims/CLM-2024-001/sections",
+        "trigger": "Open Sections, press the reasons link",
+        "expectedResult": "Compact line 'Coverage Review Enhanced Review 1 reason', the link opens the same reason text"
+      }
+    },
+    {
+      "id": "AC-10",
+      "statement": "AC10 · Loss information changes: result and reasons refresh",
+      "plainStatement": "**Opens:** FNOL **Entities & Damages** with a GIS location (Enhanced Review).\n\n**You see:** After you go back to Loss information and add a policy location, the card on Entities & Damages changes to Standard Review at once. The Sections page reads the saved claim the same way after Edit claim details.",
+      "page": "fnol-entities-damages",
+      "buildStatus": "done",
+      "setup": {
+        "description": "AC10 · Loss information changes: result and reasons refresh",
+        "preconditions": [
+          {
+            "text": "The reason lines change with the input",
+            "page": "fnol-entities-damages",
+            "role": "tested-visible"
+          }
+        ],
+        "stateOverrides": {
+          "fnolStateOverride": {
+            "selectedPolicy": {
+              "policyId": "POL-2024-001",
+              "policyNumber": "POL-2024-001"
+            },
+            "lossInfo": {
+              "causeOfLoss": [
+                "fire"
+              ],
+              "typeOfDamage": [
+                "material-damage"
+              ],
+              "dateOfOccurrence": "2024-06-01",
+              "locationSources": [
+                "cwb"
+              ]
+            }
+          }
+        }
+      },
+      "expectedUI": {
+        "description": "The reason lines change with the input",
+        "visualCues": [
+          "The reason lines change with the input"
+        ]
+      },
+      "howToTest": {
+        "route": "/fnol/entities-damages",
+        "trigger": "Apply AC-10, go to Loss information, change the cause of loss to Other, come back",
+        "expectedResult": "The reason lines change with the input"
+      }
+    }
+  ]
+}

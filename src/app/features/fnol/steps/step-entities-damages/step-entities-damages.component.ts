@@ -13,6 +13,7 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { Subject, catchError, forkJoin, map, of, switchMap, firstValueFrom } from 'rxjs';
+import { FnolCoverageReviewComponent } from '../../../../shared/coverage-review/fnol-coverage-review.component';
 import { NxSpinnerModule } from '@allianz/ng-aquila/spinner';
 import { NxButtonModule } from '@allianz/ng-aquila/button';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
@@ -55,13 +56,12 @@ import {
   toggleEntity,
   toggleSubItem
 } from '../../../../shared/components/entities-selection/entity-tree';
-
 const EMPTY: EntitiesDamagesData = { sections: [] };
-
 @Component({
   selector: 'app-step-entities-damages',
   standalone: true,
   imports: [
+    FnolCoverageReviewComponent,
     NxSpinnerModule,
     NxButtonModule,
     NxIconModule,
