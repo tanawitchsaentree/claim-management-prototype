@@ -34,13 +34,13 @@
         }
       </div>
     } @else {
-      @if (isClientFlow) {
-        <nx-message context="info" class="sp-message">
+      <p class="sp-intro">
+        @if (isClientFlow) {
           Other policies of this client have the same cover. Choose the one that gets the claim.
-        </nx-message>
-      } @else {
-        <p class="sp-intro">Choose the one policy that gets the claim.</p>
-      }
+        } @else {
+          Choose the one policy that gets the claim.
+        }
+      </p>
       <div class="sp-strip" role="group" aria-label="No policy chosen">
         <span class="sp-strip-part">No policy chosen yet</span>
         <button

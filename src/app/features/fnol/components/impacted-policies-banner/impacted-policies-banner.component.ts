@@ -18,7 +18,7 @@ import {
   of,
   switchMap
 } from 'rxjs';
-import { NxMessageModule } from '@allianz/ng-aquila/message';
+import { NxButtonModule } from '@allianz/ng-aquila/button';
 import { NxDialogService } from '@allianz/ng-aquila/modal';
 import { MockImpactedPoliciesService } from '../../../../core/mock/services/mock-impacted-policies.service';
 import { MockEntitiesDamagesService } from '../../../../core/mock/services/mock-entities-damages.service';
@@ -40,7 +40,7 @@ import {
 @Component({
   selector: 'app-impacted-policies-banner',
   standalone: true,
-  imports: [CommonModule, NxMessageModule],
+  imports: [CommonModule, NxButtonModule],
   templateUrl: './impacted-policies-banner.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './impacted-policies-banner.component.scss'
