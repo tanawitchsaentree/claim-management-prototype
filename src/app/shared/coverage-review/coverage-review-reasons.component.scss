@@ -45,3 +45,26 @@
     color: var(--text-muted);
   }
 }
+
+.cr-block {
+  margin: 0 0 var(--space-lg);
+  padding: var(--space-xs) 0 var(--space-xs) var(--space-md);
+  border-left: var(--space-xs) solid var(--ui-04);
+  color: var(--text-01);
+
+  &--enhanced {
+    border-left-color: var(--warning);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: inherit;
+    font-weight: 700;
+  }
+
+  &__label {
+    margin-right: var(--space-sm);
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+}

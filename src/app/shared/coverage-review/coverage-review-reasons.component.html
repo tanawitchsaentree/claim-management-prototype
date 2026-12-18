@@ -27,8 +27,15 @@
     </ul>
   }
 } @else {
-  <nx-message [context]="enhanced() ? 'warning' : 'info'" data-testid="coverage-review">
-    <strong>Coverage Review: {{ assessment().result }}</strong>
+  <section
+    class="cr-block"
+    [class.cr-block--enhanced]="enhanced()"
+    data-testid="coverage-review"
+  >
+    <h2 class="cr-block__title">
+      <span class="cr-block__label">Coverage Review</span>
+      {{ assessment().result }}
+    </h2>
     @if (enhanced()) {
       <ul class="cr-list" data-testid="coverage-review-reasons">
         @for (r of visible(); track r.id) {
@@ -43,5 +50,5 @@
     } @else {
       <p class="cr-standard">No reason for a closer coverage check was found.</p>
     }
-  </nx-message>
+  </section>
 }

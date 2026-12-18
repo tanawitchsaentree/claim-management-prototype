@@ -10,6 +10,7 @@
     <app-wizard-footer (cancelClick)="onCancel()" (back)="onBack()" (next)="onNext()">
     </app-wizard-footer>
   } @else {
+    <app-fnol-coverage-review></app-fnol-coverage-review>
     @if (vm().loading) {
       <div class="loading-state">
         <nx-spinner size="medium"></nx-spinner>
@@ -83,8 +84,6 @@
             }
           </nx-context-menu>
         </div>
-
-        <app-fnol-coverage-review></app-fnol-coverage-review>
 
         @if (!hasChooser) {
           <app-impacted-policies-banner
