@@ -17,8 +17,6 @@
           [filterFn]="keepAll"
           (filterInput)="ticketSearch.set($event)"
           (openedChange)="!$event && ticketSearch.set('')"
-          [panelGrow]="true"
-          [panelMaxWidth]="720"
           (selectionChange)="onTicketSelectionChange($event)"
         >
           <ng-template nxClosedLabel>{{ ticketLabel(ticketCtrl.value) }}</ng-template>

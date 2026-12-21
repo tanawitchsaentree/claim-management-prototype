@@ -33,7 +33,9 @@
   // get pushed off the screen on a narrower window.
   flex: 1 1 200px;
   min-width: 140px;
-  max-width: 340px;
+  // Same width as the list that opens under it, so the list reads as one
+  // piece with the field, not a separate box.
+  max-width: 520px;
   align-self: center;
   margin-bottom: 0 !important;
 
