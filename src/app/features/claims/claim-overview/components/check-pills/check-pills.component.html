@@ -15,50 +15,75 @@
   </div>
 }
 
-<div class="cp-row" [class]="'cp-row cp-row--' + variant()">
-  @for (p of pills; track p.key) {
-    <div class="cp-pill" [class.cp-pill--open]="p.expanded">
-      <span class="cp-name">{{ p.name }}</span>
-      <app-status-chip
-        domain="task"
-        [status]="p.answered ? 'done' : 'not-assigned'"
-        [label]="p.status"
-      ></app-status-chip>
-      <button
-        class="cp-action"
-        type="button"
-        [attr.aria-expanded]="p.expanded"
-        [attr.aria-label]="(p.answered ? 'Change ' : 'Review ') + p.name"
-        (click)="toggle(p.key)"
-      >
-        {{ p.answered ? 'Change' : 'Review' }}
-      </button>
-    </div>
-  }
-</div>
+<ng-template #pillTpl let-p>
+  <div class="cp-pill" [class.cp-pill--open]="p.expanded">
+    <span class="cp-name">{{ p.name }}</span>
+    <app-status-chip
+      domain="task"
+      [status]="p.answered ? 'done' : 'not-assigned'"
+      [label]="p.status"
+    ></app-status-chip>
+    <button
+      class="cp-action"
+      type="button"
+      [attr.aria-expanded]="p.expanded"
+      [attr.aria-label]="(p.answered ? 'Change ' : 'Review ') + p.name"
+      (click)="toggle(p.key)"
+    >
+      {{ p.answered ? 'Change' : 'Review' }}
+    </button>
+  </div>
+</ng-template>
 
-@if (tsExpanded) {
-  <app-trade-sanctions-card
-    [claim]="claim"
-    [namedThirdParties]="namedThirdParties"
-    [expanded]="true"
-    (toggled)="tsToggled.emit()"
-    (updated)="tsUpdated.emit($event)"
-  ></app-trade-sanctions-card>
-}
-@if (rpExpanded) {
-  <app-recovery-potential-card
-    [claim]="claim"
-    [expanded]="true"
-    (toggled)="rpToggled.emit()"
-    (updated)="rpUpdated.emit($event)"
-  ></app-recovery-potential-card>
-}
-@if (frExpanded) {
-  <app-file-restriction-card
-    [restriction]="claim.restriction"
-    [expanded]="true"
-    (toggled)="frToggled.emit()"
-    (restrictionChanged)="frChanged.emit($event)"
-  ></app-file-restriction-card>
+<ng-template #cardTpl let-key>
+  @if (key === 'ts' && tsExpanded) {
+    <app-trade-sanctions-card
+      [claim]="claim"
+      [namedThirdParties]="namedThirdParties"
+      [expanded]="true"
+      (toggled)="tsToggled.emit()"
+      (updated)="tsUpdated.emit($event)"
+    ></app-trade-sanctions-card>
+  }
+  @if (key === 'rp' && rpExpanded) {
+    <app-recovery-potential-card
+      [claim]="claim"
+      [expanded]="true"
+      (toggled)="rpToggled.emit()"
+      (updated)="rpUpdated.emit($event)"
+    ></app-recovery-potential-card>
+  }
+  @if (key === 'fr' && frExpanded) {
+    <app-file-restriction-card
+      [restriction]="claim.restriction"
+      [expanded]="true"
+      (toggled)="frToggled.emit()"
+      (restrictionChanged)="frChanged.emit($event)"
+    ></app-file-restriction-card>
+  }
+</ng-template>
+
+@if (variant() === 'd') {
+  <!-- Concept D: the card opens inside the list, right under its own row. -->
+  <div class="cp-row cp-row--d">
+    @for (p of pills; track p.key) {
+      <div class="cp-item">
+        <ng-container *ngTemplateOutlet="pillTpl; context: { $implicit: p }"></ng-container>
+        @if (p.expanded) {
+          <div class="cp-card">
+            <ng-container *ngTemplateOutlet="cardTpl; context: { $implicit: p.key }"></ng-container>
+          </div>
+        }
+      </div>
+    }
+  </div>
+} @else {
+  <div class="cp-row" [class]="'cp-row cp-row--' + variant()">
+    @for (p of pills; track p.key) {
+      <ng-container *ngTemplateOutlet="pillTpl; context: { $implicit: p }"></ng-container>
+    }
+  </div>
+  @for (p of pills; track p.key) {
+    <ng-container *ngTemplateOutlet="cardTpl; context: { $implicit: p.key }"></ng-container>
+  }
 }

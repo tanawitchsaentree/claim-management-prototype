@@ -101,6 +101,21 @@
   .cp-name {
     min-width: 12rem;
   }
+
+  .cp-item + .cp-item {
+    border-top: 1px solid var(--ui-04);
+  }
+
+  // The opened card sits inside the list under its row, so it expands
+  // in place instead of appearing as a separate box.
+  .cp-pill + .cp-pill,
+  .cp-item .cp-pill {
+    border-top: 0;
+  }
+
+  .cp-card {
+    padding: 0 var(--space-lg) var(--space-lg);
+  }
 }
 
 .cp-switch {

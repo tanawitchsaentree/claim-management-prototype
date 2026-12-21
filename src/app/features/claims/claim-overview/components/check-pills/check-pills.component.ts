@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, signal } from '@angular/core';
 import { environment } from '../../../../../../environments/environment';
 import { ClaimOverview, FileRestriction } from '../../../../../core/models/claim-overview.model';
@@ -34,6 +35,7 @@ interface Pill {
   selector: 'app-check-pills',
   standalone: true,
   imports: [
+    NgTemplateOutlet,
     StatusChipComponent,
     TradeSanctionsCardComponent,
     RecoveryPotentialCardComponent,
@@ -45,7 +47,7 @@ interface Pill {
 })
 export class CheckPillsComponent {
   // Dev-only compare of the concepts: A tiles, B strip, C pills, D stacked list.
-  // ?checks=a|b|c|d picks one; the main link keeps C.
+  // ?checks=a|b|c|d picks one; the main link shows D (card opens in place under its row).
   // ASSUMPTION [D-1]: Concept D was asked for without a written brief. Built as
   // one stacked list (one row per check, name left, chip, action right) because
   // it is the one layout A, B and C do not cover. Change here if the design differs.
@@ -55,7 +57,7 @@ export class CheckPillsComponent {
 
   private initialVariant(): CheckVariant {
     const q = new URLSearchParams(globalThis.location?.search ?? '').get('checks');
-    return q === 'a' || q === 'b' || q === 'd' ? q : 'c';
+    return q === 'a' || q === 'b' || q === 'c' ? q : 'd';
   }
 
   @Input({ required: true }) claim!: ClaimOverview;
