@@ -41,13 +41,7 @@ import {
 @Component({
   selector: 'app-policy-chooser',
   standalone: true,
-  imports: [
-    NxButtonModule,
-    NxMessageModule,
-    NxSpinnerModule,
-    StatusChipComponent,
-    AppDatePipe
-  ],
+  imports: [NxButtonModule, NxMessageModule, NxSpinnerModule, StatusChipComponent, AppDatePipe],
   templateUrl: './policy-chooser.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './policy-chooser.component.scss'
@@ -114,11 +108,17 @@ export class PolicyChooserComponent implements OnInit {
         this.impactedSvc.getSuggestions(step.searched.policyNumber)
       );
       this.rows.set([...(searched ? [searched] : []), ...suggested, ...added]);
-      // DESIGN DECISION IMP-2 (changed): nothing starts chosen. Jira AC02: the
-      // claim cannot be submitted until the handler chooses a policy, so the
-      // handler reads each policy and why it was suggested first. A choice
-      // already confirmed (handler came back with Back) stays chosen.
-      this.selected.set(step.selection?.[0] ?? null);
+      // DESIGN DECISION IMP-2 (changed 2026-12-21, designer): the handler already
+      // chose the searched policy at the start of the FNOL, so it starts chosen and
+      // the entities show at once. Only the client flow (no policy searched) starts
+      // with nothing chosen. A choice confirmed earlier (Back) stays as it was.
+      const start =
+        step.selection?.[0] ?? (searched && !this.isClientFlow ? searched.policyNumber : null);
+      this.selected.set(start);
+      if (start && !step.selection) {
+        await this.selectionSvc.applySelection([start]);
+        this.chosen.emit(start);
+      }
     } catch {
       this.rows.set(searched ? [searched] : []);
       this.selected.set(null);
