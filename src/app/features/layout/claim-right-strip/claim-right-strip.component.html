@@ -65,6 +65,11 @@
           [scope]="pendingScope"
         ></app-claim-notes-panel>
       }
+      @if (activeKey === 'fnol-ack' && currentClaimId(); as id) {
+        <div class="crs-ack">
+          <app-fnol-acknowledgement-panel [claimId]="id"></app-fnol-acknowledgement-panel>
+        </div>
+      }
       @if (activeKey === 'references') {
         <app-claim-reference-panel></app-claim-reference-panel>
       }

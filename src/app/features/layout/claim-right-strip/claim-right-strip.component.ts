@@ -9,6 +9,7 @@ import { NxTooltipModule } from '@allianz/ng-aquila/tooltip';
 import { ClaimNotesPanelComponent } from '../../claims/claim-notes-panel/claim-notes-panel.component';
 import { ClaimReferencePanelComponent } from '../../claims/claim-reference-panel/claim-reference-panel.component';
 import { ReferenceViewService } from '../../claims/claim-reference-panel/reference-view.service';
+import { FnolAcknowledgementPanelComponent } from '../../../shared/components/fnol-acknowledgement-panel/fnol-acknowledgement-panel.component';
 import { RightStripService, NotesScope } from '../../../core/services/right-strip.service';
 
 interface StripItem {
@@ -20,7 +21,13 @@ interface StripItem {
 @Component({
   selector: 'app-claim-right-strip',
   standalone: true,
-  imports: [NxIconModule, NxTooltipModule, ClaimNotesPanelComponent, ClaimReferencePanelComponent],
+  imports: [
+    NxIconModule,
+    NxTooltipModule,
+    ClaimNotesPanelComponent,
+    ClaimReferencePanelComponent,
+    FnolAcknowledgementPanelComponent
+  ],
   templateUrl: './claim-right-strip.component.html',
   styleUrl: './claim-right-strip.component.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -54,7 +61,8 @@ export class ClaimRightStripComponent {
     { icon: 'bolt-o', label: 'Quick actions', key: 'actions' },
     { icon: 'speech-bubble-o', label: 'Comments', key: 'comments' },
     { icon: 'clock-o', label: 'History', key: 'history' },
-    { icon: 'paperclip', label: 'Attachments', key: 'attachments' }
+    { icon: 'paperclip', label: 'Attachments', key: 'attachments' },
+    { icon: 'file-text', label: 'FNOL acknowledgement', key: 'fnol-ack' }
   ];
 
   private readonly url$ = this.router.events.pipe(

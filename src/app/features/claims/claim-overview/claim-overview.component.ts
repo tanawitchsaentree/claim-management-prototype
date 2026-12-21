@@ -56,7 +56,6 @@ import { RecoveryPotentialUpdated } from './components/recovery-potential-card/r
 import { TradeSanctionsUpdated } from './components/trade-sanctions-card/trade-sanctions-card.component';
 import { RiskScoreFieldComponent } from './components/risk-score-field/risk-score-field.component';
 import { HeadsUpCardComponent } from './components/heads-up-card/heads-up-card.component';
-import { FnolAcknowledgementPanelComponent } from '../../../shared/components/fnol-acknowledgement-panel/fnol-acknowledgement-panel.component';
 import { CheckPillsComponent } from './components/check-pills/check-pills.component';
 import {
   MassEventCardComponent,
@@ -131,7 +130,6 @@ type LinkablePolicy = NonNullable<ConvertSkeletonModalResult>;
     GgRegistrationBannerComponent,
     GgSectionBookingBannerComponent,
     HeadsUpCardComponent,
-    FnolAcknowledgementPanelComponent,
     ClaimOverviewA1Component
   ],
   templateUrl: './claim-overview.component.html',

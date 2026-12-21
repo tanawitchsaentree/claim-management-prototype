@@ -17,7 +17,6 @@ import { ClaimNumberPipe } from '../../../../../shared/pipes/claim-number.pipe';
 import { BlockerReturnBannerComponent } from '../../../../../shared/components/blocker-return-banner/blocker-return-banner.component';
 import { GgRegistrationBannerComponent } from '../../../../../shared/components/gg-registration-banner/gg-registration-banner.component';
 import { GgSectionBookingBannerComponent } from '../../../../../shared/components/gg-section-booking-banner/gg-section-booking-banner.component';
-import { FnolAcknowledgementPanelComponent } from '../../../../../shared/components/fnol-acknowledgement-panel/fnol-acknowledgement-panel.component';
 import { ClaimAssignmentActionsComponent } from '../../../../../shared/components/reassign-claim-modal/claim-assignment-actions.component';
 import { HeadsUpCardComponent } from '../heads-up-card/heads-up-card.component';
 import { TradeSanctionsCardComponent } from '../trade-sanctions-card/trade-sanctions-card.component';
@@ -78,7 +77,6 @@ type BadgeType = 'info' | 'positive' | 'warning' | 'critical';
     BlockerReturnBannerComponent,
     GgRegistrationBannerComponent,
     GgSectionBookingBannerComponent,
-    FnolAcknowledgementPanelComponent,
     ClaimAssignmentActionsComponent,
     HeadsUpCardComponent,
     TradeSanctionsCardComponent,

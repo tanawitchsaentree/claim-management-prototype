@@ -29,6 +29,24 @@
   }
 }
 
+// FNOL acknowledgement panel: same width, edge and background as the notes panel.
+.crs-ack {
+  width: 384px;
+  height: 100%;
+  padding: var(--space-base);
+  background: var(--ui-01);
+  border-left: 1px solid var(--ui-04);
+  overflow-y: auto;
+
+  // The panel is the box, so the card inside drops its own border and padding.
+  ::ng-deep .fa-card {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
 // Reference icon badge
 .crs-btn--ref {
   position: relative;
