@@ -115,6 +115,68 @@
 
   .cp-card {
     padding: 0 var(--space-lg) var(--space-lg);
+
+    // One box per list: the card keeps its content only, no own border,
+    // padding or repeated title (the row above already names it).
+    ::ng-deep .co-card {
+      border: 0;
+      padding: 0;
+      margin: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    ::ng-deep .co-card > :first-child {
+      display: none;
+    }
+  }
+
+  // The whole row is the click target: the button's hit area stretches over it.
+  .cp-pill {
+    position: relative;
+
+    &:hover {
+      background: var(--ui-02);
+    }
+
+    &--open {
+      background: var(--ui-02);
+      box-shadow: inset 3px 0 0 var(--interactive-primary);
+    }
+
+    &:has(.cp-action:focus-visible) {
+      outline: 2px solid var(--interactive-primary);
+      outline-offset: -2px;
+    }
+
+    // Chevron, flips when open.
+    &::after {
+      content: '';
+      width: 0.5rem;
+      height: 0.5rem;
+      margin-left: var(--space-md);
+      border-right: 2px solid var(--text-heading);
+      border-bottom: 2px solid var(--text-heading);
+      transform: rotate(45deg);
+      transition: transform 150ms ease-out;
+    }
+
+    &--open::after {
+      transform: rotate(-135deg);
+    }
+  }
+
+  .cp-action {
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
   }
 }
 
