@@ -89,3 +89,4 @@ loom.project.local.json
 
 # Repo scan report and history (npm run scan), local only
 /.scan
+.shots/
