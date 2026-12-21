@@ -79,6 +79,30 @@
   }
 }
 
+// Concept D: one stacked list, one row per check, full width, thin dividers.
+.cp-row--d {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--ui-04);
+  border-radius: var(--radius-m);
+  background: var(--ui-01);
+
+  .cp-pill {
+    border: 0;
+    border-radius: 0;
+    padding: var(--space-md) var(--space-lg);
+
+    & + .cp-pill {
+      border-top: 1px solid var(--ui-04);
+    }
+  }
+
+  .cp-name {
+    min-width: 12rem;
+  }
+}
+
 .cp-switch {
   display: flex;
   align-items: center;

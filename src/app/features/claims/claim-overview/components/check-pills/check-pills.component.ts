@@ -13,7 +13,7 @@ import {
   TradeSanctionsUpdated
 } from '../trade-sanctions-card/trade-sanctions-card.component';
 
-type CheckVariant = 'a' | 'b' | 'c';
+type CheckVariant = 'a' | 'b' | 'c' | 'd';
 
 interface Pill {
   key: 'ts' | 'rp' | 'fr';
@@ -44,15 +44,18 @@ interface Pill {
   changeDetection: ChangeDetectionStrategy.Eager
 })
 export class CheckPillsComponent {
-  // Dev-only compare of the three Figma concepts: A tiles, B strip, C pills.
-  // ?checks=a|b|c picks one; the main link keeps C.
+  // Dev-only compare of the concepts: A tiles, B strip, C pills, D stacked list.
+  // ?checks=a|b|c|d picks one; the main link keeps C.
+  // ASSUMPTION [D-1]: Concept D was asked for without a written brief. Built as
+  // one stacked list (one row per check, name left, chip, action right) because
+  // it is the one layout A, B and C do not cover. Change here if the design differs.
   readonly showSwitch = environment.buildTag === 'dev';
-  readonly variants: CheckVariant[] = ['a', 'b', 'c'];
+  readonly variants: CheckVariant[] = ['a', 'b', 'c', 'd'];
   readonly variant = signal<CheckVariant>(this.initialVariant());
 
   private initialVariant(): CheckVariant {
     const q = new URLSearchParams(globalThis.location?.search ?? '').get('checks');
-    return q === 'a' || q === 'b' ? q : 'c';
+    return q === 'a' || q === 'b' || q === 'd' ? q : 'c';
   }
 
   @Input({ required: true }) claim!: ClaimOverview;
