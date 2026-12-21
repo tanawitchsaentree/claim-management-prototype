@@ -1,6 +1,8 @@
 import { computed, inject } from '@angular/core';
 import { LoomToolSource } from '../../../core/models/loom-tool.model';
 import { REFERENCE_VARIANTS, ReferenceVariant, ReferenceViewService } from '../claim-reference-panel/reference-view.service';
+import { CHECK_VARIANTS, CheckConceptService, CheckVariant } from '../claim-overview/components/check-pills/check-concept.service';
+import { environment } from '../../../../environments/environment';
 import { ClaimDevHelperService } from './claim-dev-helper.service';
 
 /**
@@ -11,6 +13,7 @@ import { ClaimDevHelperService } from './claim-dev-helper.service';
 export function claimLoomTools(): LoomToolSource {
   const helper = inject(ClaimDevHelperService);
   const ref = inject(ReferenceViewService);
+  const checks = inject(CheckConceptService);
   return {
     tools: computed(() => [
       ...(helper.isOverviewRoute() ? [{
@@ -18,10 +21,19 @@ export function claimLoomTools(): LoomToolSource {
         value: ref.variant(), options: REFERENCE_VARIANTS.map((v) => ({ value: v.value, label: v.label })),
         hint: 'How a second claim shows next to this one. Three ideas, try each.',
       }] : []),
+      ...(helper.isOverviewRoute() && environment.buildTag === 'dev' ? [{
+        id: 'claims.check-cards', label: 'Check cards', kind: 'variant' as const, scope: 'page' as const, group: 'Claim overview',
+        value: checks.variant(), options: CHECK_VARIANTS.map((v) => ({ value: v.value, label: v.label })),
+        hint: 'Trade sanctions, Recovery potential and File restriction, four ways. Try each.',
+      }] : []),
     ]),
     run(id, value) {
       if (id === 'claims.reference-view' && REFERENCE_VARIANTS.some((v) => v.value === value)) {
         ref.setVariant(value as ReferenceVariant, helper.currentClaimId());
+        return true;
+      }
+      if (id === 'claims.check-cards' && CHECK_VARIANTS.some((v) => v.value === value)) {
+        checks.variant.set(value as CheckVariant);
         return true;
       }
       return false;

@@ -2,8 +2,15 @@
 @use '../../card-shell' as shell;
 @use '../../../../../shared/styles/form-rhythm' as fr;
 
+// The host fills the row it shares with General Information, the card fills the host.
+:host {
+  display: flex;
+  flex-direction: column;
+}
+
 .co-card {
   @include shell.card;
+  flex: 1;
 }
 
 .co-card-title {

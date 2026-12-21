@@ -25,6 +25,28 @@
 }
 
 
+// ─── General Information + Large loss Heads-Up, one row ───────────────────────
+// Both cards carry the same bottom margin from the shell, so a stretched row
+// ends them on the same line. Below 1100px the Heads-Up drops under the card.
+
+.co-top {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 0 var(--space-base);
+  align-items: stretch;
+
+  // The narrower General Information keeps three fields a row, not five.
+  .co-grid,
+  .co-grid--closure,
+  .co-grid--row2 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (max-width: 1100px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 // ─── Closure block ────────────────────────────────────────────────────────────
 
 .co-closure-block {

@@ -1,20 +1,3 @@
-@if (showSwitch) {
-  <div class="cp-switch" role="group" aria-label="Check cards concept (dev only)">
-    <span class="cp-switch__label">Concept</span>
-    @for (v of variants; track v) {
-      <button
-        type="button"
-        class="cp-switch__btn"
-        [class.cp-switch__btn--on]="variant() === v"
-        [attr.aria-pressed]="variant() === v"
-        (click)="variant.set(v)"
-      >
-        {{ v.toUpperCase() }}
-      </button>
-    }
-  </div>
-}
-
 <ng-template #pillTpl let-p>
   <div class="cp-pill" [class.cp-pill--open]="p.expanded">
     <span class="cp-name">{{ p.name }}</span>

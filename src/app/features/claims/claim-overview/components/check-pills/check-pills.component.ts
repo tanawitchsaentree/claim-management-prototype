@@ -1,9 +1,9 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, signal } from '@angular/core';
-import { environment } from '../../../../../../environments/environment';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { ClaimOverview, FileRestriction } from '../../../../../core/models/claim-overview.model';
 import { NamedThirdParty } from '../../../../../core/models/section.model';
 import { StatusChipComponent } from '../../../../../shared/components/status-chip/status-chip.component';
+import { CheckConceptService } from './check-concept.service';
 import { FileRestrictionCardComponent } from '../file-restriction-card/file-restriction-card.component';
 import {
   RecoveryPotentialCardComponent,
@@ -13,8 +13,6 @@ import {
   TradeSanctionsCardComponent,
   TradeSanctionsUpdated
 } from '../trade-sanctions-card/trade-sanctions-card.component';
-
-type CheckVariant = 'a' | 'b' | 'c' | 'd';
 
 interface Pill {
   key: 'ts' | 'rp' | 'fr';
@@ -47,18 +45,11 @@ interface Pill {
 })
 export class CheckPillsComponent {
   // Dev-only compare of the concepts: A tiles, B strip, C pills, D stacked list.
-  // ?checks=a|b|c|d picks one; the main link shows D (card opens in place under its row).
+  // Picked from Loom's This page (claim-loom-tools.ts), not from a switch on the page.
   // ASSUMPTION [D-1]: Concept D was asked for without a written brief. Built as
   // one stacked list (one row per check, name left, chip, action right) because
   // it is the one layout A, B and C do not cover. Change here if the design differs.
-  readonly showSwitch = environment.buildTag === 'dev';
-  readonly variants: CheckVariant[] = ['a', 'b', 'c', 'd'];
-  readonly variant = signal<CheckVariant>(this.initialVariant());
-
-  private initialVariant(): CheckVariant {
-    const q = new URLSearchParams(globalThis.location?.search ?? '').get('checks');
-    return q === 'a' || q === 'b' || q === 'c' ? q : 'd';
-  }
+  readonly variant = inject(CheckConceptService).variant;
 
   @Input({ required: true }) claim!: ClaimOverview;
   @Input() namedThirdParties: NamedThirdParty[] = [];

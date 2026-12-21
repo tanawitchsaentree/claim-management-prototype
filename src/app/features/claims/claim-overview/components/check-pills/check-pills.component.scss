@@ -179,27 +179,3 @@
     }
   }
 }
-
-.cp-switch {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  margin-bottom: var(--space-sm);
-  font-size: var(--paragraph-03-font-size);
-  color: var(--text-muted);
-
-  &__btn {
-    padding: 0 var(--space-md);
-    background: var(--ui-01);
-    border: 1px solid var(--ui-04);
-    border-radius: var(--radius-pill);
-    font: inherit;
-    color: var(--interactive-primary);
-    cursor: pointer;
-
-    &--on {
-      border-color: var(--interactive-primary);
-      font-weight: 700;
-    }
-  }
-}

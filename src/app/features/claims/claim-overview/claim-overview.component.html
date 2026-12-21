@@ -30,88 +30,157 @@
       </nx-message>
     }
 
-    <!-- General Info Card -->
-    <section class="co-card">
-      <div class="co-card-title-row">
-        <h2 class="co-card-title">General Information</h2>
-        @if (claim.skeletonState === 'awaiting-policy') {
-          <div class="co-card-title-actions">
-            <button nxButton="primary small" type="button" (click)="onConvertToClaim(claim)">
-              Link policy
-            </button>
-          </div>
-        } @else if (
-          claim.status !== 'Closed' &&
-          !claim.rejectionRequestedAt &&
-          claim.skeletonState !== 'matched' &&
-          claim.skeletonState !== 'abandoned'
-        ) {
-          <div class="co-card-title-actions">
-            <a
-              class="co-edit-loss-btn"
-              [routerLink]="['/claims', claim.claimId, 'loss-information', 'edit']"
-            >
-              <nx-icon name="edit" class="co-edit-icon"></nx-icon>
-              <span class="co-edit-loss-label">Edit loss information</span>
-            </a>
-          </div>
-        }
-      </div>
+    <div class="co-top">
+      <!-- General Info Card -->
+      <section class="co-card">
+        <div class="co-card-title-row">
+          <h2 class="co-card-title">General Information</h2>
+          @if (claim.skeletonState === 'awaiting-policy') {
+            <div class="co-card-title-actions">
+              <button nxButton="primary small" type="button" (click)="onConvertToClaim(claim)">
+                Link policy
+              </button>
+            </div>
+          } @else if (
+            claim.status !== 'Closed' &&
+            !claim.rejectionRequestedAt &&
+            claim.skeletonState !== 'matched' &&
+            claim.skeletonState !== 'abandoned'
+          ) {
+            <div class="co-card-title-actions">
+              <a
+                class="co-edit-loss-btn"
+                [routerLink]="['/claims', claim.claimId, 'loss-information', 'edit']"
+              >
+                <nx-icon name="edit" class="co-edit-icon"></nx-icon>
+                <span class="co-edit-loss-label">Edit loss information</span>
+              </a>
+            </div>
+          }
+        </div>
 
-      <!-- Row 1: 5 columns, as production's General Information: Claim ID, Client, handler, Loss event, Mass Event.
-           Broker, Notification date, Client contact and Policy are not shown: the dev environment does not have them. -->
-      <div class="co-grid">
-        <div class="co-field">
-          <span class="co-label">Claim ID</span>
-          <span class="co-value"
-            >{{ claim.claimId | claimNumber }}
-            @if (formerNumbers(claim.claimId); as former) {
-              @if (former.length) {
-                <!-- Where the number came from: the orphan (SK-) number this claim had before a
-                     policy was linked. A focusable button, not a hover-only icon. -->
-                <button
-                  type="button"
-                  class="co-former-id"
-                  [nxTooltip]="'Previous claim number: ' + former.join(', ')"
-                  [attr.aria-label]="'Previous claim number: ' + former.join(', ')"
-                >
-                  <nx-icon name="info-circle-o" size="s" aria-hidden="true"></nx-icon>
-                </button>
-              }
-            }</span
-          >
-        </div>
-        <div class="co-field">
-          <span class="co-label">Client</span>
-          <span class="co-value">{{ claim.client }}</span>
-        </div>
-        <div class="co-field">
-          <span class="co-label">Assigned Claim handler</span>
-          <span class="co-value">{{ claim.assignedHandler }}</span>
-          <!-- BMPCC-22666: Assign to… / Assign to me / why you can't (saves to mock state,
-               the overview reloads from it). -->
-          <app-claim-assignment-actions [claim]="claim"></app-claim-assignment-actions>
-        </div>
-        @if (claim.lossEventId) {
+        <!-- Row 1: 5 columns, as production's General Information: Claim ID, Client, handler, Loss event, Mass Event.
+             Broker, Notification date, Client contact and Policy are not shown: the dev environment does not have them. -->
+        <div class="co-grid">
           <div class="co-field">
-            <span class="co-label">Loss event ID</span>
-            <a class="co-value co-value--link" [routerLink]="['/loss-events', claim.lossEventId, 'overview']">{{ claim.lossEventId }}</a>
+            <span class="co-label">Claim ID</span>
+            <span class="co-value"
+              >{{ claim.claimId | claimNumber }}
+              @if (formerNumbers(claim.claimId); as former) {
+                @if (former.length) {
+                  <!-- Where the number came from: the orphan (SK-) number this claim had before a
+                       policy was linked. A focusable button, not a hover-only icon. -->
+                  <button
+                    type="button"
+                    class="co-former-id"
+                    [nxTooltip]="'Previous claim number: ' + former.join(', ')"
+                    [attr.aria-label]="'Previous claim number: ' + former.join(', ')"
+                  >
+                    <nx-icon name="info-circle-o" size="s" aria-hidden="true"></nx-icon>
+                  </button>
+                }
+              }</span
+            >
           </div>
-        }
-        <app-mass-event-card
-          [claim]="claim"
-          [massEvent]="vm.massEvent"
-          (massEventChanged)="onMassEventChanged($event)"
-        ></app-mass-event-card>
-      </div>
+          <div class="co-field">
+            <span class="co-label">Client</span>
+            <span class="co-value">{{ claim.client }}</span>
+          </div>
+          <div class="co-field">
+            <span class="co-label">Assigned Claim handler</span>
+            <span class="co-value">{{ claim.assignedHandler }}</span>
+            <!-- BMPCC-22666: Assign to… / Assign to me / why you can't (saves to mock state,
+                 the overview reloads from it). -->
+            <app-claim-assignment-actions [claim]="claim"></app-claim-assignment-actions>
+          </div>
+          @if (claim.lossEventId) {
+            <div class="co-field">
+              <span class="co-label">Loss event ID</span>
+              <a class="co-value co-value--link" [routerLink]="['/loss-events', claim.lossEventId, 'overview']">{{ claim.lossEventId }}</a>
+            </div>
+          }
+          <app-mass-event-card
+            [claim]="claim"
+            [massEvent]="vm.massEvent"
+            (massEventChanged)="onMassEventChanged($event)"
+          ></app-mass-event-card>
+        </div>
 
-      <!-- Row 2: status + risk — or closure block when closed -->
-      @if (claim.status === 'Closed' || claim.reopenedDate) {
-        <div class="co-closure-block">
-          <!-- Single 5-col grid so columns align vertically with the identity row
-               above and row 1 fills completely (no lopsided gap on the right).
-               Order: loss attributes first, then closure fields, then reopen. -->
-          <div class="co-grid co-grid--closure">
+        <!-- Row 2: status + risk — or closure block when closed -->
+        @if (claim.status === 'Closed' || claim.reopenedDate) {
+          <div class="co-closure-block">
+            <!-- Single 5-col grid so columns align vertically with the identity row
+                 above and row 1 fills completely (no lopsided gap on the right).
+                 Order: loss attributes first, then closure fields, then reopen. -->
+            <div class="co-grid co-grid--closure">
+              <div class="co-field">
+                <span class="co-label">Claim status</span>
+                <div class="co-field-value">
+                  <app-status-chip [status]="claim.status"></app-status-chip>
+                </div>
+              </div>
+              <div class="co-field">
+                <span class="co-label">Proximate loss cause</span>
+                <span class="co-value">{{ claim.proximateLossCause || '–' }}</span>
+              </div>
+              <!-- BMPCC-18160 — read-only, sits next to the cause it was filtered by,
+                   visible to every role. -->
+              <div class="co-field">
+                <span class="co-label">Incident circumstance</span>
+                <span class="co-value">{{ claim.incidentCircumstance | circumstanceLabel }}</span>
+              </div>
+              <div class="co-field">
+                <span class="co-label">Date of loss</span>
+                <span class="co-value">{{
+                  claim.dateOfLoss ? (claim.dateOfLoss | appDate) : '–'
+                }}</span>
+              </div>
+              <!-- Spec 3055659701 §4.1 step 5 and §12: once reopened, Closure date
+                   and Closure reason are hidden; Reopened date and reason show instead.
+                   A claim closed again shows them again. -->
+              @if (claim.status === 'Closed' || !claim.reopenedDate) {
+                <div class="co-field">
+                  <span class="co-label">Closure date</span>
+                  <span class="co-value">{{
+                    claim.closureDate ? (claim.closureDate | appDate) : '–'
+                  }}</span>
+                </div>
+              }
+              <!-- 'Closed by' removed — same person as the claim handler (redundant) -->
+              <!-- A rejected claim says so in the banner instead. -->
+              @if ((claim.status === 'Closed' || !claim.reopenedDate) && claim.closureReason !== 'Claim Rejected') {
+                <div class="co-field">
+                  <span class="co-label">Closure reason</span>
+                  <span class="co-value">{{
+                    claim.skeletonState === 'abandoned' ? 'Abandoned: ' + claim.abandonReason : claim.closureReason ?? '–'
+                  }}</span>
+                </div>
+              }
+              <div class="co-field">
+                <span class="co-label">Retention until</span>
+                <span class="co-value">
+                  @if (claim.retentionType === 'indefinite') {
+                    Indefinite
+                  } @else {
+                    {{ claim.retentionDate ? (claim.retentionDate | appDate) : '–' }}
+                  }
+                </span>
+              </div>
+              @if (claim.reopenedDate) {
+                <div class="co-field">
+                  <span class="co-label">Reopened date</span>
+                  <span class="co-value">{{ claim.reopenedDate | appDate }}</span>
+                </div>
+                <div class="co-field">
+                  <span class="co-label">Reopening reason</span>
+                  <span class="co-value">{{ claim.reopeningReason ?? '–' }}</span>
+                </div>
+              }
+            </div>
+          </div>
+        } @else {
+          <!-- Normal row 2 -->
+          <div class="co-grid co-grid--row2">
             <div class="co-field">
               <span class="co-label">Claim status</span>
               <div class="co-field-value">
@@ -120,153 +189,84 @@
             </div>
             <div class="co-field">
               <span class="co-label">Proximate loss cause</span>
-              <span class="co-value">{{ claim.proximateLossCause || '–' }}</span>
+              <span class="co-value">{{ claim.proximateLossCause }}</span>
             </div>
-            <!-- BMPCC-18160 — read-only, sits next to the cause it was filtered by,
-                 visible to every role. -->
+            <!-- BMPCC-18160 — read-only, next to the cause it was filtered by. -->
             <div class="co-field">
               <span class="co-label">Incident circumstance</span>
               <span class="co-value">{{ claim.incidentCircumstance | circumstanceLabel }}</span>
             </div>
             <div class="co-field">
               <span class="co-label">Date of loss</span>
-              <span class="co-value">{{
-                claim.dateOfLoss ? (claim.dateOfLoss | appDate) : '–'
-              }}</span>
+              <span class="co-value">{{ claim.dateOfLoss | appDate }}</span>
             </div>
-            <!-- Spec 3055659701 §4.1 step 5 and §12: once reopened, Closure date
-                 and Closure reason are hidden; Reopened date and reason show instead.
-                 A claim closed again shows them again. -->
-            @if (claim.status === 'Closed' || !claim.reopenedDate) {
-              <div class="co-field">
-                <span class="co-label">Closure date</span>
-                <span class="co-value">{{
-                  claim.closureDate ? (claim.closureDate | appDate) : '–'
-                }}</span>
-              </div>
-            }
-            <!-- 'Closed by' removed — same person as the claim handler (redundant) -->
-            <!-- A rejected claim says so in the banner instead. -->
-            @if ((claim.status === 'Closed' || !claim.reopenedDate) && claim.closureReason !== 'Claim Rejected') {
-              <div class="co-field">
-                <span class="co-label">Closure reason</span>
-                <span class="co-value">{{
-                  claim.skeletonState === 'abandoned' ? 'Abandoned: ' + claim.abandonReason : claim.closureReason ?? '–'
-                }}</span>
-              </div>
-            }
-            <div class="co-field">
-              <span class="co-label">Retention until</span>
-              <span class="co-value">
-                @if (claim.retentionType === 'indefinite') {
-                  Indefinite
-                } @else {
-                  {{ claim.retentionDate ? (claim.retentionDate | appDate) : '–' }}
-                }
-              </span>
-            </div>
-            @if (claim.reopenedDate) {
-              <div class="co-field">
-                <span class="co-label">Reopened date</span>
-                <span class="co-value">{{ claim.reopenedDate | appDate }}</span>
-              </div>
-              <div class="co-field">
-                <span class="co-label">Reopening reason</span>
-                <span class="co-value">{{ claim.reopeningReason ?? '–' }}</span>
-              </div>
-            }
+            <app-risk-score-field
+              [claimId]="claim.claimId"
+              [riskScore]="claim.riskScore"
+              [riskScoreMax]="claim.riskScoreMax"
+              [riskStatus]="claim.riskStatus"
+            >
+            </app-risk-score-field>
           </div>
-        </div>
-      } @else {
-        <!-- Normal row 2 -->
-        <div class="co-grid co-grid--row2">
-          <div class="co-field">
-            <span class="co-label">Claim status</span>
-            <div class="co-field-value">
-              <app-status-chip [status]="claim.status"></app-status-chip>
-            </div>
-          </div>
-          <div class="co-field">
-            <span class="co-label">Proximate loss cause</span>
-            <span class="co-value">{{ claim.proximateLossCause }}</span>
-          </div>
-          <!-- BMPCC-18160 — read-only, next to the cause it was filtered by. -->
-          <div class="co-field">
-            <span class="co-label">Incident circumstance</span>
-            <span class="co-value">{{ claim.incidentCircumstance | circumstanceLabel }}</span>
-          </div>
-          <div class="co-field">
-            <span class="co-label">Date of loss</span>
-            <span class="co-value">{{ claim.dateOfLoss | appDate }}</span>
-          </div>
-          <app-risk-score-field
-            [claimId]="claim.claimId"
-            [riskScore]="claim.riskScore"
-            [riskScoreMax]="claim.riskScoreMax"
-            [riskStatus]="claim.riskStatus"
-          >
-          </app-risk-score-field>
-        </div>
-      }
+        }
 
-      <div class="co-description">
-        <span class="co-desc-label">Claim description</span>
-        <p class="co-desc-text">{{ claim.description }}</p>
-      </div>
-
-      @if (
-        claim.status !== 'Closed' &&
-        !claim.rejectionRequestedAt &&
-        claim.skeletonState !== 'awaiting-policy' &&
-        claim.skeletonState !== 'matched' &&
-        claim.skeletonState !== 'abandoned'
-      ) {
-        <div class="co-card-actions">
-          <button
-            nxButton="primary small"
-            type="button"
-            (click)="openClosureModal(claim)"
-            data-tour-id="co-close-claim-button"
-            [disabled]="closureCheck() === null"
-          >
-            @if (closureCheck() === null) {
-              <nx-spinner size="small"></nx-spinner>&nbsp;Checking…
-            } @else {
-              Close Claim
-            }
-          </button>
-          <button
-            nxButton="secondary small"
-            type="button"
-            (click)="openRejectionModal(claim)"
-            data-tour-id="co-reject-claim-button"
-          >
-            Reject Claim
-          </button>
+        <div class="co-description">
+          <span class="co-desc-label">Claim description</span>
+          <p class="co-desc-text">{{ claim.description }}</p>
         </div>
-      }
-      <!-- Excludes skeletonState 'abandoned': that's also status 'Closed' now
-           (BMPCC-17927 functional review, 2026-09-22 — only Open/Closed
-           exist), but reopening an abandoned skeleton is its own flow (FNOL
-           search's kebab menu, no reserve required) — this generic modal
-           asks for a reserve + an unrelated reason list and would desync
-           skeletonState from status if used here instead. -->
-      @if (claim.status === 'Closed' && claim.skeletonState !== 'abandoned') {
-        <div class="co-card-actions">
-          <button
-            nxButton="secondary small"
-            type="button"
-            data-tour-id="co-reopen-claim-button"
-            (click)="openReopenModal(claim)"
-          >
-            Reopen Claim
-          </button>
-        </div>
-      }
-    </section>
 
-
-    <app-heads-up-card [claimId]="claim.claimId"></app-heads-up-card>
+        @if (
+          claim.status !== 'Closed' &&
+          !claim.rejectionRequestedAt &&
+          claim.skeletonState !== 'awaiting-policy' &&
+          claim.skeletonState !== 'matched' &&
+          claim.skeletonState !== 'abandoned'
+        ) {
+          <div class="co-card-actions">
+            <button
+              nxButton="primary small"
+              type="button"
+              (click)="openClosureModal(claim)"
+              data-tour-id="co-close-claim-button"
+              [disabled]="closureCheck() === null"
+            >
+              @if (closureCheck() === null) {
+                <nx-spinner size="small"></nx-spinner>&nbsp;Checking…
+              } @else {
+                Close Claim
+              }
+            </button>
+            <button
+              nxButton="secondary small"
+              type="button"
+              (click)="openRejectionModal(claim)"
+              data-tour-id="co-reject-claim-button"
+            >
+              Reject Claim
+            </button>
+          </div>
+        }
+        <!-- Excludes skeletonState 'abandoned': that's also status 'Closed' now
+             (BMPCC-17927 functional review, 2026-09-22 — only Open/Closed
+             exist), but reopening an abandoned skeleton is its own flow (FNOL
+             search's kebab menu, no reserve required) — this generic modal
+             asks for a reserve + an unrelated reason list and would desync
+             skeletonState from status if used here instead. -->
+        @if (claim.status === 'Closed' && claim.skeletonState !== 'abandoned') {
+          <div class="co-card-actions">
+            <button
+              nxButton="secondary small"
+              type="button"
+              data-tour-id="co-reopen-claim-button"
+              (click)="openReopenModal(claim)"
+            >
+              Reopen Claim
+            </button>
+          </div>
+        }
+      </section>
+      <app-heads-up-card [claimId]="claim.claimId"></app-heads-up-card>
+    </div>
 
     <app-check-pills
       [claim]="claim"
