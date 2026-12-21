@@ -114,7 +114,8 @@
   }
 
   .cp-card {
-    padding: 0 var(--space-lg) var(--space-lg);
+    // Heading-to-content gap is 16 (FORM_RHYTHM), so the content never sits flush under its row.
+    padding: var(--space-base) var(--space-lg) var(--space-lg);
 
     // One box per list: the card keeps its content only, no own border,
     // padding or repeated title (the row above already names it).
