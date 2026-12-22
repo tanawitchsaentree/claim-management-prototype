@@ -123,6 +123,18 @@
                 {{ opt.label }}
               </button>
             }
+            <nx-context-menu-header>Check cards</nx-context-menu-header>
+            @for (opt of checkOptions; track opt.value) {
+              <button
+                nxContextMenuItem
+                selectable="single"
+                [selected]="checks.variant() === opt.value"
+                type="button"
+                (click)="checks.variant.set(opt.value)"
+              >
+                {{ opt.label }}
+              </button>
+            }
           }
           <nx-context-menu-header>Theme</nx-context-menu-header>
           @for (t of themes; track t.value) {
