@@ -29,6 +29,21 @@
    "published": true,
    "includes": [],
    "supersededBy": null
+  },
+  {
+   "ticket": "CHAMP-IMPACTED-POLICIES",
+   "version": 1,
+   "status": "Draft",
+   "summary": "Entities & Damages: blue banner Other policies may be impacted, See details modal, pull entities onto the claim",
+   "commit": "e05d32622af098b1a613b7a1f0f5c3599d918215",
+   "tag": "proto/CHAMP-IMPACTED-POLICIES/v1",
+   "date": "2026-12-21T14:05:53+07:00",
+   "frozenAt": "2026-12-21T07:28:50.852Z",
+   "decidedBy": null,
+   "path": "v/champ-impacted-policies-v1/",
+   "published": true,
+   "includes": [],
+   "supersededBy": null
   }
  ],
  "proposals": [

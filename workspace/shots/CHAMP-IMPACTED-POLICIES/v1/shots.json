@@ -1,0 +1,43 @@
+{
+ "ticket": "CHAMP-IMPACTED-POLICIES",
+ "takenAt": "2026-12-22T07:39:32.094Z",
+ "source": "frozen build /claim-management-prototype/v/champ-impacted-policies-v1/",
+ "acs": [
+  {
+   "ac": "AC-01",
+   "file": "AC-01-dev.png",
+   "md5": "2c0b0471fcbc682c8ad497c1fcc1ce95",
+   "flags": []
+  },
+  {
+   "ac": "AC-02",
+   "file": "AC-02-dev.png",
+   "md5": "2c0b0471fcbc682c8ad497c1fcc1ce95",
+   "flags": []
+  },
+  {
+   "ac": "AC-03",
+   "file": "AC-03-dev.png",
+   "md5": "16f8a29c4a7f31503f1628e6e29bc06e",
+   "flags": []
+  },
+  {
+   "ac": "AC-04",
+   "file": "AC-04-dev.png",
+   "md5": "2c0b0471fcbc682c8ad497c1fcc1ce95",
+   "flags": []
+  },
+  {
+   "ac": "AC-05",
+   "file": "AC-05-dev.png",
+   "md5": "16f8a29c4a7f31503f1628e6e29bc06e",
+   "flags": []
+  },
+  {
+   "ac": "AC-06",
+   "file": "AC-06-dev.png",
+   "md5": "2c0b0471fcbc682c8ad497c1fcc1ce95",
+   "flags": []
+  }
+ ]
+}

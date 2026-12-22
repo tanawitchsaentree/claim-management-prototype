@@ -17,8 +17,8 @@
   "acceptanceCriteria": [
     {
       "id": "AC-01",
-      "statement": "AC01 · More than one policy available: the handler sees what is needed to choose (policy flow)",
-      "plainStatement": "**Opens:** FNOL step **Entities & Damages** for Jonas Kaufmann, started from policy POL-2024-021 (Property). The stepper has no separate Policies step.\n\n**You see:** At the top of the page, a short spinner, then one table with the info needed to choose: policy number, product (line of business), policy period, currency, why it covers this loss, status. POL-2024-021 carries the badge **Searched policy**, so it is clear which policy the handler started from. POL-2024-022 (Liability) and POL-2024-023 (Engineering) sit below it. **No policy is chosen yet** and the counter under the table says so.\n\nDecision IMP-1 (changed 2026-12-14): the choice sits at the top of Entities & Damages, as in Jira. The entities list below stays hidden until a policy is chosen, then shows that policy's entities.\nDecision IMP-2 (changed 2026-12 with the Jira rewrite): nothing starts chosen, so the handler reads each policy and its reason before choosing.",
+      "statement": "AC01 · More than one policy available: the searched policy is already chosen, the handler can change it (policy flow)",
+      "plainStatement": "**Opens:** FNOL step **Entities & Damages** for Jonas Kaufmann, started from policy POL-2024-021 (Property). The stepper has no separate Policies step.\n\n**You see:** At the top of the page, the policy for this claim: **POL-2024-021** is already chosen, because the handler searched for it at the start. The line says \"One claim will be created on this policy\" and a **Change** button. Under it the entities of that policy show at once. **Change** opens the table with POL-2024-021 (badge **Searched policy**), POL-2024-022 (Liability) and POL-2024-023 (Engineering): policy number, product, period, currency, why it covers this loss, status.\n\nDecision IMP-1 (changed 2026-12-14): the choice sits at the top of Entities & Damages, as in Jira.\nDecision IMP-2 (changed 2026-12-21, designer): the searched policy starts chosen, nobody chooses what they already chose. Only when the notification starts from the client (AC01b) is nothing chosen yet.",
       "page": "fnol-policies",
       "buildStatus": "done",
       "setup": {
@@ -49,10 +49,10 @@
       "howToTest": {
         "route": "/fnol/entities-damages",
         "trigger": "Apply, then look at /fnol/entities-damages",
-        "expectedResult": "Policy strip says 'No policy chosen yet' with a Choose policy button. The modal lists searched POL-2024-021 badged 'Searched policy' and two suggestions, no radio chosen",
+        "expectedResult": "Policy strip shows POL-2024-021 with Change, the entities list is visible. Change lists the searched policy badged 'Searched policy' and two suggestions, the searched one chosen",
         "steps": [
           {
-            "click": "Choose policy"
+            "click": "Change"
           }
         ]
       }

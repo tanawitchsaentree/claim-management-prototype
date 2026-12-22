@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-18T09:39:55.368Z",
- "head": "eb0bfdfb",
+ "generatedAt": "2026-12-22T07:40:25.243Z",
+ "head": "6a593d4d",
  "repo": {
   "BMPCC-11006": {
    "prototype": {
@@ -2964,7 +2964,7 @@
     "acs": [
      {
       "id": "AC-01",
-      "statement": "Opens: FNOL step Entities & Damages for Jonas Kaufmann, started from policy POL-2024-021 (Property). The stepper has no separate Policies step. You see: At the top of the page, a short spinner, then one table with the info needed to choose: policy number, product (line of business), policy period, currency, why it covers this loss, status. POL-2024-021 carries the badge Searched policy, so it is clear which policy the handler started from. POL-2024-022 (Liability) and POL-2024-023 (Engineering) sit below it. No policy is chosen yet and the counter under the table says so. Decision IMP-1 (changed 2026-12-14): the choice sits at the top of Entities & Damages, as in Jira. The entities list below stays hidden until a policy is chosen, then shows that policy's entities. Decision IMP-2 (changed 2026-12 with the Jira rewrite): nothing starts chosen, so the handler reads each policy and its reason before choosing.",
+      "statement": "Opens: FNOL step Entities & Damages for Jonas Kaufmann, started from policy POL-2024-021 (Property). The stepper has no separate Policies step. You see: At the top of the page, the policy for this claim: POL-2024-021 is already chosen, because the handler searched for it at the start. The line says \"One claim will be created on this policy\" and a Change button. Under it the entities of that policy show at once. Change opens the table with POL-2024-021 (badge Searched policy), POL-2024-022 (Liability) and POL-2024-023 (Engineering): policy number, product, period, currency, why it covers this loss, status. Decision IMP-1 (changed 2026-12-14): the choice sits at the top of Entities & Damages, as in Jira. Decision IMP-2 (changed 2026-12-21, designer): the searched policy starts chosen, nobody chooses what they already chose. Only when the notification starts from the client (AC01b) is nothing chosen yet.",
       "buildStatus": "done",
       "deviation": false,
       "page": "fnol-policies",
@@ -3039,9 +3039,18 @@
     "designNotes": [],
     "aheadOfTicket": false
    },
-   "commitCount": 7,
-   "lastChange": "2026-12-15",
+   "commitCount": 8,
+   "lastChange": "2026-12-21",
    "commits": [
+    {
+     "sha": "e05d3262",
+     "date": "2026-12-21",
+     "kind": "New",
+     "headline": "BMPCC-22665 the searched policy starts chosen on Entities & Damages, the handler only changes it if needed",
+     "detail": "Client flow still starts with nothing chosen. Pre-build: no new UI, behaviour of the existing policy strip.",
+     "bulk": 0,
+     "subject": "feat: BMPCC-22665 the searched policy starts chosen on Entities & Damages, the handler only changes it if needed. Client flow still starts with nothing chosen. Pre-build: no new UI, behaviour of the existing policy strip."
+    },
     {
      "sha": "109ff837",
      "date": "2026-12-15",
@@ -3810,6 +3819,113 @@
     }
    ]
   },
+  "BMPCC-24751": {
+   "prototype": {
+    "file": "public/tickets/bmpcc-24751.json",
+    "title": "Coverage Reasoning shown for the Coverage Review",
+    "module": "FNOL",
+    "epicId": "BMPCC-17930",
+    "route": "fnol-entities-damages",
+    "acs": [
+     {
+      "id": "AC-01",
+      "statement": "Opens: FNOL step Entities & Damages on POL-2024-001. The loss location was found with the GIS search. You see: A yellow message under the entity list: Coverage Review: Enhanced Review and one line saying why (the loss location could not be verified for coverage).",
+      "buildStatus": "done",
+      "deviation": false,
+      "page": "fnol-entities-damages",
+      "route": "/fnol/entities-damages"
+     },
+     {
+      "id": "AC-02",
+      "statement": "Opens: Same page. Cause of loss is Other event. You see: Enhanced Review with one line: Cause of loss is \"Other\", so the cause needs a closer look for coverage.",
+      "buildStatus": "done",
+      "deviation": false,
+      "page": "fnol-entities-damages",
+      "route": "/fnol/entities-damages"
+     },
+     {
+      "id": "AC-03",
+      "statement": "Opens: The Sections page of CLM-2024-001. The damage type 'Other' is not in the FNOL list yet (ASSUMPTION BMPCC-24751-1), so it is shown from the saved claim. You see: The compact Coverage Review line shows Enhanced Review with a reason about the damage type 'Other'.",
+      "buildStatus": "done",
+      "deviation": false,
+      "page": "sections",
+      "route": "/claims/CLM-2024-001/sections"
+     },
+     {
+      "id": "AC-04",
+      "statement": "Opens: Same page. Date of loss is 1 March 2026, the policy runs 2024-01-01 to 2025-01-01. You see: Enhanced Review with one line: Date of loss is outside the policy period (2024-01-01 to 2025-01-01).",
+      "buildStatus": "done",
+      "deviation": false,
+      "page": "fnol-entities-damages",
+      "route": "/fnol/entities-damages"
+     },
+     {
+      "id": "AC-05",
+      "statement": "Opens: Same page. The loss location was picked on the map. You see: Enhanced Review with one line: the loss location was added manually or from the map, so it could not be verified for coverage.",
+      "buildStatus": "done",
+      "deviation": false,
+      "page": "fnol-entities-damages",
+      "route": "/fnol/entities-damages"
+     },
+     {
+      "id": "AC-06",
+      "statement": "Opens: Same page. No loss location is selected. You see: Enhanced Review with one line: No loss location is selected. A loss location is needed to check coverage.",
+      "buildStatus": "done",
+      "deviation": false,
+      "page": "fnol-entities-damages",
+      "route": "/fnol/entities-damages"
+     },
+     {
+      "id": "AC-07",
+      "statement": "Opens: Same page. Everything checks out. You see: A blue message: Coverage Review: Standard Review and the line 'No reason for a closer coverage check was found.'",
+      "buildStatus": "done",
+      "deviation": false,
+      "page": "fnol-entities-damages",
+      "route": "/fnol/entities-damages"
+     },
+     {
+      "id": "AC-08",
+      "statement": "Opens: Same page. Cause 'Other', date outside the period and a GIS location. You see: Enhanced Review with 3 lines, one per reason. With 4 or more reasons, the first 3 show and a link says 'Show all N reasons'.",
+      "buildStatus": "done",
+      "deviation": false,
+      "page": "fnol-entities-damages",
+      "route": "/fnol/entities-damages"
+     },
+     {
+      "id": "AC-09",
+      "statement": "Opens: The Sections page of CLM-2024-001 (cause Fire, GIS location). You see: One line under the title: Coverage Review, Enhanced Review, and a link '1 reason' that opens the same reason as on Entities & Damages.",
+      "buildStatus": "done",
+      "deviation": false,
+      "page": "sections",
+      "route": "/claims/CLM-2024-001/sections"
+     },
+     {
+      "id": "AC-10",
+      "statement": "Opens: FNOL Entities & Damages with a GIS location (Enhanced Review). You see: After you go back to Loss information and add a policy location, the card on Entities & Damages changes to Standard Review at once. The Sections page reads the saved claim the same way after Edit claim details.",
+      "buildStatus": "done",
+      "deviation": false,
+      "page": "fnol-entities-damages",
+      "route": "/fnol/entities-damages"
+     }
+    ],
+    "uxDoc": null,
+    "designNotes": [],
+    "aheadOfTicket": false
+   },
+   "commitCount": 1,
+   "lastChange": "2026-12-18",
+   "commits": [
+    {
+     "sha": "232adc53",
+     "date": "2026-12-18",
+     "kind": "New",
+     "headline": "BMPCC-24751 Coverage Review result and reasons on Entities & Damages (full card) and Sections (compact)",
+     "detail": "Pre-build: copies nx-message banner and the impacted-policies strip, tokens only.",
+     "bulk": 0,
+     "subject": "feat: BMPCC-24751 Coverage Review result and reasons on Entities & Damages (full card) and Sections (compact). Pre-build: copies nx-message banner and the impacted-policies strip, tokens only."
+    }
+   ]
+  },
   "BMPCC-7133": {
    "prototype": {
     "file": "public/tickets/bmpcc-7133.json",
@@ -4173,7 +4289,50 @@
      "bulk": 0,
      "subject": "feat: impacted policies on Entities & damages, and financial-loss capture on damaged items"
     }
-   ]
+   ],
+   "shots": {
+    "v1": {
+     "takenAt": "2026-12-22T07:39:32.094Z",
+     "acs": [
+      {
+       "ac": "AC-01",
+       "file": "AC-01-dev.png",
+       "md5": "2c0b0471fcbc682c8ad497c1fcc1ce95",
+       "flagged": false
+      },
+      {
+       "ac": "AC-02",
+       "file": "AC-02-dev.png",
+       "md5": "2c0b0471fcbc682c8ad497c1fcc1ce95",
+       "flagged": false
+      },
+      {
+       "ac": "AC-03",
+       "file": "AC-03-dev.png",
+       "md5": "16f8a29c4a7f31503f1628e6e29bc06e",
+       "flagged": false
+      },
+      {
+       "ac": "AC-04",
+       "file": "AC-04-dev.png",
+       "md5": "2c0b0471fcbc682c8ad497c1fcc1ce95",
+       "flagged": false
+      },
+      {
+       "ac": "AC-05",
+       "file": "AC-05-dev.png",
+       "md5": "16f8a29c4a7f31503f1628e6e29bc06e",
+       "flagged": false
+      },
+      {
+       "ac": "AC-06",
+       "file": "AC-06-dev.png",
+       "md5": "2c0b0471fcbc682c8ad497c1fcc1ce95",
+       "flagged": false
+      }
+     ]
+    }
+   }
   },
   "CHAMP-PRECLOSURE-CHECKLIST": {
    "prototype": {
@@ -6297,6 +6456,30 @@
      "subject": "feat: Heads-Up field 'Cat event' is now 'Mass event' (form label, required-field error and list, ticket text, UX doc, flow). Code names stay. Pre-build: text only."
     }
    ]
+  },
+  {
+   "ticket": "CHAMP-IMPACTED-POLICIES",
+   "version": 1,
+   "status": "Draft",
+   "summary": "Entities & Damages: blue banner Other policies may be impacted, See details modal, pull entities onto the claim",
+   "commit": "e05d32622af098b1a613b7a1f0f5c3599d918215",
+   "tag": "proto/CHAMP-IMPACTED-POLICIES/v1",
+   "date": "2026-12-21T14:05:53+07:00",
+   "frozenAt": "2026-12-21T07:28:50.852Z",
+   "decidedBy": null,
+   "path": "v/champ-impacted-policies-v1/",
+   "published": true,
+   "includes": [],
+   "supersededBy": null,
+   "check": "ok",
+   "notes": {
+    "assumed": 0,
+    "added": 0,
+    "open": 0,
+    "waiting": 0,
+    "ids": []
+   },
+   "changesSince": []
   }
  ],
  "proposals": [

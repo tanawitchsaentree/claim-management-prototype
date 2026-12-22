@@ -269,6 +269,12 @@
       "file": "fnol-reserves-multi.json",
       "module": "FNOL",
       "title": "Reserves for every claim of one notification, with the Add reserve steps"
+    },
+    {
+      "id": "BMPCC-24751",
+      "file": "bmpcc-24751.json",
+      "module": "FNOL",
+      "title": "Coverage Reasoning shown for the Coverage Review"
     }
   ]
 }

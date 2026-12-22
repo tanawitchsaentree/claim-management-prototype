@@ -1,0 +1,94 @@
+<!doctype html><html><head><meta charset="utf-8"><title>CHAMP-IMPACTED-POLICIES review</title>
+<style>
+body{font:15px/1.5 -apple-system,system-ui,sans-serif;margin:0;background:#f5f5f5;color:#222}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #ddd;padding:16px 32px;z-index:2}
+h1{font-size:20px;margin:0}.sub{color:#666;margin-top:4px}
+nav a{margin-right:10px;font-size:13px;color:#006192;text-decoration:none}nav a.bad{color:#b00020;font-weight:600}
+section{scroll-margin-top:110px;background:#fff;margin:24px 32px;border:1px solid #ddd;border-radius:6px;padding:20px}
+section.bad{border-color:#b00020}
+h2{font-size:17px;margin:0 0 8px}.route{font:13px monospace;color:#666}
+.expect{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}
+.box{background:#fafafa;border-radius:4px;padding:10px 12px}.box b.t{display:block;font-size:13px;color:#666;margin-bottom:4px}
+ul{margin:0;padding-left:18px}.flag{color:#b00020;font-weight:600}
+.shots{display:grid;grid-template-columns:repeat(1,1fr);gap:16px}
+.shots figure{margin:0}.shots figcaption{font-size:13px;color:#666;margin-bottom:4px}
+.note{background:#fff4e5;border-left:3px solid #c77700;padding:8px 12px;margin:10px 0;border-radius:2px}
+.shots img{width:100%;border:1px solid #ccc;border-radius:4px;cursor:zoom-in}
+</style></head><body>
+<header><h1>CHAMP-IMPACTED-POLICIES: Entities &amp; Damages: Other impacted policies, and pulling their entities onto the claim</h1>
+<div class="sub">6 scenario(s) checked, nothing flagged, 4 need a click to see (marked). 12/22/2026, 2:39:32 PM</div>
+<nav><a href="#AC-01" class="">AC-01</a><a href="#AC-02" class="">AC-02</a><a href="#AC-03" class="">AC-03</a><a href="#AC-04" class="">AC-04</a><a href="#AC-05" class="">AC-05</a><a href="#AC-06" class="">AC-06</a></nav></header>
+<section id="AC-01" class="">
+<h2>AC-01 </h2>
+<div>Source: the production Entities &amp; Damages page and epic BMPCC-22567.<br><br>With POL-2024-001 selected, the page shows one plain strip with a See details button above the entity tree: &quot;Other policies may be impacted, 2 policies outside this claim hold entities that may belong to this loss, POL-2024-006, POL-2024-009. Adding them makes 9 more entities available for selection below.&quot; The counts are derived live from <code>policies.json</code> + <code>entities-damages.json</code>, so they cannot go stale.<br><br><b>NOTE [accepted-deviation]:</b> which policies match is authored per base policy in <code>core/mock/data/impacted-policies.json</code>, not derived. The entity model carries no site or address field, so there is nothing in this data to match on, real matching happens in the policy system upstream of this screen. Recorded on <code>ImpactedPolicy.matchReason</code> in <code>core/models/impacted-policy.model.ts</code>.<br><br><b>NOTE (BMPCC-22665, 2026-11-13):</b> in the normal flow the handler now meets these suggestions earlier, on the FNOL <b>Policies</b> step after Loss information, where each selected policy gets its own claim. Once that step is answered this banner is not shown again. It still shows when Entities &amp; Damages is opened without the step, as this ticket does; adding from here keeps the old behaviour (entities onto this one claim).</div>
+<div class="route">/fnol/entities-damages</div>
+
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/champ-impacted-policies-v1/fnol/entities-damages?pt=CHAMP-IMPACTED-POLICIES&amp;ac=AC-01" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Info-context nx-message at the top of the Entities &amp; Damages step, above the no-loss-location warning. Title, one sentence of body text naming both policies and the entity count, and a link-styled &quot;See details&quot; button. Closable.<ul><li>nx-message context=&quot;info&quot; with a close (×) affordance</li><li>Bold title: Other policies may be impacted</li><li>Body names POL-2024-006 and POL-2024-009 and the number 9</li><li>Link-styled &quot;See details&quot; button, not an anchor</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Apply AC-01, then navigate to /fnol/entities-damages<br><b class="t" style="margin-top:6px">Expected</b>Info banner appears above the entity tree naming both sibling policies and the 9 entities they hold</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-01-dev.png" target="_blank"><img src="AC-01-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-02" class="">
+<h2>AC-02 </h2>
+<div>&quot;See details&quot; opens the &quot;Possibly impacted policies&quot; modal, subtitled &quot;2 found alongside POL-2024-001&quot;. One short intro line: adding a policy brings its entities into the list, nothing else on the claim changes. Four columns: checkbox, Policy, Cover period, Brings in. The Policy cell stacks the policy number, &quot;client · line of business&quot; and the match reason in grey. A status chip shows next to the number only when the policy is not Active, so an expired or pending policy stands out instead of every row saying Active. Cover period reads &quot;01-09-2024 to 01-09-2025&quot; on one line. Brings in shows the count (&quot;6 entities&quot;) and the first entity name with &quot;+N more&quot;; the full list is on hover. Clicking anywhere on a row ticks it and tints it. With more than one policy the header has a select-all box (half-ticked when only some are chosen). The main button reads &quot;Add to claim&quot; (disabled) with nothing ticked, then &quot;Add policy&quot; or &quot;Add 2 policies&quot;; the footer reads back &quot;N selected: M entities become available&quot;.<br><br><b>NOTE [accepted-deviation]:</b> Production shows each policy as an accordion card with only the number and line of business, an empty ⋮ menu and a long &quot;Add selected policies to the claim&quot; button. The match reason, client, cover period, entity names and the status chip are made up by the prototype so the handler can decide without opening each policy. Not in Jira, pending product sign-off.</div>
+<div class="route">/fnol/entities-damages</div>
+<div class="note">Same starting screen as AC-01. This scenario shows up only after: <b>Apply AC-02, navigate to /fnol/entities-damages, select &quot;See details&quot; in the banner</b>. Open the link and do that step.</div>
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/champ-impacted-policies-v1/fnol/entities-damages?pt=CHAMP-IMPACTED-POLICIES&amp;ac=AC-02" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Modal on the shared _modal-layout mixin (header / body / footer, no horizontal padding of its own). Table with 4 columns; a ticked or hovered row is tinted with --claim-overlay-hover.<ul><li>Header: &quot;Possibly impacted policies&quot; / &quot;2 found alongside POL-2024-001&quot;</li><li>One intro line: adding a policy brings its entities in, nothing else changes</li><li>Table columns: checkbox (select-all when 2 or more), Policy, Cover period, Brings in</li><li>Status chip only for a policy that is not Active</li><li>Brings in: &quot;6 entities&quot; plus the first name and &quot;+N more&quot;</li><li>Footer: &quot;N selected: M entities become available&quot; + Cancel + &quot;Add 2 policies&quot;</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Apply AC-02, navigate to /fnol/entities-damages, select &quot;See details&quot; in the banner<br><b class="t" style="margin-top:6px">Expected</b>Modal lists POL-2024-006 and POL-2024-009 with client, line of business, match reason, cover period on one line and the entities each brings in; a row click ticks it; select-all ticks both; the button counts the selection</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-02-dev.png" target="_blank"><img src="AC-02-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-03" class="">
+<h2>AC-03 </h2>
+<div>Confirming merges every entity from each chosen policy into the existing tree, grouped under the same promise status and damage type it had on its own policy. <code>coveredBy</code> is rewritten to <code>&quot;&lt;original cover&gt; · &lt;source policy&gt;&quot;</code>, the handler must be able to see the limit sits on a different policy, and that column already answers &quot;covered by what?&quot;. Added entities arrive unselected and uncollapsed, with the same 3-second recently-added highlight that Add Entity uses. Toast: &quot;2 policies added: 11 entities are now available for selection.&quot;</div>
+<div class="route">/fnol/entities-damages</div>
+
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/champ-impacted-policies-v1/fnol/entities-damages?pt=CHAMP-IMPACTED-POLICIES&amp;ac=AC-03" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Modal closes. The entity tree grows by 11 rows spread across the existing damage-type groups; each carries its source policy in Type of coverage. Highlight clears after 3 seconds.<ul><li>11 additional entity rows, added unselected</li><li>Recently-added highlight for ~3 seconds, then normal styling</li><li>Type of coverage shows &quot;&lt;cover&gt; · POL-2024-006&quot; / &quot;· POL-2024-009&quot;</li><li>Toast: 2 policies added / 11 entities are now available for selection</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Apply AC-03, navigate to /fnol/entities-damages, See details, tick both policies, Add<br><b class="t" style="margin-top:6px">Expected</b>11 entities appear in the tree with their source policy in Type of coverage, and a toast confirms 2 policies / 11 entities</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-03-dev.png" target="_blank"><img src="AC-03-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-04" class="">
+<h2>AC-04 </h2>
+<div>A policy whose entities are already in the tree is dropped from the banner and the modal, offering it again would let the handler add the same entities twice. Once every match has been added the banner renders nothing at all rather than an empty message box. The &quot;already added&quot; record is kept in <code>MockImpactedPoliciesService</code> and is only marked *after* the entities land: a failed pull that still hid the policy would leave the handler with no route back to it.</div>
+<div class="route">/fnol/entities-damages</div>
+<div class="note">Same starting screen as AC-01. This scenario shows up only after: <b>Apply AC-04, navigate to /fnol/entities-damages, add both policies, then leave the step and come back</b>. Open the link and do that step.</div>
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/champ-impacted-policies-v1/fnol/entities-damages?pt=CHAMP-IMPACTED-POLICIES&amp;ac=AC-04" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Nothing where the banner was. The entity tree starts straight after the step header (or after the no-loss-location warning when that applies).<ul><li>No info banner</li><li>No empty nx-message shell</li><li>Entity tree still holds the 9 added entities</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Apply AC-04, navigate to /fnol/entities-damages, add both policies, then leave the step and come back<br><b class="t" style="margin-top:6px">Expected</b>The banner is gone and stays gone until a page reload; the added entities remain in the tree</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-04-dev.png" target="_blank"><img src="AC-04-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-05" class="">
+<h2>AC-05 </h2>
+<div>The strip has a Dismiss button. Dismissing hides it for the current visit only, the state is deliberately not persisted, because dismissing is &quot;not now&quot;, not &quot;these entities don't belong on my claim&quot;. Navigating away and back re-offers the policies.</div>
+<div class="route">/fnol/entities-damages</div>
+<div class="note">Same starting screen as AC-03. This scenario shows up only after: <b>Apply AC-05, navigate to /fnol/entities-damages, select Dismiss on the strip, then go Back and Next again</b>. Open the link and do that step.</div>
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/champ-impacted-policies-v1/fnol/entities-damages?pt=CHAMP-IMPACTED-POLICIES&amp;ac=AC-05" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Banner collapses out of the step on Dismiss; the entity tree moves up to fill the space. Re-entering the step renders it again.<ul><li>Close (×) on the nx-message</li><li>Strip gone after Dismiss, nothing left behind</li><li>Banner present again after a round trip through another FNOL step</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Apply AC-05, navigate to /fnol/entities-damages, select Dismiss on the strip, then go Back and Next again<br><b class="t" style="margin-top:6px">Expected</b>Dismissed for the visit, re-offered on return, no persistence</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-05-dev.png" target="_blank"><img src="AC-05-dev.png" loading="lazy"></a></figure></div>
+</section><section id="AC-06" class="">
+<h2>AC-06 </h2>
+<div>After &quot;Add 2 policies&quot; the button reads &quot;Adding…&quot; and Cancel, close, the boxes and the rows are locked, so a second click cannot add twice. If the add fails, the modal does not close: an error message at the top of the body says &quot;The policies were not added. Nothing changed on the claim. Your selection is kept, so you can try again.&quot; The ticks stay as they were and the banner still lists both policies. Pressing Add again works (the prototype fails only the first try) and then the modal closes with the normal success toast from AC-03.<br><br><b>NOTE [accepted-deviation]:</b> Production shows no error at all here: with no loss information it only writes to the browser console, and without its store it shows a browser alert. The in-modal error is made up by the prototype.</div>
+<div class="route">/fnol/entities-damages</div>
+<div class="note">Same starting screen as AC-01. This scenario shows up only after: <b>Apply AC-06, select &quot;See details&quot;, tick both policies, press &quot;Add 2 policies&quot;, then press it again</b>. Open the link and do that step.</div>
+<div class="route"><a href="https://frozen.local/claim-management-prototype/v/champ-impacted-policies-v1/fnol/entities-damages?pt=CHAMP-IMPACTED-POLICIES&amp;ac=AC-06" target="_blank">Open this scenario</a></div>
+<div class="expect">
+<div class="box"><b class="t">Should show</b>Same modal as AC-02 with an error nx-message above the table after the failed add.<ul><li>&quot;Adding…&quot; on the main button while it runs</li><li>Error: &quot;The policies were not added.&quot;</li><li>Selection still ticked</li><li>Retry closes the modal with the AC-03 toast</li></ul></div>
+<div class="box"><b class="t">How to try it</b>Apply AC-06, select &quot;See details&quot;, tick both policies, press &quot;Add 2 policies&quot;, then press it again<br><b class="t" style="margin-top:6px">Expected</b>First press: error in the modal, ticks kept. Second press: modal closes, 11 entities added, success toast</div>
+</div>
+
+<div class="shots"><figure><figcaption>This computer </figcaption><a href="AC-06-dev.png" target="_blank"><img src="AC-06-dev.png" loading="lazy"></a></figure></div>
+</section>
+</body></html>
