@@ -1,0 +1,618 @@
+{
+  "ticketId": "CHAMP-CLOSURE-001",
+  "module": "Claims",
+  "title": "Manual Claim Closure & Section Closure",
+  "targetClaim": "CLM-2024-001",
+  "pages": ["overview", "sections"],
+  "walkthroughSteps": [
+    "Source: partly epic BMPCC-14434 (Close Claim behaviour follows BMPCC-16284). Land on /claims/CLM-2024-001/overview: status chip reads 'Open'",
+    {
+      "targetId": "co-close-claim-button",
+      "title": "Close Claim",
+      "body": "Always clickable (superseded the older disabled/tooltip behavior, see CHAMP-PRECLOSURE-CHECKLIST). With blockers present it opens on a Blockers step; with none, it skips straight to the checklist.",
+      "direction": "top"
+    },
+    {
+      "targetId": "ccm-checklist",
+      "title": "Pre-closure Checklist",
+      "body": "10 system-validated rows must all pass: open tasks, sections, payments, bills, recovery potential, recovery case, recoveries & deductibles, reserves, litigation, reports.",
+      "direction": "top"
+    },
+    {
+      "targetId": "ccm-reason-dropdown",
+      "title": "Closure reason",
+      "body": "Required. Continue stays disabled until a reason is picked; leaving the field empty shows 'Closure reason is required.'",
+      "direction": "top"
+    },
+    "Continue through Retention → Confirmation → 'Yes: Close Claim': the overview status chip updates to 'Closed', a closure panel appears below the header with date/reason/handler, and the Close Claim button disappears from the right-strip",
+    "Reload the page: closed state persists via sessionStorage hydration, no flash of 'Open' before it settles"
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-01",
+      "statement": "Close Claim opens the Blockers step when any task is still open",
+      "plainStatement": "Source: partly epic BMPCC-14434, Close Claim behaviour from BMPCC-16284.\n\n**Close Claim** is always clickable. When any task is still open, the popup opens at **Close Claim: Blockers** and lists *5 open tasks (...) must be completed, cancelled or deferred*. The footer has only **Cancel**, so the claim cannot be closed from here.",
+      "page": "overview",
+      "buildStatus": "done",
+      "setup": {
+        "description": "Claim open, all sections closed, 5 tasks still pending (overridden from done base)",
+        "preconditions": [
+          {
+            "text": "5 tasks are open / in-progress",
+            "page": "overview",
+            "role": "tested-visible",
+            "hint": "Visible in Pending tasks widget on overview"
+          },
+          {
+            "text": "Close Claim opens the popup at the Blockers step",
+            "page": "overview",
+            "role": "tested-visible",
+            "hint": "Hover to see tooltip: 'Cannot close: 5 pending task(s)'"
+          },
+          {
+            "text": "All sections are Closed",
+            "page": "sections",
+            "role": "setup",
+            "hint": "Pre-closed so sections don't add as a second blocker"
+          },
+          {
+            "text": "Claim CLM-2024-001 is Open",
+            "page": "any",
+            "role": "metadata",
+            "hint": "Shown in claim header status chip"
+          }
+        ],
+        "stateOverrides": {
+          "taskStatuses": {
+            "t1": "open",
+            "t2": "open",
+            "t3": "open",
+            "t4": "in-progress",
+            "t5": "in-progress"
+          },
+          "sectionStatuses": {
+            "SEC-001": "Closed"
+          }
+        }
+      },
+      "expectedUI": {
+        "description": "Close Claim opens the popup at the Blockers step",
+        "visualCues": [
+          "Close Claim button is enabled",
+          "Popup title 'Close Claim: Blockers'",
+          "Blocker card: *5 open tasks (...) must be completed, cancelled or deferred*",
+          "Only Cancel in the footer"
+        ]
+      },
+      "expectedOutcome": {
+        "pendingTasks": 5,
+        "doneTasks": 0,
+        "openSections": 0,
+        "closedSections": 4,
+        "overviewStatus": "Open",
+        "canClose": false,
+        "buttonVisible": true,
+        "buttonEnabled": false,
+        "tooltipContains": "5 pending task(s)"
+      },
+      "howToTest": {
+        "route": "/claims/CLM-2024-001/overview",
+        "trigger": "Click the Close Claim button",
+        "expectedResult": "Popup opens at the Blockers step listing *5 open tasks (...) must be completed, cancelled or deferred*; only Cancel"
+      }
+    },
+    {
+      "id": "AC-02",
+      "statement": "Close Claim opens the Blockers step when any section is still open, even if all tasks are done",
+      "plainStatement": "**Close Claim** is always clickable. When any section is still open, even if all tasks are done, the popup opens at **Close Claim: Blockers** and lists *3 open section(s) must be closed before claim closure*. The footer has only **Cancel**, so the claim cannot be closed from here.",
+      "page": "overview",
+      "buildStatus": "done",
+      "setup": {
+        "description": "Claim open, all tasks done, 3 sections forced open",
+        "preconditions": [
+          {
+            "text": "3 sections remain Open",
+            "page": "overview",
+            "role": "tested-visible",
+            "hint": "Visible in Sections widget on overview"
+          },
+          {
+            "text": "Close Claim opens the popup at the Blockers step",
+            "page": "overview",
+            "role": "tested-visible",
+            "hint": "Hover to see tooltip: 'Cannot close: 3 open section(s)'"
+          },
+          {
+            "text": "All 5 tasks are done",
+            "page": "overview",
+            "role": "setup",
+            "hint": "Tasks widget shows 0 pending"
+          },
+          {
+            "text": "Claim CLM-2024-001 is Open",
+            "page": "any",
+            "role": "metadata",
+            "hint": "Shown in claim header status chip"
+          }
+        ],
+        "stateOverrides": {
+          "taskStatuses": {
+            "t1": "done",
+            "t2": "done",
+            "t3": "done",
+            "t4": "done",
+            "t5": "done"
+          },
+          "sectionStatuses": {
+            "SEC-001": "Open",
+            "SEC-002": "Open",
+            "SEC-003": "Open"
+          }
+        }
+      },
+      "expectedUI": {
+        "description": "Close Claim opens the popup at the Blockers step",
+        "visualCues": [
+          "Close Claim button is enabled",
+          "Popup title 'Close Claim: Blockers'",
+          "Blocker card: *3 open section(s) must be closed before claim closure*",
+          "Only Cancel in the footer"
+        ]
+      },
+      "expectedOutcome": {
+        "pendingTasks": 0,
+        "doneTasks": 5,
+        "openSections": 3,
+        "closedSections": 1,
+        "overviewStatus": "Open",
+        "canClose": false,
+        "buttonVisible": true,
+        "buttonEnabled": false,
+        "tooltipContains": "3 open section(s)",
+        "taskStatuses": {
+          "t1": "done",
+          "t2": "done",
+          "t3": "done",
+          "t4": "done",
+          "t5": "done"
+        }
+      },
+      "howToTest": {
+        "route": "/claims/CLM-2024-001/overview",
+        "trigger": "Click the Close Claim button",
+        "expectedResult": "Popup opens at the Blockers step listing *3 open section(s) must be closed before claim closure*; only Cancel"
+      }
+    },
+    {
+      "id": "AC-03",
+      "statement": "Close Claim opens the Blockers step when both tasks and sections are open",
+      "plainStatement": "**Close Claim** is always clickable. When both tasks and sections are open, the popup opens at **Close Claim: Blockers** and lists both the open tasks and the open sections blockers. The footer has only **Cancel**, so the claim cannot be closed from here.",
+      "page": "overview",
+      "buildStatus": "done",
+      "setup": {
+        "description": "Claim open, 5 pending tasks (overridden), 3 sections forced open",
+        "preconditions": [
+          {
+            "text": "5 tasks are a mix of open and in-progress",
+            "page": "overview",
+            "role": "tested-visible",
+            "hint": "Visible in Pending tasks widget"
+          },
+          {
+            "text": "3 sections remain Open",
+            "page": "overview",
+            "role": "tested-visible",
+            "hint": "Visible in Sections widget on overview"
+          },
+          {
+            "text": "Close Claim opens the popup at the Blockers step",
+            "page": "overview",
+            "role": "tested-visible",
+            "hint": "Hover tooltip: 'Cannot close: 5 pending task(s), 3 open section(s)'"
+          },
+          {
+            "text": "Claim CLM-2024-001 is Open",
+            "page": "any",
+            "role": "metadata"
+          }
+        ],
+        "stateOverrides": {
+          "taskStatuses": {
+            "t1": "open",
+            "t2": "open",
+            "t3": "open",
+            "t4": "in-progress",
+            "t5": "in-progress"
+          },
+          "sectionStatuses": {
+            "SEC-001": "Open",
+            "SEC-002": "Open",
+            "SEC-003": "Open"
+          }
+        }
+      },
+      "expectedUI": {
+        "description": "Close Claim opens the popup at the Blockers step",
+        "visualCues": [
+          "Close Claim button is enabled",
+          "Popup title 'Close Claim: Blockers'",
+          "Blocker card: both the open tasks and the open sections blockers",
+          "Only Cancel in the footer"
+        ]
+      },
+      "expectedOutcome": {
+        "pendingTasks": 5,
+        "doneTasks": 0,
+        "openSections": 3,
+        "closedSections": 1,
+        "overviewStatus": "Open",
+        "canClose": false,
+        "buttonVisible": true,
+        "buttonEnabled": false,
+        "tooltipContains": "5 pending task(s)"
+      },
+      "howToTest": {
+        "route": "/claims/CLM-2024-001/overview",
+        "trigger": "Click the Close Claim button",
+        "expectedResult": "Popup opens at the Blockers step listing both the open tasks and the open sections blockers; only Cancel"
+      }
+    },
+    {
+      "id": "AC-04",
+      "statement": "With no blockers the popup opens at the checklist; the reason is required",
+      "plainStatement": "When nothing blocks, **Close Claim** opens the popup at **Close Claim: Pre-closure Checklist** with every row green. **Continue** leads to **Close Claim: Reason & Retention**, where Continue stays disabled until a **Closure reason** is picked; leaving it empty shows *Closure reason is required.*\n\n**NOTE [accepted-deviation]:** BMPCC-14434 lists 3 closure reasons: \"Claim Finalised / Claim Not Pursued / Claim Rejected (OE-configurable)\". The dropdown offers only Claim Finalised and Claim Not Pursued. The screen differs from Jira, pending product sign-off.",
+      "page": "overview",
+      "buildStatus": "done",
+      "setup": {
+        "description": "All tasks done, all sections closed, claim ready for closure",
+        "preconditions": [
+          {
+            "text": "Close Claim button is enabled (not greyed out)",
+            "page": "overview",
+            "role": "tested-visible",
+            "hint": "No tooltip appears: button is active"
+          },
+          {
+            "text": "Clicking button opens the closure modal",
+            "page": "overview",
+            "role": "tested-visible",
+            "hint": "Modal shows reason dropdown and date fields"
+          },
+          {
+            "text": "All 5 tasks are done",
+            "page": "overview",
+            "role": "setup",
+            "hint": "Tasks widget shows 0 pending"
+          },
+          {
+            "text": "All sections are Closed",
+            "page": "sections",
+            "role": "setup",
+            "hint": "Navigate to Sections tab to confirm all sections are Closed"
+          },
+          {
+            "text": "Claim CLM-2024-001 is Open",
+            "page": "any",
+            "role": "metadata",
+            "hint": "Shown in claim header status chip"
+          }
+        ],
+        "stateOverrides": {
+          "taskStatuses": {
+            "t1": "done",
+            "t2": "done",
+            "t3": "done",
+            "t4": "done",
+            "t5": "done"
+          },
+          "sectionStatuses": {
+            "SEC-001": "Closed"
+          }
+        },
+        "postLand": [
+          {
+            "kind": "overview.openClosureModal"
+          }
+        ]
+      },
+      "expectedUI": {
+        "description": "Popup opens at the checklist; the reason step needs a reason",
+        "visualCues": [
+          "Close Claim button is enabled",
+          "Step 1 skipped (no blockers), lands on Step 2, the Pre-closure Checklist",
+          "Step 3 Continue disabled until a reason is picked",
+          "'Closure reason is required.' when the field is left empty"
+        ]
+      },
+      "expectedOutcome": {
+        "pendingTasks": 0,
+        "doneTasks": 5,
+        "openSections": 0,
+        "closedSections": 4,
+        "overviewStatus": "Open",
+        "canClose": true,
+        "buttonVisible": true,
+        "buttonEnabled": true,
+        "taskStatuses": {
+          "t1": "done",
+          "t2": "done",
+          "t3": "done",
+          "t4": "done",
+          "t5": "done"
+        }
+      },
+      "howToTest": {
+        "route": "/claims/CLM-2024-001/overview",
+        "trigger": "Click Close Claim, Continue on the checklist, then touch and leave the Closure reason empty",
+        "expectedResult": "Continue stays disabled and 'Closure reason is required.' shows under the dropdown"
+      }
+    },
+    {
+      "id": "AC-05",
+      "statement": "Successful closure updates status chip and shows closure panel",
+      "plainStatement": "After **Confirm**, status chip changes to `Closed` and the *closure panel appears* with date, reason, and handler.",
+      "page": "overview",
+      "buildStatus": "done",
+      "setup": {
+        "description": "All tasks done, all sections closed, claim ready for closure",
+        "preconditions": [
+          {
+            "text": "Close Claim button is enabled",
+            "page": "overview",
+            "role": "tested-visible",
+            "hint": "Button is active: click to open closure modal"
+          },
+          {
+            "text": "After Confirm: status chip changes to 'Closed'",
+            "page": "overview",
+            "role": "tested-visible",
+            "hint": "Closure panel appears with date, reason, handler name"
+          },
+          {
+            "text": "All 5 tasks are done",
+            "page": "overview",
+            "role": "setup",
+            "hint": "Tasks widget shows 0 pending"
+          },
+          {
+            "text": "All sections are Closed",
+            "page": "sections",
+            "role": "setup",
+            "hint": "Navigate to Sections tab to confirm all sections are Closed"
+          },
+          {
+            "text": "Claim CLM-2024-001 is Open",
+            "page": "any",
+            "role": "metadata",
+            "hint": "Shown in claim header status chip"
+          }
+        ],
+        "stateOverrides": {
+          "taskStatuses": {
+            "t1": "done",
+            "t2": "done",
+            "t3": "done",
+            "t4": "done",
+            "t5": "done"
+          },
+          "sectionStatuses": {
+            "SEC-001": "Closed"
+          }
+        },
+        "postLand": [
+          {
+            "kind": "overview.confirmClosure",
+            "reason": "Claim Finalised"
+          }
+        ]
+      },
+      "expectedUI": {
+        "description": "After confirmation: status chip shows Closed, closure panel appears",
+        "visualCues": [
+          "Modal closes after clicking Confirm",
+          "Status chip in header changes to 'Closed' (grey chip)",
+          "Closure panel appears below header: shows date, reason, handler name",
+          "Close Claim button disappears from right-strip"
+        ]
+      },
+      "expectedOutcome": {
+        "pendingTasks": 0,
+        "doneTasks": 5,
+        "openSections": 0,
+        "closedSections": 4,
+        "overviewStatus": "Open",
+        "canClose": true,
+        "buttonVisible": true,
+        "buttonEnabled": true
+      },
+      "howToTest": {
+        "route": "/claims/CLM-2024-001/overview",
+        "trigger": "Complete the closure modal with reason 'Claim Finalised' and click Confirm",
+        "expectedResult": "Status chip = Closed; closure panel visible with entered details"
+      }
+    },
+    {
+      "id": "AC-06",
+      "statement": "Closed claim shows read-only closure panel; no closure button visible",
+      "plainStatement": "A `Closed` claim shows a *read-only closure panel*, **no Close Claim button** is rendered.",
+      "page": "overview",
+      "buildStatus": "done",
+      "setup": {
+        "description": "Claim already in Closed state with closure details pre-filled",
+        "preconditions": [
+          {
+            "text": "Status chip reads 'Closed' (grey)",
+            "page": "overview",
+            "role": "tested-visible",
+            "hint": "Visible in claim header"
+          },
+          {
+            "text": "Closure panel shows date, reason, and closed-by name",
+            "page": "overview",
+            "role": "tested-visible",
+            "hint": "Date: 2024-02-28 · Reason: Claim Finalised · By: Leonie Fischer"
+          },
+          {
+            "text": "No 'Close Claim' button in right-strip",
+            "page": "overview",
+            "role": "tested-visible",
+            "hint": "Button is hidden when status is Closed"
+          },
+          {
+            "text": "All 5 tasks are done",
+            "page": "overview",
+            "role": "setup",
+            "hint": "Required for valid Closed state"
+          },
+          {
+            "text": "All sections are Closed",
+            "page": "sections",
+            "role": "setup",
+            "hint": "Required for valid Closed state"
+          },
+          {
+            "text": "Claim CLM-2024-001 is already Closed with overviewPatch applied",
+            "page": "any",
+            "role": "metadata",
+            "hint": "Closure date: 2024-02-28 · Reason: Claim Finalised · By: Leonie Fischer"
+          }
+        ],
+        "stateOverrides": {
+          "taskStatuses": {
+            "t1": "done",
+            "t2": "done",
+            "t3": "done",
+            "t4": "done",
+            "t5": "done"
+          },
+          "sectionStatuses": {
+            "SEC-001": "Closed"
+          },
+          "overviewPatch": {
+            "claimId": "CLM-2024-001",
+            "patch": {
+              "status": "Closed",
+              "closureDate": "2024-02-28",
+              "closureReason": "Claim Finalised",
+              "closedBy": {
+                "userId": "u1",
+                "name": "Leonie Fischer"
+              }
+            }
+          }
+        }
+      },
+      "expectedUI": {
+        "description": "Closure panel visible; Close Claim button absent from right-strip",
+        "visualCues": [
+          "Status chip reads 'Closed' (grey)",
+          "Closure panel shows: date, reason, closed-by name",
+          "No 'Close Claim' button in right-strip",
+          "State persists on page reload (sessionStorage)"
+        ]
+      },
+      "expectedOutcome": {
+        "pendingTasks": 0,
+        "doneTasks": 5,
+        "openSections": 0,
+        "closedSections": 4,
+        "overviewStatus": "Closed",
+        "canClose": false,
+        "buttonVisible": false,
+        "buttonEnabled": false,
+        "closedByName": "Leonie Fischer",
+        "closureReason": "Claim Finalised"
+      },
+      "howToTest": {
+        "route": "/claims/CLM-2024-001/overview",
+        "trigger": "Observe the overview page: no action needed",
+        "expectedResult": "Closure panel visible with all 3 fields; no close button"
+      }
+    },
+    {
+      "id": "AC-07",
+      "statement": "Closed state persists on page reload via sessionStorage",
+      "plainStatement": "`Closed` state *persists after page reload* via `sessionStorage`, no flash of open state.",
+      "page": "any",
+      "buildStatus": "done",
+      "setup": {
+        "description": "Pre-close the claim in state, then reload to verify hydration",
+        "preconditions": [
+          {
+            "text": "After F5: status chip still reads 'Closed'",
+            "page": "overview",
+            "role": "tested-visible",
+            "hint": "No flash of 'Open' before Closed state appears"
+          },
+          {
+            "text": "Closure panel still visible after reload",
+            "page": "overview",
+            "role": "tested-visible",
+            "hint": "Date, reason, and handler name all preserved"
+          },
+          {
+            "text": "Apply AC-06 setup first, then manually press F5",
+            "page": "overview",
+            "role": "setup",
+            "hint": "Apply AC-06 via the DEV modal, then press F5"
+          },
+          {
+            "text": "sessionStorage holds the closure state from the previous apply",
+            "page": "any",
+            "role": "metadata",
+            "hint": "MockStateService hydrates from sessionStorage on init"
+          }
+        ],
+        "stateOverrides": {
+          "taskStatuses": {
+            "t1": "done",
+            "t2": "done",
+            "t3": "done",
+            "t4": "done",
+            "t5": "done"
+          },
+          "sectionStatuses": {
+            "SEC-001": "Closed"
+          },
+          "overviewPatch": {
+            "claimId": "CLM-2024-001",
+            "patch": {
+              "status": "Closed",
+              "closureDate": "2024-02-28",
+              "closureReason": "Claim Finalised",
+              "closedBy": {
+                "userId": "u1",
+                "name": "Leonie Fischer"
+              }
+            }
+          }
+        }
+      },
+      "expectedUI": {
+        "description": "After F5 reload, page still shows Closed state, no data loss",
+        "visualCues": [
+          "Closure panel still visible after reload",
+          "Status chip still reads 'Closed'",
+          "No flash of 'Open' state before Closed state appears"
+        ]
+      },
+      "expectedOutcome": {
+        "pendingTasks": 0,
+        "doneTasks": 5,
+        "openSections": 0,
+        "closedSections": 4,
+        "overviewStatus": "Closed",
+        "canClose": false,
+        "buttonVisible": false,
+        "buttonEnabled": false,
+        "closedByName": "Leonie Fischer",
+        "closureReason": "Claim Finalised"
+      },
+      "howToTest": {
+        "route": "/claims/CLM-2024-001/overview",
+        "trigger": "Apply this setup, then press F5 to reload the page",
+        "expectedResult": "Closed state persists: no revert to Open"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+var t=[{path:``,loadComponent:()=>import(`./chunk-DTWcnw9v.js`).then(o=>o.TrackerTableComponent)},{path:`login`,loadComponent:()=>import(`./chunk-1s5qet3J.js`).then(o=>o.TrackerLoginComponent)}];export{t as TRACKER_ROUTES};

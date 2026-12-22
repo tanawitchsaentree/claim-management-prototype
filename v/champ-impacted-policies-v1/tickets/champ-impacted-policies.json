@@ -1,0 +1,360 @@
+{
+  "ticketId": "CHAMP-IMPACTED-POLICIES",
+  "epicId": "BMPCC-14545",
+  "module": "FNOL",
+  "title": "Entities & Damages: Other impacted policies, and pulling their entities onto the claim",
+  "targetClaim": "CLM-2024-001",
+  "pages": [
+    "fnol-entities-damages"
+  ],
+  "walkthroughSteps": [
+    "Apply AC-01: selects POL-2024-001 in FNOL. Navigate to /fnol/entities-damages",
+    {
+      "targetId": "ipb-banner",
+      "title": "Other policies may be impacted",
+      "body": "The banner explains an absence. Entities & damages only offers entities from the one policy chosen in FNOL, so when the damaged thing is insured under a sibling policy the handler finds nothing in the list below and nothing on screen saying why. Two policies match POL-2024-001 here (POL-2024-006, POL-2024-009) and they hold 9 entities between them. Renders nothing at all when there is nothing to offer, it never becomes furniture.",
+      "direction": "bottom"
+    },
+    {
+      "targetId": "ipb-see-details",
+      "title": "See details",
+      "body": "A <button>, not a link: it opens a dialog rather than navigating. The production version uses an <a href=\"#\"> that swallows its own click, which tells a screen reader this is a link to nowhere.",
+      "direction": "bottom"
+    },
+    "In the modal: each row carries the policy number, the client, why it surfaced, the line of business, the cover period, the status chip and how many entities it would make available. Production shows an accordion whose body holds only 'Line of Business', one click for one field.",
+    "Tick POL-2024-006 and POL-2024-009, then \"Add to claim\". 9 entities land in the tree with a 3-second recently-added highlight, and the Type of coverage column carries the source policy (e.g. 'Contents & Equipment · POL-2024-006') so the handler can see the limit comes from elsewhere.",
+    "The banner is now gone, both policies are on the claim, so there is nothing left to offer. A page reload resets the mock state and brings it back."
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-01",
+      "statement": "Given a policy is selected in FNOL and sibling policies hold entities that may belong to this loss, when Entities & Damages loads, then a single blue info banner says the location of loss may also affect those policies.",
+      "plainStatement": "Source: the production Entities & Damages page and epic BMPCC-22567.\n\nWith POL-2024-001 selected, the page shows one plain strip with a See details button above the entity tree: \"Other policies may be impacted, 2 policies outside this claim hold entities that may belong to this loss, POL-2024-006, POL-2024-009. Adding them makes 9 more entities available for selection below.\" The counts are derived live from `policies.json` + `entities-damages.json`, so they cannot go stale.\n\n**NOTE [accepted-deviation]:** which policies match is authored per base policy in `core/mock/data/impacted-policies.json`, not derived. The entity model carries no site or address field, so there is nothing in this data to match on, real matching happens in the policy system upstream of this screen. Recorded on `ImpactedPolicy.matchReason` in `core/models/impacted-policy.model.ts`.\n\n**NOTE (BMPCC-22665, 2026-11-13):** in the normal flow the handler now meets these suggestions earlier, on the FNOL **Policies** step after Loss information, where each selected policy gets its own claim. Once that step is answered this banner is not shown again. It still shows when Entities & Damages is opened without the step, as this ticket does; adding from here keeps the old behaviour (entities onto this one claim).",
+      "page": "fnol-entities-damages",
+      "buildStatus": "done",
+      "setup": {
+        "description": "Select POL-2024-001 so the Entities & Damages step does not redirect to /fnol/search. No other override is needed, the impacted-policy match map is seed data.",
+        "preconditions": [
+          {
+            "text": "Policy POL-2024-001 is selected in FNOL",
+            "page": "fnol-entities-damages",
+            "role": "setup"
+          },
+          {
+            "text": "impacted-policies.json lists POL-2024-006 and POL-2024-009 against POL-2024-001",
+            "page": "fnol-entities-damages",
+            "role": "metadata"
+          },
+          {
+            "text": "The strip \"Other policies may be impacted\" is visible above the entity tree",
+            "page": "fnol-entities-damages",
+            "role": "tested-visible"
+          },
+          {
+            "text": "Banner names both policy numbers and says 9 more entities would become available",
+            "page": "fnol-entities-damages",
+            "role": "tested-visible"
+          }
+        ],
+        "stateOverrides": {
+          "fnolStateOverride": {
+            "selectedPolicy": {
+              "policyId": "POL-2024-001",
+              "policyNumber": "POL-2024-001"
+            }
+          }
+        }
+      },
+      "expectedUI": {
+        "description": "Info-context nx-message at the top of the Entities & Damages step, above the no-loss-location warning. Title, one sentence of body text naming both policies and the entity count, and a link-styled \"See details\" button. Closable.",
+        "visualCues": [
+          "nx-message context=\"info\" with a close (×) affordance",
+          "Bold title: Other policies may be impacted",
+          "Body names POL-2024-006 and POL-2024-009 and the number 9",
+          "Link-styled \"See details\" button, not an anchor"
+        ]
+      },
+      "howToTest": {
+        "route": "/fnol/entities-damages",
+        "trigger": "Apply AC-01, then navigate to /fnol/entities-damages",
+        "expectedResult": "Info banner appears above the entity tree naming both sibling policies and the 9 entities they hold"
+      }
+    },
+    {
+      "id": "AC-02",
+      "statement": "Given the impacted-policies banner is shown, when the handler selects See details, then a modal lists each policy with the reason it surfaced, its cover period and the entities it would bring in, and the whole row selects it.",
+      "plainStatement": "\"See details\" opens the \"Possibly impacted policies\" modal, subtitled \"2 found alongside POL-2024-001\". One short intro line: adding a policy brings its entities into the list, nothing else on the claim changes. Four columns: checkbox, Policy, Cover period, Brings in. The Policy cell stacks the policy number, \"client · line of business\" and the match reason in grey. A status chip shows next to the number only when the policy is not Active, so an expired or pending policy stands out instead of every row saying Active. Cover period reads \"01-09-2024 to 01-09-2025\" on one line. Brings in shows the count (\"6 entities\") and the first entity name with \"+N more\"; the full list is on hover. Clicking anywhere on a row ticks it and tints it. With more than one policy the header has a select-all box (half-ticked when only some are chosen). The main button reads \"Add to claim\" (disabled) with nothing ticked, then \"Add policy\" or \"Add 2 policies\"; the footer reads back \"N selected: M entities become available\".\n\n**NOTE [accepted-deviation]:** Production shows each policy as an accordion card with only the number and line of business, an empty ⋮ menu and a long \"Add selected policies to the claim\" button. The match reason, client, cover period, entity names and the status chip are made up by the prototype so the handler can decide without opening each policy. Not in Jira, pending product sign-off.",
+      "page": "fnol-entities-damages",
+      "buildStatus": "done",
+      "setup": {
+        "description": "Same as AC-01: the modal is reached from the banner, so no additional state is needed.",
+        "preconditions": [
+          {
+            "text": "Policy POL-2024-001 is selected in FNOL",
+            "page": "fnol-entities-damages",
+            "role": "setup"
+          },
+          {
+            "text": "Modal opens on \"See details\" with a row per impacted policy",
+            "page": "fnol-entities-damages",
+            "role": "tested-visible"
+          },
+          {
+            "text": "Each row shows client, line of business and the match reason under the policy number",
+            "page": "fnol-entities-damages",
+            "role": "tested-visible"
+          },
+          {
+            "text": "\"Add to claim\" is disabled with nothing selected; a row click ticks it",
+            "page": "fnol-entities-damages",
+            "role": "tested-visible"
+          }
+        ],
+        "stateOverrides": {
+          "fnolStateOverride": {
+            "selectedPolicy": {
+              "policyId": "POL-2024-001",
+              "policyNumber": "POL-2024-001"
+            }
+          }
+        }
+      },
+      "expectedUI": {
+        "description": "Modal on the shared _modal-layout mixin (header / body / footer, no horizontal padding of its own). Table with 4 columns; a ticked or hovered row is tinted with --claim-overlay-hover.",
+        "visualCues": [
+          "Header: \"Possibly impacted policies\" / \"2 found alongside POL-2024-001\"",
+          "One intro line: adding a policy brings its entities in, nothing else changes",
+          "Table columns: checkbox (select-all when 2 or more), Policy, Cover period, Brings in",
+          "Status chip only for a policy that is not Active",
+          "Brings in: \"6 entities\" plus the first name and \"+N more\"",
+          "Footer: \"N selected: M entities become available\" + Cancel + \"Add 2 policies\""
+        ]
+      },
+      "howToTest": {
+        "route": "/fnol/entities-damages",
+        "trigger": "Apply AC-02, navigate to /fnol/entities-damages, select \"See details\" in the banner",
+        "expectedResult": "Modal lists POL-2024-006 and POL-2024-009 with client, line of business, match reason, cover period on one line and the entities each brings in; a row click ticks it; select-all ticks both; the button counts the selection"
+      }
+    },
+    {
+      "id": "AC-03",
+      "statement": "Given policies are ticked in the modal, when the handler confirms, then those policies' entities are added to the tree, each showing which policy its cover comes from, and a toast reports how many entities became available.",
+      "plainStatement": "Confirming merges every entity from each chosen policy into the existing tree, grouped under the same promise status and damage type it had on its own policy. `coveredBy` is rewritten to `\"<original cover> · <source policy>\"`, the handler must be able to see the limit sits on a different policy, and that column already answers \"covered by what?\". Added entities arrive unselected and uncollapsed, with the same 3-second recently-added highlight that Add Entity uses. Toast: \"2 policies added: 11 entities are now available for selection.\"",
+      "page": "fnol-entities-damages",
+      "buildStatus": "done",
+      "setup": {
+        "description": "Same as AC-01. The merge runs against in-memory mock state, so a page reload undoes it.",
+        "preconditions": [
+          {
+            "text": "Policy POL-2024-001 is selected in FNOL",
+            "page": "fnol-entities-damages",
+            "role": "setup"
+          },
+          {
+            "text": "POL-2024-006 holds 6 entities and POL-2024-009 holds 5 in entities-damages.json",
+            "page": "fnol-entities-damages",
+            "role": "metadata"
+          },
+          {
+            "text": "11 new entity rows appear in the tree, briefly highlighted",
+            "page": "fnol-entities-damages",
+            "role": "tested-visible"
+          },
+          {
+            "text": "Type of coverage column on a new row reads like \"Contents & Equipment · POL-2024-006\"",
+            "page": "fnol-entities-damages",
+            "role": "tested-visible"
+          },
+          {
+            "text": "Success toast names the policy count and the entity count",
+            "page": "fnol-entities-damages",
+            "role": "tested-visible"
+          }
+        ],
+        "stateOverrides": {
+          "fnolStateOverride": {
+            "selectedPolicy": {
+              "policyId": "POL-2024-001",
+              "policyNumber": "POL-2024-001"
+            }
+          }
+        }
+      },
+      "expectedUI": {
+        "description": "Modal closes. The entity tree grows by 11 rows spread across the existing damage-type groups; each carries its source policy in Type of coverage. Highlight clears after 3 seconds.",
+        "visualCues": [
+          "11 additional entity rows, added unselected",
+          "Recently-added highlight for ~3 seconds, then normal styling",
+          "Type of coverage shows \"<cover> · POL-2024-006\" / \"· POL-2024-009\"",
+          "Toast: 2 policies added / 11 entities are now available for selection"
+        ]
+      },
+      "howToTest": {
+        "route": "/fnol/entities-damages",
+        "trigger": "Apply AC-03, navigate to /fnol/entities-damages, See details, tick both policies, Add",
+        "expectedResult": "11 entities appear in the tree with their source policy in Type of coverage, and a toast confirms 2 policies / 11 entities"
+      }
+    },
+    {
+      "id": "AC-04",
+      "statement": "Given a policy has already been pulled onto the claim, when the banner re-evaluates, then that policy is no longer offered, and the banner disappears entirely once nothing is left to offer.",
+      "plainStatement": "A policy whose entities are already in the tree is dropped from the banner and the modal, offering it again would let the handler add the same entities twice. Once every match has been added the banner renders nothing at all rather than an empty message box. The \"already added\" record is kept in `MockImpactedPoliciesService` and is only marked *after* the entities land: a failed pull that still hid the policy would leave the handler with no route back to it.",
+      "page": "fnol-entities-damages",
+      "buildStatus": "done",
+      "setup": {
+        "description": "Same as AC-01, then add both policies as in AC-03, the added-policy record lives in memory for the session.",
+        "preconditions": [
+          {
+            "text": "Policy POL-2024-001 is selected in FNOL",
+            "page": "fnol-entities-damages",
+            "role": "setup"
+          },
+          {
+            "text": "Both POL-2024-006 and POL-2024-009 have already been added in this session",
+            "page": "fnol-entities-damages",
+            "role": "setup"
+          },
+          {
+            "text": "Banner is no longer rendered, no empty message box in its place",
+            "page": "fnol-entities-damages",
+            "role": "tested-visible"
+          },
+          {
+            "text": "A page reload resets the mock state and the banner returns",
+            "page": "fnol-entities-damages",
+            "role": "metadata"
+          }
+        ],
+        "stateOverrides": {
+          "fnolStateOverride": {
+            "selectedPolicy": {
+              "policyId": "POL-2024-001",
+              "policyNumber": "POL-2024-001"
+            }
+          }
+        }
+      },
+      "expectedUI": {
+        "description": "Nothing where the banner was. The entity tree starts straight after the step header (or after the no-loss-location warning when that applies).",
+        "visualCues": [
+          "No info banner",
+          "No empty nx-message shell",
+          "Entity tree still holds the 9 added entities"
+        ]
+      },
+      "howToTest": {
+        "route": "/fnol/entities-damages",
+        "trigger": "Apply AC-04, navigate to /fnol/entities-damages, add both policies, then leave the step and come back",
+        "expectedResult": "The banner is gone and stays gone until a page reload; the added entities remain in the tree"
+      }
+    },
+    {
+      "id": "AC-05",
+      "statement": "Given the handler dismisses the banner, when they stay on the step, then it stays closed, and it returns on the next visit because the policies are still unadded.",
+      "plainStatement": "The strip has a Dismiss button. Dismissing hides it for the current visit only, the state is deliberately not persisted, because dismissing is \"not now\", not \"these entities don't belong on my claim\". Navigating away and back re-offers the policies.",
+      "page": "fnol-entities-damages",
+      "buildStatus": "done",
+      "setup": {
+        "description": "Same as AC-01: dismissal is local component state.",
+        "preconditions": [
+          {
+            "text": "Policy POL-2024-001 is selected in FNOL",
+            "page": "fnol-entities-damages",
+            "role": "setup"
+          },
+          {
+            "text": "Strip hides immediately on Dismiss",
+            "page": "fnol-entities-damages",
+            "role": "tested-visible"
+          },
+          {
+            "text": "Banner is shown again after navigating away and back",
+            "page": "fnol-entities-damages",
+            "role": "tested-visible"
+          }
+        ],
+        "stateOverrides": {
+          "fnolStateOverride": {
+            "selectedPolicy": {
+              "policyId": "POL-2024-001",
+              "policyNumber": "POL-2024-001"
+            }
+          }
+        }
+      },
+      "expectedUI": {
+        "description": "Banner collapses out of the step on Dismiss; the entity tree moves up to fill the space. Re-entering the step renders it again.",
+        "visualCues": [
+          "Close (×) on the nx-message",
+          "Strip gone after Dismiss, nothing left behind",
+          "Banner present again after a round trip through another FNOL step"
+        ]
+      },
+      "howToTest": {
+        "route": "/fnol/entities-damages",
+        "trigger": "Apply AC-05, navigate to /fnol/entities-damages, select Dismiss on the strip, then go Back and Next again",
+        "expectedResult": "Dismissed for the visit, re-offered on return, no persistence"
+      }
+    },
+    {
+      "id": "AC-06",
+      "statement": "Given policies are ticked in the modal, when adding them fails, then the modal stays open, says nothing was added and keeps the selection, and the next Add goes through.",
+      "plainStatement": "After \"Add 2 policies\" the button reads \"Adding…\" and Cancel, close, the boxes and the rows are locked, so a second click cannot add twice. If the add fails, the modal does not close: an error message at the top of the body says \"The policies were not added. Nothing changed on the claim. Your selection is kept, so you can try again.\" The ticks stay as they were and the banner still lists both policies. Pressing Add again works (the prototype fails only the first try) and then the modal closes with the normal success toast from AC-03.\n\n**NOTE [accepted-deviation]:** Production shows no error at all here: with no loss information it only writes to the browser console, and without its store it shows a browser alert. The in-modal error is made up by the prototype.",
+      "page": "fnol-entities-damages",
+      "buildStatus": "done",
+      "setup": {
+        "description": "Same as AC-01 plus impactedAddFails, which makes the first Add in the modal fail once.",
+        "preconditions": [
+          {
+            "text": "Policy POL-2024-001 is selected in FNOL",
+            "page": "fnol-entities-damages",
+            "role": "setup"
+          },
+          {
+            "text": "The first Add in the modal fails once",
+            "page": "fnol-entities-damages",
+            "role": "setup"
+          },
+          {
+            "text": "Button reads \"Adding…\" and the modal is locked while it runs",
+            "page": "fnol-entities-damages",
+            "role": "tested-visible"
+          },
+          {
+            "text": "Error message inside the modal, ticks kept",
+            "page": "fnol-entities-damages",
+            "role": "tested-visible"
+          },
+          {
+            "text": "Second Add closes the modal and shows the success toast",
+            "page": "fnol-entities-damages",
+            "role": "tested-visible"
+          }
+        ],
+        "stateOverrides": {
+          "fnolStateOverride": {
+            "selectedPolicy": {
+              "policyId": "POL-2024-001",
+              "policyNumber": "POL-2024-001"
+            },
+            "impactedAddFails": true
+          }
+        }
+      },
+      "expectedUI": {
+        "description": "Same modal as AC-02 with an error nx-message above the table after the failed add.",
+        "visualCues": [
+          "\"Adding…\" on the main button while it runs",
+          "Error: \"The policies were not added.\"",
+          "Selection still ticked",
+          "Retry closes the modal with the AC-03 toast"
+        ]
+      },
+      "howToTest": {
+        "route": "/fnol/entities-damages",
+        "trigger": "Apply AC-06, select \"See details\", tick both policies, press \"Add 2 policies\", then press it again",
+        "expectedResult": "First press: error in the modal, ticks kept. Second press: modal closes, 11 entities added, success toast"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+import{At as Sw}from"./chunk-DTyPcwI8.js";import{n as m}from"./chunk-cJh7gRuD.js";var n=class r{transform(e){return m(e)||`–`}static ɵfac=function(a){return new(a||r)};static ɵpipe=Sw({name:`circumstanceLabel`,type:r,pure:!0})};export{n as t};

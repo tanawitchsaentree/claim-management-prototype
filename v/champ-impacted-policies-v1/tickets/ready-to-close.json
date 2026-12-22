@@ -1,0 +1,198 @@
+{
+  "ticketId": "CHAMP-READY-CLOSE",
+  "module": "Claims",
+  "title": "Claim ready to close: all tasks done, all sections resolved (prototype demo preset, no Jira source)",
+  "targetClaim": "CLM-2024-001",
+  "pages": ["overview"],
+  "walkthroughSteps": [
+    "Demo preset made by the prototype: no Jira or Confluence source. Land on CLM-2024-001 overview: status chip reads 'Open'",
+    {
+      "targetId": "co-tasks-widget",
+      "title": "All tasks done",
+      "body": "Every task on this claim is marked Done, the Tasks widget shows 0 pending.",
+      "direction": "top"
+    },
+    "Sections are all resolved too, no open deductibles, salvage, litigation, reserves, payments, or provider blockers remain",
+    {
+      "targetId": "co-close-claim-button",
+      "title": "Close Claim",
+      "body": "With every task done and no section blockers left, Close Claim opens the popup with nothing blocking.",
+      "expectedAfterClick": "Opens the closure popup at Step 2, the Pre-closure Checklist with every row green. Step 1 (blockers) is skipped because nothing blocks.",
+      "direction": "top"
+    },
+    "Press Continue, pick a Closure reason and retention, Continue, then Yes: Close Claim on the confirmation",
+    "Status chip updates to 'Closed'; closure panel appears with date, reason, and handler"
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-01",
+      "statement": "All tasks completed: Tasks widget shows 0 pending",
+      "plainStatement": "**Prototype demo preset: no Jira or Confluence source.** It only sets up a claim with nothing blocking closure, for testing.\n\nEvery task on CLM-2024-001 is marked **Done**, the Tasks widget on the overview shows **0 pending tasks**.",
+      "page": "overview",
+      "buildStatus": "done",
+      "setup": {
+        "description": "All 5 tasks for CLM-2024-001 set to done; all sections closed",
+        "preconditions": [
+          {
+            "text": "Tasks widget shows 0 pending / 5 done",
+            "page": "overview",
+            "role": "tested-visible",
+            "hint": "All task rows should have 'Done' status badge"
+          },
+          {
+            "text": "Sections widget shows 4/4 Closed",
+            "page": "overview",
+            "role": "tested-visible",
+            "hint": "All section rows show Closed status"
+          },
+          {
+            "text": "Close Claim button is enabled",
+            "page": "overview",
+            "role": "tested-visible",
+            "hint": "Button is active: no tooltip blocker on hover"
+          }
+        ],
+        "stateOverrides": {
+          "taskStatuses": {
+            "t1": "done",
+            "t2": "done",
+            "t3": "done",
+            "t4": "done",
+            "t5": "done"
+          },
+          "sectionStatuses": {
+            "SEC-001": "Closed",
+            "SEC-002": "Closed",
+            "SEC-003": "Closed",
+            "SEC-008": "Closed"
+          },
+          "sectionBlockers": {
+            "SEC-001": {
+              "hasOpenDeductible": false,
+              "hasActiveSalvage": false
+            },
+            "SEC-002": {
+              "hasActiveLitigation": false,
+              "hasOpenReserves": false,
+              "hasOpenPayments": false
+            },
+            "SEC-003": {
+              "hasActiveProvider": false
+            },
+            "SEC-008": {
+              "hasOpenPayments": false
+            }
+          }
+        }
+      },
+      "expectedUI": {
+        "description": "Overview shows fully resolved claim, all tasks done, all sections closed, Close Claim enabled",
+        "visualCues": [
+          "Tasks widget: 0 pending, all rows show Done badge",
+          "Sections widget: all rows show Closed status",
+          "Close Claim button is active (not greyed out)"
+        ]
+      },
+      "expectedOutcome": {
+        "pendingTasks": 0,
+        "doneTasks": 5,
+        "openSections": 0,
+        "closedSections": 4,
+        "overviewStatus": "Open",
+        "canClose": true,
+        "buttonVisible": true,
+        "buttonEnabled": true
+      },
+      "howToTest": {
+        "route": "/claims/CLM-2024-001/overview",
+        "trigger": "Observe Tasks widget and Sections widget on load",
+        "expectedResult": "0 pending tasks, all sections closed, Close Claim button enabled"
+      }
+    },
+    {
+      "id": "AC-02",
+      "statement": "Close Claim popup opens at Step 2 (Pre-closure Checklist), no blocker step shown",
+      "plainStatement": "Clicking **Close Claim** opens the popup **directly at Step 2, Close Claim: Pre-closure Checklist**, with every row green and **Continue** enabled. Step 1 (blockers) is skipped because nothing blocks. The reason and retention come next, at Step 3.",
+      "page": "overview",
+      "buildStatus": "done",
+      "setup": {
+        "description": "Same state as AC-01: all tasks done, all sections cleared",
+        "preconditions": [
+          {
+            "text": "Close Claim button is enabled",
+            "page": "overview",
+            "role": "tested-visible",
+            "hint": "Click it to open the closure modal"
+          },
+          {
+            "text": "Popup opens at Step 2, the Pre-closure Checklist, all rows green",
+            "page": "overview",
+            "role": "tested-visible",
+            "hint": "No blocker checklist step shown before the reason form"
+          }
+        ],
+        "stateOverrides": {
+          "taskStatuses": {
+            "t1": "done",
+            "t2": "done",
+            "t3": "done",
+            "t4": "done",
+            "t5": "done"
+          },
+          "sectionStatuses": {
+            "SEC-001": "Closed",
+            "SEC-002": "Closed",
+            "SEC-003": "Closed",
+            "SEC-008": "Closed"
+          },
+          "sectionBlockers": {
+            "SEC-001": {
+              "hasOpenDeductible": false,
+              "hasActiveSalvage": false
+            },
+            "SEC-002": {
+              "hasActiveLitigation": false,
+              "hasOpenReserves": false,
+              "hasOpenPayments": false
+            },
+            "SEC-003": {
+              "hasActiveProvider": false
+            },
+            "SEC-008": {
+              "hasOpenPayments": false
+            }
+          }
+        },
+        "postLand": [
+          {
+            "kind": "overview.openClosureModal"
+          }
+        ]
+      },
+      "expectedUI": {
+        "description": "Closure popup at Step 2, all checklist rows green, no blocker list",
+        "visualCues": [
+          "Popup header reads 'Close Claim: Pre-closure Checklist'",
+          "Step 1 (blockers) not shown",
+          "Every checklist row has a green check icon",
+          "Continue is enabled and leads to Close Claim: Reason & Retention"
+        ]
+      },
+      "expectedOutcome": {
+        "pendingTasks": 0,
+        "doneTasks": 5,
+        "openSections": 0,
+        "closedSections": 4,
+        "overviewStatus": "Open",
+        "canClose": true,
+        "buttonVisible": true,
+        "buttonEnabled": true
+      },
+      "howToTest": {
+        "route": "/claims/CLM-2024-001/overview",
+        "trigger": "Click Close Claim button",
+        "expectedResult": "Popup opens at the Pre-closure Checklist with all rows green; no blocker list"
+      }
+    }
+  ]
+}
