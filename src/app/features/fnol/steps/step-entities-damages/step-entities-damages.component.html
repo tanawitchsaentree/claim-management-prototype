@@ -85,12 +85,10 @@
           </nx-context-menu>
         </div>
 
-        @if (!hasChooser) {
-          <app-impacted-policies-banner
-            [policyNumber]="policyNumber"
-            (policiesAdded)="onPoliciesAdded()"
-          ></app-impacted-policies-banner>
-        }
+        <app-impacted-policies-banner
+          [policyNumber]="policyNumber"
+          (policiesAdded)="onPoliciesAdded()"
+        ></app-impacted-policies-banner>
 
         @if (vm().data.sections.length === 0) {
           <app-empty-state message="No entities found for this policy."></app-empty-state>
