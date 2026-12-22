@@ -9,7 +9,7 @@
   "src/app/features/approvals/approvals.component.html": 252,
   "src/app/features/claims/claim-notes-panel/claim-notes-panel.component.scss": 331,
   "src/app/features/claims/claim-notes-panel/claim-notes-panel.component.ts": 325,
-  "src/app/features/claims/claim-overview/claim-overview.component.html": 298,
+  "src/app/features/claims/claim-overview/claim-overview.component.html": 245,
   "src/app/features/claims/claim-overview/claim-overview.component.ts": 648,
   "src/app/features/claims/claim-overview/components/claim-closure-modal/claim-closure-modal.component.ts": 307,
   "src/app/features/claims/claim-overview/components/trade-sanctions-card/trade-sanctions-card.component.ts": 381,
