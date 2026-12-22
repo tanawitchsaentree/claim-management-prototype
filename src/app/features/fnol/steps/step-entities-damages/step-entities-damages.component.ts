@@ -95,7 +95,7 @@ export class StepEntitiesDamagesComponent implements OnInit, OnDestroy {
   readonly entityTypeLabels = ENTITY_TYPE_LABELS;
   /** BMPCC-22665: other policies cover this loss, so one must be chosen here first. */
   get hasChooser(): boolean {
-    return !!this.fnolState.policyStep;
+    return false; // strip off 2026-12-22; restore: !!this.fnolState.policyStep
   }
   get needsPolicy(): boolean {
     return this.hasChooser && !this.fnolState.policyStep?.selection;
