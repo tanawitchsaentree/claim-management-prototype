@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
 import { Observable, delay, throwError } from 'rxjs';
 import { MockBaseService } from './mock-base.service';
-import { ImpactedPolicy, PolicyChoice } from '../../models/impacted-policy.model';
+import { CoverageLine, ImpactedPolicy, PolicyChoice } from '../../models/impacted-policy.model';
 import { Policy } from '../../models/policy.model';
 import { EntitiesDamagesData } from '../../models/entity-damage.model';
 import rawImpacted from '../data/impacted-policies.json';
 import rawPolicies from '../data/policies.json';
 import rawEntities from '../data/entities-damages.json';
+import rawDetails from '../data/policy-details.json';
 
 interface RawMatch {
   policyNumber: string;
@@ -52,10 +53,23 @@ export class MockImpactedPoliciesService extends MockBaseService {
         status: policy.status,
         matchReason: match.matchReason,
         availableEntityCount: count,
-        entityNames: names
+        entityNames: names,
+        coverages: this.coveragesOf(match.policyNumber)
       });
     }
     return this.list(result);
+  }
+
+  /** Cover lines of one policy, from the policy details data. */
+  coveragesOf(policyNumber: string): CoverageLine[] {
+    const d = (rawDetails as unknown as Record<string, { coverages?: CoverageLine[] }>)[policyNumber];
+    return (d?.coverages ?? []).map(c => ({
+      policySection: c.policySection,
+      coverage: c.coverage,
+      sumInsured: c.sumInsured,
+      deductible: c.deductible,
+      currency: c.currency
+    }));
   }
 
   // ── BMPCC-22665: FNOL "Policies" step ────────────────────────────────

@@ -8,10 +8,12 @@ import { NxCheckboxModule } from '@allianz/ng-aquila/checkbox';
 import { NxMessageModule } from '@allianz/ng-aquila/message';
 import { StatusChipComponent } from '../../../../shared/components/status-chip/status-chip.component';
 import { AppDatePipe } from '../../../../shared/pipes/app-date.pipe';
-import { ImpactedPolicy } from '../../../../core/models/impacted-policy.model';
+import { CoverageLine, ImpactedPolicy } from '../../../../core/models/impacted-policy.model';
 
 export interface AddPoliciesModalData {
   basePolicyNumber: string;
+  /** Cover on the policy already chosen, the reference for the comparison. */
+  baseCoverages: CoverageLine[];
   policies: ImpactedPolicy[];
   /**
    * Does the pulling. Resolves true when the entities landed, false when they
@@ -107,6 +109,28 @@ export class AddPoliciesModalComponent {
     const shown = names.slice(0, NAME_PREVIEW).join(', ');
     const rest = names.length - NAME_PREVIEW;
     return rest > 0 ? `${shown} +${rest} more` : shown;
+  }
+
+  money(n: number, currency: string): string {
+    return `${n.toLocaleString('en-GB')} ${currency}`;
+  }
+
+  /** How one cover line differs from the same cover on the chosen policy. */
+  diff(line: CoverageLine): string {
+    const base = this.data.baseCoverages.find(c => c.coverage === line.coverage);
+    if (!base) return `Not on ${this.data.basePolicyNumber}`;
+    const parts: string[] = [];
+    if (line.sumInsured !== base.sumInsured) {
+      parts.push(`sum insured ${line.sumInsured > base.sumInsured ? 'higher' : 'lower'} by ${this.money(Math.abs(line.sumInsured - base.sumInsured), line.currency)}`);
+    }
+    if (line.deductible !== base.deductible) {
+      parts.push(`deductible ${line.deductible > base.deductible ? 'higher' : 'lower'} by ${this.money(Math.abs(line.deductible - base.deductible), line.currency)}`);
+    }
+    return parts.length ? parts.join(', ') : `Same as ${this.data.basePolicyNumber}`;
+  }
+
+  isNew(line: CoverageLine): boolean {
+    return !this.data.baseCoverages.some(c => c.coverage === line.coverage);
   }
 
   onCancel(): void {

@@ -75,6 +75,7 @@ export class ImpactedPoliciesBannerComponent implements OnInit {
   async openModal(policies: ImpactedPolicy[]): Promise<void> {
     const data: AddPoliciesModalData = {
       basePolicyNumber: this.policyNumber,
+      baseCoverages: this.impactedSvc.coveragesOf(this.policyNumber),
       policies,
       add: nums => this.addPolicies(nums)
     };

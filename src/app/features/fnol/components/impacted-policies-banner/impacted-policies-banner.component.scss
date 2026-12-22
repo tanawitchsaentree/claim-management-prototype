@@ -17,6 +17,14 @@
   line-height: 1.5;
 }
 
+.ipb-list {
+  margin: var(--space-xs) 0 0;
+  padding-left: var(--space-lg);
+  font-size: var(--paragraph-03-font-size);
+  color: var(--text-01);
+  line-height: 1.5;
+}
+
 // A button, not an anchor: it opens a dialog rather than navigating, and an
 // <a href="#"> that swallows its own click (what the production version does)
 // tells a screen reader this is a link to nowhere. Styled to read as a link

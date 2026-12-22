@@ -8,7 +8,14 @@
       data-tour-id="ipb-banner"
     >
       <strong class="ipb-title">Other policies may be impacted</strong>
-      <p class="ipb-text">The location of loss may also affect {{ policyList(policies) }}.</p>
+      <p class="ipb-text">The location of loss may also affect:</p>
+      <ul class="ipb-list">
+        @for (p of policies; track p.policyNumber) {
+          <li>
+            <strong>{{ p.policyNumber }}</strong>, {{ p.lineOfBusiness }}
+          </li>
+        }
+      </ul>
       <button
         type="button"
         class="ipb-link"

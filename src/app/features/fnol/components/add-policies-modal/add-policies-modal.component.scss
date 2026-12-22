@@ -92,6 +92,34 @@
   line-height: 1.4;
 }
 
+.apm-base {
+  padding: var(--space-md) var(--space-base);
+  background: var(--ui-02);
+  border: 1px solid var(--ui-04);
+  border-radius: var(--radius-s);
+}
+.apm-base-title {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--paragraph-03-font-size);
+  font-weight: 600;
+  color: var(--text-01);
+}
+.apm-cov {
+  margin: var(--space-xs) 0 0;
+  padding-left: var(--space-lg);
+  font-size: var(--paragraph-03-font-size);
+  color: var(--text-01);
+  line-height: 1.5;
+}
+.apm-diff {
+  display: block;
+  color: var(--text-muted);
+}
+.apm-diff--new {
+  font-weight: 600;
+  color: var(--text-01);
+}
+
 // The whole row is the target, not only the 20px box.
 .apm-row {
   cursor: pointer;

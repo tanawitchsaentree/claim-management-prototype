@@ -10,6 +10,14 @@ import { PolicyStatus } from './policy.model';
  * why. Surfacing the other policies, and letting the handler pull them in, is
  * what makes those entities selectable.
  */
+export interface CoverageLine {
+  policySection: string;
+  coverage: string;
+  sumInsured: number;
+  deductible: number;
+  currency: string;
+}
+
 export interface ImpactedPolicy {
   policyNumber: string;
   clientName: string;
@@ -32,6 +40,8 @@ export interface ImpactedPolicy {
    * the names are the deciding fact, not the count.
    */
   entityNames: string[];
+  /** Cover on this policy, so the handler can compare it with the chosen one. */
+  coverages: CoverageLine[];
 }
 
 /**

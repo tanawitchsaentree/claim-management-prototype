@@ -20,6 +20,22 @@
     the claim changes.
   </p>
 
+  <section class="apm-base" aria-label="Policy on this claim">
+    <h3 class="apm-base-title">You chose {{ data.basePolicyNumber }}</h3>
+    @if (data.baseCoverages.length) {
+      <ul class="apm-cov">
+        @for (c of data.baseCoverages; track c.coverage) {
+          <li>
+            {{ c.coverage }}: sum insured {{ money(c.sumInsured, c.currency) }}, deductible
+            {{ money(c.deductible, c.currency) }}
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="apm-meta">No cover lines on this policy.</p>
+    }
+  </section>
+
   @if (error()) {
     <nx-message context="error" class="apm-error">
       <span class="apm-error-title">The policies were not added.</span>
@@ -78,6 +94,15 @@
             </span>
             <span class="apm-meta">{{ policy.clientName }} · {{ policy.lineOfBusiness }}</span>
             <span class="apm-reason">{{ policy.matchReason }}</span>
+            <ul class="apm-cov apm-cov--diff">
+              @for (c of policy.coverages; track c.coverage) {
+                <li>
+                  <strong>{{ c.coverage }}</strong>: {{ money(c.sumInsured, c.currency) }}, deductible
+                  {{ money(c.deductible, c.currency) }}
+                  <span class="apm-diff" [class.apm-diff--new]="isNew(c)">{{ diff(c) }}</span>
+                </li>
+              }
+            </ul>
           </td>
           <td nxCell class="apm-col-period">
             {{ policy.effectiveDate | appDate }} to {{ policy.expiryDate | appDate }}
