@@ -41,7 +41,7 @@
    "frozenAt": "2026-12-21T07:28:50.852Z",
    "decidedBy": null,
    "path": "v/champ-impacted-policies-v1/",
-   "published": false,
+   "published": true,
    "includes": [],
    "supersededBy": null
   }
