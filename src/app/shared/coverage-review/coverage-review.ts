@@ -60,13 +60,13 @@ export function assessCoverageReview(facts: CoverageReviewFacts): CoverageReview
   if ((facts.causeOfLoss ?? []).some(c => OTHER_CAUSE.has(c))) {
     reasons.push({
       id: 'cause-other',
-      message: 'Cause of loss is "Other", so the cause needs a closer look for coverage.'
+      message: 'The reported cause of loss requires additional review to determine coverage under the policy.'
     });
   }
   if ((facts.typeOfDamage ?? []).some(d => OTHER_DAMAGE.has(d))) {
     reasons.push({
       id: 'damage-other',
-      message: 'Damage type is "Other", so the damage needs a closer look for coverage.'
+      message: 'The reported damage type requires additional review to determine coverage under the policy.'
     });
   }
 
@@ -76,7 +76,7 @@ export function assessCoverageReview(facts: CoverageReviewFacts): CoverageReview
   if (dol && from && to && (dol < from || dol > to)) {
     reasons.push({
       id: 'dol-outside-period',
-      message: `Date of loss is outside the policy period (${from} to ${to}).`
+      message: 'The reported date of loss falls outside the policy coverage period.'
     });
   }
 
@@ -84,13 +84,13 @@ export function assessCoverageReview(facts: CoverageReviewFacts): CoverageReview
   if (locations.length === 0) {
     reasons.push({
       id: 'location-missing',
-      message: 'No loss location is selected. A loss location is needed to check coverage.'
+      message: 'The loss location has not been provided. Additional review is required to confirm coverage.'
     });
   } else if (locations.some(l => l.source !== 'policy')) {
     reasons.push({
       id: 'location-manual',
       message:
-        'The loss location was added manually or from the map, so it could not be verified for coverage.'
+        'The reported loss location requires additional verification against the policy coverage.'
     });
   }
 

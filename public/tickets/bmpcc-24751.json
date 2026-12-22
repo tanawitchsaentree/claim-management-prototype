@@ -17,14 +17,14 @@
     {
       "id": "AC-01",
       "statement": "AC01 · Coverage Review shows its result with the reason",
-      "plainStatement": "**Opens:** FNOL step **Entities & Damages** on POL-2024-001. The loss location was found with the GIS search.\n\n**You see:** A yellow message under the entity list: **Coverage Review: Enhanced Review** and one line saying why (the loss location could not be verified for coverage).",
+      "plainStatement": "**Opens:** FNOL step **Entities & Damages** on POL-2024-001. The loss location was found with the GIS search.\n\n**You see:** A yellow message under the entity list: **Coverage Review: Enhanced Review** and one line saying why (the reported loss location requires additional verification against the policy coverage).",
       "page": "fnol-entities-damages",
       "buildStatus": "done",
       "setup": {
         "description": "AC01 · Coverage Review shows its result with the reason",
         "preconditions": [
           {
-            "text": "Yellow message 'Coverage Review: Enhanced Review' with one reason: the loss location was added manually or from the map, so it could not be verified",
+            "text": "Yellow message 'Coverage Review: Enhanced Review' with one reason: the reported loss location requires additional verification against the policy coverage",
             "page": "fnol-entities-damages",
             "role": "tested-visible"
           }
@@ -51,21 +51,21 @@
         }
       },
       "expectedUI": {
-        "description": "Yellow message 'Coverage Review: Enhanced Review' with one reason: the loss location was added manually or from the map, so it could not be verified",
+        "description": "Yellow message 'Coverage Review: Enhanced Review' with one reason: the reported loss location requires additional verification against the policy coverage",
         "visualCues": [
-          "Yellow message 'Coverage Review: Enhanced Review' with one reason: the loss location was added manually or from the map, so it could not be verified"
+          "Yellow message 'Coverage Review: Enhanced Review' with one reason: the reported loss location requires additional verification against the policy coverage"
         ]
       },
       "howToTest": {
         "route": "/fnol/entities-damages",
         "trigger": "Apply AC-01, then open /fnol/entities-damages",
-        "expectedResult": "Yellow message 'Coverage Review: Enhanced Review' with one reason: the loss location was added manually or from the map, so it could not be verified"
+        "expectedResult": "Yellow message 'Coverage Review: Enhanced Review' with one reason: the reported loss location requires additional verification against the policy coverage"
       }
     },
     {
       "id": "AC-02",
       "statement": "AC02 · Cause of loss 'Other': Enhanced Review with a reason",
-      "plainStatement": "**Opens:** Same page. Cause of loss is Other event.\n\n**You see:** Enhanced Review with one line: Cause of loss is \"Other\", so the cause needs a closer look for coverage.",
+      "plainStatement": "**Opens:** Same page. Cause of loss is Other event.\n\n**You see:** Enhanced Review with one line: The reported cause of loss requires additional review to determine coverage under the policy.",
       "page": "fnol-entities-damages",
       "buildStatus": "done",
       "setup": {
@@ -120,7 +120,7 @@
         "description": "AC03 · Damage type 'Other': Enhanced Review with a reason (on Sections)",
         "preconditions": [
           {
-            "text": "One reason: Damage type is \"Other\", so the damage needs a closer look for coverage",
+            "text": "One reason: The reported damage type requires additional review to determine coverage under the policy",
             "page": "sections",
             "role": "tested-visible"
           }
@@ -159,28 +159,28 @@
         }
       },
       "expectedUI": {
-        "description": "One reason: Damage type is \"Other\", so the damage needs a closer look for coverage",
+        "description": "One reason: The reported damage type requires additional review to determine coverage under the policy",
         "visualCues": [
-          "One reason: Damage type is \"Other\", so the damage needs a closer look for coverage"
+          "One reason: The reported damage type requires additional review to determine coverage under the policy"
         ]
       },
       "howToTest": {
         "route": "/claims/CLM-2024-001/sections",
         "trigger": "Apply AC-03, open Sections, press the reasons link",
-        "expectedResult": "One reason: Damage type is \"Other\", so the damage needs a closer look for coverage"
+        "expectedResult": "One reason: The reported damage type requires additional review to determine coverage under the policy"
       }
     },
     {
       "id": "AC-04",
       "statement": "AC04 · Date of loss outside the policy period: Enhanced Review with a reason",
-      "plainStatement": "**Opens:** Same page. Date of loss is 1 March 2026, the policy runs 2024-01-01 to 2025-01-01.\n\n**You see:** Enhanced Review with one line: Date of loss is outside the policy period (2024-01-01 to 2025-01-01).",
+      "plainStatement": "**Opens:** Same page. Date of loss is 1 March 2026, the policy runs 2024-01-01 to 2025-01-01.\n\n**You see:** Enhanced Review with one line: The reported date of loss falls outside the policy coverage period.",
       "page": "fnol-entities-damages",
       "buildStatus": "done",
       "setup": {
         "description": "AC04 · Date of loss outside the policy period: Enhanced Review with a reason",
         "preconditions": [
           {
-            "text": "Enhanced Review, one reason: date of loss outside the policy period with both dates",
+            "text": "Enhanced Review, one reason: the reported date of loss falls outside the policy coverage period",
             "page": "fnol-entities-damages",
             "role": "tested-visible"
           }
@@ -207,28 +207,28 @@
         }
       },
       "expectedUI": {
-        "description": "Enhanced Review, one reason: date of loss outside the policy period with both dates",
+        "description": "Enhanced Review, one reason: the reported date of loss falls outside the policy coverage period",
         "visualCues": [
-          "Enhanced Review, one reason: date of loss outside the policy period with both dates"
+          "Enhanced Review, one reason: the reported date of loss falls outside the policy coverage period"
         ]
       },
       "howToTest": {
         "route": "/fnol/entities-damages",
         "trigger": "Apply AC-04, then open /fnol/entities-damages",
-        "expectedResult": "Enhanced Review, one reason: date of loss outside the policy period with both dates"
+        "expectedResult": "Enhanced Review, one reason: the reported date of loss falls outside the policy coverage period"
       }
     },
     {
       "id": "AC-05",
       "statement": "AC05 · Loss location added manually or via GIS: Enhanced Review with a reason",
-      "plainStatement": "**Opens:** Same page. The loss location was picked on the map.\n\n**You see:** Enhanced Review with one line: the loss location was added manually or from the map, so it could not be verified for coverage.",
+      "plainStatement": "**Opens:** Same page. The loss location was picked on the map.\n\n**You see:** Enhanced Review with one line: the reported loss location requires additional verification against the policy coverage.",
       "page": "fnol-entities-damages",
       "buildStatus": "done",
       "setup": {
         "description": "AC05 · Loss location added manually or via GIS: Enhanced Review with a reason",
         "preconditions": [
           {
-            "text": "Enhanced Review, one reason: location could not be verified for coverage",
+            "text": "Enhanced Review, one reason: the reported loss location requires additional verification against the policy coverage",
             "page": "fnol-entities-damages",
             "role": "tested-visible"
           }
@@ -255,21 +255,21 @@
         }
       },
       "expectedUI": {
-        "description": "Enhanced Review, one reason: location could not be verified for coverage",
+        "description": "Enhanced Review, one reason: the reported loss location requires additional verification against the policy coverage",
         "visualCues": [
-          "Enhanced Review, one reason: location could not be verified for coverage"
+          "Enhanced Review, one reason: the reported loss location requires additional verification against the policy coverage"
         ]
       },
       "howToTest": {
         "route": "/fnol/entities-damages",
         "trigger": "Apply AC-05, then open /fnol/entities-damages",
-        "expectedResult": "Enhanced Review, one reason: location could not be verified for coverage"
+        "expectedResult": "Enhanced Review, one reason: the reported loss location requires additional verification against the policy coverage"
       }
     },
     {
       "id": "AC-06",
       "statement": "AC06 · No loss location: Enhanced Review with a reason",
-      "plainStatement": "**Opens:** Same page. No loss location is selected.\n\n**You see:** Enhanced Review with one line: No loss location is selected. A loss location is needed to check coverage.",
+      "plainStatement": "**Opens:** Same page. No loss location is selected.\n\n**You see:** Enhanced Review with one line: The loss location has not been provided. Additional review is required to confirm coverage.",
       "page": "fnol-entities-damages",
       "buildStatus": "done",
       "setup": {
@@ -315,7 +315,7 @@
     {
       "id": "AC-07",
       "statement": "AC07 · No reason applies: Standard Review with a short confirmation",
-      "plainStatement": "**Opens:** Same page. Everything checks out.\n\n**You see:** A blue message: **Coverage Review: Standard Review** and the line 'No reason for a closer coverage check was found.'",
+      "plainStatement": "**Opens:** Same page. Everything checks out.\n\n**You see:** A blue message: **Coverage Review: Standard Review** and the line 'The initial coverage check was successful. No additional coverage review conditions were identified.'",
       "page": "fnol-entities-damages",
       "buildStatus": "done",
       "setup": {
