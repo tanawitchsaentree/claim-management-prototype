@@ -189,7 +189,7 @@
             </div>
             <div class="co-field">
               <span class="co-label">Proximate loss cause</span>
-              <span class="co-value">{{ claim.proximateLossCause }}</span>
+              <span class="co-value">{{ claim.proximateLossCause || '–' }}</span>
             </div>
             <!-- BMPCC-18160 — read-only, next to the cause it was filtered by. -->
             <div class="co-field">
@@ -198,7 +198,7 @@
             </div>
             <div class="co-field">
               <span class="co-label">Date of loss</span>
-              <span class="co-value">{{ claim.dateOfLoss | appDate }}</span>
+              <span class="co-value">{{ claim.dateOfLoss ? (claim.dateOfLoss | appDate) : '–' }}</span>
             </div>
             <app-risk-score-field
               [claimId]="claim.claimId"

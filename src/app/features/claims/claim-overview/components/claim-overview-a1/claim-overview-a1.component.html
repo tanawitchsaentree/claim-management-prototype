@@ -87,8 +87,8 @@
 
       <h3 nxEyebrow size="s" class="a1o-group-title">Loss</h3>
       <div class="a1o-grid">
-        <nx-data-display label="Date of loss">{{ c.dateOfLoss ? (c.dateOfLoss | appDate) : '-' }}</nx-data-display>
-        <nx-data-display label="Proximate loss cause">{{ c.proximateLossCause || '-' }}</nx-data-display>
+        <nx-data-display label="Date of loss">{{ c.dateOfLoss ? (c.dateOfLoss | appDate) : '–' }}</nx-data-display>
+        <nx-data-display label="Proximate loss cause">{{ c.proximateLossCause || '–' }}</nx-data-display>
         <nx-data-display label="Incident circumstance">{{ c.incidentCircumstance | circumstanceLabel }}</nx-data-display>
         @if (!showClosure()) {
           <app-risk-score-field
