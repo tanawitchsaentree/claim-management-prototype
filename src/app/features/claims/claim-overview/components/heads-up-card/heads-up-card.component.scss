@@ -17,6 +17,32 @@
   @include shell.card-title;
 }
 
+// Nothing to read yet: one quiet row under General Information (the parent grid gives it the full width).
+.hc-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-base);
+  padding: var(--space-md) var(--space-xl);
+  margin-bottom: var(--space-base);
+  background: var(--ui-01);
+  border: 1px solid var(--ui-04);
+  border-radius: var(--radius-s);
+}
+
+.hc-strip-title {
+  margin: 0;
+  font-size: var(--paragraph-02-font-size);
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.hc-strip-text {
+  flex: 1;
+  font-size: var(--paragraph-02-font-size);
+  color: var(--text-muted);
+}
+
 .hc-header {
   @include shell.card-title-row;
 

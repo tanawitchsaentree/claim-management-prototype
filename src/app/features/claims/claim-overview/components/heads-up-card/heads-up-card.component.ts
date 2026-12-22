@@ -33,6 +33,7 @@ import {
   imports: [DecimalPipe, NxButtonModule, NxMessageModule, StatusChipComponent, AppDatePipe],
   templateUrl: './heads-up-card.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
+  host: { '[class.hc-empty]': '!headsUp()' },
   styleUrl: './heads-up-card.component.scss'
 })
 export class HeadsUpCardComponent {

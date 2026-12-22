@@ -1,3 +1,15 @@
+@if (!headsUp()) {
+  <!-- Nothing to show yet: one quiet row, not a card. The full card comes when there is a Heads-Up to read. -->
+  <section class="hc-strip" data-tour-id="co-heads-up-card">
+    <h2 class="hc-strip-title">Large loss Heads-Up</h2>
+    <span class="hc-strip-text">
+      None yet. Incurred {{ incurred() | number: '1.0-0' }} {{ currency() }}, a draft is made at {{ threshold | number: '1.0-0' }}.
+    </span>
+    @if (canCreate()) {
+      <button nxButton="tertiary small" type="button" class="hc-strip-action" (click)="create()">Create Heads-Up</button>
+    }
+  </section>
+} @else {
 <section class="co-card" data-tour-id="co-heads-up-card">
   <div class="hc-header">
     <h2 class="co-card-title">Large loss Heads-Up</h2>
@@ -60,20 +72,6 @@
         }
       </div>
     </div>
-  } @else {
-    <div class="hc-stack">
-      <p class="hc-text">
-        No Heads-Up for this claim. Incurred is {{ incurred() | number: '1.0-0' }} {{ currency() }}.
-        @if (canCreate()) {
-          A draft is made for you when it reaches {{ threshold | number: '1.0-0' }}. Create one yourself if you expect
-          it to get there, or for a reason like high publicity.
-        }
-      </p>
-      @if (canCreate()) {
-        <div class="hc-actions">
-          <button nxButton="secondary small" type="button" (click)="create()">Create Heads-Up</button>
-        </div>
-      }
-    </div>
   }
 </section>
+}

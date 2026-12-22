@@ -36,6 +36,10 @@
   align-items: stretch;
 
   // The Heads-Up is a fixed 18rem side card; General Information keeps its five fields a row.
+  // With no Heads-Up it is one slim row under General Information instead, full width.
+  &:has(app-heads-up-card.hc-empty) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
   @media (max-width: 1100px) {
     grid-template-columns: minmax(0, 1fr);
