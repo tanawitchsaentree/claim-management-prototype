@@ -1,0 +1,51 @@
+@use '../../card-shell' as shell;
+
+:host {
+  display: contents;
+}
+
+.ca-actions {
+  @include shell.card-title-actions;
+}
+
+.ca-footer {
+  @include shell.card-actions;
+}
+
+.ca-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-ndbx-6);
+  font-size: var(--paragraph-03-font-size);
+  font-weight: 600;
+  color: var(--interactive-text);
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover .ca-edit-label {
+    text-decoration: underline;
+  }
+}
+
+.ca-edit-icon {
+  font-size: var(--paragraph-03-font-size);
+}
+
+// Same kebab as the Sections table rows.
+.ca-kebab {
+  background: none;
+  border: none;
+  padding: var(--space-xs) var(--space-sm);
+  cursor: pointer;
+  color: var(--interactive-primary);
+  border-radius: var(--radius-s);
+  font-size: var(--heading-06-font-size);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 1px;
+  font-family: inherit;
+
+  &:hover {
+    background: var(--ui-02);
+  }
+}

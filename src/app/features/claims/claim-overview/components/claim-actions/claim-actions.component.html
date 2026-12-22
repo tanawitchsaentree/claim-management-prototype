@@ -1,0 +1,105 @@
+@if (place() === 'title') {
+  @if (awaitingPolicy()) {
+    <div class="ca-actions">
+      <button nxButton="primary small" type="button" (click)="linkPolicy.emit()">
+        Link policy
+      </button>
+    </div>
+  } @else if (menu()) {
+    @if (menuItems()) {
+      <div class="ca-actions">
+        <button
+          class="ca-kebab"
+          type="button"
+          [nxContextMenuTriggerFor]="claimMenu"
+          aria-label="Claim actions"
+          data-tour-id="co-claim-menu"
+        >
+          ⋮
+        </button>
+        <nx-context-menu #claimMenu="nxContextMenu">
+          @if (canEdit()) {
+            <a
+              nxContextMenuItem
+              [routerLink]="['/claims', claim().claimId, 'loss-information', 'edit']"
+              >Edit loss information</a
+            >
+          }
+          @if (canCreateHeadsUp()) {
+            <button nxContextMenuItem type="button" (click)="createHeadsUp.emit()">
+              Create Large loss Heads-Up
+            </button>
+          }
+          @if (canClose()) {
+            <button
+              nxContextMenuItem
+              type="button"
+              [disabled]="!closureReady()"
+              (click)="closeClaim.emit()"
+            >
+              Close claim
+            </button>
+            <button nxContextMenuItem type="button" (click)="rejectClaim.emit()">
+              Reject claim
+            </button>
+          }
+          @if (canReopen()) {
+            <button nxContextMenuItem type="button" (click)="reopenClaim.emit()">
+              Reopen claim
+            </button>
+          }
+        </nx-context-menu>
+      </div>
+    }
+  } @else if (canEdit()) {
+    <div class="ca-actions">
+      <a
+        class="ca-edit-btn"
+        [routerLink]="['/claims', claim().claimId, 'loss-information', 'edit']"
+      >
+        <nx-icon name="edit" class="ca-edit-icon"></nx-icon>
+        <span class="ca-edit-label">Edit loss information</span>
+      </a>
+    </div>
+  }
+} @else if (!menu()) {
+  @if (canClose()) {
+    <div class="ca-footer">
+      <button
+        nxButton="primary small"
+        type="button"
+        data-tour-id="co-close-claim-button"
+        [disabled]="!closureReady()"
+        (click)="closeClaim.emit()"
+      >
+        @if (!closureReady()) {
+          <nx-spinner size="small"></nx-spinner>&nbsp;Checking…
+        } @else {
+          Close Claim
+        }
+      </button>
+      <button
+        nxButton="secondary small"
+        type="button"
+        data-tour-id="co-reject-claim-button"
+        (click)="rejectClaim.emit()"
+      >
+        Reject Claim
+      </button>
+    </div>
+  }
+  <!-- Excludes skeletonState 'abandoned': reopening an abandoned skeleton is its own flow (FNOL search's kebab
+       menu); this generic modal asks for a reserve and would desync skeletonState from status. -->
+  @if (canReopen()) {
+    <div class="ca-footer">
+      <button
+        nxButton="secondary small"
+        type="button"
+        data-tour-id="co-reopen-claim-button"
+        (click)="reopenClaim.emit()"
+      >
+        Reopen Claim
+      </button>
+    </div>
+  }
+}

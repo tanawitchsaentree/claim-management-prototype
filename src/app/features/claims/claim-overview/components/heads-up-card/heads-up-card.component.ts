@@ -11,6 +11,7 @@ import {
   HEADS_UP_THRESHOLD,
   incurredOf
 } from '../../../../../core/models/large-loss-heads-up.model';
+import { OverviewConceptService } from '../../overview-concept.service';
 import { StatusChipComponent } from '../../../../../shared/components/status-chip/status-chip.component';
 import { AppDatePipe } from '../../../../../shared/pipes/app-date.pipe';
 import { ToastService } from '../../../../../shared/components/toast/toast.service';
@@ -33,7 +34,7 @@ import {
   imports: [DecimalPipe, NxButtonModule, NxMessageModule, StatusChipComponent, AppDatePipe],
   templateUrl: './heads-up-card.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  host: { '[class.hc-empty]': '!headsUp()' },
+  host: { '[class.hc-empty]': '!headsUp()', '[class.hc-hidden]': '!headsUp() && menuMode()' },
   styleUrl: './heads-up-card.component.scss'
 })
 export class HeadsUpCardComponent {
@@ -42,6 +43,9 @@ export class HeadsUpCardComponent {
   private readonly dialogSvc = inject(NxDialogService);
   private readonly toast = inject(ToastService);
 
+  private readonly concept = inject(OverviewConceptService);
+  /** Concept 2: nothing is drawn until a Heads-Up exists; creating one is in the General Information menu. */
+  readonly menuMode = computed(() => this.concept.variant() === 'b');
   readonly claimId = input.required<string>();
   readonly threshold = HEADS_UP_THRESHOLD;
 

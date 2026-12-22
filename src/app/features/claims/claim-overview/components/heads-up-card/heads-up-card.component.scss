@@ -8,6 +8,10 @@
   flex-direction: column;
 }
 
+:host(.hc-hidden) {
+  display: none;
+}
+
 .co-card {
   @include shell.card;
   flex: 1;

@@ -6,7 +6,6 @@ import { BehaviorSubject, firstValueFrom } from 'rxjs';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { ClaimNumberService } from '../../../core/services/claim-number.service';
 import { ClaimNumberPipe } from '../../../shared/pipes/claim-number.pipe';
-import { NxButtonModule } from '@allianz/ng-aquila/button';
 import { NxSpinnerModule } from '@allianz/ng-aquila/spinner';
 import { ThemeService } from '../../../core/services/theme.service';
 import { ClaimOverviewA1Component } from './components/claim-overview-a1/claim-overview-a1.component';
@@ -35,6 +34,7 @@ import {
   ClosureReason as StageClosureReason
 } from '../../../core/scenario/scenario-stage.model';
 import { ToastService } from '../../../shared/components/toast/toast.service';
+import { ClaimActionsComponent } from './components/claim-actions/claim-actions.component';
 import { ClaimOverview, ClaimActivity, FileRestriction } from '../../../core/models/claim-overview.model';
 import { Claim } from '../../../core/models/claim.model';
 import { linkedMessage } from '../../../core/models/claim-completion.model';
@@ -106,11 +106,11 @@ type LinkablePolicy = NonNullable<ConvertSkeletonModalResult>;
   selector: 'app-claim-overview',
   standalone: true,
   imports: [
+    ClaimActionsComponent,
     ClaimNumberPipe,
     CommonModule,
     RouterLink,
     NxIconModule,
-    NxButtonModule,
     NxSpinnerModule,
     NxTooltipModule,
     NxLinkModule,
