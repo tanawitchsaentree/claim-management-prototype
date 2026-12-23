@@ -40,7 +40,6 @@
             [claim]="claim"
             [canCreateHeadsUp]="!claim.headsUp && claim.status !== 'Closed'"
             (linkPolicy)="onConvertToClaim(claim)"
-            (closeClaim)="openClosureModal(claim)"
             (rejectClaim)="openRejectionModal(claim)"
             (reopenClaim)="openReopenModal(claim)"
             (createHeadsUp)="hu.create()"

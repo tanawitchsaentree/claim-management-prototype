@@ -12,21 +12,6 @@
           Link policy
         </button>
       }
-      @if (canClose()) {
-        <button
-          nxButton="primary small"
-          type="button"
-          data-tour-id="co-close-claim-button"
-          [disabled]="!closureReady()"
-          (click)="closeClaim.emit()"
-        >
-          @if (!closureReady()) {
-            <nx-spinner size="small"></nx-spinner>&nbsp;Checking…
-          } @else {
-            Close Claim
-          }
-        </button>
-      }
       @if (menuItems()) {
         <button
           class="ca-kebab"
@@ -80,7 +65,7 @@
       </a>
     </div>
   }
-} @else if (!menu()) {
+} @else {
   @if (canClose()) {
     <div class="ca-footer">
       <button
@@ -96,19 +81,21 @@
           Close Claim
         }
       </button>
-      <button
-        nxButton="secondary small"
-        type="button"
-        data-tour-id="co-reject-claim-button"
-        (click)="rejectClaim.emit()"
-      >
-        Reject Claim
-      </button>
+      @if (!menu()) {
+        <button
+          nxButton="secondary small"
+          type="button"
+          data-tour-id="co-reject-claim-button"
+          (click)="rejectClaim.emit()"
+        >
+          Reject Claim
+        </button>
+      }
     </div>
   }
   <!-- Excludes skeletonState 'abandoned': reopening an abandoned skeleton is its own flow (FNOL search's kebab
        menu); this generic modal asks for a reserve and would desync skeletonState from status. -->
-  @if (canReopen()) {
+  @if (canReopen() && !menu()) {
     <div class="ca-footer">
       <button
         nxButton="secondary small"
