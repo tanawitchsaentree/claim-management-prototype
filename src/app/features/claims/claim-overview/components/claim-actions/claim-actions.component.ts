@@ -30,6 +30,8 @@ export class ClaimActionsComponent {
   readonly rejectClaim = output<void>();
   readonly reopenClaim = output<void>();
   readonly createHeadsUp = output<void>();
+  readonly recovery = output<void>();
+  readonly fileRestriction = output<void>();
 
 
   readonly awaitingPolicy = computed(() => this.claim().skeletonState === 'awaiting-policy');
@@ -39,6 +41,10 @@ export class ClaimActionsComponent {
   });
   readonly canClose = computed(() => this.canEdit() && !this.awaitingPolicy());
   readonly canReopen = computed(() => this.claim().status === 'Closed' && this.claim().skeletonState !== 'abandoned');
-  readonly menuItems = computed(() => !this.awaitingPolicy() && (this.canEdit() || this.canReopen() || this.canCreateHeadsUp()));
+  /** The two checks are always in the menu, so it is always there. */
+  readonly menuItems = computed(() => true);
+  /** What the two checks that moved into the menu say now, so the status is not lost. */
+  readonly recoveryNow = computed(() => { const r = this.claim().recoveryPotential; return r === 'yes' ? 'Recovery' : r === 'no' ? 'No recovery' : 'Not answered'; });
+  readonly restrictionNow = computed(() => (this.claim().restriction?.isRestricted ? 'Restricted' : 'Not restricted'));
   readonly menu = computed(() => this.concept.variant() === 'b');
 }

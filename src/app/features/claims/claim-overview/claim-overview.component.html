@@ -44,6 +44,8 @@
             (rejectClaim)="openRejectionModal(claim)"
             (reopenClaim)="openReopenModal(claim)"
             (createHeadsUp)="hu.create()"
+            (recovery)="toggleRecovery()"
+            (fileRestriction)="toggleFileRestriction()"
           ></app-claim-actions>
         </div>
 
@@ -134,8 +136,6 @@
                   }}</span>
                 </div>
               }
-              <!-- 'Closed by' removed — same person as the claim handler (redundant) -->
-              <!-- A rejected claim says so in the banner instead. -->
               @if ((claim.status === 'Closed' || !claim.reopenedDate) && claim.closureReason !== 'Claim Rejected') {
                 <div class="co-field">
                   <span class="co-label">Closure reason</span>

@@ -4,6 +4,7 @@ import { ClaimOverview, FileRestriction } from '../../../../../core/models/claim
 import { NamedThirdParty } from '../../../../../core/models/section.model';
 import { StatusChipComponent } from '../../../../../shared/components/status-chip/status-chip.component';
 import { CheckConceptService } from './check-concept.service';
+import { OverviewConceptService } from '../../overview-concept.service';
 import { FileRestrictionCardComponent } from '../file-restriction-card/file-restriction-card.component';
 import {
   RecoveryPotentialCardComponent,
@@ -50,6 +51,7 @@ export class CheckPillsComponent {
   // one stacked list (one row per check, name left, chip, action right) because
   // it is the one layout A, B and C do not cover. Change here if the design differs.
   readonly variant = inject(CheckConceptService).variant;
+  private readonly overview = inject(OverviewConceptService);
 
   @Input({ required: true }) claim!: ClaimOverview;
   @Input() namedThirdParties: NamedThirdParty[] = [];
@@ -90,6 +92,16 @@ export class CheckPillsComponent {
         expanded: this.frExpanded
       }
     ];
+  }
+
+  /** Overview concept 2: Recovery potential and File restriction live in the General Information menu, so only Trade sanctions is a row. */
+  get shown(): Pill[] {
+    return this.overview.variant() === 'b' ? this.pills.filter((p) => p.key === 'ts') : this.pills;
+  }
+
+  /** Their cards still open here, under the rows, when the menu asks for them. */
+  get hiddenOpen(): Pill[] {
+    return this.overview.variant() === 'b' ? this.pills.filter((p) => p.key !== 'ts' && p.expanded) : [];
   }
 
   toggle(key: Pill['key']): void {

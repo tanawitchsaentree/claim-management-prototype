@@ -1,13 +1,33 @@
 @if (place() === 'title') {
-  @if (awaitingPolicy()) {
+  @if (awaitingPolicy() && !menu()) {
     <div class="ca-actions">
       <button nxButton="primary small" type="button" (click)="linkPolicy.emit()">
         Link policy
       </button>
     </div>
   } @else if (menu()) {
-    @if (menuItems()) {
-      <div class="ca-actions">
+    <div class="ca-actions">
+      @if (awaitingPolicy()) {
+        <button nxButton="primary small" type="button" (click)="linkPolicy.emit()">
+          Link policy
+        </button>
+      }
+      @if (canClose()) {
+        <button
+          nxButton="primary small"
+          type="button"
+          data-tour-id="co-close-claim-button"
+          [disabled]="!closureReady()"
+          (click)="closeClaim.emit()"
+        >
+          @if (!closureReady()) {
+            <nx-spinner size="small"></nx-spinner>&nbsp;Checking…
+          } @else {
+            Close Claim
+          }
+        </button>
+      }
+      @if (menuItems()) {
         <button
           class="ca-kebab"
           type="button"
@@ -30,15 +50,13 @@
               Create Large loss Heads-Up
             </button>
           }
+          <button nxContextMenuItem type="button" (click)="recovery.emit()">
+            Recovery potential: {{ recoveryNow() }}
+          </button>
+          <button nxContextMenuItem type="button" (click)="fileRestriction.emit()">
+            File restriction: {{ restrictionNow() }}
+          </button>
           @if (canClose()) {
-            <button
-              nxContextMenuItem
-              type="button"
-              [disabled]="!closureReady()"
-              (click)="closeClaim.emit()"
-            >
-              Close claim
-            </button>
             <button nxContextMenuItem type="button" (click)="rejectClaim.emit()">
               Reject claim
             </button>
@@ -49,8 +67,8 @@
             </button>
           }
         </nx-context-menu>
-      </div>
-    }
+      }
+    </div>
   } @else if (canEdit()) {
     <div class="ca-actions">
       <a
