@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-22T08:42:57.235Z",
- "head": "bfb2da2e",
+ "generatedAt": "2026-12-23T05:13:54.989Z",
+ "head": "d19e4eac",
  "repo": {
   "BMPCC-11006": {
    "prototype": {
@@ -3829,7 +3829,7 @@
     "acs": [
      {
       "id": "AC-01",
-      "statement": "Opens: FNOL step Entities & Damages on POL-2024-001. The loss location was found with the GIS search. You see: A yellow message under the entity list: Coverage Review: Enhanced Review and one line saying why (the loss location could not be verified for coverage).",
+      "statement": "Opens: FNOL step Entities & Damages on POL-2024-001. The loss location was found with the GIS search. You see: A yellow message under the entity list: Coverage Review: Enhanced Review and one line saying why (the reported loss location requires additional verification against the policy coverage).",
       "buildStatus": "done",
       "deviation": false,
       "page": "fnol-entities-damages",
@@ -3837,7 +3837,7 @@
      },
      {
       "id": "AC-02",
-      "statement": "Opens: Same page. Cause of loss is Other event. You see: Enhanced Review with one line: Cause of loss is \"Other\", so the cause needs a closer look for coverage.",
+      "statement": "Opens: Same page. Cause of loss is Other event. You see: Enhanced Review with one line: The reported cause of loss requires additional review to determine coverage under the policy.",
       "buildStatus": "done",
       "deviation": false,
       "page": "fnol-entities-damages",
@@ -3853,7 +3853,7 @@
      },
      {
       "id": "AC-04",
-      "statement": "Opens: Same page. Date of loss is 1 March 2026, the policy runs 2024-01-01 to 2025-01-01. You see: Enhanced Review with one line: Date of loss is outside the policy period (2024-01-01 to 2025-01-01).",
+      "statement": "Opens: Same page. Date of loss is 1 March 2026, the policy runs 2024-01-01 to 2025-01-01. You see: Enhanced Review with one line: The reported date of loss falls outside the policy coverage period.",
       "buildStatus": "done",
       "deviation": false,
       "page": "fnol-entities-damages",
@@ -3861,7 +3861,7 @@
      },
      {
       "id": "AC-05",
-      "statement": "Opens: Same page. The loss location was picked on the map. You see: Enhanced Review with one line: the loss location was added manually or from the map, so it could not be verified for coverage.",
+      "statement": "Opens: Same page. The loss location was picked on the map. You see: Enhanced Review with one line: the reported loss location requires additional verification against the policy coverage.",
       "buildStatus": "done",
       "deviation": false,
       "page": "fnol-entities-damages",
@@ -3869,7 +3869,7 @@
      },
      {
       "id": "AC-06",
-      "statement": "Opens: Same page. No loss location is selected. You see: Enhanced Review with one line: No loss location is selected. A loss location is needed to check coverage.",
+      "statement": "Opens: Same page. No loss location is selected. You see: Enhanced Review with one line: The loss location has not been provided. Additional review is required to confirm coverage.",
       "buildStatus": "done",
       "deviation": false,
       "page": "fnol-entities-damages",
@@ -3877,7 +3877,7 @@
      },
      {
       "id": "AC-07",
-      "statement": "Opens: Same page. Everything checks out. You see: A blue message: Coverage Review: Standard Review and the line 'No reason for a closer coverage check was found.'",
+      "statement": "Opens: Same page. Everything checks out. You see: A blue message: Coverage Review: Standard Review and the line 'The initial coverage check was successful. No additional coverage review conditions were identified.'",
       "buildStatus": "done",
       "deviation": false,
       "page": "fnol-entities-damages",
@@ -3912,9 +3912,18 @@
     "designNotes": [],
     "aheadOfTicket": false
    },
-   "commitCount": 1,
-   "lastChange": "2026-12-18",
+   "commitCount": 2,
+   "lastChange": "2026-12-22",
    "commits": [
+    {
+     "sha": "c654c28c",
+     "date": "2026-12-22",
+     "kind": "New",
+     "headline": "Coverage Review messages follow the wording proposed in the claims team email (standard, cause, damage, date of loss, location added, location missing)",
+     "detail": "Date of loss line no longer carries the policy dates. Pre-build: text only, no new UI.",
+     "bulk": 0,
+     "subject": "feat: Coverage Review messages follow the wording proposed in the claims team email (standard, cause, damage, date of loss, location added, location missing). Date of loss line no longer carries the policy dates. Pre-build: text only, no new UI."
+    },
     {
      "sha": "232adc53",
      "date": "2026-12-18",
